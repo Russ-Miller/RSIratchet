@@ -1,0 +1,72 @@
+id: arxiv-2601-01804
+ref: SRC-1062
+kind: paper
+title: "V-CORE: Temporally Consistent Video Understanding for Video-LLM"
+authors:
+  - Zhengjian Kang
+  - Qi Chen
+  - Rui Liu
+  - Kangtong Mo
+  - Xingyu Zhang
+  - Xiaoyu Deng
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.01804"
+url: https://arxiv.org/abs/2601.01804
+tags:
+  - ingested
+summary: Recent Video Large Language Models (Video-LLMs) have shown strong
+  multimodal reasoning capabilities, yet remain challenged by video
+  understanding tasks that require consistent temporal ordering and causal
+  coherence. Many parameter-efficient Video-LLMs rely on unconstrained
+  bidirectional projectors to model inter-frame interactions, which can blur
+  temporal ordering by allowing later frames to influence earlier
+  representations, without explicit architectural mechanisms to respect the
+  directional nature of video reasoning. To address this limitation, we
+  propose V-CORE, a parameter-efficient frame
+notes: "Filed as a source on video-temporal-reasoning from the classifier's
+  judgement that the paper is about it (improves, high): The paper proposes a
+  block-causal temporal projector that enforces unidirectional frame ordering
+  and reports gains concentrated in temporal question categories. No claim has
+  been drafted from it yet."
+ingested_at: 2026-11-28
+brief: >-
+  Forcing the video-to-LLM projector to attend only backwards in time improves
+  causal and temporal question answering, and the gain is attributable to the
+  mask rather than to added capacity. V-CORE pairs a Learnable Spatial
+  Aggregation module (K learnable queries per frame) with a Causality-Aware
+  Temporal Projector that applies a block-causal mask across frames while
+  leaving intra-frame attention bidirectional, plus a terminal learnable
+  summary token acting as a causal sink.
+
+
+  The stack is a frozen CLIP ViT-L/14 encoder and a frozen Vicuna-7B v1.5 with
+  4-bit QLoRA on query and value projections, instruction-tuned on
+  Video-ChatGPT-100K for 3 epochs on 1 RTX 4090 in roughly 20 hours, then
+  evaluated zero-shot with GPT-3.5-turbo as judge.
+
+
+  NExT-QA accuracy reaches 61.2%, above VISTA-LLaMA (60.7%) and close to
+  VideoChat2 (61.7%) trained on 2M samples. Other scores: MSVD-QA 67.2,
+  MSRVTT-QA 57.8, TGIF-QA 57.2.
+
+
+  The ablation is the useful part. Swapping bidirectional attention for the
+  causal mask adds +2.2% on NExT-QA; the summary token adds a further 1.0 to
+  reach 61.2. Sub-category breakdown shows +5.2% causal and +3.5% temporal
+  over the bidirectional variant with descriptive questions nearly flat (64.2
+  to 65.1), which isolates the effect to ordering rather than generic feature
+  gain. Placing the summary query at the front drops accuracy to 57.1.
+
+
+  Evidence is 1 model family, 1 training set, 4 VideoQA benchmarks, no
+  independent replication, and LLM-judged scoring. It does not test open-ended
+  dialogue, adaptive frame selection, or videos longer than the 16-frame
+  uniform sample covers.
+
+
+  If you build parameter-efficient video connectors, the directional mask is a
+  cheap change worth testing before scaling data.
+brief_generated_at: 2026-11-28
+brief_model: claude-opus-5
+brief_source: full-text

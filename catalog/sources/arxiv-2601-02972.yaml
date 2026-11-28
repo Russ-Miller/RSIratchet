@@ -1,0 +1,56 @@
+id: arxiv-2601-02972
+ref: SRC-1072
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-11-28
+brief: >-
+  Penalizing tokens generated after a reasoning model's first correct answer,
+  rather than capping a global thinking budget, cuts chain-of-thought length
+  while holding accuracy near the base model. The penalty is the fraction of
+  trace after the first correct answer, applied only when the answer is
+  correct, so self-correction stays unpunished but redundant self-verification
+  is discouraged.
+
+
+  The method pairs SFT (either shortest-correct rejection sampling or
+  reformatting traces to drop the post-thinking summary) with GRPO under that
+  penalty. Training used 13K DeepScaleR math problems; evaluation spanned
+  MATH-500, AIME 24/25, GPQA-Diamond, CommonsenseQA, LiveCodeBenchv6 and
+  LongBenchv2, on Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Format-Adaptive-Answer reaches 76.6 AUC OAA on Qwen3-8B, 5 points above the
+  base model and 2.5 above the next-best method, with 28% shorter responses
+  and a 1.6-point accuracy drop; Qwen3-32B drops 40% in length for 2.5 points.
+  Component ablations separate SFT from RL: SFT alone adds 3 AUC points, RL
+  adds another 3 and cuts length 18%, and RL without SFT gives shorter traces
+  but lower AUC.
+
+
+  It does not hold everywhere. On Qwen3-1.7B (65.4 to 62.1) and DeepSeek-R1-7B
+  (62.1 to 59.7) AUC OAA falls below base. Hard-Length beats it on
+  LiveCodeBench and LongBenchv2, where length reductions were only 8-14%.
+  Training was math-only, dense Qwen models, and non-reasoning tasks were not
+  measured.
+
+
+  If you are buying length-penalty RL, test on small models before assuming
+  gains transfer.
+brief_generated_at: 2026-11-28
+brief_model: claude-opus-5
+brief_source: full-text
