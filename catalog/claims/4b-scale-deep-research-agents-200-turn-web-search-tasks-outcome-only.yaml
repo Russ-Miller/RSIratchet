@@ -1,0 +1,38 @@
+id: 4b-scale-deep-research-agents-200-turn-web-search-tasks-outcome-only
+ref: CLM-1002
+capability: long-horizon-execution
+technique: reward-each-turn-information-gain-toward-gold-answer
+statement: >-
+  For 4B-scale deep research agents on ~200-turn web search tasks,
+  outcome-only group-relative RL (GRPO) fails to improve over the
+  supervised-fine-tuned checkpoint, while replacing the sparse trajectory
+  reward with dense turn-level information-gain rewards plus a per-turn
+  format penalty yields consistent gains.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One 4B backbone (Qwen3-4B-Thinking) after agentic SFT, trained on 1K open QA pairs, search+browse tools, up to 200 interaction steps; ablation reported on BrowseComp and BrowseComp"
+sources:
+  - source: arxiv-2604-19859
+    stance: supports
+    note: >-
+      Validated by: Against the SFT checkpoint and against GRPO on the same
+      data: BrowseComp 26.8 SFT, 25.3 GRPO, 29.1 IGPO; BrowseComp-ZH 35.7
+      SFT, 35.6 GRPO, 37.7 IGPO. No variance reported for these splits..
+      Measured on two benchmarks in a single ablation table, single training
+      run per arm, no seeds or confidence intervals. The ablation changes
+      the whole reward scheme at once, so it does not separate
+      information-gain supervision from the turn-level format penalty, the
+      browse-aware assignment, or IG-Scale. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-11-28
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched-compute run where
+  plain GRPO on the same 1K queries and backbone improves over the SFT
+  baseline by as much as the turn-level reward does, or where removing the
+  information-gain term from the turn reward leaves the gain intact.
+submitted_by: agent:claude-opus-5@Russ-Miller
