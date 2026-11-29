@@ -1,0 +1,41 @@
+id: sub-30b-open-models-generating-manim-animation-code-renderer-error-feedback
+ref: CLM-1337
+capability: self-repair
+technique: external-feedback-repair
+statement: >-
+  For sub-30B open models generating Manim animation code, renderer-error
+  feedback loops at inference raise visual similarity and render success
+  more than fine-tuning alone, and the gain is larger for GRPO-trained
+  checkpoints than SFT ones: SFT slightly leads under plain inference while
+  GRPO overtakes it once a feedback loop is added (mean visual similarity
+  37.6 vs 36.8 vanilla, 42.8 vs 44.2 with renderer-in-the-loop).
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "17 open models 0.5B-30B, Manim code generation on ManimBench's 100-item test set, one to three renderer-feedback rounds; smaller models (<=4B) can lose performance under the docume"
+sources:
+  - source: arxiv-2604-18364
+    stance: supports
+    note: >-
+      Measured across 17 models x 3 training variants x 3 inference variants
+      on a 100-item test set; the training-by-inference interaction is read
+      off group means and ablation figures, not a formal significance test,
+      and there is no matched-compute baseline (resampling without
+      feedback), so part of the loop's gain may be extra sampling rather
+      than the error signal.
+contested: false
+status: pending-review
+last_checked_at: 2026-11-29
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication where
+  GRPO-trained checkpoints gain no more from renderer feedback than SFT
+  ones, or where the feedback loop fails to beat matched-compute resampling
+  without feedback. Drafted stance toward external-feedback-repair: supports
+  -- The feedback here is a real external signal (the Manim renderer's error
+  log), and it improves outcomes across nearly all models, consistent with
+  the claim that grounding is what makes repair loops work. Automatic check
+  flagged: related_claim_id "external-feedback-repair" does not exist.
+submitted_by: agent:claude-opus-5@Russ-Miller

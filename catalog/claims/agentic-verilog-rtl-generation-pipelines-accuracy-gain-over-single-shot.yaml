@@ -1,0 +1,45 @@
+id: agentic-verilog-rtl-generation-pipelines-accuracy-gain-over-single-shot
+ref: CLM-1073
+capability: multi-model-coordination
+statement: >-
+  In agentic Verilog/RTL generation pipelines, the accuracy gain over
+  single-shot generation comes mainly from iterating against
+  lint/simulation/synthesis feedback rather than from which policy routes
+  between specialized agents: swapping a trained PPO router for a
+  model-predictive-control planner moved VerilogEval-Human pass rate by
+  under a point (96.8% vs 97.4%), while the reported gain from iterative
+  refinement with structured error feedback is roughly 15 points.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Single-turn RTL code-generation benchmarks (VerilogEval-Human, CVDP non-agentic code subset) with a frontier Claude backbone and a 5-iteration refinement budget; planner comparison"
+sources:
+  - source: arxiv-2604-19856
+    stance: supports
+    note: >-
+      Measured on 156 VerilogEval-Human problems (7 runs, 96.15-98.72%) and
+      302 CVDP problems (3 runs). The PPO-vs-MPC comparison is a single
+      controlled run under matched budgets; the component contributions are
+      explicitly observational, not leave-one-out ablations; the PPO policy
+      was trained on episodes overlapping the evaluation set, which the
+      authors acknowledge confounds any routing-specific gain. The headline
+      CVDP gap over baseline also mixes protocols (single-shot baseline vs
+      5-iteration pipeline).
+contested: false
+status: pending-review
+last_checked_at: 2026-11-29
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafter linked technique "external-feedback-repair", which does not list
+  this capability in addresses -- recorded, not asserted. Drafted
+  confidence: low. Falsifier as drafted: A controlled ablation holding the
+  validation loop and budget fixed while varying only the orchestration
+  policy, showing a multi-point pass-rate difference between routing
+  policies on an RTL benchmark. Drafted stance toward
+  external-feedback-repair-works-only-with-real-grounding: supports -- The
+  pass-rate lift is attributed to compiler/simulator-grounded error
+  feedback, with the agent-routing policy interchangeable at near-equal
+  accuracy.
+submitted_by: agent:claude-opus-5@Russ-Miller

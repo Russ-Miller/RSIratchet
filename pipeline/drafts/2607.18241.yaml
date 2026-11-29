@@ -1,0 +1,48 @@
+arxiv_id: "2607.18241"
+title: "BatchDAG: LLM-Planned Execution Graphs for Scalable Ad-Hoc Analysis
+  Over Enterprise Data"
+url: https://doi.org/10.48550/arxiv.2607.18241
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: For exhaustive cross-entity analytical queries over enterprise
+  data, having an LLM emit a typed operation DAG once (SQL, search, transform,
+  fan-out, analyze, compare) that a deterministic engine then executes
+  produces executable plans at a high rate (98.8% of 258 successful planner
+  calls) and higher evidence-grounded answers than a ReAct agent that decides
+  each tool call at runtime.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One production system (Brevian.ai sales-intelligence data);
+  100 benchmark queries for plan validity and 12 transcript-heavy queries
+  scored by a GPT-5.1 judge; invalid plans concentrated in complex
+  multi-source fan-out queries.
+technique: ""
+proposed_technique: Plan a typed operation DAG, then execute it deterministically
+technique_summary: An LLM converts the natural-language query into a typed DAG
+  of operations with explicit structured-JSON input specs, which a
+  deterministic engine runs in topological waves, with fan-out batched by
+  logical entity rather than by row.
+technique_kind: process
+technique_validated_by: 98.8% valid-executable-DAG rate over 258 successful
+  planner calls (100 queries x 3); 12/13 correct on gold-answer queries;
+  judge-scored quality 3.74/5 vs 3.09 for a ReAct agent (paired t, p<0.01,
+  n=34) and 3.25 for a hand-built fan-out pipeline (n.s.); transcript-evidence
+  rate 77% vs 46-60%; entity-aware batching cut LLM calls 1,165 to 25 on one
+  121-meeting query.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable cross-entity analytical workload, an upfront
+  LLM-generated typed DAG yields a lower share of executable plans or lower
+  evidence-attribution rates than a runtime ReAct loop with the same tools and
+  backbone.
+evidence_note: "Measured but weakly controlled: single proprietary deployment,
+  no public benchmark, answer quality scored by an LLM judge rather than
+  humans, baselines are the authors' own prior systems, and the strongest
+  comparison (vs the hand-built pipeline) is not statistically significant.
+  Plan-validity rate is the firmest number; the quality and provenance figures
+  rest on 12 queries x 3 runs."
+confidence: low
