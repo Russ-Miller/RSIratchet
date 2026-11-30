@@ -1,0 +1,67 @@
+id: arxiv-2601-01804
+ref: SRC-1062
+kind: paper
+title: "V-CORE: Temporally Consistent Video Understanding for Video-LLM"
+authors:
+  - Zhengjian Kang
+  - Qi Chen
+  - Rui Liu
+  - Kangtong Mo
+  - Xingyu Zhang
+  - Xiaoyu Deng
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.01804"
+url: https://arxiv.org/abs/2601.01804
+tags:
+  - ingested
+summary: Recent Video Large Language Models (Video-LLMs) have shown strong
+  multimodal reasoning capabilities, yet remain challenged by video
+  understanding tasks that require consistent temporal ordering and causal
+  coherence. Many parameter-efficient Video-LLMs rely on unconstrained
+  bidirectional projectors to model inter-frame interactions, which can blur
+  temporal ordering by allowing later frames to influence earlier
+  representations, without explicit architectural mechanisms to respect the
+  directional nature of video reasoning. To address this limitation, we
+  propose V-CORE, a parameter-efficient frame
+notes: "Filed as a source on video-temporal-reasoning from the classifier's
+  judgement that the paper is about it (improves, high): The paper proposes a
+  block-causal temporal projector that enforces unidirectional frame ordering
+  and reports gains concentrated in temporal question categories. No claim has
+  been drafted from it yet."
+ingested_at: 2026-11-30
+brief: >-
+  Forcing unidirectional attention in the video-to-LLM projector, rather than
+  letting frames attend bidirectionally, is where most of the gain in temporal
+  and causal video QA comes from. V-CORE pairs a Learnable Spatial Aggregation
+  module (K=16 learned queries per frame, down from N=256 patches) with a
+  Causality-Aware Temporal Projector using a block-causal mask plus a terminal
+  learnable summary token acting as a causal sink. Backbone is a frozen CLIP
+  ViT-L/14 and Vicuna-7B v1.5, 4-bit QLoRA (r=64), T=16 frames,
+  instruction-tuned on Video-ChatGPT-100K for 3 epochs on 1 RTX 4090 in
+  roughly 20 hours, then evaluated zero-shot.
+
+
+  On NExT-QA it reaches 61.2% accuracy, above VISTA-LLaMA (60.7) and near
+  VideoChat2 (61.7) which used 2M training samples. MSVD-QA 67.2, MSRVTT-QA
+  57.8, TGIF-QA 57.2.
+
+
+  The attribution is supported by a progressive ablation: mean-pool+linear
+  53.8, LSA+linear 55.6, bidirectional transformer 58.0, causal mask 60.2,
+  plus summary token 61.2. Sub-category breakdown shows the causal mask
+  variant gains +5.2% causal and +3.5% temporal over the bidirectional
+  baseline while descriptive accuracy barely moves (64.2 to 65.1). Placing the
+  summary token at the front drops accuracy to 57.1.
+
+
+  Boundaries: 1 LLM backbone, 1 training corpus, open-ended scoring by
+  GPT-3.5-turbo, uniform frame sampling, no video dialogue evaluation, and the
+  overall numbers trail Video-LLaVA on MSVD-QA and TGIF-QA.
+
+
+  If you build video connectors, the mask direction is a cheap knob worth
+  testing before scaling data.
+brief_generated_at: 2026-11-30
+brief_model: claude-opus-5
+brief_source: full-text

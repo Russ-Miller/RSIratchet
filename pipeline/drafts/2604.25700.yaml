@@ -1,0 +1,47 @@
+arxiv_id: "2604.25700"
+title: "Bug-Report-Driven Fault Localization: Industrial Benchmarking and
+  Lesson Learned at ABB Robotics"
+url: https://doi.org/10.48550/arxiv.2604.25700
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: debugging
+statement: For text-only fault localization on a small, domain-specific
+  industrial bug-report corpus (660 reports, 31 subfolder labels, heavy class
+  imbalance), classical classifiers over TF-IDF features rank the faulty
+  component better than fine-tuned RoBERTa-Base or Distil-RoBERTa on the same
+  splits.
+kind: observation
+backing_strength: single-paper
+scope_condition: Single proprietary ABB Robotics system; ~660 resolved bug
+  reports linked to commits; labels at subfolder granularity; no source code,
+  traces, or repository access at inference; on-premise encoder-only models
+  rather than large generative LLMs.
+technique: ""
+proposed_technique: Rank fault locations from bug-report text with TF-IDF classifiers
+technique_summary: Treat fault localization as multi-label ranking over code
+  subfolders, feeding preprocessed bug title plus description as TF-IDF
+  vectors to Logistic Regression, SVM, or Random Forest wrapped one-vs-rest,
+  with augmentation for rare labels.
+technique_kind: training
+technique_validated_by: Held-out test split (10%) scored with Top-k accuracy,
+  Recall@k, MAP and MRR against fine-tuned RoBERTa-Base and Distil-RoBERTa and
+  against sentence-embedding features; LR+TF-IDF reached Top-1 0.5263 and MRR
+  0.6655, RF+TF-IDF MAP 0.6171, versus RoBERTa-Base Top-1 0.4474 / MAP 0.5589
+  and Distil-RoBERTa Top-1 0.4605 / MAP 0.5754.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On comparable small proprietary industrial bug-report corpora,
+  fine-tuned transformer classifiers matching or exceeding TF-IDF baselines on
+  MAP/MRR and Top-k under identical splits and tuning budgets.
+evidence_note: Measured on one company's dataset, single randomized stratified
+  split with seed 42, one evaluation pass on the held-out test set;
+  hyperparameters tuned by cross-validated MAP for all arms and 20 Optuna
+  trials for the transformers. Differences among the three TF-IDF models are
+  small relative to a 66-report test split, so the paper's internal ordering
+  of LR/SVM/RF is weak; the TF-IDF-versus-transformer gap (about 5-6 MAP
+  points) is larger. Design does not isolate whether the gap is from dataset
+  size, domain jargon, or label imbalance, and no generative LLM was tested.
+confidence: medium
