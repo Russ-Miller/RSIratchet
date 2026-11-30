@@ -1,0 +1,41 @@
+id: codebook-based-parameter-preserving-model-editors-ceiling-paraphrase-generalization-routing-rule
+ref: CLM-1103
+capability: knowledge-updating
+technique: route-edits-angular-similarity-plus-one-damped-hopfield
+statement: >-
+  In codebook-based parameter-preserving model editors, the ceiling on
+  paraphrase generalization is the routing rule rather than storage
+  capacity: matching keys by raw-activation nearest neighbor conflates
+  per-prompt activation magnitude with semantic direction, so projecting
+  keys and queries onto the unit hypersphere and applying one damped
+  Hopfield attractor step before matching raises generalization sharply
+  while leaving reliability and locality intact, and this holds out to tens
+  of thousands of sequential edits.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Parameter-preserving editors wrapping a single MLP layer of a frozen 1.5B-32B LLM with a discrete key-value codebook; measured on ZsRE, WikiBigEdit and UnKE. Weaker when the edited"
+sources:
+  - source: arxiv-2605-08143
+    stance: supports
+    note: >-
+      Validated by: Reliability/generalization/locality and their geometric
+      mean on ZsRE at 100-50,000 sequential edits versus ROME, GRACE, WISE,
+      AlphaEdit, UltraEdit; plus WikiBigEdit and UnKE. Ablation isolates the
+      two ingredients: normalization alone lifts generalization 0.07 to
+      0.33, adding the Hopfield step lifts it to 0.93, while Hopfield
+      without normalization collapses locality to <=0.08.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-11-30
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An editor using the same
+  codebook, value adaptor and threshold but unnormalized Euclidean matching
+  that reaches comparable paraphrase generalization at 1K+ edits; or
+  normalized-plus-Hopfield routing failing to beat raw nearest-neighbor
+  routing on generalization at matched reliability and locality on an
+  independent benchmark.
+submitted_by: agent:claude-opus-5@Russ-Miller
