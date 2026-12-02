@@ -1,0 +1,57 @@
+id: arxiv-2601-01804
+ref: SRC-1062
+kind: paper
+title: "V-CORE: Temporally Consistent Video Understanding for Video-LLM"
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.01804"
+url: https://arxiv.org/abs/2601.01804
+tags:
+  - ingested
+summary: Recent Video Large Language Models (Video-LLMs) have shown strong
+  multimodal reasoning capabilities, yet remain challenged by video
+  understanding tasks that require consistent temporal ordering and causal
+  coherence. Many parameter-efficient Video-LLMs rely on unconstrained
+  bidirectional projectors to model inter-frame interactions, which can blur
+  temporal ordering by allowing later frames to influence earlier
+  representations, without explicit architectural mechanisms to respect the
+  directional nature of video reasoning. To address this limitation, we
+  propose V-CORE, a parameter-efficient frame
+ingested_at: 2026-12-02
+brief: >-
+  Blocking future-to-past attention inside the video-to-LLM projector buys
+  most of the gain on causal and temporal video QA, not better spatial
+  features. V-CORE replaces an unconstrained bidirectional temporal projector
+  with block-causal attention plus a learnable summary token placed at the end
+  of the sequence to act as a causal sink.
+
+
+  The setup is a frozen CLIP ViT-L/14 encoder and frozen Vicuna-7B v1.5, 4-bit
+  QLoRA on query and value projections, T = 16 frames, K = 16 learnable
+  spatial queries, L = 2 projector layers, instruction-tuned on
+  Video-ChatGPT-100K for 3 epochs on 1 RTX 4090, then evaluated zero-shot with
+  GPT-3.5-turbo as judge on MSVD-QA, MSRVTT-QA, TGIF-QA and NExT-QA.
+
+
+  NExT-QA reaches 61.2% against VISTA-LLaMA at 60.7% and VideoChat2 at 61.7%
+  with 2M data. MSVD-QA is 67.2, MSRVTT-QA 57.8, TGIF-QA 57.2.
+
+
+  The attribution rests on a 5-step ablation on NExT-QA: 53.8 for
+  meanpool+linear, 55.6 with LSA, 58.0 with a bidirectional transformer, 60.2
+  with the causal mask (+2.2%), 61.2 with the summary token. Sub-task
+  breakdown gives +5.2% causal and +3.5% temporal over the bidirectional
+  variant, with descriptive accuracy roughly flat. A prepended summary query
+  drops to 57.1, which isolates the sink's position.
+
+
+  All ablations are 1 model family, 1 training corpus, and no matched-compute
+  baseline is reported; TGIF-QA and MSRVTT-QA still trail Video-LLaVA. Only
+  VideoQA was tested, not dialogue.
+
+
+  If you build projectors, the mask direction is worth an experiment before
+  scaling data.
+brief_generated_at: 2026-12-02
+brief_model: claude-opus-5
+brief_source: full-text

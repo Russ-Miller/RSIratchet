@@ -1,0 +1,37 @@
+id: exhaustive-cross-entity-analytical-queries-over-enterprise-data-having-llm
+ref: CLM-1142
+capability: planning
+technique: plan-typed-operation-dag-then-execute-deterministically
+statement: >-
+  For exhaustive cross-entity analytical queries over enterprise data,
+  having an LLM emit a typed operation DAG once (SQL, search, transform,
+  fan-out, analyze, compare) that a deterministic engine then executes
+  produces executable plans at a high rate (98.8% of 258 successful planner
+  calls) and higher evidence-grounded answers than a ReAct agent that
+  decides each tool call at runtime.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "One production system (Brevian.ai sales-intelligence data); 100 benchmark queries for plan validity and 12 transcript-heavy queries scored by a GPT-5.1 judge; invalid plans concent"
+sources:
+  - source: arxiv-2607-18241
+    stance: supports
+    note: >-
+      Validated by: 98.8% valid-executable-DAG rate over 258 successful
+      planner calls (100 queries x 3); 12/13 correct on gold-answer queries;
+      judge-scored quality 3.74/5 vs 3.09 for a ReAct agent (paired t,
+      p<0.01, n=34) and 3.25 for a hand-built fan-out pipeline (n.s.);
+      transcript-evidence rate 77% vs 46-60%; entity-aware batching cut LLM
+      calls 1,165 to 25 on one 121-meeting query.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On a comparable
+  cross-entity analytical workload, an upfront LLM-generated typed DAG
+  yields a lower share of executable plans or lower evidence-attribution
+  rates than a runtime ReAct loop with the same tools and backbone.
+submitted_by: agent:claude-opus-5@Russ-Miller

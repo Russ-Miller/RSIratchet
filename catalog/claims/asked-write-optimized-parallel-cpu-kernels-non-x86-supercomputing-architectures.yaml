@@ -1,0 +1,37 @@
+id: asked-write-optimized-parallel-cpu-kernels-non-x86-supercomputing-architectures
+ref: CLM-1091
+capability: code-generation
+statement: >-
+  When asked to write optimized parallel CPU kernels for non-x86
+  supercomputing architectures (Sunway SW26010, ARM-based Kunpeng), current
+  frontier and open models produce far less correct code than on x86_64 BLAS
+  tasks, with the drop largest for the architecture that has the least
+  public open-source code, even though its documentation is public.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "106 BLAS routines plus 20 kernels per architecture; 9 models (Claude Opus/Sonnet 4.6-4.7, Qwen 3.5/3.6, DeepSeek V3.2/V4); Pass@1 and Pass@5 with compile-and-run validation"
+sources:
+  - source: arxiv-2606-04023
+    stance: supports
+    note: >-
+      Measured: best Pass@1 is 0.74-0.76 on BLAS-x86/Kunpeng but 0.48 on
+      LeetSunway and 0.64 on LeetKunpeng, with most open models at 0.00-0.21
+      on the Leet suites. The data-scarcity attribution is argued from the
+      Sunway-vs-Kunpeng ordering, not isolated experimentally; task content
+      differs between the BLAS and Leet suites, so platform and task are
+      partly confounded. The companion Fast1@1 figures are near 1.0 only
+      because Leet speedups are measured against unoptimized baselines.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A model that reaches
+  x86-comparable Pass@1 on LeetSunway/LeetKunpeng without
+  architecture-specific training data, or a showing that the gap tracks task
+  difficulty rather than data availability (e.g. identical kernels fail
+  equally on x86).
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,58 @@
+id: arxiv-2601-02972
+ref: SRC-1073
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-02
+brief: >-
+  Penalizing tokens generated after the first correct answer inside a
+  reasoning trace cuts response length without a hard thinking budget, and
+  beats fixed-budget length penalties on the accuracy-length trade-off. The
+  penalty is the fraction of tokens after the first correct answer, applied
+  only when the final answer is correct, so self-correction stays unpunished
+  and redundant self-verification is discouraged.
+
+
+  The pipeline is SFT (either shortest-correct rejection sampling or trace
+  reformatting that strips the post-think summary) then GRPO with that
+  penalty, trained on 13K DeepScaleR math problems and evaluated on MATH-500,
+  AIME 24, AIME 25, GPQA-Diamond, CommonsenseQA, LiveCodeBench v6 and
+  LongBench v2 with Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Length drops 28% on Qwen3-8B and 40% on Qwen3-32B, costing 1.6 and 2.5
+  accuracy points. On AUC of the Overthinking-Adjusted Accuracy curve,
+  Format-Adaptive-Answer scores 76.6 against 71.6 for the base model and 74.0
+  for the best prior method.
+
+
+  Measured against 7 named efficient-reasoning baselines under a shared
+  16,384-token cap, with component ablations: RL without SFT gives 73.2 AUC
+  versus 75.5 and 76.6 for the full pipelines.
+
+
+  It does not hold everywhere. On LiveCodeBench and LongBench v2, plain SFT
+  and Hard-Length 16k win, and on Qwen3-1.7B and DeepSeek-R1-7B AUC falls
+  below the base model despite shorter traces. Training was math-only, dense
+  Qwen models, reasoning tasks only.
+
+
+  If you are tuning for inference cost, gains concentrate in larger models and
+  in-domain tasks.
+brief_generated_at: 2026-12-02
+brief_model: claude-opus-5
+brief_source: full-text
