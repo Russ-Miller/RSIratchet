@@ -1,0 +1,58 @@
+id: arxiv-2601-00623
+ref: SRC-1053
+kind: paper
+title: "DA-DPO: Cost-efficient Difficulty-aware Preference Optimization for
+  Reducing MLLM Hallucinations"
+year: 2026
+date: 2026-01-02
+arxiv_id: "2601.00623"
+url: https://arxiv.org/abs/2601.00623
+tags:
+  - ingested
+summary: Direct Preference Optimization (DPO) has shown strong potential for
+  mitigating hallucinations in Multimodal Large Language Models (MLLMs).
+  However, existing multimodal DPO approaches often suffer from overfitting
+  due to the difficulty imbalance in preference data. Our analysis shows that
+  MLLMs tend to overemphasize easily distinguishable preference pairs, which
+  hinders fine-grained hallucination suppression and degrades overall
+  performance. To address this issue, we propose Difficulty-Aware Direct
+  Preference Optimization (DA-DPO), a cost-effective framework designed to
+  balance the learning pro
+ingested_at: 2026-12-02
+brief: >-
+  Multimodal DPO overfits the easy half of its preference data: pairs where
+  the chosen and rejected responses are obviously different get optimized
+  hard, and general multimodal ability degrades as a result. Down-weighting
+  those pairs recovers much of the loss while improving hallucination scores.
+
+
+  DA-DPO scores each preference pair with CLIP ViT-L/14@336 (image-text
+  similarity gap) and LLaVA v1.5 7B (log-likelihood gap), Gaussian-normalizes
+  both, fuses them by each model's preference-classification accuracy, and
+  uses the result to scale the per-sample beta. Training used BPO's 180k pairs
+  on LLaVA-v1.5-7B/13B and LLaVA-OneVision-7B, evaluated on 4 hallucination
+  and 4-5 general benchmarks.
+
+
+  On LLaVA-v1.5-7B, AMBER generative HalRate falls from 35.7 under DPO to
+  28.0, and LLaVA-Bench rises from 70.5 to 75.4 versus 63.8 for the untuned
+  base. DPO dropped GQA to 45.3; DA-DPO recovers 59.8 against a base of 62.0,
+  so degradation is reduced, not eliminated.
+
+
+  Evidence is reasonably isolated: an ablation separates CLIP-only, MLLM-only,
+  and fused scoring; a matched-data baseline that hard-filters 10%/25%/50% of
+  easy samples is beaten on most metrics; replication on VLFeedback and
+  LLaVA-RLHF, and across 2 CLIP and 2 MLLM scorers.
+
+
+  All models are LLaVA-family; MME perception still falls below base
+  everywhere, and the authors flag that VLM-based difficulty scores may not
+  transfer to out-of-domain data.
+
+
+  If you run multimodal DPO, treat difficulty-weighted beta as a cheap default
+  over uniform training.
+brief_generated_at: 2026-12-02
+brief_model: claude-opus-5
+brief_source: full-text

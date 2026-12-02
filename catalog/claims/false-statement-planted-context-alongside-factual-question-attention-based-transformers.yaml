@@ -1,0 +1,43 @@
+id: false-statement-planted-context-alongside-factual-question-attention-based-transformers
+ref: CLM-1144
+capability: retrieval-utilization
+technique: swap-context-mixer-matched-data-attribute-errors
+statement: >-
+  When a false statement is planted in the context alongside a factual
+  question, attention-based transformers (Pythia 410M-2.8B, Qwen2.5,
+  SmolLM2) repeat the planted falsehood on nearly every item (>=94% of
+  31-line conflict items) including facts they answer correctly without
+  context, while matched-data state-space (Mamba) models of the same scale
+  repeat it far less (29-76%) and keep their own answer instead, even though
+  they can read planted facts they did not already know.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Base models up to 3B, synthetic English filler texts, 111 well-known facts, greedy decoding; architectures differ in more than the mixer, and the smallest pair fails a reading cont"
+sources:
+  - source: arxiv-2606-07537
+    stance: supports
+    note: >-
+      Validated by: Five Pythia/Mamba pairs on 999 probe items each; paired
+      exact McNemar tests on all 666 conflict items and restricted to facts
+      both models knew (p <= 2.3e-10 at every scale from 410M up);
+      free-recall control on 200 SimpleQA items showed no mixer effect
+      (3/200 for both 2.8B models).. Measured on 14 models, 999 items each,
+      with two explicit controls (support items on unknown facts;
+      restriction to commonly known facts). [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched-data
+  comparison at the same scales where state-space and attention models
+  repeat planted falsehoods at indistinguishable rates on facts both know,
+  or where the state-space advantage disappears once reading ability is
+  equalized. Drafted stance toward
+  first-evidence-dominance-is-representational-not-decoding: supports --
+  Both locate context-over-prior deference in how the model represents and
+  mixes the prompt rather than in decoding.
+submitted_by: agent:claude-opus-5@Russ-Miller

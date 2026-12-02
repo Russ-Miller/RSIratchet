@@ -1,0 +1,41 @@
+id: 7b-class-vision-audio-language-models-optimizing-per-step-key-value-offsets
+ref: CLM-1044
+capability: visual-grounding
+technique: optimize-kv-offsets-decoding-shift-lrp-relevance-onto
+statement: >-
+  For 7B-class vision- and audio-language models, optimizing per-step
+  key/value offsets at inference so that layer-wise relevance shifts toward
+  perceptual tokens lowers object- and event-hallucination rates (POPE,
+  CHAIR, AHQA) without parameter updates, and the relevance it adds
+  concentrates on the query-relevant image region or audio segment even
+  though the objective treats all perceptual tokens alike.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Shown on LLaVA-1.5-7B, Qwen-VL-Chat, Qwen2.5-VL-7B, SALMONN-7B, Qwen2-Audio-7B with AttnLRP relevance, a KL regularizer to the unmodified next-token distribution, and roughly 3-7 g"
+sources:
+  - source: arxiv-2605-01766
+    stance: supports
+    note: >-
+      Validated by: POPE accuracy/F1 on MSCOCO (LLaVA-1.5-7B average 79.83
+      to 87.89 acc, above OPERA, VCD, ICD, MemVR, V-ITI), CHAIR_S/CHAIR_I
+      lowered on three vision models, AHQA and AIR-Bench gains over AAD on
+      three audio models, plus a 100-sample localization analysis against
+      annotated boxes/temporal segments where the annotation-free objective
+      reached 81% and 95% of the region-supervised variant's localization
+      improvement at seven steps.. Measured on five vision and three audio
+      models over POPE, CHAIR, HallusionBench, AHQA and AIR-Bench, with
+      training-free baselines; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Measuring relevance
+  localization against annotated regions and finding the annotation-free
+  objective spreads added perceptual relevance roughly uniformly (no better
+  localization than vanilla decoding), or finding hallucination reductions
+  vanish once output informativeness such as object recall is held fixed.
+submitted_by: agent:claude-opus-5@Russ-Miller

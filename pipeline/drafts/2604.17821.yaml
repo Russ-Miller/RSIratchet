@@ -1,0 +1,47 @@
+arxiv_id: "2604.17821"
+title: "WebUncertainty: Dual-Level Uncertainty Driven Planning and Reasoning
+  For Autonomous Web Agent"
+url: https://doi.org/10.48550/arxiv.2604.17821
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For LLM web agents that explore actions with MCTS on WebArena and
+  WebVoyager, deriving two separate uncertainty signals from the reasoning
+  agent's self-reported confidence over K candidate actions — mean confidence
+  as an epistemic score and entropy-weighted confidence as an aleatoric score
+  — and using them to modulate the reward of low-scoring states raises task
+  success more than any other component of the framework, with removal costing
+  9.3 points on WebVoyager and 3.4 on WebArena.
+kind: observation
+backing_strength: single-paper
+scope_condition: Text-only accessibility-tree web agents with GPT-4-Turbo or
+  Qwen-Max backbones, MCTS with up to 10 expansions per subgoal; thresholds
+  tuned on the same benchmark.
+technique: ""
+proposed_technique: Split self-reported action confidence into epistemic and
+  aleatoric to steer MCTS
+technique_summary: At each MCTS expansion the agent emits K candidate actions
+  with confidence scores; mean confidence becomes an epistemic-uncertainty
+  score and normalized entropy times mean confidence an aleatoric one, and the
+  pair selects among four reward treatments (hard penalty, backtrack penalty,
+  keep score, regenerate) for states the evaluator scores low.
+technique_kind: decoding
+technique_validated_by: Success rate on 812 WebArena tasks and a 129-task
+  WebVoyager subset against Browser Use, Agent-E, WebPilot and AgentOccam on
+  two backbones; ablation replacing the strategy with standard MCTS drops SR
+  from 63.6 to 54.3 (WebVoyager) and 40.1 to 36.7 (WebArena).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on the same benchmarks showing standard MCTS with the
+  same expansion budget and evaluator matches the uncertainty-modulated
+  version, or that the gain comes from the extra candidate sampling rather
+  than the AU/EU split.
+evidence_note: Measured on two benchmarks and two backbones with named
+  baselines; the uncertainty signal is the model's own stated confidence, not
+  logits, and the paper does not test a control that uses mean confidence
+  alone, so the AU/EU decomposition is not isolated from simple confidence
+  weighting. Thresholds were tuned on the evaluation set.
+confidence: low

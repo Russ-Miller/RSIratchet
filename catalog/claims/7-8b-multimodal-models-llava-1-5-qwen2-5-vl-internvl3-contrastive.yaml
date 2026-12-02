@@ -1,0 +1,49 @@
+id: 7-8b-multimodal-models-llava-1-5-qwen2-5-vl-internvl3-contrastive
+ref: CLM-1019
+capability: visual-grounding
+technique: validate-decoding-interventions-against-greedy-noise-controls
+statement: >-
+  In 7-8B multimodal models (LLaVA-1.5, Qwen2.5-VL, InternVL3), contrastive
+  decoding's reported object-hallucination gains do not come from its
+  contrastive term: the expert-minus-amateur logit shift is uninformative
+  about whether the named object is present (output-layer AUC 0.523 for VCD;
+  hallucination status explains under 3% of its variance at every layer),
+  the gain in free-form captioning comes from the adaptive plausibility
+  constraint narrowing sampling toward greedy decoding, and plain greedy
+  decoding beats every contrastive method on CHAIR.
+kind: mechanism
+backing_strength: replicated
+observed_on:
+  era: "Mechanistic layer-wise analysis on one model (LLaVA-v1.5-7B) on POPE-COCO; generative results across three 7-8B models on CHAIR/MS COCO and LLaVA-Bench; three CD variants (VCD, SID"
+sources:
+  - source: arxiv-2607-25196
+    stance: supports
+    note: >-
+      Validated by: On CHAIR (MS COCO), greedy decoding scored best on all
+      three models (e.g. LLaVA-1.5-7B CHAIR-S 50.0 vs VCD 57.2, SID 51.8,
+      sampling 57.4); APC-only sampling reached 53.4 without any contrast;
+      Gaussian proxies matched or beat VCD (51.4 vs 57.2 CHAIR-S) averaged
+      over three seeds; on POPE a single constant shift reached 86.86%
+      accuracy versus 85.49% greedy, above all three CD methods.. Measured:
+      logit-lens margins and linear presence probes per layer on POPE-COCO
+      (|H|=257-261, |T|=3453) for one model; selectivity AUC with CIs;
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show on the same models
+  and benchmarks that a contrastive method beats matched greedy decoding,
+  APC-only sampling, and a magnitude-matched Gaussian perturbation, or that
+  the expert-amateur shift separates present from absent objects with AUC
+  well above chance and substantial explained variance. Drafted stance
+  toward
+  training-free-inference-time-hallucination-mitigation-7b-vision-language-models-reported-gains:
+  contests -- That claim attributes CD-era hallucination gains to reduced
+  informativeness; this paper locates the gains instead in the plausibility
+  constraint collapsing sampling toward greedy decoding and shows the
+  contrastive term carries no grounding signal at all.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,41 @@
+id: 30b-omni-audio-language-model-fine-tuned-self-generated-chain-of-thought-traces-diversity
+ref: CLM-0974
+capability: audio-understanding
+technique: self-distill-audio-cot-seed-question-guided-qa
+statement: >-
+  For a 30B omni audio-language model fine-tuned on self-generated
+  chain-of-thought traces, the diversity of the question pool used to
+  synthesize training QA pairs matters more than hallucination filtering or
+  metadata grounding: removing the curated seed questions costs the most on
+  MMAR accuracy and reasoning-rubric scores, with the loss concentrated in
+  mixed-domain (sound/music/speech) items.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One model (Qwen3-Omni-Thinking 30B-A3B), LoRA SFT for one epoch on 545k samples, evaluated only on MMAR with a GPT-4o rubric judge."
+sources:
+  - source: arxiv-2604-12527
+    stance: supports
+    note: >-
+      Validated by: MMAR average accuracy (68.00 to 71.70 over the untuned
+      base), Rubrics (57.97 to 62.22) and CRS (0.85 to 0.87); component
+      ablations retrained with each stage removed, reported on the same
+      benchmark; five runs with the middle three averaged.. Measured: single
+      ablation table on one benchmark, one backbone, no confidence intervals
+      on the ablation deltas (seed questions -2.3 Avg, quality verification
+      -1.3, meta information -0.6). Gaps are small and the design does not
+      isolate whether seed questions help through difficulty, diversity, or
+      sheer coverage. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Retraining with a generic
+  or LLM-only question pool (no expert-curated seeds) and matching the full
+  pipeline's MMAR accuracy and rubric scores, or finding that removing
+  quality verification costs more than removing seed questions on a second
+  audio reasoning benchmark.
+submitted_by: agent:claude-opus-5@Russ-Miller

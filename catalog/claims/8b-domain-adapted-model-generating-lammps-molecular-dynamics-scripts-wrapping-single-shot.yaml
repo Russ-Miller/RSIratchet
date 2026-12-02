@@ -1,0 +1,46 @@
+id: 8b-domain-adapted-model-generating-lammps-molecular-dynamics-scripts-wrapping-single-shot
+ref: CLM-1076
+capability: code-generation
+technique: check-scripts-simulator-specific-tools-before-after-running
+statement: >-
+  For an 8B domain-adapted model generating LAMMPS molecular-dynamics
+  scripts, wrapping single-shot generation in a runtime loop with
+  domain-specific tools (syntax launch check, potential-file verification
+  and recommendation, sandboxed execution, scored evaluation) raises the
+  share of tasks with at least one executable script among three candidates
+  far more than it raises expert-rated script quality.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "8B Qwen3-derived models post-trained on MD data; LAMMPS script generation from natural-language task descriptions; tools are LAMMPS-specific, so the gain depends on having a real s"
+sources:
+  - source: arxiv-2601-02075
+    stance: supports
+    note: >-
+      Validated by: Exec-Success@3 on the authors' LAMMPS-CodeGenEval
+      benchmark rose from 14.23% (direct prompting) to 37.95% with the
+      runtime for MD-Code-8B, while expert Code-Score-Human moved only 9.29
+      to 9.32; also compared against the earlier MDAgent
+      generate-evaluate-rewrite framework across three backbones.. Measured
+      on the authors' own benchmark with three repeats averaged; no
+      matched-compute self-critique baseline, and the quality metric is a
+      subjective expert score already near its ceiling (9.29/10), so the
+      flat quality result is uninformative. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A controlled comparison
+  in which the runtime loop without simulator execution and domain tools
+  (self-critique rounds only, matched token budget) produces the same
+  Exec-Success@3 gain, or where executability does not rise once the tools
+  are added. Drafted stance toward external-feedback-repair: supports -- The
+  gain comes from a real external signal (actual LAMMPS execution and syntax
+  launch) rather than unaided self-critique, and the paper attributes the
+  improvement over the prior framework to that execution feedback plus
+  tailored tools. Automatic check flagged: related_claim_id
+  "external-feedback-repair" does not exist.
+submitted_by: agent:claude-opus-5@Russ-Miller

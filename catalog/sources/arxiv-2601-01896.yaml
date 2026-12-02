@@ -1,0 +1,56 @@
+id: arxiv-2601-01896
+ref: SRC-1063
+kind: paper
+title: Tackling the Inherent Difficulty of Noise Filtering in RAG
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.01896"
+url: https://arxiv.org/abs/2601.01896
+tags:
+  - ingested
+summary: Retrieval-Augmented Generation (RAG) has become a widely adopted
+  approach to enhance Large Language Models (LLMs) by incorporating external
+  knowledge and reducing hallucinations. However, noisy or irrelevant
+  documents are often introduced during RAG, potentially degrading performance
+  and even causing hallucinated outputs. While various methods have been
+  proposed to filter out such noise, we argue that identifying irrelevant
+  information from retrieved content is inherently difficult and limited
+  number of transformer layers can hardly solve this. Consequently, retrievers
+  fail to filter out irrel
+ingested_at: 2026-12-02
+brief: >-
+  Noise filtering in retrieval-augmented generation is argued to be a
+  triple-wise problem that pairwise attention in small retrievers cannot
+  solve, and standard LoRA fine-tuning of an LLM trades off filtering against
+  reasoning because a linear attention update shifts all tokens at once. The
+  proposed fix is a non-linear rectification applied to the attention update,
+  g(x) = max/min(xi.tanh(x), x), which saturates boosts for relevant tokens
+  while sharply penalising irrelevant ones.
+
+
+  Tests use Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct and
+  Mistral-7B-Instruct-v0.2 on NQ, TriviaQA, HotpotQA, 2WikiMultiHopQA and
+  ASQA, with DPR retrieving 3 distractor documents mixed with gold documents;
+  3000 test and 7000 train samples for the first 4 sets, 948 test and 4000
+  train for ASQA.
+
+
+  On Llama, mean accuracy goes from 50.2 vanilla to 72.0 with LoRA and 74.2 at
+  xi = 5 or 10. Mistral gains more than Qwen (e.g. HotpotQA 84.2 to 86.7).
+  Placing the query before the documents helps both before and after
+  fine-tuning.
+
+
+  Evidence is measured, with matched LoRA rank 64 and an activation ablation
+  (tanh alone, tanh+x, sigmoid), but the only baseline is plain LoRA:
+  Differential Transformer and CrAM were excluded as unfair, and no
+  data-construction noise-robustness method is compared. Gains over LoRA are
+  1-4 points, inside the range where seed variance matters, and no variance is
+  reported.
+
+
+  Treat this as a cheap attention-side tweak, not a settled replacement for
+  noise-robust training data.
+brief_generated_at: 2026-12-02
+brief_model: claude-opus-5
+brief_source: full-text
