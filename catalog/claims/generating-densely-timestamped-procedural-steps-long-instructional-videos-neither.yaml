@@ -1,0 +1,40 @@
+id: generating-densely-timestamped-procedural-steps-long-instructional-videos-neither
+ref: CLM-1175
+capability: video-temporal-reasoning
+technique: vlm-shot-timestamps-scaffold-text-llm-global-auditor
+statement: >-
+  For generating densely timestamped procedural steps from long
+  instructional videos, neither a vision-language model alone nor a
+  text-only reasoning LLM alone is sufficient: the VLM's per-shot timestamps
+  supply temporal anchors that text-only reasoning over ASR cannot recover,
+  while a global text-only refinement pass is what removes the VLM's
+  redundant and hallucinated steps and corrects boundaries.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "HowTo100M-style instructional videos with ASR; pipeline used Qwen2.5-VL-72B for shot-level step generation and DeepSeek-R1 for global refinement; evaluated on a 100-video human-ann"
+sources:
+  - source: arxiv-2604-26565
+    stance: supports
+    note: >-
+      Validated by: Ablation on DenseCaption100 (100 human-annotated videos)
+      using R1-judged precision/recall/F1 and R1-mIoU: full pipeline 67.8 P
+      / 86.0 R / 42.9 mIoU; dropping the refinement LLM gives 57.4 P / 32.9
+      mIoU; dropping VLM timestamps gives 59.8 P / 41.2 mIoU; a raw
+      whole-video VLM baseline gives 73.1 P but only 76.6 R and 25.5 mIoU.
+      Downstream, fine-tuning Qwen2.5-VL-3B on the resulting data beat an
+      ASR-only control by +4.2 R1-mIoU on captioning and +8.6 mIoU on step
+      grounding.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-03
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An ablation on the same
+  benchmark showing that a text-only reasoning LLM given only ASR and the
+  title reaches equal or better mIoU and precision than the pipeline that
+  first receives VLM-proposed timestamps, or that VLM output without any
+  refinement pass matches the full pipeline's precision and mIoU.
+submitted_by: agent:claude-opus-5@Russ-Miller

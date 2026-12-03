@@ -1,0 +1,48 @@
+arxiv_id: "2605.02584"
+title: "Beyond State Machines: Executing Network Procedures with Agentic
+  Tool-Calling Sequences"
+url: https://doi.org/10.48550/arxiv.2605.02584
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: When an LLM agent must execute a fixed network procedure as an
+  ordered sequence of tool calls, wrapping the whole procedure inside one tool
+  that internally invokes the lower-level tools gives lower end-to-end latency
+  and higher exact-sequence correctness than having the agent reason step by
+  step over the procedure, whether the procedure comes from the system prompt,
+  a retrieval step, or the user's request.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Deterministic procedures whose step logic can be coded
+  outside the model; tested on a 3-step UE IP allocation procedure over MCP
+  tool servers with Qwen 3.5 (0.8B/9B/35B) and Qwen3-Coder-Next (~3B active),
+  50 runs per model per approach.
+technique: ""
+proposed_technique: Encapsulate the whole procedure in one tool
+technique_summary: Instead of letting the agent invoke each procedure step,
+  expose a single tool per procedure whose implementation deterministically
+  calls the required lower-level tools, so the model makes one trigger call
+  plus one summarization.
+technique_kind: tooling
+technique_validated_by: End-to-end latency C(i) and a binary exact-match
+  correctness metric over the full tool-call sequence, across four
+  procedure-delivery approaches (agent-embedded, server-retrieved,
+  user-provided, tool-encapsulated) and four models, 200 runs per approach;
+  the encapsulated approach had lowest latency and most correct executions,
+  with its residual errors being duplicate invocations of the encapsulating
+  tool by the 0.8B model.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A setting where encapsulating the procedure in one deterministic
+  tool yields equal or worse exact-sequence correctness than step-by-step
+  agent execution at comparable or lower latency, e.g. because tool selection
+  among many encapsulated tools becomes the dominant error source.
+evidence_note: Measured, single paper, one 3-step telecom procedure and four
+  Qwen models, 50 runs per cell. The design isolates where the procedure lives
+  but not how the result scales to procedures with branching the encapsulating
+  tool cannot pre-encode; the comparison also favours encapsulation by
+  construction since the procedure logic is hand-coded.
+confidence: medium
