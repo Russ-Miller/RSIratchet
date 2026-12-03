@@ -1,0 +1,39 @@
+id: preference-tuning-code-llms-1-5b-7b-runtime-efficiency-adding-second
+ref: CLM-1320
+capability: code-generation
+technique: add-skeleton-level-preference-pair-efficiency-dpo
+statement: >-
+  When preference-tuning code LLMs (1.5B-7B) for runtime efficiency, adding
+  a second DPO term over masked code 'skeletons' — the shared-token
+  structure common to fast implementations versus slow ones — raises both
+  Pass@1 and runtime-efficiency scores over whole-program efficiency DPO
+  alone, because whole-program pairs supply only a coarse speed signal and
+  not the structural patterns that cause the speedup.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Python algorithmic tasks (Mercury, ENAMEL) with LoRA tuning on APPS-derived pairs; requires 10+ correct timed solutions per problem to build skeletons."
+sources:
+  - source: arxiv-2606-06826
+    stance: supports
+    note: >-
+      Validated by: Pass@1, Beyond@1 and eff@1 on Mercury and ENAMEL across
+      five backbones versus CodeDPO, EffiCoder, LLM4Effi and base instruct;
+      gains of roughly 3-6 points Pass@1 and 2-5 points efficiency, with a
+      monotone improvement as skeleton data share rises from 0% to 100% and
+      best loss weight at 0.8 code / 0.2 skeleton.. Measured on two
+      efficiency benchmarks and five backbones with reported ablations over
+      loss weight and skeleton-data proportion. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-03
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Matching the extra training
+  tokens or steps of the skeleton branch with additional whole-program
+  efficiency pairs yields the same Pass@1 and efficiency gains, or the
+  skeleton term gives no benefit on a held-out efficiency benchmark on
+  backbones outside this set.
+submitted_by: agent:claude-opus-5@Russ-Miller
