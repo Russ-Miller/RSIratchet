@@ -1,0 +1,49 @@
+arxiv_id: "2606.01441"
+title: "Dive into Ambiguity: A*-Inspired Multi-Agents Commonsense Obfuscation
+  Attack on LLM Prompts"
+url: https://doi.org/10.48550/arxiv.2606.01441
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: On commonsense QA, a guided search over meaning-preserving prompt
+  rewrites (scored by edit distance, semantic-centroid distance and
+  output-embedding distance) flips correct answers to confident factual errors
+  far more often than random rewriting, and open-weight 7-13B models are
+  roughly twice as susceptible as aligned closed API models within 20
+  attempts.
+kind: observation
+backing_strength: single-paper
+scope_condition: 128 manually annotated commonsense QA pairs plus public
+  commonsense benchmarks; black-box access, temperature 0, 20 attempts,
+  branching factor 5; base (non-reasoning) models only; GPT-3.5/4o/4.1 vs
+  Qwen2.5-7B and LLaMA2-13B.
+technique: ""
+proposed_technique: Search obfuscated prompts with an A*-style cost and rising aggressiveness
+technique_summary: Expands a tree of meaning-preserving prompt rewrites scored
+  by a weighted cost (edit distance, distance to paraphrase centroid, distance
+  of model output to a distractor answer), and raises rewrite aggressiveness
+  from single-agent paraphrase to multi-agent debate as measured semantic
+  dispersion of the candidate pool falls.
+technique_kind: prompting
+technique_validated_by: Success rate @5/10/15/20 attempts against a
+  random-rewrite baseline on 128 commonsense QA items, averaged over 5 runs,
+  across three closed and two open models; cost variants and three dispersion
+  schedulers compared, plus ablations on branch count, variant count and
+  rewrite backbone.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same cost-guided search at matched attempt budgets and
+  finding no higher factual-error rate than random meaning-preserving
+  rewriting, or finding open-weight models no more susceptible than closed API
+  models under the same protocol.
+evidence_note: Measured, but on a small hand-built set of 128 items with an
+  LLM-judged verifier and no reported human check that rewrites truly preserve
+  intent; the attack-success gap between open and closed models could partly
+  reflect base accuracy differences on these items, which the paper does not
+  control for. Absolute numbers (e.g. 75.8% on LLaMA2-13B vs ~40% on GPT-4o
+  under the best scheduler) come from different best-scheduler choices per
+  model family.
+confidence: low

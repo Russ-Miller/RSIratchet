@@ -1,0 +1,42 @@
+id: 7b-13b-open-vision-language-models-llava-1-5-shikra-minigpt-4-qwen-vl
+ref: CLM-1034
+capability: visual-grounding
+technique: enrich-cross-head-attention-then-reinject-past-visual
+statement: >-
+  In 7B-13B open vision-language models (LLaVA-1.5, Shikra, MiniGPT-4,
+  Qwen-VL), object hallucination coincides with dispersed and
+  cross-head-inconsistent attention over image patches plus a decline of
+  visual attention mass as the response lengthens, so adding a per-layer
+  cross-head mean minus variance term to pre-softmax visual attention scores
+  and reinjecting attention from the most-attended earlier text position
+  lowers CHAIR hallucination rates without training.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Open 7B-13B VLMs, COCO-based CHAIR captioning and POPE existence probing; correction applied only in mid-to-deep decoder layers and gated off when peak text attention exceeds peak "
+sources:
+  - source: arxiv-2605-24602
+    stance: supports
+    note: >-
+      Validated by: CHAIR CS/CI and precision on five MLLMs at
+      64/128/256/512 max new tokens, and POPE accuracy/F1 on random,
+      popular, adversarial splits, against greedy, beam, OPERA, VCD, MemVR
+      and HGAI; best on all CHAIR cells (avg CS 17.5 vs 26.7 for the next
+      best) and on POPE for all models except MiniGPT-4.. Measured: entropy
+      and KL-divergence group comparisons on COCO captions with
+      CHAIR-derived real/hallucinated labels (p<0.01), plus CHAIR and POPE
+      benchmark tables across five models and four baselines. The diagnostic
+      evidence is correlational; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-04
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Entropy and cross-head
+  KL of visual attention fail to separate hallucinated from grounded object
+  tokens on a held-out set, or the full AFIP adjustment gives no CHAIR
+  reduction over the same backbones once the gating and layer-range choices
+  are tuned for the baseline too.
+submitted_by: agent:claude-opus-5@Russ-Miller

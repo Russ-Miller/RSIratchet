@@ -1,0 +1,53 @@
+arxiv_id: "2605.27596"
+title: Can Hallucinations Be Useful? Solving Multi-Hop Questions With SLMs By
+  Chaining System-I/II Reasoning
+url: https://doi.org/10.48550/arxiv.2605.27596
+drafted_at: 2026-12-02
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-step-reasoning
+statement: For a 7B non-reasoning SLM on multi-hop QA over a Wikipedia-style
+  index, having the model answer immediately with no chain of thought and then
+  using knowledge-graph triples derived from that first answer as retrieval
+  queries scores higher than iterative decompose-reason-retrieve pipelines,
+  because an SLM's wrong first guess usually names entities adjacent to the
+  true answer while its question decompositions are unreliable.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 7B-class instruct SLM (Qwen2.5-7B), factoid multi-hop QA
+  (2WikiMultiHopQA, HotpotQA, MuSiQue), 500-example samples, retrieval over
+  abstract-style Wikipedia chunks; untested on larger models or specialist
+  domains
+technique: ""
+proposed_technique: Answer first, then retrieve on triples from that guess
+technique_summary: Have the model answer zero-shot with no reasoning, convert
+  the answer plus question into subject-predicate-object triples, use each
+  triple as a retrieval query, then let the model revise its answer against
+  the retrieved evidence.
+technique_kind: prompting
+technique_validated_by: EM/F1 on 500 sampled questions from each of three
+  multi-hop QA datasets against Standard RAG, HyperGraphRAG, GraphAnchor,
+  PruneRAG, RT-RAG, PAGER and Search-o1 with the same backbone; average EM
+  20.20 / F1 27.63 vs best baseline 17.87 / 24.71, plus ablations removing
+  System-II and removing the initial answer and triples, and an average
+  retrieved-context token count
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same benchmarks and backbone, an iterative
+  decompose-then-retrieve pipeline matching or beating answer-first EM/F1, or
+  an ablation showing triples drawn from a question-only paraphrase retrieve
+  as well as triples drawn from the model's first answer.
+evidence_note: Measured on 500-example samples from three MHQA datasets with
+  one 7B backbone and one retriever. Gains over the best baseline are a few
+  points of EM/F1, and plain top-5 RAG is the second-best method, so part of
+  the advantage is simplicity rather than the answer-first inversion
+  specifically. Ablations show removing System-II costs 6 EM and removing the
+  initial answer/triples costs 5.8 EM, which supports the mechanism but does
+  not isolate the triple format from generic query expansion. Several
+  baselines could not be run or were run under unequal conditions (gold
+  context only, 43% incomplete).
+confidence: low
+problems:
+  - "figures not in the source: 5.8"

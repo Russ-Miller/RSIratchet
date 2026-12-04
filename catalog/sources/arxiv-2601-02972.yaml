@@ -1,0 +1,57 @@
+id: arxiv-2601-02972
+ref: SRC-1072
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-04
+brief: >-
+  Penalizing only the tokens a reasoning model generates after it first
+  reaches a correct answer cuts chain-of-thought length more cleanly than
+  fixed thinking budgets, and the effect transfers to domains outside the
+  training data.
+
+
+  The method is 2-stage: supervised fine-tuning on either shortest-correct
+  rejection samples or traces with the post-thinking summary stripped, then
+  GRPO with a penalty equal to the fraction of tokens after the first correct
+  answer. Trained on 13K DeepScaleR math problems, evaluated on MATH-500, AIME
+  24/25, GPQA-Diamond, CommonsenseQA, LiveCodeBench v6 and LongBench v2 with
+  Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Length drops 28% on Qwen3-8B and 40% on Qwen3-32B for accuracy losses of 1.6
+  and 2.5 points. AUC OAA reaches 76.6 on Qwen3-8B, 5 points over the base
+  model and 2.5 over the next best of 7 baselines including hard, soft and
+  normalized length penalties and TWYN.
+
+
+  Ablations isolate the stages: RL without SFT gives 73.2 AUC OAA versus 76.6
+  for the full pipeline, and format-only SFT cuts 10% of tokens with no
+  accuracy loss. Baselines were retrained under the same 16,384-token cap.
+
+
+  The gains do not hold everywhere. On Qwen3-1.7B AUC OAA falls from 65.4 to
+  62.1, and on DeepSeek-R1-7B from 62.1 to 59.6; plain SFT and RL without a
+  penalty win on LiveCodeBench and LongBench v2. Only dense models, 1 family
+  plus 1 distill, math-only training.
+
+
+  If you are paying for long traces, the first-correct-answer penalty is a
+  cheaper lever than budget forcing above 8B.
+brief_generated_at: 2026-12-04
+brief_model: claude-opus-5
+brief_source: full-text

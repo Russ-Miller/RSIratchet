@@ -1,0 +1,47 @@
+arxiv_id: "2605.15706"
+title: Differentiable Mixture-of-Agents Incentivizes Swarm Intelligence of
+  Large Language Models
+url: https://doi.org/10.48550/arxiv.2605.15706
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For multi-agent systems on reasoning, math, code and QA benchmarks
+  with a fixed candidate agent pool, deciding which agents to activate
+  separately at each reasoning step with a small learned router — rather than
+  compiling a query-level communication graph before execution — raises
+  accuracy while using fewer tokens at an equal per-step agent budget.
+kind: observation
+backing_strength: single-paper
+scope_condition: Nine closed-form reasoning benchmarks (MMLU, GSM8K,
+  MultiArith, SVAMP, AQuA, HumanEval, DS-1000, HotpotQA, DDXPlus), all systems
+  driven by one backbone (gpt-oss-120b), 40-80 training queries; not tested on
+  open-ended generation or long-horizon agentic tasks.
+technique: ""
+proposed_technique: Route agents per reasoning step, trained on agent entropy
+technique_summary: A GRU router over sentence-embedded context picks a
+  variable number of agents to run at each reasoning step, trained
+  self-supervised by ranking candidate agents on the predictive entropy they
+  produce when executed.
+technique_kind: process
+technique_validated_by: Accuracy on 9 benchmarks against single-agent,
+  static-topology (Chain/Tree/Star/graph/MoA/LLM-Debate) and self-evolving
+  (GPTSwarm, G-Designer, ARG-Designer, SafeSieve, AFlow) baselines on the same
+  backbone; average 89.38 vs 83.91 for the best baseline, with token
+  consumption plotted at matched maximum agent budget; ablations remove
+  adaptive agent count, aggregation, and the RNN router.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Under a matched backbone, agent pool and token budget, step-wise
+  routing fails to beat pre-compiled query-level graph topologies on these
+  benchmarks, or the reported gain disappears once baselines are given the
+  same tool set and step count.
+evidence_note: Measured on 9 benchmarks with one backbone and many baselines,
+  plus ablations and an efficiency plot. Single paper, authors' own system;
+  the large margins (e.g. +10 points over the next best on DS-1000) are
+  unusually wide for a routing change and no variance or seed information is
+  reported. The entropy supervision requires running all agents during
+  training, so the comparison of inference-time token cost excludes that cost.
+confidence: low
