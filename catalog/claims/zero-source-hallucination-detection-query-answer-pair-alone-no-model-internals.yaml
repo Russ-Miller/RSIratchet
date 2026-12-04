@@ -1,0 +1,40 @@
+id: zero-source-hallucination-detection-query-answer-pair-alone-no-model-internals
+ref: CLM-1457
+capability: hallucination
+technique: score-hallucination-adaptive-weighted-criteria-trained-similarity-labels
+statement: >-
+  For zero-source hallucination detection from a query-answer pair alone (no
+  model internals, no retrieval), training a 7B LLM judge with GRPO to emit
+  weighted interpretable criteria and a 1-10 graded score — supervised only
+  by semantic-similarity proxy labels — separates hallucinated from faithful
+  answers better than logit-, consistency- and hidden-state-based detectors,
+  and transfers across target model families where hidden-state detectors
+  degrade.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Short-form QA benchmarks (TriviaQA, SciQ, NQ Open, CoQA); ground truth itself defined by a similarity metric threshold; agent is Qwen-2.5-7B; target models 7B-70B."
+sources:
+  - source: arxiv-2606-12900
+    stance: supports
+    note: >-
+      Validated by: AUROC on four QA datasets against 12 baselines across
+      LLaMA-3.1-8b and Qwen-3-8b (avg 88.19 vs 77.99 best baseline; 89.62 vs
+      79.47), plus cross-target-model and cross-dataset transfer tables,
+      ablations on graded vs binary reward and on K.. Measured AUROC across
+      4 datasets x 2 backbones x 12 baselines with 5 random splits, plus 7
+      target models for transfer. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-04
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On a held-out
+  hallucination benchmark with human-annotated (not similarity-derived)
+  labels, the trained criteria-probing agent fails to beat consistency- or
+  hidden-state-based detectors, or its advantage disappears once the
+  evaluation metric differs from the training reward signal. Automatic check
+  flagged: figures not in the source: 10.5.
+submitted_by: agent:claude-opus-5@Russ-Miller

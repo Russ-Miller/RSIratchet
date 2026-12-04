@@ -1,0 +1,65 @@
+id: arxiv-2601-01156
+ref: SRC-1057
+kind: paper
+title: "DHI: Leveraging Diverse Hallucination Induction for Enhanced
+  Contrastive Factuality Control in Large Language Models"
+authors:
+  - Jiani Guo
+  - Xiangke Zeng
+  - Jie Wu
+  - Zuchao Li
+year: 2026
+date: 2026-01-03
+arxiv_id: "2601.01156"
+url: https://arxiv.org/abs/2601.01156
+tags:
+  - ingested
+summary: Large language models (LLMs) frequently produce inaccurate or
+  fabricated information, known as "hallucinations," which compromises their
+  reliability. Existing approaches often train an "Evil LLM" to deliberately
+  generate hallucinations on curated datasets, using these induced
+  hallucinations to guide contrastive decoding against a reliable "positive
+  model" for hallucination mitigation. However, this strategy is limited by
+  the narrow diversity of hallucinations induced, as Evil LLMs trained on
+  specific error types tend to reproduce only these particular patterns,
+  thereby restricting their overal
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a
+  training/decoding framework (DHI) that induces diverse hallucinations for
+  contrastive decoding and reports improved factuality. No claim has been
+  drafted from it yet."
+ingested_at: 2026-12-04
+brief: >-
+  Training a deliberately unfaithful "Evil" model by penalizing correct tokens
+  on factual data produces a more useful contrastive signal than fine-tuning
+  it on pre-annotated hallucination examples. DHI adds a negative-weighted
+  loss term at answer-token positions, removes those positions' influence in
+  the causal attention mask, and at inference restricts contrastive
+  subtraction to tokens where the positive model is already confident.
+
+
+  Setup: Llama2-7B-Chat as positive model, LoRA-tuned 7B as the evil model,
+  trained on 9,196 GPT-4o-expanded HaluEval QA sentences. Evaluated on
+  TruthfulQA multiple choice (817 questions, MC1/MC2/MC3) and FactScore
+  biographies, against greedy decoding, ITI, DoLa, scale-based CD, and ICD.
+
+
+  Results: DHI reaches 41.9 MC1, 72.6 MC2, 45.0 MC3, average 53.2, versus 50.5
+  for ICD and 42.2 for 70B-Chat greedy. On FactScore it scores 68.1 against
+  ICD's 66.3, with 49.9 facts per response. Ablations drop the average to 51.4
+  (no loss modification), 52.5 (no mask adaptation), 51.7 (no selective
+  contrast). The α sweep is inverted-U: 49.8 at 0.00, 53.2 at 0.05, 50.4 at
+  0.20.
+
+
+  Evidence is measured with component ablations and a hyperparameter sweep,
+  but confined to 1 model family at 7B, 2 benchmarks, and no reported variance
+  across seeds. Decoding cost of running 2 models is not compared at matched
+  budget.
+
+
+  If you use ICD-style contrastive decoding, the hallucination-annotated
+  training set may be unnecessary.
+brief_generated_at: 2026-12-04
+brief_model: claude-opus-5
+brief_source: full-text
