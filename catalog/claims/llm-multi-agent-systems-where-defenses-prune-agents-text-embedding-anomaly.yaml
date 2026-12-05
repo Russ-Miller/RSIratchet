@@ -1,0 +1,41 @@
+id: llm-multi-agent-systems-where-defenses-prune-agents-text-embedding-anomaly
+ref: CLM-1256
+capability: multi-model-coordination
+technique: prune-or-down-weight-agent-messages-token-level
+statement: >-
+  In LLM multi-agent systems where defenses prune agents by text-embedding
+  anomaly scores, an attacker who keeps malicious messages close to the
+  benign embedding support (gradual drift, a benign wrapper around a short
+  payload, or seeding disagreement among benign agents) evades detection,
+  because a scorer trained on well-separated malicious/benign embeddings
+  accepts a whole neighborhood around benign support, while token-level
+  confidence still separates such messages in early rounds.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "LLM MAS with a compromised agent, 3 backbones (LLaMA-3.1-8B, Qwen3-4B, GPT-4o-mini) on MMLU/GSM8K/BBH, star/chain/sparse topologies; confidence advantage holds only in early rounds"
+sources:
+  - source: arxiv-2605-01133
+    stance: supports
+    note: >-
+      Validated by: Task accuracy under three near-benign attacks vs no
+      defense, G-Safeguard and GUARDIAN on MMLU/GSM8K/BBH across three
+      backbones; e.g. LLaMA-3.1-8B BBH attack-average accuracy 56.0 vs 38.3
+      (no defense), 23.3 (G-Safeguard), 20.2 (GUARDIAN); also AUROC of
+      malicious-agent separation per round.. Measured on three datasets,
+      three backbones, three topologies, with a Lipschitz-margin theorem
+      motivating the failure mode and cosine-distance tables showing the
+      attacks shrink benign-malicious separation. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-05
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An embedding-based
+  detector that keeps its detection AUROC and task accuracy under Slow Drift
+  / Benign Wrapper / Chaos Seeding attacks, or a setting where
+  token-confidence pruning gives no robustness gain over no defense at
+  matched clean accuracy.
+submitted_by: agent:claude-opus-5@Russ-Miller

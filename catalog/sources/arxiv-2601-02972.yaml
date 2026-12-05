@@ -1,0 +1,57 @@
+id: arxiv-2601-02972
+ref: SRC-1072
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-05
+brief: >-
+  Penalizing only the tokens a reasoning model generates after it first
+  reaches a correct answer cuts chain-of-thought length more cleanly than
+  fixed thinking budgets, and the effect transfers out of the training domain.
+
+
+  The method is 2-stage: SFT on either shortest-correct rejection samples or
+  traces with the post-think summary stripped, then GRPO where the length
+  penalty is the fraction of tokens emitted after the first correct answer
+  (λ=1, no penalty if the answer is wrong, so self-correction stays free).
+  Training used 13K math problems from DeepScaleR; evaluation covered
+  MATH-500, AIME 24/25, GPQA-Diamond, CommonsenseQA, LiveCodeBenchv6 and
+  LongBenchv2, on Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Response length fell 28% on Qwen3-8B (1.6-point accuracy drop) and 40% on
+  Qwen3-32B (2.5 points). Format-Adaptive-Answer reached 76.6 AUC OAA versus
+  71.6 for the base model and 74.0 for the best baseline (SFT and TWYN).
+
+
+  Ablations separate the stages: RL without SFT gives 73.2 AUC OAA at 6303
+  tokens, below both full variants. Trace inspection shows the base model
+  self-verifying 7 times after the first correct answer where
+  Format-Adaptive-Answer does so 0 times.
+
+
+  Gains do not hold everywhere. On Qwen3-1.7B and DeepSeek-R1-7B, AUC OAA
+  falls below base (62.1 vs 65.4; 59.7 vs 62.1), and on LiveCodeBench and
+  LongBenchv2 plain SFT or Hard-Length 16k wins. Only dense Qwen-family models
+  were tested, and non-reasoning tasks were not measured.
+
+
+  If you are tuning for cost, the first-correct-answer penalty is a cheap
+  drop-in, but check it on small models before shipping.
+brief_generated_at: 2026-12-05
+brief_model: claude-opus-5
+brief_source: full-text

@@ -1,0 +1,63 @@
+id: arxiv-2601-01896
+ref: SRC-1063
+kind: paper
+title: Tackling the Inherent Difficulty of Noise Filtering in RAG
+authors:
+  - Jingyu Liu
+  - Jiaen Lin
+  - Yong Liu
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.01896"
+url: https://arxiv.org/abs/2601.01896
+tags:
+  - ingested
+summary: Retrieval-Augmented Generation (RAG) has become a widely adopted
+  approach to enhance Large Language Models (LLMs) by incorporating external
+  knowledge and reducing hallucinations. However, noisy or irrelevant
+  documents are often introduced during RAG, potentially degrading performance
+  and even causing hallucinated outputs. While various methods have been
+  proposed to filter out such noise, we argue that identifying irrelevant
+  information from retrieved content is inherently difficult and limited
+  number of transformer layers can hardly solve this. Consequently, retrievers
+  fail to filter out irrel
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, medium): The paper proposes a
+  fine-tuning method that makes LLMs robust to irrelevant retrieved documents,
+  reducing noise-induced hallucinated outputs. No claim has been drafted from
+  it yet."
+ingested_at: 2026-12-05
+brief: >-
+  Standard LoRA fine-tuning cannot cleanly teach a language model to ignore
+  retrieved noise, because a linear attention update that pushes irrelevant
+  tokens down also distorts the relative attention among the relevant ones.
+  The authors argue this formally and then patch it by passing the attention
+  update through a saturating non-linearity.
+
+
+  The method adds g(x) = max/min(xi*tanh(x), x) to the attention score, with
+  xi a saturation threshold set to roughly the model's own attention-score
+  margin. Tested on Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct and
+  Mistral-7B-Instruct, on NQ, TriviaQA, HotpotQA, 2WikiMultiHopQA and ASQA,
+  with DPR-retrieved distractors mixed with gold documents.
+
+
+  Mean accuracy across the 5 datasets rose from 72.0 for LoRA to 74.2 at xi=5
+  on Llama. Mistral gains are larger, e.g. 62.3 to 66.3 on NQ. Placing the
+  query before the documents instead of after helps both vanilla and tuned
+  models, e.g. 65.7 vs 62.6 for LoRA on NQ.
+
+
+  Evidence is measured against a matched-rank LoRA baseline (r=64) across 3
+  model families, with ablations on tanh-only, tanh+x and sigmoid variants,
+  and an attention-gap diagnostic. No comparison to data-centric
+  noise-robustness methods, Differential Transformer or CrAM, which the
+  authors call unfair. Gains are a few points, and the theory covers
+  single-head attention.
+
+
+  If you fine-tune for RAG robustness, the attention update's shape, not just
+  the training data, is a lever worth testing.
+brief_generated_at: 2026-12-05
+brief_model: claude-opus-5
+brief_source: full-text

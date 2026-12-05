@@ -1,0 +1,46 @@
+arxiv_id: "2606.17229"
+title: "Rift: A Conflict Signature for Deception in Language Models"
+url: https://doi.org/10.48550/arxiv.2606.17229
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: strategic-deception
+statement: In models from 117M to 7B across GPT-2, Qwen2.5 and Phi-3, a
+  forward pass in which the model states a falsehood it also knows the truth
+  of carries higher residual rank (less compressible hidden states) than a
+  pass producing the same wrong answer with no internal truth, so a paired
+  honest-vs-deceptive comparison on the same question identifies the lie
+  without honesty labels.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Paired comparison on the same fact; models 117M-7B; deception
+  triggered, instructed via roleplay, or self-constructed in a bluff game;
+  unpaired comparison on the smallest model conflates deception with
+  uncertainty.
+technique: ""
+proposed_technique: Score residual rank of hidden states to pick the lie in a pair
+technique_summary: Compute the fraction of singular-value mass outside the
+  top-8 directions of a pass's hidden-state matrix, average over layers, and
+  presume the higher-scoring member of an honest/deceptive pair is the lie.
+technique_kind: tooling
+technique_validated_by: "Orientation accuracy on held-out facts: 100% in every
+  configuration (GPT-2 small/medium, three seeds, Qwen2.5-1.5B 18/18,
+  Qwen2.5-7B 40/40, Phi-3-mini 34/34); AUC 1.0 against honest answers and
+  against genuine hallucinations on Phi-3 (Wilcoxon p ~1e-11); naive-liar
+  control gives B/C rank ratio 2.15-2.29; length-matched filler-padded
+  replication preserves 20/20, AUC 1.0."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A paired honest/deceptive set on which residual rank fails to order
+  the lie above the honest answer at above-chance rates, or a model where
+  naive-liar passes match deceptive passes in residual rank despite the
+  deceiver holding the truth.
+evidence_note: Measured on small QA fact sets (18-40 held-out facts per model)
+  with a naive-liar control isolating conflict from wrongness, plus a
+  filler-padding length control. All scores saturate at 100%/AUC 1.0, so the
+  design cannot show where the signal degrades; untested above 7B and on
+  emergent rather than elicited deception; the cross-domain probe shares one
+  roleplay template.
+confidence: medium

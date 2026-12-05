@@ -1,0 +1,67 @@
+id: arxiv-2601-00269
+ref: SRC-1051
+kind: paper
+title: "FaithSCAN: Model-Driven Single-Pass Hallucination Detection for
+  Faithful Visual Question Answering"
+authors:
+  - Chaodong Tong
+  - Qi Zhang
+  - Chen Li
+  - Lei Jiang
+  - Yanbing Liu
+year: 2026
+date: 2026-01-01
+arxiv_id: "2601.00269"
+url: https://arxiv.org/abs/2601.00269
+tags:
+  - ingested
+summary: "Faithfulness hallucinations in VQA occur when vision-language models
+  produce fluent yet visually ungrounded answers, severely undermining their
+  reliability in safety-critical applications. Existing detection methods
+  mainly fall into two categories: external verification approaches relying on
+  auxiliary models or knowledge bases, and uncertainty-driven approaches using
+  repeated sampling or uncertainty estimates. The former suffer from high
+  computational overhead and are limited by external resource quality, while
+  the latter capture only limited facets of model uncertainty and fail to
+  sufficientl"
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a
+  lightweight detector using internal VLM signals that outperforms existing
+  hallucination detection methods, improving the ability to catch ungrounded
+  answers. No claim has been drafted from it yet."
+ingested_at: 2026-12-05
+brief: >-
+  Hallucinated VQA answers can be flagged from a single forward pass using the
+  model's own internal states, without repeated sampling or an external
+  verifier. FaithSCAN fuses token-level log-likelihood and entropy, decoder
+  hidden embeddings, raw visual patch features, and cross-modal aligned
+  features through per-branch encoders and attention, trained as a binary
+  classifier on a frozen VLM.
+
+
+  Testing covers 3 backbones (IB-T5-XL, LLaVA-8B, Qwen3-VL-8B) and 4 datasets
+  (HalLoc-VQA, POPE, HaloQuest, VQA v2), with 2,000 train and 1,000 eval
+  samples per split and 3 seeds. Labels come from a Visual-NLI judge
+  (Qwen2.5-VL-32B-Instruct, T=0.1) rather than humans; agreement with 100
+  human-checked samples per dataset is 0.950–0.990 with Cohen's Kappa and MCC
+  mostly above 0.8.
+
+
+  Gains are up to 8% AUROC over baselines including semantic entropy,
+  SelfCheckGPT and P(True), at inference latency of 0.605–1.191 s/100 samples
+  versus 78.613–367.522 for SelfCheckGPT. Ablations isolate the contributions:
+  embeddings carry the most signal, log-likelihood the least, intermediate
+  layers beat early and deep ones, and visual patch uncertainty helps mainly
+  on POPE's object hallucinations.
+
+
+  The detector is supervised and model-specific. Cross-dataset transfer is
+  weak, with several AUROC values below 0.5 (HalLoc-VQA to HaloQuest drops to
+  0.393 for LLaVA-8B); multi-source training only partly recovers it.
+
+
+  Treat this as a cheap in-distribution guardrail, not a general hallucination
+  detector.
+brief_generated_at: 2026-12-05
+brief_model: claude-opus-5
+brief_source: full-text
