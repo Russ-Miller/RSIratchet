@@ -1,0 +1,40 @@
+id: small-model-s-samples-reranked-larger-model-s-length-normalized
+ref: CLM-1400
+capability: multi-model-coordination
+technique: score-fixed-length-chunks-mid-generation-bigger-model
+statement: >-
+  When a small model's samples are reranked by a larger model's
+  length-normalized log-probability, scoring whole finished responses
+  (Best-of-N) often loses to majority voting and can degrade as N grows,
+  while the same likelihood signal applied to fixed-length candidate chunks
+  mid-generation beats majority voting by large margins on math reasoning —
+  so the limit is when selection happens, not the quality of the scorer.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Mathematical reasoning benchmarks (GSM8K, MATH, Minerva, AMC23, AIME24), within-family small-to-large pairs (Qwen2.5-1.5B/7B with 32B/72B, Llama-3.2-1B with 70B); cross-family pair"
+sources:
+  - source: arxiv-2606-01682
+    stance: supports
+    note: >-
+      Validated by: Accuracy on five math benchmarks at k=8/16/32 against
+      majority voting, Best-of-N, self-certainty/Borda reranking, and
+      Qwen2.5-Math-PRM-72B guided search under matched intervention counts;
+      e.g. 83.9% vs 56.0% majority voting on GSM8K (Llama pair, k=32), 39.0%
+      vs 32.4% PRM on Minerva (Qwen pair, k=32); also reports shorter traces
+      than PRM (up to 80% on GSM8K).. Measured across five benchmarks, three
+      model pairs, k in {8,16,32}, with small-set benchmarks averaged over
+      three seeds. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-05
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A setup where the same
+  large-model likelihood score applied post-hoc to complete responses
+  matches or beats chunk-level guidance under equal compute, or where
+  chunk-level guidance fails to beat majority voting on comparable math
+  tasks.
+submitted_by: agent:claude-opus-5@Russ-Miller

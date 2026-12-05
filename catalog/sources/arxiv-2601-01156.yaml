@@ -1,0 +1,65 @@
+id: arxiv-2601-01156
+ref: SRC-1057
+kind: paper
+title: "DHI: Leveraging Diverse Hallucination Induction for Enhanced
+  Contrastive Factuality Control in Large Language Models"
+authors:
+  - Jiani Guo
+  - Xiangke Zeng
+  - Jie Wu
+  - Zuchao Li
+year: 2026
+date: 2026-01-03
+arxiv_id: "2601.01156"
+url: https://arxiv.org/abs/2601.01156
+tags:
+  - ingested
+summary: Large language models (LLMs) frequently produce inaccurate or
+  fabricated information, known as "hallucinations," which compromises their
+  reliability. Existing approaches often train an "Evil LLM" to deliberately
+  generate hallucinations on curated datasets, using these induced
+  hallucinations to guide contrastive decoding against a reliable "positive
+  model" for hallucination mitigation. However, this strategy is limited by
+  the narrow diversity of hallucinations induced, as Evil LLMs trained on
+  specific error types tend to reproduce only these particular patterns,
+  thereby restricting their overal
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a
+  training/decoding framework (DHI) that induces diverse hallucinations for
+  contrastive decoding and reports improved factuality. No claim has been
+  drafted from it yet."
+ingested_at: 2026-12-05
+brief: >-
+  Training a deliberately unreliable "Evil" model by penalizing factually
+  correct tokens, rather than rewarding pre-labelled hallucinated ones, gives
+  a better contrastive signal for factuality — and removes the need for
+  annotated hallucination data.
+
+
+  DHI fine-tunes Llama2-7B-Base with LoRA on 9,196 HaluEval QA items expanded
+  into declarative sentences by GPT-4o, using a loss that down-weights
+  correct-answer tokens, a causal attention mask that blocks those positions
+  from influencing later tokens, and an inference-time constraint applying
+  contrastive decoding only where the positive model's logits are near its
+  maximum. Evaluated on TruthfulQA (817 questions, MC1/MC2/MC3) and FactScore
+  biographies.
+
+
+  On TruthfulQA, DHI reaches 41.9 MC1, 72.6 MC2, 45.0 MC3, average 53.2,
+  against ICD at 50.5, DoLa at 41.1, ITI at 39.8, and 70B-Chat greedy at 42.2.
+  On FactScore, 68.1 versus ICD's 66.3, with 49.9 facts per response.
+
+
+  The effect is measured, with a component ablation (removing selective
+  contrast drops the average to 51.7; mask adaptation to 52.5; loss
+  modification to 51.4) and an α sweep showing an inverted U peaking at 0.05.
+  Baselines come from the same setup, but all results use 1 model family at
+  7B, 2 benchmarks, and no reported seeds or variance.
+
+
+  Untested on instruction-tuned larger positives, non-English data, or
+  open-ended tasks beyond biographies. If you build contrastive decoding
+  pipelines, the annotation-free induction is the part worth copying.
+brief_generated_at: 2026-12-05
+brief_model: claude-opus-5
+brief_source: full-text

@@ -1,0 +1,69 @@
+id: arxiv-2601-02456
+ref: SRC-1068
+kind: paper
+title: "InternVLA-A1: Unifying Understanding, Generation and Action for
+  Robotic Manipulation"
+authors:
+  - Junhao Cai
+  - Zetao Cai
+  - Jiafei Cao
+  - Yilun Chen
+  - Z. -H. He
+  - Lei Jiang
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.02456"
+url: https://arxiv.org/abs/2601.02456
+tags:
+  - ingested
+summary: Prevalent Vision-Language-Action (VLA) models are typically built
+  upon Multimodal Large Language Models (MLLMs) and demonstrate exceptional
+  proficiency in semantic understanding, but they inherently lack the
+  capability to deduce physical world dynamics. Consequently, recent
+  approaches have shifted toward World Models, typically formulated via video
+  prediction; however, these methods often suffer from a lack of semantic
+  grounding and exhibit brittleness in the presence of video prediction
+  errors. To synergize semantic understanding with dynamic predictive
+  capabilities, we present InternVLA-A1.
+notes: "Filed as a source on embodied-control from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a unified
+  architecture combining semantic understanding and visual foresight that
+  raises real-robot manipulation success over prior VLA baselines like pi0.5.
+  No claim has been drafted from it yet."
+ingested_at: 2026-12-05
+brief: >-
+  Adding a lightweight future-frame prediction module inside a VLA policy
+  mostly helps when the scene is moving, not when it is static. InternVLA-A1
+  is a Mixture-of-Transformers with 3 experts — understanding (InternVL3-1B or
+  Qwen3-VL-2B), a generation expert that predicts COSMOS VAE latents 15 frames
+  ahead via single-pass parallel decoding, and a flow-matching action expert —
+  linked by a causal masked self-attention mask, pre-trained on 692M frames of
+  simulation, real robot and egocentric human video.
+
+
+  On 10 real static tasks (30 rollouts each, 3 bimanual robots), the 3B model
+  averages 75.1% vs 70.7% for π 0.5 and 60.6% for π 0. On RoboTwin 2.0 (50
+  tasks) it beats π 0.5 by 2.6% and π 0 by 9.4%/10.1%. On 2 dynamic
+  conveyor-style tasks the margin is larger: 80.0% vs 53.3% on Express Sorting
+  and 93.3% vs 66.7% on Ingredient Picking.
+
+
+  The generation expert is isolated by ablation: removing it drops the 12-task
+  average from 77.0% to 57.6%, with the largest losses on the 2 dynamic tasks,
+  and it wins on 11 of 12 tasks. Dropping pre-training entirely costs 51.6%
+  (77.0% to 25.4%). A data ablation separates sim-only, sim+human, and
+  sim+real+human.
+
+
+  Baselines are not matched on pre-training corpus, so architecture and data
+  advantages are confounded against π 0.5. Evaluation is self-run, 1 model
+  family, no VQA or language-generalization tests; the authors note the
+  understanding expert was not trained on multimodal VQA and predicted frames
+  are low-fidelity.
+
+
+  If you care about manipulation under motion, the foresight ablation is the
+  part worth reading.
+brief_generated_at: 2026-12-05
+brief_model: claude-opus-5
+brief_source: full-text

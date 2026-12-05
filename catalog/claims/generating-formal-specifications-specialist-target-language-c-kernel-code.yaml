@@ -1,0 +1,43 @@
+id: generating-formal-specifications-specialist-target-language-c-kernel-code
+ref: CLM-1187
+capability: domain-knowledge
+technique: inject-structured-domain-translation-guide-into-prompt
+statement: >-
+  For generating formal specifications in a specialist target language (C
+  kernel code to Python/Z3 state-machine specs), few-shot examples do not
+  convey the domain's translation conventions — API access syntax,
+  page-table entry formulas, reference-counting semantics — and inserting a
+  hand-written structured guide of those conventions into the prompt raises
+  first-attempt verification pass rates for every model tested, with the
+  largest gains on mid-tier models that follow instructions well but lack
+  the domain knowledge.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Measured only on OSV-Bench (245 tasks, 49 system calls, one x86 microkernel, Z3 v4.5.0) with nine models from six providers at temperature 0, single run; the guide was hand-built b"
+sources:
+  - source: arxiv-2605-23931
+    stance: supports
+    note: >-
+      Validated by: Pass@1 under the OSV-Bench Z3 verification pipeline,
+      same prompt otherwise, baseline being the published OSV-Bench few-shot
+      protocol: gains of +11.0 to +31.8 points across nine models, mean
+      +18.7, best 96.73% (Claude Opus 4.6) against a prior best of 55.10%;
+      error breakdown shows type/sort syntax errors eliminated for Devstral
+      2 and IPC/IOMMU syscalls moving from 0/5 to 5/5.. Measured: 9 models x
+      2 conditions x 245 tasks, isolated per-task API calls, greedy
+      decoding, verified by the benchmark's Z3 pipeline. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-05
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Adding a comparably
+  sized guide of general translation rules leaves pass rates flat or lowers
+  them on a model with adequate format compliance, or an ablation showing
+  the gain comes from guide length/token budget rather than its domain
+  content, or that patterns distinctive to individual oracle specifications
+  carry the effect.
+submitted_by: agent:claude-opus-5@Russ-Miller
