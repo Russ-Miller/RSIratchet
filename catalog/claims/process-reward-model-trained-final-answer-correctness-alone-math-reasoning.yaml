@@ -1,0 +1,40 @@
+id: process-reward-model-trained-final-answer-correctness-alone-math-reasoning
+ref: CLM-1355
+capability: error-detection
+technique: train-step-rewards-outcome-labels-weakest-link-pooling
+statement: >-
+  When a process reward model is trained from final-answer correctness alone
+  on math reasoning, treating the trajectory as a bag of prefixes whose
+  label is the max over prefix errors — and aggregating prefix error
+  probabilities with a temperature-softmax-weighted sum — locates the first
+  wrong step better than outcome-supervised PRMs that spread credit
+  uniformly or assign it by Monte Carlo rollout estimation.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Math reasoning trajectories with verifiable final answers; 3B-7B backbones trained on Math-Shepherd; evaluated on ProcessBench first-error identification. Still below PRMs trained "
+sources:
+  - source: arxiv-2606-27739
+    stance: supports
+    note: >-
+      Validated by: ProcessBench F1 for first-error identification against
+      ImplicitPRM, MathShepherd, SCAN, OmegaPRM and PQM on two backbones
+      (avg F1 37.6 vs 30.9 best baseline at 3B; 40.2 vs 38.1 at 7B), plus
+      best-of-N on MATH-500 with three generators; ablation against
+      max/attention/instance/embedding pooling and a step-supervised upper
+      bound.. Measured on ProcessBench (four splits) with two backbones and
+      on MATH-500 best-of-N with three generators; baselines are prior
+      outcome-supervised PRMs. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-06
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On a comparable
+  outcome-only training setup, softmax-weighted-sum pooling fails to beat
+  Monte-Carlo-pseudo-label or uniform-aggregation PRMs on first-error F1, or
+  its advantage disappears once temperature is tuned per-split for the
+  baselines too.
+submitted_by: agent:claude-opus-5@Russ-Miller

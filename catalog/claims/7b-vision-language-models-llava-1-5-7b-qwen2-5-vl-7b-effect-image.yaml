@@ -1,0 +1,43 @@
+id: 7b-vision-language-models-llava-1-5-7b-qwen2-5-vl-7b-effect-image
+ref: CLM-1075
+capability: visual-grounding
+technique: scale-steering-strength-per-token-image-vs-no
+statement: >-
+  In 7B vision-language models (LLaVA-1.5-7B, Qwen2.5-VL-7B), the effect of
+  image conditioning on token log-probabilities is sparse and heavy-tailed
+  across decoding steps, so steering directions averaged over all tokens are
+  diluted and fixed-strength steering perturbs tokens that need no
+  grounding; extracting the direction from only the most and least
+  image-sensitive tokens and scaling strength per step by the
+  image-vs-no-image KL lowers object-hallucination rates while keeping
+  caption coverage.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Two 7B open LVLM backbones; calibration and refinement on RLHF-V corrections; hallucination benchmarks POPE, AMBER, CHAIR(COCO), MMHal, HallusionBench; costs about 2x forward passe"
+sources:
+  - source: arxiv-2606-07647
+    stance: supports
+    note: >-
+      Validated by: Against vanilla decoding and steering/contrastive
+      baselines (VCD, SPARC, VTI, VISTA, ASD, SHARP) plus DPO on RLHF-V: on
+      LLaVA-1.5-7B POPE average 85.09 to 89.78, CHAIRs 46.0 to 31.2, AMBER
+      Hal 36.4 to 19.7 with Cover 50.3 to 51.8; ablation shows refinement
+      alone lowers coverage and adaptive gating restores it.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-06
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that a direction
+  averaged over all tokens with a fixed strength, tuned at matched compute,
+  matches or beats the token-gated version on hallucination rate at equal
+  coverage; or that the per-step KL gate assigns no higher strength to
+  hallucinated than non-hallucinated object tokens. Drafted stance toward
+  7b-vision-language-models-llava-1-5-7b-qwen-vl-chat-inference-time-hidden-state-steering:
+  supports -- Both find that hidden-state steering toward visual evidence
+  must be gated on a per-step grounding signal rather than applied at every
+  decoding step, which otherwise costs coverage or general quality.
+submitted_by: agent:claude-opus-5@Russ-Miller

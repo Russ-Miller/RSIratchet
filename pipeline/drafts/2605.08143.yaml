@@ -1,0 +1,53 @@
+arxiv_id: "2605.08143"
+title: "HoReN: Normalized Hopfield Retrieval for Large-Scale Sequential Model
+  Editing"
+url: https://doi.org/10.48550/arxiv.2605.08143
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: knowledge-updating
+statement: "In codebook-based parameter-preserving model editors, the ceiling
+  on paraphrase generalization is the routing rule rather than storage
+  capacity: matching keys by raw-activation nearest neighbor conflates
+  per-prompt activation magnitude with semantic direction, so projecting keys
+  and queries onto the unit hypersphere and applying one damped Hopfield
+  attractor step before matching raises generalization sharply while leaving
+  reliability and locality intact, and this holds out to tens of thousands of
+  sequential edits."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Parameter-preserving editors wrapping a single MLP layer of a
+  frozen 1.5B-32B LLM with a discrete key-value codebook; measured on ZsRE,
+  WikiBigEdit and UnKE. Weaker when the edited layer is an attention layer in
+  an MoE model (GPT-OSS-20B generalization ~0.66) or when edit data lacks
+  clean subject-relation-object structure (WikiBigEdit locality ~0.65).
+technique: ""
+proposed_technique: Route edits by angular similarity plus one damped Hopfield step
+technique_summary: Store each codebook edit key normalized to the unit
+  hypersphere, refine an incoming query with a single damped Hopfield
+  attractor update over the codebook, then match by cosine threshold, keeping
+  stored keys pinned to the pre-refinement query.
+technique_kind: architecture
+technique_validated_by: "Reliability/generalization/locality and their
+  geometric mean on ZsRE at 100-50,000 sequential edits versus ROME, GRACE,
+  WISE, AlphaEdit, UltraEdit; plus WikiBigEdit and UnKE. Ablation isolates the
+  two ingredients: normalization alone lifts generalization 0.07 to 0.33,
+  adding the Hopfield step lifts it to 0.93, while Hopfield without
+  normalization collapses locality to <=0.08."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An editor using the same codebook, value adaptor and threshold but
+  unnormalized Euclidean matching that reaches comparable paraphrase
+  generalization at 1K+ edits; or normalized-plus-Hopfield routing failing to
+  beat raw nearest-neighbor routing on generalization at matched reliability
+  and locality on an independent benchmark.
+evidence_note: Measured across seven backbones in five families and three
+  benchmarks, with an ablation table separating normalization from the
+  Hopfield step and a theorem arguing why iterating to convergence would
+  destroy locality. Baselines are run by the authors; hyperparameters
+  (threshold, pooling ratio) are tuned per model family while beta/gamma/M are
+  fixed. No independent replication, and the GPT-OSS and WikiBigEdit cells
+  show the scope limits.
+confidence: medium

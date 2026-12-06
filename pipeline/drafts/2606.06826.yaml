@@ -1,0 +1,46 @@
+arxiv_id: "2606.06826"
+title: "SkelDPO: A Skeleton-Guided Direct Preference Optimization Framework
+  for Efficient Code Generation"
+url: https://arxiv.org/abs/2606.06826
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: When preference-tuning code LLMs (1.5B-7B) for runtime efficiency,
+  adding a second DPO term over masked code 'skeletons' — the shared-token
+  structure common to fast implementations versus slow ones — raises both
+  Pass@1 and runtime-efficiency scores over whole-program efficiency DPO
+  alone, because whole-program pairs supply only a coarse speed signal and not
+  the structural patterns that cause the speedup.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Python algorithmic tasks (Mercury, ENAMEL) with LoRA tuning
+  on APPS-derived pairs; requires 10+ correct timed solutions per problem to
+  build skeletons.
+technique: ""
+proposed_technique: Add a skeleton-level preference pair to efficiency DPO
+technique_summary: Mask all tokens not shared across the fastest (or slowest)
+  implementations of a problem to form efficient/inefficient 'skeletons', then
+  train with a weighted sum of code-level and skeleton-level DPO losses.
+technique_kind: training
+technique_validated_by: Pass@1, Beyond@1 and eff@1 on Mercury and ENAMEL
+  across five backbones versus CodeDPO, EffiCoder, LLM4Effi and base instruct;
+  gains of roughly 3-6 points Pass@1 and 2-5 points efficiency, with a
+  monotone improvement as skeleton data share rises from 0% to 100% and best
+  loss weight at 0.8 code / 0.2 skeleton.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Matching the extra training tokens or steps of the skeleton branch
+  with additional whole-program efficiency pairs yields the same Pass@1 and
+  efficiency gains, or the skeleton term gives no benefit on a held-out
+  efficiency benchmark on backbones outside this set.
+evidence_note: Measured on two efficiency benchmarks and five backbones with
+  reported ablations over loss weight and skeleton-data proportion. Design
+  does not isolate the extra supervision volume from the skeleton structure
+  itself — no compute- or data-matched control using more code-level pairs.
+  Qualitative section reports one case where the skeleton-tuned model was
+  slower, and abstract versus introduction report inconsistent improvement
+  ranges (3-6% vs 4-8%).
+confidence: low
