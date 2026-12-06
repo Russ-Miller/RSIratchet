@@ -1,0 +1,41 @@
+id: 8-9b-instruct-models-numerical-financial-qa-over-real-filings
+ref: CLM-1079
+capability: hallucination
+technique: probe-fixed-mid-network-layer-truthfulness
+statement: >-
+  For 8-9B instruct models on numerical financial QA over real filings, a
+  large share of answers that are unanimous across eight resamples are still
+  wrong (15-23% on FinQA), and in that confident subset output-level signals
+  (token log-probability, P(True), and a supervised combination of them)
+  fall toward chance (0.55-0.65 AUROC) while a linear probe on the mid-depth
+  residual stream holds 0.68-0.77 AUROC.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Greedy-decoded prompted chain-of-thought, mechanically gradable numeric answers, FinQA and TAT-QA (TAT-QA confident subset too small to establish the gap); probes trained per task "
+sources:
+  - source: arxiv-2607-11414
+    stance: supports
+    note: >-
+      Measured across three model families (Qwen3-8B, Llama-3.1-8B,
+      Gemma-2-9B) on two benchmarks; FinQA gaps of +0.131 to +0.151 AUROC
+      with bootstrap intervals excluding zero, TAT-QA gaps of +0.06 to +0.12
+      with two of three intervals including zero (44-74 wrong confident
+      answers). Grader validated against an LLM judge with estimated 4-6%
+      residual label noise; unit-scale matches re-graded as errors as a
+      bound without changing conclusions. Does not isolate whether the gap
+      persists for larger models, free-text answers, or native reasoning
+      modes.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-06
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On the same confident
+  (unanimous-resample) subset, a cheap output-level signal matching or
+  exceeding the mid-depth probe's AUROC, or the probe falling to the placebo
+  level (~0.63) once document-grouped folds and label-noise controls are
+  applied.
+submitted_by: agent:claude-opus-5@Russ-Miller

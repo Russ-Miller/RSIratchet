@@ -1,0 +1,44 @@
+arxiv_id: "2606.03858"
+title: "PyraMathBench: Evaluating and Improving Mathematical Capability in
+  Large Language Models"
+url: https://doi.org/10.48550/arxiv.2606.03858
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: arithmetic
+statement: For 8B-14B open instruct models on math word problems, bolting on a
+  plug-and-play calculator/interpreter tool lowers accuracy below the no-tool
+  baseline (Qwen-2.5 91.1 to 82.8; Llama-3.1-8B 72.3 to 66.5), because the
+  model emits tool calls in formats the parser rejects and invokes tools on
+  problems it could already solve; tolerating loose call formats and skipping
+  calls predicted to be easy turns the loss into a gain.
+kind: observation
+backing_strength: single-paper
+scope_condition: Math word problems only (the authors note the result may not
+  carry to proof or algebraic domains); two open models, 7-14B class; tool is
+  an arithmetic/expression evaluator.
+technique: ""
+proposed_technique: Accept loose-format tool calls and skip calls on easy items
+technique_summary: A wrapper normalizes tool calls written in LaTeX, Python or
+  informal syntax into executable form, and uses an item-response-theory
+  estimate of the model's own chance of solving the sub-call to bypass the
+  tool when that probability exceeds a threshold.
+technique_kind: tooling
+technique_validated_by: Score on the benchmark's math-word-problem split
+  against a no-tool baseline and a plain plug-and-play tool module, for
+  Qwen-2.5-14B (91.1 / 82.8 / 95.8) and Llama-3.1-8B (72.3 / 66.5 / 74.8);
+  adding the paper's RL stage reached 96.1 and 76.1.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A naive plug-and-play arithmetic tool raises word-problem accuracy
+  over the no-tool baseline for these model sizes, or the format-tolerant plus
+  skip-easy wrapper fails to beat both the naive module and the no-tool
+  baseline on a held-out math set.
+evidence_note: Measured on one split (MWP) of the authors' own benchmark, two
+  models, three sampled outputs per question. The two components of the
+  wrapper (format tolerance, skip-easy gating) are not ablated apart, so which
+  one carries the gain is unknown. No independent replication; benchmark and
+  method come from the same authors.
+confidence: low

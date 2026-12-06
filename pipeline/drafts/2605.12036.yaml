@@ -1,0 +1,44 @@
+arxiv_id: "2605.12036"
+title: "Towards Fine-Grained Multi-Dimensional Speech Understanding: Data
+  Pipeline, Benchmark, and Model"
+url: https://doi.org/10.48550/arxiv.2605.12036
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: audio-understanding
+statement: When fine-tuning an omni speech LLM to emit all speech attributes
+  at once as a single structured JSON, training directly on that
+  full-dimensional target scores below the untuned base model, while first
+  training on single-attribute multiple-choice and open-ended questions and
+  only then shifting to the JSON target exceeds it.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Shown on Qwen3-Omni-30B-A3B (MoE) and Qwen2.5-Omni-7B
+  (dense), LoRA fine-tuned on ~2.3M annotated spontaneous speech utterances,
+  evaluated on a 14-dimension bilingual speech-attribute benchmark.
+technique: ""
+proposed_technique: Train single attributes first, structured multi-attribute output last
+technique_summary: Fine-tune a speech LLM in three stages — single-dimension
+  multiple-choice, then single-dimension open-ended description, then full
+  14-dimension JSON generation — mixing data proportions across stages instead
+  of training directly on the structured target.
+technique_kind: training
+technique_validated_by: "Average accuracy over 14 speech-attribute tasks on
+  FMSU-Bench: Qwen3-Omni base 69.4%, single-stage JSON-only fine-tune 67.8%,
+  three-stage curriculum 72.8%; Qwen2.5-Omni base 59.7%, single-stage 55.2%,
+  three-stage 63.9%."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable speech-attribute corpus and matched token budget,
+  single-stage fine-tuning directly on the full structured output matching or
+  exceeding the staged curriculum, or the staged curriculum failing to beat
+  the untuned base model.
+evidence_note: Measured in a two-row ablation on two backbones of different
+  architecture and scale, each against its own untuned baseline. Only one
+  aggregate number per configuration is reported, with no per-dimension
+  breakdown, no seed variation, and no control for total tokens seen (the
+  curriculum run consumes far more instances across its three stages than the
+  single-stage run), so compute is confounded with staging.
+confidence: low

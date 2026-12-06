@@ -1,0 +1,40 @@
+id: multi-turn-conversational-qa-over-large-enterprise-sql-store-rebuilding
+ref: CLM-1319
+capability: long-horizon-execution
+technique: rebuild-context-each-turn-index-don-t-append
+statement: >-
+  For multi-turn conversational QA over a large enterprise SQL store,
+  rebuilding the prompt each turn from a deterministic BM25-indexed
+  knowledge branch plus a compacted history summary — instead of re-sending
+  the growing conversation thread — keeps per-turn tokens roughly flat while
+  a thread-carrying agent baseline grows toward tens of thousands of tokens
+  per request, with accuracy roughly equal or better.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One enterprise dataset (CMS Medicare, 276M rows), one model (GPT-5.4), 12- and 15-turn benchmarks against an Azure AI Foundry agent with the Fabric Data Agent tool; two runs, no st"
+sources:
+  - source: arxiv-2606-26105
+    stance: supports
+    note: >-
+      Validated by: 12-turn benchmark: 85 vs 84 of 120, 31K vs 132K tokens,
+      9.7s vs 45.7s avg. 15-turn: 225 vs 194 of 300, 25,666 vs 345,112
+      tokens, 7.6s vs 60.5s, with the baseline reaching ~22K tokens/request
+      by T15 vs ~850 tokens/turn.. Measured, but weakly: one dataset, one
+      model, two 15-turn cycles plus one 12-turn run, a third cycle excluded
+      for infrastructure failure. Accuracy scored by an unspecified
+      structured rubric. Design does not isolate which of the five layers
+      produces the gain, and the baseline is a specific commercial agent
+      rather than a matched retrieval system.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-06
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On a comparable multi-turn
+  benchmark with the same backbone, the per-turn-reassembled system scores
+  materially below the history-carrying agent, or its per-turn token count
+  grows with turn index rather than staying flat.
+submitted_by: agent:claude-opus-5@Russ-Miller
