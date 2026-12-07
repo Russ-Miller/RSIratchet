@@ -1,0 +1,41 @@
+id: 4-2b-multimodal-judge-scoring-text-to-image-cultural-authenticity-predicting
+ref: CLM-1000
+capability: critique
+technique: cross-attend-reward-head-back-early-visual-tokens
+statement: >-
+  For a 4.2B multimodal judge scoring text-to-image cultural authenticity,
+  predicting a scalar reward from a head that cross-attends the final EOS
+  hidden state back to the early post-projector visual tokens agrees with
+  human pairwise cultural preferences more often than reading the reward off
+  the final hidden state alone, because fine-grained cultural evidence
+  (utensils, ritual objects, clothing) is compressed away in deeper layers.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Pairwise image preferences from the CulturalFrames benchmark, filtered to pairs with clear human-score margins (3,323 pairs, 10 countries); one 4.2B backbone with LoRA fine-tuning;"
+sources:
+  - source: arxiv-2607-15740
+    stance: supports
+    note: >-
+      Validated by: Pairwise accuracy and Pearson/Kendall correlation with
+      human cultural-alignment scores on a held-out 15% split: full model
+      83.49%/0.527/0.375 vs VQAScore 76.83% and GPT-4o 72.54%; ablation
+      removing SkipCA drops to 81.10%/0.469/0.337, removing the cultural
+      probe to 74.68%.. Measured on one benchmark with one backbone;
+      ablation isolates SkipCA (+2.4 points) and the probe (+8.8 points) but
+      not added head capacity. Baselines were not tuned on the filtered
+      distribution, which the authors note may inflate the gap. No
+      downstream RLHF/DPO test.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched-capacity reward
+  head with the same added parameters but no skip connection to early visual
+  tokens reaching the same pairwise accuracy and correlation, or the gain
+  disappearing on unfiltered low-margin pairs. Automatic check flagged:
+  figures not in the source: 2.4, 8.8.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,41 @@
+id: llm-rewrites-personal-document-resume-against-target-job-description
+ref: CLM-1279
+capability: hallucination
+technique: validate-revert-document-rewrites-against-original
+statement: >-
+  When an LLM rewrites a personal document (resume) against a target job
+  description, prompt-level grounding rules alone can suppress all detected
+  fabrications with a capable instruction-following model at temperature 0,
+  but its reliability falls as sampling temperature rises and as model
+  capability drops, so deterministic post-generation validation is needed as
+  a complement rather than a replacement.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "25 synthetic resumes across 14 industries, 5 adversarial job descriptions, three models (GPT-4.1-nano, GPT-4o-mini, Llama-3.1-8B), temperatures 0-1.0; hallucinations scored by the "
+sources:
+  - source: arxiv-2607-01457
+    stance: supports
+    note: >-
+      Validated by: Ablation over six layer configurations, three models and
+      four temperatures (680 LLM calls) on 25 synthetic resumes; detected
+      hallucinations per resume fell from 2.48-5.36 (undefended) to
+      0.04-0.24, with temporal hallucinations (detector independent of any
+      active defense) down 50-95%; contamination counts under the active
+      layer are tautologically zero and the paper flags them as such..
+      Measured, but on 25 synthetic resumes with author-written detectors
+      and no human annotation or external hallucination baseline;
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Running the same
+  prompt-grounding-only configuration at temperature 1.0 or on a weaker
+  model and finding temporal/fabrication residuals no higher than at
+  temperature 0 on a strong model, under detectors independent of the
+  defenses.
+submitted_by: agent:claude-opus-5@Russ-Miller

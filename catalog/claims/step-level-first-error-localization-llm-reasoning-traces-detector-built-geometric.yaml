@@ -1,0 +1,42 @@
+id: step-level-first-error-localization-llm-reasoning-traces-detector-built-geometric
+ref: CLM-1443
+capability: error-detection
+technique: score-each-reasoning-step-hidden-state-transport-geometry
+statement: >-
+  For step-level first-error localization in LLM reasoning traces, a
+  detector built on geometric features of hidden-state transitions in a
+  label-conditioned contrastive-PCA lens transfers across model families and
+  datasets, while a label-free sequence model distilled from it matches it
+  in-domain but collapses to near-random under cross-model or cross-dataset
+  shift.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Single forward pass over a generated reasoning trace; final-block residual hidden states mean-pooled per step; evaluated on ProcessBench, PRM800K, HaluEval, TruthfulQA with Qwen, L"
+sources:
+  - source: arxiv-2605-13772
+    stance: supports
+    note: >-
+      Validated by: Step-level AUROC and first-error accuracy against
+      TL-Entropy, TL-Perplexity, a linear probe on pooled step states, and
+      LLM-Check attention scores on the same splits; teacher best AUROC on 3
+      of 4 datasets (ProcessBench 91.0 vs 67.8 best baseline), and teacher
+      cross-model AUROC stayed 90.1-91.7 while the distilled student fell to
+      33.4-58.5 off-diagonal.. Measured on four benchmarks and three model
+      families, point estimates only with no confidence intervals or
+      repeated seeds, and the paper itself cautions against reading small
+      differences. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A label-free detector
+  distilled from the same geometric teacher that retains in-domain AUROC and
+  also holds cross-model and cross-dataset AUROC near the teacher's level
+  would falsify the transfer-collapse half; a teacher whose cross-model
+  AUROC drops to baseline levels on new model families would falsify the
+  other half.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,44 @@
+id: rag-chatbots-facing-both-direct-indirect-injection-stacking-defenses
+ref: CLM-1376
+capability: prompt-injection
+technique: three-layer-injection-middleware-screen-tag-provenance-audit
+statement: >-
+  In RAG chatbots facing both direct and indirect injection, stacking
+  defenses at three pipeline stages — input screening, provenance-tagged
+  context assembly, and output auditing — reduces attack success far more
+  than any single stage (71.4% to 11.3% macro-averaged over GPT-4o, Llama 3
+  8B and Mistral 7B), but leaves a residual that novel phrasings, implicit
+  soft instructions in retrieved documents, and multi-turn payload
+  accumulation still get through.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Black-box attacker, text-only injection, single-turn evaluation; 5,080 samples drawn from PromptBench, BIPIA, manual curation and GPT-4o paraphrase augmentation, with goal achievem"
+sources:
+  - source: arxiv-2606-19660
+    stance: supports
+    note: >-
+      Validated by: Attack success rate, false positive rate, detection
+      rate, BERTScore response quality and latency on a 508-sample test
+      split across three models, against undefended, each layer alone, each
+      pair, and NeMo Guardrails; full stack 11.3% ASR vs 38.6% best single
+      layer, 22.4% best pair, 35.1% NeMo, at 4.8% FPR and 61.2 ms median
+      overhead.. Measured on one constructed dataset with a 7-subset
+      ablation and five baselines; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A single-stage defense
+  (input filter alone, or output monitor alone) matching the three-layer
+  stack's attack success rate on the same direct-plus-indirect mix at equal
+  false positive rate, or the layered stack failing to beat its best pair on
+  an independent benchmark. Drafted stance toward
+  long-trusted-instructions-untrusted-retrieved-content-occupy-same-model:
+  supports -- The framework marks and down-privileges untrusted retrieved
+  text rather than isolating contexts, and reduces but does not remove
+  indirect injection success, matching the held claim's prediction.
+submitted_by: agent:claude-opus-5@Russ-Miller

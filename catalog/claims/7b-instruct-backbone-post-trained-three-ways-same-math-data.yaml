@@ -1,0 +1,43 @@
+id: 7b-instruct-backbone-post-trained-three-ways-same-math-data
+ref: CLM-1058
+capability: abstention-and-self-knowledge
+technique: read-confidence-only-positions-where-calibrated
+statement: >-
+  For a 7B instruct backbone post-trained three ways on the same math data,
+  token-level confidence is reliable in different parts of the chain of
+  thought depending on the objective: SFT keeps a stable
+  correct-vs-incorrect confidence gap throughout, RL confidence is
+  uninformative early and separates only after the model commits to a path
+  (pre-CoT AUROC 0.32 average, below chance), and on-policy distillation is
+  informative early but becomes inversely calibrated late, so incorrect
+  traces end more confident than correct ones.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen2.5-7B-Instruct backbone, four math reasoning benchmarks (AIME 24/25, AMC 23, MATH500), token-top-k confidence as the signal; not tested on other families, scales, or non-math "
+sources:
+  - source: arxiv-2607-13753
+    stance: supports
+    note: >-
+      Validated by: Compared against whole-trace mean confidence and
+      fixed-threshold early stopping on four math benchmarks: RL answer
+      aggregation +6.1 points over majority voting, OPD early stopping up to
+      +4.3 points at tight token budgets; intervals were derived from AIME
+      2024 trajectory analysis and reused on the other benchmarks.. Measured
+      on one backbone with model family and training data held fixed across
+      the three post-training arms, which isolates the objective.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Replicating the same three
+  post-training recipes on other backbones and finding the
+  position-of-reliability pattern does not track the objective (e.g. RL
+  confidence informative from the first tokens, or OPD confidence staying
+  correctly oriented late), or finding that whole-trace averaging matches
+  position-restricted confidence for aggregation and early stopping.
+submitted_by: agent:claude-opus-5@Russ-Miller

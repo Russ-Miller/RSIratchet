@@ -1,0 +1,47 @@
+arxiv_id: "2607.09415"
+title: Self-Guided Test-Time Training for Long-Context LLMs
+url: https://doi.org/10.48550/arxiv.2607.09415
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-context-degradation
+statement: "For test-time training on long-context reasoning tasks, which
+  spans are trained on determines whether adaptation helps at all: with a 4B
+  thinking model on LongBench-v2, adapting on uniformly sampled spans lowers
+  accuracy below the unadapted base model (40.4 to 38.9) while adapting on
+  answer-aware oracle spans of matched token count raises it to 45.9, and
+  having the model itself mark question-relevant verbatim spans recovers most
+  of that gain, with the margin largest in the 64k-128k bucket."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Two benchmarks (LongBench-v2, LongBench-Pro English), two
+  models (Qwen3-4B-Thinking-2507, Llama-3.1-8B-Instruct), contexts up to 128k
+  tokens, LoRA adaptation with 16 gradient steps, answer generated from the
+  full context.
+technique: ""
+proposed_technique: Let the model pick its own test-time training spans
+technique_summary: Before per-instance test-time training, prompt the model to
+  mark verbatim context spans relevant to the question, run
+  next-token-prediction updates only on those spans, then answer from the full
+  context.
+technique_kind: training
+technique_validated_by: Accuracy on LongBench-v2 and LongBench-Pro split by
+  context length, against base model, LongLLMLingua compression, qTTT, QRHead
+  span selection, random-span TTT and full-context TTT; also compared against
+  perplexity- and entropy-based span selectors and measured end-to-end
+  latency.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Matched-token TTT on random spans performing as well as on
+  model-selected or oracle spans across these models and benchmarks, or
+  self-selected spans failing to beat random spans once oracle spans still
+  help.
+evidence_note: Measured, single paper, two models and two benchmarks, 4
+  samples per instance with mean reported; no variance or significance
+  testing, gains are a few points and in one cell (LongBench-Pro <64k with
+  Qwen3) baselines beat the method; oracle spans were annotated by a frontier
+  model with answer access, so the diagnostic is an upper bound rather than an
+  attainable target.
+confidence: medium

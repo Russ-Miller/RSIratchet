@@ -1,0 +1,40 @@
+id: grpo-training-8b-model-code-generation-low-resource-language-restricting-rl
+ref: CLM-1207
+capability: code-generation
+technique: curate-rl-problems-model-s-difficulty-frontier-elo
+statement: >-
+  When GRPO-training an 8B model for code generation in a low-resource
+  language, restricting the RL problem set to a difficulty band just above
+  where the model's test reward starts to collapse (predicted Codeforces
+  ELO) yields higher pass@1 than sampling the same number of problems across
+  the full difficulty range, because groups of rollouts that all pass or all
+  fail produce zero advantage and no gradient.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-8B already SFT'd on compiler-verified synthetic data for the target language; ~500 RL problems; Julia; GRPO with partial test-pass rewards and zero-advantage masking."
+sources:
+  - source: arxiv-2607-07748
+    stance: supports
+    note: >-
+      Validated by: Julia MultiPL-E pass@1: 68.6 with the ELO-curated set
+      (<=1250) vs 52.2 with 500 problems sampled randomly over ELO 800-2200,
+      same SFT starting checkpoint and GRPO config; reward-vs-ELO plots show
+      stable mean reward and max reward near 1.0 in the curated band.. One
+      ablation pair on one language (Julia) and one base model, 500 problems
+      each, single run per condition with no seed variance reported; the
+      16.4-point gap is large but confounded with the ELO band also being
+      narrower and lower. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Matched-budget GRPO runs
+  on the same SFT checkpoint showing random-difficulty or uniformly hard
+  problem sets equalling or beating the frontier-band set on pass@1, or
+  showing the curated set's advantage disappears once group-level reward
+  variance is equalised another way.
+submitted_by: agent:claude-opus-5@Russ-Miller
