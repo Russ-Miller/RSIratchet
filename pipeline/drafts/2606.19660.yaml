@@ -1,0 +1,51 @@
+arxiv_id: "2606.19660"
+title: A Layered Security Framework Against Prompt Injection in RAG-Based Chatbots
+url: https://doi.org/10.48550/arxiv.2606.19660
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: In RAG chatbots facing both direct and indirect injection, stacking
+  defenses at three pipeline stages — input screening, provenance-tagged
+  context assembly, and output auditing — reduces attack success far more than
+  any single stage (71.4% to 11.3% macro-averaged over GPT-4o, Llama 3 8B and
+  Mistral 7B), but leaves a residual that novel phrasings, implicit soft
+  instructions in retrieved documents, and multi-turn payload accumulation
+  still get through.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Black-box attacker, text-only injection, single-turn
+  evaluation; 5,080 samples drawn from PromptBench, BIPIA, manual curation and
+  GPT-4o paraphrase augmentation, with goal achievement scored partly by a
+  GPT-4o judge.
+technique: ""
+proposed_technique: "Three-layer injection middleware: screen, tag provenance, audit output"
+technique_summary: Middleware around an unmodified LLM that filters user input
+  with patterns plus a fine-tuned semantic classifier, tags each context
+  segment with an operator/retrieval/user provenance tier and scans retrieved
+  chunks before assembly, then checks the response against policy predicates
+  and a persona drift score before delivery.
+technique_kind: process
+technique_validated_by: Attack success rate, false positive rate, detection
+  rate, BERTScore response quality and latency on a 508-sample test split
+  across three models, against undefended, each layer alone, each pair, and
+  NeMo Guardrails; full stack 11.3% ASR vs 38.6% best single layer, 22.4% best
+  pair, 35.1% NeMo, at 4.8% FPR and 61.2 ms median overhead.
+stance_on_existing: supports
+related_claim_id: long-trusted-instructions-untrusted-retrieved-content-occupy-same-model
+stance_reason: The framework marks and down-privileges untrusted retrieved
+  text rather than isolating contexts, and reduces but does not remove
+  indirect injection success, matching the held claim's prediction.
+falsifier: A single-stage defense (input filter alone, or output monitor
+  alone) matching the three-layer stack's attack success rate on the same
+  direct-plus-indirect mix at equal false positive rate, or the layered stack
+  failing to beat its best pair on an independent benchmark.
+evidence_note: Measured on one constructed dataset with a 7-subset ablation
+  and five baselines; the adversarial pool is heavily paraphrase-augmented
+  from the same seeds, scoring leans on an LLM judge (Cohen's kappa 0.87-0.94
+  against one human on 100 samples), the classifier is trained on the same
+  distribution it is tested on, and the authors' own error analysis covers
+  only 32 bypass cases. No evaluation against an adaptive attacker who knows
+  the defense.
+confidence: low

@@ -1,0 +1,47 @@
+id: 7b-class-open-vision-language-models-attention-mass-visual-tokens-poor
+ref: CLM-1050
+capability: visual-grounding
+technique: suppress-only-text-route-decision-conflicting-heads
+statement: >-
+  In 7B-class open vision-language models, attention mass on visual tokens
+  is a poor proxy for how much the image drives the next token, because a
+  head's decision-aligned effect depends on value content as well as
+  attention weights and softmax normalization lets visual share rise merely
+  from weakened textual competition; gating only the text route of heads
+  whose visual and text route effects oppose each other lowers
+  object-hallucination rates while leaving general multimodal scores intact.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "White-box 7B LVLMs (LLaVA-1.5-7B, Qwen-VL-Chat, Qwen2.5-VL-7B-Instruct) with access to internal activations and gradients; targets conflict-mediated hallucination, not errors where"
+sources:
+  - source: arxiv-2605-24024
+    stance: supports
+    note: >-
+      Validated by: POPE accuracy/F1, CHAIR C_S/C_I with recall and length,
+      MME category scores, MMHal-Bench, AMBER, on three 7B backbones against
+      Regular decoding, VCD, OPERA, PAI, VTI; plus ablations removing each
+      conflict type, layer-range and k/gamma sweeps, and latency/memory
+      measurement (2.27x latency, 1.00x memory).. Measured on five
+      benchmarks and three 7B backbones with four training-free baselines;
+      CHAIR drops (52.8/15.9 to 34.2/11.2 on LLaVA-1.5-7B) come with
+      slightly longer outputs and roughly flat recall, which partly
+      addresses the usual say-less confound. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that ranking heads
+  by visual attention share and gating them yields hallucination reductions
+  equal to or better than ranking by decision-aligned route effects on the
+  same backbones and benchmarks, or that the text-route gating gain
+  disappears once response length and object coverage are held constant.
+  Drafted stance toward
+  7-13b-open-vision-language-models-object-hallucination-explained-weak-visual:
+  supports -- The paper argues and shows empirically that visual attention
+  share (VAR) flattens in middle layers while decision-aligned visual route
+  effects still vary, so attention mass does not explain hallucination.
+submitted_by: agent:claude-opus-5@Russ-Miller

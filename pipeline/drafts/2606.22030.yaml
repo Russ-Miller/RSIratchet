@@ -1,0 +1,50 @@
+arxiv_id: "2606.22030"
+title: When Does Belief-Based Agent Memory Help? Reliability-Conditional
+  Updating and Provenance-Capped Poisoning Defense
+url: https://doi.org/10.48550/arxiv.2606.22030
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-term-memory
+statement: For agent memory that stores a probability distribution per
+  entity-attribute pair, a Bayesian belief update gives no accuracy gain over
+  naive last-write-wins when every observation enters with the same fixed
+  reliability, because with constant reliability the posterior degenerates
+  into a recency-follower; the update only pays off once each observation
+  carries a per-source reliability weight and the evidence actually conflicts.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Shown on a three-conversation LoCoMo subset (385 questions)
+  for the inert case, and on a 60-scenario synthetic contradiction/staleness
+  benchmark for the gain; reliability estimated from epistemic markers, and
+  the confidence-correctness correlation is built into four of five regimes.
+technique: ""
+proposed_technique: Weight belief updates by extracted per-claim reliability
+technique_summary: Have the extraction step score each observed claim's
+  reliability in [0,1] from hedging and definiteness markers in the speaker's
+  language, and use that score as the likelihood weight in the memory's
+  Bayesian posterior update.
+technique_kind: process
+technique_validated_by: On a 60-scenario contradiction/staleness benchmark,
+  reliability-weighted Bayesian updating predicted the current value at 100
+  realistic macro accuracy vs 67 for last-write-wins, 46 for frequency
+  counting, and 90 for an LLM given all raw statements; the extractor
+  separated confident from hedged phrasing by +0.72 mean reliability, and the
+  advantage was concentrated in noisy regimes. It scored 0 on a deliberately
+  adversarial regime where confidence is inverted.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show a belief-updating memory beating last-write-wins on a
+  conversational QA benchmark while every observation carries identical
+  reliability, or show that adding per-claim reliability weights gives no gain
+  over last-write-wins on a contradiction-heavy task.
+evidence_note: "Measured: a one-component ablation on a LoCoMo subset found
+  replacing the Bayesian update with last-write-wins did not reduce accuracy
+  (judge 72.46 vs 69.62, token-F1 36.27 vs 36.77), plus a belief-layer
+  micro-benchmark showing Bayesian at 67.1 under constant reliability vs 100
+  under varying reliability. The positive side rests on synthetic data where
+  confidence tracks correctness by construction; no real-dialogue test. Single
+  backbone."
+confidence: medium

@@ -1,0 +1,40 @@
+id: llama-3-8b-70b-inference-decomposing-each-attention-head-s-output
+ref: CLM-1242
+capability: hallucination
+technique: suppress-attention-head-components-orthogonal-residual-stream
+statement: >-
+  For Llama-3-8B/70B at inference, decomposing each attention head's output
+  against the layer's input residual stream and attenuating only heads whose
+  orthogonal fraction is a layer-wise statistical outlier raises
+  contextual-faithfulness scores (IFEval, open-book NQ) without the
+  closed-book factual-recall loss that fixed steering-vector intervention
+  (ITI) causes.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Two Llama-3 Instruct models; intervention restricted to middle-to-late layers; threshold and temperature hand-tuned per task family; gains are uneven and some baselines (CAD, DeCoR"
+sources:
+  - source: arxiv-2606-03022
+    stance: supports
+    note: >-
+      Validated by: Compared against greedy, ITI, CAD, CD, DoLa, AD and
+      DeCoRe on XSum, MemoTrap, IFEval, NQ-Open (open and closed book),
+      NQ-Swap, TruthfulQA, TriviaQA and MuSiQue with Llama-3-8B and 70B;
+      best IFEval (85.77 prompt-level vs 77.45 greedy at 70B) and best
+      TriviaQA (76.12 vs 74.77) and closed-book NQ (43.62 vs 40.08), while
+      ITI dropped TriviaQA from 56.58 to 48.41 at 8B.. Measured on two
+      Llama-3 Instruct models across eight benchmarks against seven
+      inference-time baselines. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A replication where gating
+  on the layer-wise Z-score of head orthogonality performs no better than
+  suppressing the same number of randomly chosen heads, or where it lowers
+  closed-book TriviaQA/NQ accuracy relative to greedy decoding on the same
+  models.
+submitted_by: agent:claude-opus-5@Russ-Miller

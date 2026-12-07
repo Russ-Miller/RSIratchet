@@ -1,0 +1,48 @@
+arxiv_id: "2604.28039"
+title: "SpecVQA: A Benchmark for Spectral Understanding and Visual Question
+  Answering in Scientific Images"
+url: https://doi.org/10.48550/arxiv.2604.28039
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: domain-knowledge
+statement: On expert-curated question-answer pairs over scientific spectra
+  (NMR, IR, XRD, Raman, MS, UV-Vis, XPS) drawn from peer-reviewed figures,
+  current general-purpose multimodal models stay well short of expert-level
+  reading, with the best proprietary model near 0.79 accuracy and nearly every
+  model scoring lower on reasoning questions than on descriptive extraction
+  questions.
+kind: observation
+backing_strength: single-paper
+scope_condition: 620 spectral figures and 3,100 QA pairs in English and
+  Chinese, graded by an LLM against reference answers with a
+  5-percentage-point numeric error tolerance; 20 models spanning proprietary
+  and open weights.
+technique: ""
+proposed_technique: Sample spectral curves by RDP key points, then spline-reconstruct
+technique_summary: Smooth the raw spectrum with a Savitzky-Golay filter, keep
+  about 5% uniform baseline points plus RDP-selected critical bend points, and
+  rebuild the curve by cubic spline interpolation so the model emits far fewer
+  tokens.
+technique_kind: tooling
+technique_validated_by: Chamfer, Hausdorff and Wasserstein point-cloud
+  distance scores against the original high-resolution curve; the
+  reconstructed test set scores ~0.99/0.98/0.99 and a 4B model fine-tuned on
+  sampled data scores 0.978/0.960/0.981 versus 0.415/0.383/0.416 for the same
+  model trained on unsampled data, with visual token length cut to about 6.7%
+  of the original.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A model that reaches near-ceiling accuracy on this benchmark, or a
+  set of models whose reasoning-question accuracy equals or exceeds their
+  descriptive-question accuracy across both languages.
+evidence_note: "Measured: leaderboard over 20 models on a fixed 3,100-pair
+  set, split into 2,080 descriptive and 1,020 reasoning items, reported per
+  language. Grading is by GPT-o4-mini against expert-reviewed references, so
+  judge error is not isolated; QA pairs were distilled by GPT-o4-mini and
+  Gemini-2.5-Pro before expert revision, which may favour those families. No
+  human baseline is reported, so 'short of expert level' rests on the authors'
+  framing rather than a measured expert score."
+confidence: medium

@@ -1,0 +1,43 @@
+id: frozen-manipulation-policies-vlas-diffusion-policy-libero-wrapping-them
+ref: CLM-1186
+capability: embodied-control
+technique: select-execution-modes-over-frozen-policy-rl
+statement: >-
+  For frozen manipulation policies (VLAs and diffusion policy) on LIBERO,
+  wrapping them in a learned high-level policy that reads only recent
+  proprioception, actions and execution-quality scores and picks among
+  execute/retry/repair/reset raises task success most where the base policy
+  is weakest and under injected action disturbance, while leaving
+  near-saturated policies roughly unchanged.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Simulated LIBERO suites only; agentic policy trained per task with up to 1M decision steps; recovery relies on rolling back to previously visited states via an operational-space co"
+sources:
+  - source: arxiv-2607-13818
+    stance: supports
+    note: >-
+      Validated by: LIBERO success rate across four suites and four frozen
+      low-level policies, against the same policies without the wrapper:
+      average +5.1 to +13.7 points nominal (largest on LIBERO-Long) and
+      +25.7 to +39.2 under random 5-step action noise; overhead reported as
+      +0.9 to +2.1 recoveries and +5% to +15% episode length.. Measured on
+      LIBERO with four frozen low-level policies and a disturbance stress
+      test; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-07
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched comparison
+  showing the wrapper gives no success gain over the frozen policy on
+  long-horizon or disturbed episodes, or that an equally cheap fixed
+  heuristic (e.g. always roll back when quality drops below a threshold)
+  matches the learned mode selector. Drafted stance toward
+  frozen-vision-language-action-manipulation-policies-most-failures-tasks-need-world:
+  supports -- Both show that an inference-time wrapper around unchanged VLA
+  weights, which verifies and retries, converts many failures into successes
+  without retraining the motor policy.
+submitted_by: agent:claude-opus-5@Russ-Miller
