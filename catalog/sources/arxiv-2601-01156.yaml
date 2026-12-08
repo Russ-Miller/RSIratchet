@@ -1,0 +1,67 @@
+id: arxiv-2601-01156
+ref: SRC-1057
+kind: paper
+title: "DHI: Leveraging Diverse Hallucination Induction for Enhanced
+  Contrastive Factuality Control in Large Language Models"
+authors:
+  - Jiani Guo
+  - Xiangke Zeng
+  - Jie Wu
+  - Zuchao Li
+year: 2026
+date: 2026-01-03
+arxiv_id: "2601.01156"
+url: https://arxiv.org/abs/2601.01156
+tags:
+  - ingested
+summary: Large language models (LLMs) frequently produce inaccurate or
+  fabricated information, known as "hallucinations," which compromises their
+  reliability. Existing approaches often train an "Evil LLM" to deliberately
+  generate hallucinations on curated datasets, using these induced
+  hallucinations to guide contrastive decoding against a reliable "positive
+  model" for hallucination mitigation. However, this strategy is limited by
+  the narrow diversity of hallucinations induced, as Evil LLMs trained on
+  specific error types tend to reproduce only these particular patterns,
+  thereby restricting their overal
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a
+  training/decoding framework (DHI) that induces diverse hallucinations for
+  contrastive decoding and reports improved factuality. No claim has been
+  drafted from it yet."
+ingested_at: 2026-12-08
+brief: >-
+  Training a hallucination-generating "Evil" model by penalizing correct
+  tokens on factual data works better as a contrastive signal than fine-tuning
+  it on pre-annotated hallucination examples. The penalty approach removes the
+  need for a curated error dataset and, the authors argue, widens the range of
+  induced error types.
+
+
+  DHI modifies the Evil model's loss to assign negative weight at
+  factual-answer token positions, blocks those positions from the causal
+  attention mask so later tokens are unaffected, and at inference restricts
+  contrastive subtraction to tokens where the positive model is confident.
+  Evil models are LoRA fine-tunes of Llama2-7B-Base; evaluation is TruthfulQA
+  (817 questions, MC1/MC2/MC3) and FACTSCORE biographies, against Greedy, ITI,
+  DoLa, CD, and ICD.
+
+
+  On TruthfulQA DHI reaches 41.9 MC1, 72.6 MC2, 45.0 MC3 (avg 53.2) versus ICD
+  at 40.5/69.7/41.3 (avg 50.5) and 70B-Chat greedy at 42.2 avg. On FACTSCORE
+  the score is 68.1 vs ICD 66.3, with 49.9 facts per response vs 46.6.
+
+
+  Component ablations are run: removing selective contrast drops avg to 51.7,
+  mask adaptation to 52.5, loss modification to 51.4. An α sweep shows an
+  inverted U, best at 0.05 (53.2), worse at 0.00 (49.8) and 0.20 (50.4).
+  Evidence is 1 model family, 1 base model, 2 benchmarks, and the claimed
+  diversity of induced hallucinations is never directly measured. No compute-
+  or data-matched baseline beyond ICD's 10k hallucinated pairs vs DHI's 9,196
+  filtered factual entries.
+
+
+  Gains are small and single-seed; treat the diversity mechanism as plausible
+  but unverified.
+brief_generated_at: 2026-12-08
+brief_model: claude-opus-5
+brief_source: full-text

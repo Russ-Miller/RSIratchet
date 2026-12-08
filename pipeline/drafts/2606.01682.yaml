@@ -1,0 +1,49 @@
+arxiv_id: "2606.01682"
+title: "Off-the-Shelf LLMs as Process Scorers: Training-Free Alternative to
+  PRMs for Mathematical Reasoning"
+url: https://doi.org/10.48550/arxiv.2606.01682
+drafted_at: 2026-12-02
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: When a small model's samples are reranked by a larger model's
+  length-normalized log-probability, scoring whole finished responses
+  (Best-of-N) often loses to majority voting and can degrade as N grows, while
+  the same likelihood signal applied to fixed-length candidate chunks
+  mid-generation beats majority voting by large margins on math reasoning — so
+  the limit is when selection happens, not the quality of the scorer.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Mathematical reasoning benchmarks (GSM8K, MATH, Minerva,
+  AMC23, AIME24), within-family small-to-large pairs (Qwen2.5-1.5B/7B with
+  32B/72B, Llama-3.2-1B with 70B); cross-family pairs and non-math domains
+  untested.
+technique: ""
+proposed_technique: Score fixed-length chunks mid-generation with a bigger model
+technique_summary: At each step the small model samples k candidate chunks of
+  a fixed token length and a larger off-the-shelf model picks one by its
+  length-normalized log-probability minus the small model's, committing it
+  before generation continues; the large model never generates text.
+technique_kind: decoding
+technique_validated_by: Accuracy on five math benchmarks at k=8/16/32 against
+  majority voting, Best-of-N, self-certainty/Borda reranking, and
+  Qwen2.5-Math-PRM-72B guided search under matched intervention counts; e.g.
+  83.9% vs 56.0% majority voting on GSM8K (Llama pair, k=32), 39.0% vs 32.4%
+  PRM on Minerva (Qwen pair, k=32); also reports shorter traces than PRM (up
+  to 80% on GSM8K).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A setup where the same large-model likelihood score applied
+  post-hoc to complete responses matches or beats chunk-level guidance under
+  equal compute, or where chunk-level guidance fails to beat majority voting
+  on comparable math tasks.
+evidence_note: Measured across five benchmarks, three model pairs, k in
+  {8,16,32}, with small-set benchmarks averaged over three seeds. Diagnostic
+  plot shows large-model likelihood rises with step length even after
+  normalization, motivating fixed-length chunks; chunk length ablation shows
+  collapse at L=2048 (the Best-of-N limit). Single paper, single lab,
+  within-family pairs only; compute is not matched between chunk-level and
+  post-hoc arms in a way the text makes explicit.
+confidence: medium

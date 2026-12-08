@@ -1,0 +1,40 @@
+id: 7b-class-vision-language-models-llava-1-5-qwen-vl-chat-deepseek-vl-chat-steering-initial
+ref: CLM-1055
+capability: visual-grounding
+technique: steer-kv-cache-once-prefill-per-modality
+statement: >-
+  In 7B-class vision-language models (LLaVA-1.5, Qwen-VL-Chat,
+  DeepSeek-VL-Chat), steering the initial KV cache once during prefill —
+  with separate visual and textual directions derived from
+  object-vs-background contrasts, keys steered toward object tokens and
+  values toward filtering background — lowers object-hallucination rates
+  more than repeated decoding-time hidden-state steering, and stacks
+  additively on top of those decoding-time methods.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Three LVLMs, three decoding strategies, CHAIR/POPE/AMBER/MMHal/MME; directions extracted from 100 MSCOCO VQA pairs; intervention strengths tuned by grid search per setting."
+sources:
+  - source: arxiv-2604-25642
+    stance: supports
+    note: >-
+      Validated by: CHAIR_S/CHAIR_I on 500 MSCOCO captions, POPE
+      accuracy/F1, AMBER, MMHal (GPT-5 graded), MME, against Vanilla, PAI,
+      VTI, VISTA, VCD, OPERA reproduced under identical prompts and
+      settings; ablations separate modality and token position, key vs
+      value, and contrast construction.. Measured across three model
+      architectures, three decoding strategies and five benchmarks, with
+      reproduced baselines and modality/position ablations. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A controlled comparison
+  at matched hallucination-rate reduction showing prefill-only steering
+  gives no advantage over decoding-time steering, or showing the gains come
+  from reduced output informativeness (fewer objects mentioned) rather than
+  better grounding.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,51 @@
+arxiv_id: "2604.27261"
+title: "SynSQL: Synthesizing Relational Databases for Robust Evaluation of
+  Text-to-SQL Systems"
+url: https://doi.org/10.48550/arxiv.2604.27261
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: evaluation-validity
+statement: "Text-to-SQL execution accuracy measured on a single static
+  benchmark database overstates correctness, because a wrong query can
+  coincidentally match the gold result on that one instance: requiring the
+  same agreement on an additional schema-valid database synthesized from the
+  question and schema drops accuracy by roughly 3-14% across ten systems on
+  Spider, BIRD and Spider 2.0, and can reverse model rankings where models
+  score closely."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Execution-based text-to-SQL evaluation where gold and
+  predicted queries are compared on one database instance; drops measured on
+  Spider, BIRD, Spider 2.0 with ten systems; ranking reversal observed only on
+  Spider, where models were closely spaced.
+technique: ""
+proposed_technique: Synthesize a second test database from the question and schema
+technique_summary: Generate an additional schema-consistent database
+  conditioned on the natural-language question (schema selection,
+  question-guided tuple synthesis, constraint-aware critic with iterative
+  refinement) and count a prediction correct only if it matches the gold
+  result on both the original and synthesized instance.
+technique_kind: process
+technique_validated_by: Compound execution accuracy against standard execution
+  accuracy for ten text-to-SQL systems on three benchmarks; also gold-query
+  non-empty success rate (82.1% BIRD, 93.0% Spider, 80.0% Spider 2.0) and ~99%
+  structural validity, against vanilla single-pass LLM database generation and
+  the original human-curated databases.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Generating additional valid database instances for the same
+  questions and finding that predicted-query correctness is essentially
+  unchanged from the single-instance score, or showing the reported drops come
+  from invalid/unsupportive synthesized data rather than from genuinely wrong
+  queries.
+evidence_note: "Measured across ten systems and three benchmarks, with
+  ablations on the critic and schema selector. Weak point: there is no human
+  verification that the synthesized databases are semantically faithful, so
+  part of the drop may be penalizing correct queries — the paper's own failure
+  analysis finds 84/500 BIRD cases where the gold query returns empty, 27 of
+  them attributable to the synthesizer; ranking reversal rests on a single
+  pair (Graphix vs C3)."
+confidence: medium

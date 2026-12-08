@@ -1,0 +1,40 @@
+id: llm-based-repair-buggy-verilog-supplying-model-suspicious-code-region
+ref: CLM-1266
+capability: debugging
+technique: trace-first-divergent-signal-against-golden-model
+statement: >-
+  For LLM-based repair of buggy Verilog, supplying the model with a
+  suspicious code region located by backward tracing over control-data-flow
+  graphs plus the semantically aligned correct logic from an executable
+  golden reference model raises repair success over feeding the whole design
+  with only output-mismatch feedback, with the gain largest on the more
+  complex benchmark.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Requires an executable high-level golden model whose internal variables can be aligned with RTL signals; gains shrink when the golden model's internal state representation does not"
+sources:
+  - source: arxiv-2606-23759
+    stance: supports
+    note: >-
+      Validated by: Repair success rate on the Strider set (57 defect-fix
+      pairs) and CVDP-cid16 subset against CirFix, Strider, direct prompting
+      and the MAGE agent; GPT-4o rose 78.95 to 91.23 (Strider) and 57.14 to
+      85.71 (CVDP). Ablations separate suspicious-region evidence from
+      golden-model reference; variable mapping precision 55.89% to 80.99% on
+      16 hard cases; token cost 2.58x.. Measured on two benchmarks with
+      three backbones and an evidence ablation, but CVDP was manually
+      translated from SystemVerilog by the authors and repair hints were
+      stripped; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A controlled comparison
+  where handing the model only the located suspicious region, or only output
+  mismatches with the full design, yields the same repair rate as the full
+  golden-model-aligned evidence on a benchmark with comparable complexity.
+submitted_by: agent:claude-opus-5@Russ-Miller

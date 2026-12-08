@@ -1,0 +1,41 @@
+id: rl-post-training-4b-8b-models-evidence-grounded-qa-penalizing-only-minimal
+ref: CLM-1415
+capability: hallucination
+technique: balance-negative-positive-token-advantages-within-response
+statement: >-
+  When RL post-training 4B-8B models for evidence-grounded QA, penalizing
+  only the minimal token span responsible for an unsupported claim and
+  compensating faithful factual tokens with equal total positive advantage
+  raises faithfulness without the loss of informativeness that
+  response-level faithfulness rewards and penalty-only token rewards cause.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-4B/8B (plus a Llama-3.1-8B check) on retrieval-grounded QA with reference documents (ConFiQA, RAGTruth, FinLLM-Eval); claims verified by an LLM evaluator, so it depends on re"
+sources:
+  - source: arxiv-2606-15893
+    stance: supports
+    note: >-
+      Validated by: Faithfulness, informativeness and their product
+      (Q-Score) on ConFiQA, RAGTruth and FinLLM-Eval against SFT, DPO,
+      binary- and dense-reward GRPO, and FSPO; best faithfulness in all six
+      model-benchmark cells (+3.1 points average over the strongest
+      baseline, +2.7 Q-Score). Ablations: removing positive compensation
+      drops Q-Score (e.g. 53.6 to 28.2 on FinLLM-Eval), fixed positive
+      values (0.3, 1) and 0.5x/2x scaling of the balanced ratio are worse,
+      and penalizing whole claims instead of minimal spans drops Q-Score to
+      38.6.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched-compute run
+  where dense response-level faithfulness reward, or penalty-only token
+  rewards, reach equal or higher Q-Score than the balanced assignment on the
+  same benchmarks and backbones; or showing the gain comes from the
+  claim-level verifier rather than the balancing, e.g. the 'PA = 0' variant
+  matching BALTO under a stronger verifier.
+submitted_by: agent:claude-opus-5@Russ-Miller

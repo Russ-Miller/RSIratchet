@@ -1,0 +1,46 @@
+arxiv_id: "2607.17715"
+title: "C$^2$KV: Compressed and Composable KV Cache Reuse for Efficient LLM
+  Inference"
+url: https://doi.org/10.48550/arxiv.2607.17715
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-context-degradation
+statement: When reusing precomputed KV caches for documents that appear at
+  non-prefix positions, applying a generic eviction-based KV compressor (e.g.
+  SnapKV at 4x) before reuse collapses accuracy on long-context QA and
+  summarization, because standard compressed KV states are tied to their
+  original context and position; compression must be learned jointly with
+  concatenation to survive reuse.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Instruction-tuned 4B-14B LLMs (Llama-3.1-8B, Qwen2.5-7B,
+  Qwen3-4B/14B) on LongBench multi-document QA and summarization under
+  non-prefix KV reuse with offline-extracted document caches.
+technique: ""
+proposed_technique: Learn a position-agnostic compressed KV cache via a sidecar extractor
+technique_summary: A frozen base LLM is augmented with trainable compression
+  tokens and per-layer QKV heads under a block-local attention mask, trained
+  end-to-end on answers conditioned on concatenated per-document compressed
+  caches so the caches stay valid at arbitrary positions.
+technique_kind: architecture
+technique_validated_by: LongBench F1/ROUGE-L and RULER retrieval against full
+  recompute, naive reuse, EPIC, CacheBlend and Block-Attention, plus a
+  SnapKV-stacked control showing naive compression collapse (e.g. HotpotQA
+  0.4363 to 0.0897 for EPIC+SnapKV); TTFT and per-token decode latency
+  measured to 128k context.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A generic eviction or quantization compressor applied before
+  non-prefix KV reuse that retains near-full-recompute accuracy at 4x
+  compression across these benchmarks, without composability-aware training.
+evidence_note: "Measured: Table 3 reports large drops for SnapKV stacked on
+  four reuse methods across five LongBench datasets on Llama3.1-8B, and the
+  learned alternative holds accuracy near or above full recompute at 4x.
+  Single paper, authors' own method is the comparison arm; ablations isolate
+  block-local masking, positional re-alignment and training, but no
+  independent replication and no cost-matched baseline for the added ~10%
+  parameters."
+confidence: medium

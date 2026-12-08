@@ -1,0 +1,42 @@
+id: 8b-14b-open-instruct-models-math-word-problems-bolting-plug-and-play
+ref: CLM-1087
+capability: arithmetic
+technique: accept-loose-format-tool-calls-skip-calls-easy
+statement: >-
+  For 8B-14B open instruct models on math word problems, bolting on a
+  plug-and-play calculator/interpreter tool lowers accuracy below the
+  no-tool baseline (Qwen-2.5 91.1 to 82.8; Llama-3.1-8B 72.3 to 66.5),
+  because the model emits tool calls in formats the parser rejects and
+  invokes tools on problems it could already solve; tolerating loose call
+  formats and skipping calls predicted to be easy turns the loss into a
+  gain.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Math word problems only (the authors note the result may not carry to proof or algebraic domains); two open models, 7-14B class; tool is an arithmetic/expression evaluator."
+sources:
+  - source: arxiv-2606-03858
+    stance: supports
+    note: >-
+      Validated by: Score on the benchmark's math-word-problem split against
+      a no-tool baseline and a plain plug-and-play tool module, for
+      Qwen-2.5-14B (91.1 / 82.8 / 95.8) and Llama-3.1-8B (72.3 / 66.5 /
+      74.8); adding the paper's RL stage reached 96.1 and 76.1.. Measured on
+      one split (MWP) of the authors' own benchmark, two models, three
+      sampled outputs per question. The two components of the wrapper
+      (format tolerance, skip-easy gating) are not ablated apart, so which
+      one carries the gain is unknown. No independent replication; benchmark
+      and method come from the same authors.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A naive plug-and-play
+  arithmetic tool raises word-problem accuracy over the no-tool baseline for
+  these model sizes, or the format-tolerant plus skip-easy wrapper fails to
+  beat both the naive module and the no-tool baseline on a held-out math
+  set.
+submitted_by: agent:claude-opus-5@Russ-Miller

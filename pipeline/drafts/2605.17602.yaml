@@ -1,0 +1,48 @@
+arxiv_id: "2605.17602"
+title: "AutoRubric-T2I: Robust Rule-Based Reward Model for Text-to-Image Alignment"
+url: https://doi.org/10.48550/arxiv.2605.17602
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: critique
+statement: For VLM judges scoring generated images pointwise, replacing
+  hand-written or chain-of-thought-generated rubrics with a small weighted
+  rubric set learned from a few hundred preference pairs by L1-regularized
+  logistic regression over per-rubric score differences raises agreement with
+  human preference labels on out-of-domain image reward benchmarks, and
+  constraining the learned weights to be positive is necessary for the gain.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Text-to-image preference judging with Qwen3-VL-8B/32B and
+  Gemini-3-Flash as pointwise judges, rubrics learned from ~256 HPSv3 or
+  PickScore preference pairs; in-domain, fine-tuned scalar reward models still
+  lead.
+technique: ""
+proposed_technique: Learn a sparse weighted rubric set from preference pairs
+technique_summary: Synthesize candidate rubrics from preference-pair reasoning
+  traces, score image pairs under each rubric with a VLM judge, and select a
+  Top-N positively weighted rubric set by L1-regularized logistic regression,
+  expanding the pool from mined hard misranked pairs.
+technique_kind: prompting
+technique_validated_by: Pairwise preference accuracy on MMRB2 (out-of-domain)
+  and PickScore/HPSv3 test splits against CLIP-based scorers, fine-tuned
+  scalar RMs (HPSv3, UnifiedReward), zero-shot pairwise/pointwise VLM judges,
+  and rubric baselines AutoRule and AutoRubric; also used as a Flow-GRPO
+  reward on TIIF and UniGenBench++ plus a 4-way human preference study (44.8%
+  selection rate vs 25% chance).
+stance_on_existing: supports
+related_claim_id: rubric-based-llm-judging-without-references-or-training-eliciting-criteria
+stance_reason: Both find that explicitly constructed multi-criterion rubrics
+  raise judge agreement with human preferences over single-pass or
+  single-source rubric generation.
+falsifier: A replication where the L1-selected positively weighted rubric set
+  gives no better MMRB2 accuracy than the unselected candidate rubric pool or
+  than allowing negative weights, for the same judges and seed data.
+evidence_note: Measured on five MMRB2 sub-benchmarks plus two in-domain splits
+  across three judges, with an ablation ladder isolating L1 selection,
+  positivity, multi-round refinement, hard-pair mining and cluster init. Gains
+  are a few points over pairwise judging and over AutoRule; in-domain it still
+  trails HPSv3. Rubric generation uses one proprietary model, so backbone
+  dependence is not isolated.
+confidence: medium

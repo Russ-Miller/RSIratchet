@@ -1,0 +1,48 @@
+arxiv_id: "2606.17391"
+title: "NarrativeWorldBench: A Frontier-Saturated Benchmark and a Latent World
+  Model for Long-Horizon Co-Creative Audio Drama"
+url: https://doi.org/10.48550/arxiv.2606.17391
+drafted_at: 2026-12-05
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: When a model must continue a serialized story h episodes ahead
+  given only episodes 1..k and a structured scene plan for the target episode,
+  frontier closed and reasoning-tier LLMs lose roughly 0.20 plot-beat F1 as h
+  grows from 10 to 200, while a decoder carrying an explicit per-scene latent
+  narrative state stays nearly flat.
+kind: observation
+backing_strength: single-paper
+scope_condition: 1,204 continuation instances from 38 openly licensed
+  audio-drama series; intervening episodes withheld so retrieval cannot
+  substitute for carrying state; plot-beat F1 extracted by a three-judge
+  ensemble
+technique: ""
+proposed_technique: Carry a structured latent world state across episodes
+technique_summary: Augments a Mamba-2 8B decoder with a 256-dimensional
+  narrative latent updated once per scene from an extracted (actor, action,
+  object, location, outcome) event tuple, injected into generation via
+  cross-attention adapters.
+technique_kind: architecture
+technique_validated_by: Plot-beat F1 at h=200 of 0.84 versus 0.71-0.73 for
+  GPT-5, Claude Opus 4.5, Gemini-2.5-Pro and o3-Pro on the same instances;
+  ablation removing the latent posterior costs -0.11 F1 at h=200; a
+  within-subjects study with 12 professional writers (240 trials) preferred it
+  on long-arc consistency 71% of the time.
+stance_on_existing: supports
+related_claim_id: llm-agents-dependent-multi-step-tasks-success-decays-geometrically-number
+stance_reason: Both show monotonic degradation as horizon grows with the input
+  held comparable, rather than as a context-length effect.
+falsifier: A frontier model evaluated on the same held-out-episode protocol
+  showing flat plot-beat F1 from h=10 to h=200, or the latent-state model
+  collapsing by a similar margin once judge overlap with its own family is
+  removed.
+evidence_note: Measured across 21 systems at five horizons, 5 seeds with 95%
+  CIs, Bonferroni-corrected contrasts. The proposed model is the authors' own
+  and differs from the baselines in backbone, training data and scale as well
+  as in the latent module, so the architecture comparison is not isolated; the
+  paper's transformer-swap ablation (-0.06) only partly separates backbone
+  from latent. Judges overlap with some evaluated systems, acknowledged by the
+  authors.
+confidence: low

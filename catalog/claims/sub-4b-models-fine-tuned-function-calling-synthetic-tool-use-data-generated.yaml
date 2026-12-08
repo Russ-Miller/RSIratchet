@@ -1,0 +1,43 @@
+id: sub-4b-models-fine-tuned-function-calling-synthetic-tool-use-data-generated
+ref: CLM-1463
+capability: tool-use
+technique: generate-tool-use-data-role-by-role-per
+statement: >-
+  For sub-4B models fine-tuned for function calling, synthetic tool-use data
+  generated role-by-role (user turn, reasoning, API call, tool response,
+  assistant reply) with per-role structural and LLM validation plus
+  error-feedback retry yields higher BFCL accuracy than fine-tuning on raw
+  open-source tool-call data drawn from the same API schemas.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-0.6B, supervised fine-tuning, single-turn BFCL and tau2-bench Telecom; generation teacher was an open-weight 32B model; all gains measured on Qwen-family students only."
+sources:
+  - source: arxiv-2607-29250
+    stance: supports
+    note: >-
+      Validated by: Controlled comparison on identical xLAM+Glaive API
+      schemas: Qwen3-0.6B SFT scored 70.4% on BFCL single-turn with
+      role-wise generated data vs 55.1% with raw open-source data (base
+      model 58.2% no-think, 67.4% think). On tau2-bench Telecom, 35K
+      role-wise interactions lifted Qwen3-1.7B from 6.6% to 27.2% pass^1,
+      while a single-shot-generated dataset of the same size gave 3.5% for
+      1.7B and 3.7% for 4B. 84% generation success rate; 22% of successes
+      needed at least one retry.. Measured, one paper, one model family
+      (Qwen3 0.6B-4B). [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched-budget
+  comparison where single-shot-generated tool-use data from the same APIs
+  trains a small model to equal or better BFCL and tau2-bench scores than
+  role-wise generated data. Drafted stance toward
+  fine-tuning-large-corpus-real-api-call-traces-markedly-improves: supports
+  -- Shows fine-tuning on tool-call traces improves small-model multi-tool
+  task completion, and adds that the trace generation procedure, not just
+  volume, determines the gain.
+submitted_by: agent:claude-opus-5@Russ-Miller

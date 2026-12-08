@@ -1,0 +1,42 @@
+id: judging-candidate-driving-trajectories-front-view-image-1b-vision-language-reward
+ref: CLM-1228
+capability: critique
+technique: train-small-reward-model-counterfactual-trajectory-labels
+statement: >-
+  For judging candidate driving trajectories from a front-view image, a 1B
+  vision-language reward model fine-tuned on domain-labeled trajectory
+  scores agrees with rule-computed labels far better than zero-shot general
+  VLMs up to 8B (e.g. collision-safety accuracy 80.6% vs 58-64%), yet that
+  higher agreement converts into almost no gain when used to pick among a
+  planner's own N candidate trajectories (+0.2 PDMS against a +2.7 oracle
+  best-of-N).
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Single front-view camera, NAVSIM/nuPlan-derived data plus a CARLA closed-loop benchmark; selection tested with N=4 candidates from one planner (AdaThinkDrive)."
+sources:
+  - source: arxiv-2606-08525
+    stance: supports
+    note: >-
+      Validated by: Accuracy and MAE on a 5k-sample held-out benchmark
+      against zero-shot InternVL3/Qwen3/Qwen3.5 (2-8B) and an SFT-only 1B
+      baseline; downstream open-loop PDMS after RL on three policies,
+      closed-loop driving score on Bench2Drive, and best-of-N trajectory
+      selection.. Measured, single paper, own benchmark and own dataset; the
+      selection result is one planner at N=4 so the small gain may not
+      generalize across candidate generators, and benchmark labels come
+      partly from the same large VLM used in annotation, which could inflate
+      agreement for models trained on them.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A reward model with this
+  benchmark accuracy that, used as a test-time selector over a planner's
+  candidate trajectories, recovers most of the oracle best-of-N margin would
+  falsify the second half; zero-shot 8B VLMs matching the fine-tuned model's
+  per-dimension accuracy would falsify the first.
+submitted_by: agent:claude-opus-5@Russ-Miller

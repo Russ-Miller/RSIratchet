@@ -1,0 +1,42 @@
+id: 4b-scale-reward-models-generate-reasoning-trace-before-scoring-training
+ref: CLM-1012
+capability: critique
+technique: train-reasoning-trace-latent-variable-against-scalar-head
+statement: >-
+  For 4B-scale reward models that generate a reasoning trace before scoring,
+  training the generator with REINFORCE on the downstream scalar head's
+  log-likelihood of the true preference ranking yields better
+  in-distribution and out-of-distribution preference agreement than training
+  the generator on a separate rank-correlation (Kendall's tau) reward in a
+  multi-task setup, and the end-to-end variant recovers the correct ranking
+  more often when the generator's own verbalized scores are wrong.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Single run, fixed seed, Qwen3-4B-Instruct backbone; gains over the multi-task baseline are small on average and reverse on the underrepresented safety domain."
+sources:
+  - source: arxiv-2607-29185
+    stance: supports
+    note: >-
+      Validated by: In-distribution log-likelihood and Kendall's tau on five
+      held-out domain splits, accuracy on RM-Bench (82.8 vs 81.7 for
+      MultitaskRM) and PPE Correctness (72.1 vs 71.9), plus
+      length-controlled win rate after 100 steps of GRPO RLHF (52.0% vs
+      MultitaskRM policy, 58.5% vs ScalarRM policy), judged by
+      Qwen3.7-plus.. Measured on five constructed ID splits plus RM-Bench
+      and PPE Correctness, with an RLHF win-rate study. Baselines are the
+      authors' own ScalarRM, GenerativeRM and MultitaskRM trained on
+      identical data. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched-compute
+  replication across several seeds and backbones in which the end-to-end
+  likelihood reward gives no advantage over a Kendall's tau multi-task
+  reward on OOD preference accuracy, or in which the
+  recovery-from-wrong-verbal-score effect does not appear.
+submitted_by: agent:claude-opus-5@Russ-Miller
