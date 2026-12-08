@@ -1,0 +1,48 @@
+arxiv_id: "2607.22632"
+title: "VlogReward: Learning Multi-Dimensional Evaluation for Vlog Editing"
+url: https://doi.org/10.48550/arxiv.2607.22632
+drafted_at: 2026-12-05
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: critique
+statement: For 7B multimodal reward models scoring vlog editing plans across
+  several quality dimensions, adding an inter-group comparison reward to GRPO
+  (rewarding the model when its predicted score ordering across different
+  candidate plans for the same raw footage matches the reference ordering)
+  raises pairwise discrimination and best-of-N selection over score-matching
+  reward alone, with increasing comparison weight trading absolute score
+  accuracy for discrimination.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Trained from a Qwen2.5-VL-7B SFT checkpoint on 40k vlog edit
+  groups, each group containing 4 plans of known descending quality; tested on
+  a 1.6k-item in-house benchmark and transferred to UltraFeedback.
+technique: ""
+proposed_technique: Reward score ordering across candidates, not just score match
+technique_summary: During GRPO, add a reward term that checks whether a
+  rollout's total predicted score for one candidate sits on the correct side
+  of the mean predicted score of a sibling candidate, with a weight balancing
+  it against per-dimension score matching.
+technique_kind: training
+technique_validated_by: On VRMBench (400 groups, 4 ranked plans each),
+  comparison accuracy 69.4->73.5, best-of-N 65.0->67.6, score accuracy
+  50.3->51.3 over GRPO with score reward alone; sweeping the weight from 0 to
+  1 raises comparison accuracy to 78.0 while score accuracy collapses to 20.3
+  at weight 1; reproduced on UltraFeedback with Qwen2.5-7B (comparison
+  54.7->56.4, BoN 51.2->53.6).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A GRPO run with the comparison reward at a moderate weight that
+  fails to improve pairwise/best-of-N accuracy over score-reward-only GRPO at
+  matched data and rollout budget, or where the monotone
+  discrimination-vs-score-accuracy trade-off with weight does not appear.
+evidence_note: Measured on one benchmark the authors built, with ground-truth
+  quality ordering constructed by synthesis and tampering rather than
+  independent human ranking; score labels are MLLM-generated with human audit,
+  so score accuracy is agreement with an AI-assisted annotation pipeline. The
+  UltraFeedback transfer is a second, independent dataset but uses the same
+  authors' setup. No baseline that simply trains a pairwise ranker on the same
+  groups.
+confidence: medium

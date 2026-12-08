@@ -1,0 +1,53 @@
+arxiv_id: "2607.14145"
+title: "ToolAnchor: Anchoring Counterfactual Context to Boost Agentic Tool-use
+  Capability"
+url: https://doi.org/10.48550/arxiv.2607.14145
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: "An agent already RL-post-trained on a fixed toolset keeps calling
+  its original tools when new tools are added, and the gap is not fixed by
+  generalization alone: replacing a single thought-action pair at a
+  teacher-selected decision round, then letting the same agent resume,
+  recovers a share of failed trajectories that the original context does not."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Shown for one 30B open post-trained deep-research agent
+  (Tongyi, Qwen3-30B-A3B) extended with three visual tools, on textual search
+  (OpenSeeker) and visual search (VDR-Bench); teachers were Gemini-2.5-Pro and
+  GPT-5.
+technique: ""
+proposed_technique: Verify teacher counterfactual edits by student rollout
+  before training on them
+technique_summary: Teacher models audit the student's failed trajectories,
+  pick a high-leverage decision round and propose an alternative
+  thought-action pair using only the history before that round; the student
+  resumes from that revised context, and only contexts that both solve the
+  task and are judged materially responsible for the success are kept for
+  anchor-only SFT followed by agentic RL.
+technique_kind: training
+technique_validated_by: Pass@1 task success on GAIA (70.9%->74.5%), BrowseComp
+  (43.4%->45.0%) and VDR-Bench (7.5% base, 16.6% with tools only, 28.8% full)
+  against the base agent, tool-only augmentation, unverified-SFT,
+  verified-SFT-only and from-scratch agentic RL; motivation study reports
+  resume-from-teacher-context success 4.0%->9.0% (OpenSeeker) and 11.0%->23.0%
+  (VDR-Bench) with Gemini-2.5-Pro. 33.67% of candidate contexts passed
+  task-level verification, 31.98% after anchor-level verification.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An agent post-trained on an old toolset shows tool-call frequencies
+  on new tools comparable to general-purpose models, or resuming failed
+  trajectories from teacher-revised single-round contexts gives no higher task
+  success than resuming from the original context.
+evidence_note: Measured on one student model and one teacher pair; tool-call
+  counts on 100 VDR-Bench instances and recovery rates on 100 sampled failed
+  trajectories per dataset. Inertia is shown by comparison with two
+  general-purpose agents, not by a controlled ablation of prior RL training,
+  so the attribution to policy convergence rather than to the text-only
+  backbone is argued, not isolated. Anchor-round choice was ablated against
+  random/first-error/last-error on 200 instances with the criterion-based
+  strategy best; no numbers given for that comparison in the text.
+confidence: medium

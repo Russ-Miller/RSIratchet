@@ -1,0 +1,41 @@
+id: 8b-class-video-mllms-under-matched-visual-token-budget-allocating-tokens
+ref: CLM-1089
+capability: video-temporal-reasoning
+technique: allocate-video-tokens-codec-bit-cost-elapsed-time
+statement: >-
+  For 8B-class video MLLMs under a matched visual-token budget, allocating
+  tokens by the compressed stream's bit-cost and motion-residual profile
+  rather than by uniform frame sampling raises temporal grounding and
+  event-ordering accuracy, while uniform frame sampling stays better for
+  detail-sensitive queries needing dense trajectory continuity.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Shown for one 8B model (LLaVA-OneVision-2) where codec-stream inputs were enabled only in the final training stage; the two input modes share model, data, schedule and evaluation. "
+sources:
+  - source: arxiv-2605-25979
+    stance: supports
+    note: >-
+      Validated by: Matched-token-budget comparison against uniform frame
+      sampling with backbone, LLM, prompts and protocol fixed: +9.7 points
+      averaged over Charades-STA, ActivityNet and QVHighlights temporal
+      grounding; +17.3 points on the authors' JumpScore cycle-localization
+      benchmark; parity or small gains on LVBench, VideoMME-Long and
+      VideoEval-Pro; per-skill VideoMME-v2 breakdown shows frame sampling
+      ahead on motion-trajectory, dyadic-interaction and future-prediction
+      skills.. Measured by the authors on their own model against their own
+      frame-sampling variant; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Under matched token
+  budgets and identical training, codec bit-cost-driven token allocation
+  fails to beat uniform frame sampling on temporal grounding in another
+  model family, or its advantage disappears once uniform sampling is given
+  the same number of distinct source frames rather than the same token
+  count.
+submitted_by: agent:claude-opus-5@Russ-Miller

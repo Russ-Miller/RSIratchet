@@ -1,0 +1,41 @@
+id: llm-web-agents-explore-actions-mcts-webarena-webvoyager-deriving
+ref: CLM-1290
+capability: tool-use
+technique: split-self-reported-action-confidence-into-epistemic-aleatoric
+statement: >-
+  For LLM web agents that explore actions with MCTS on WebArena and
+  WebVoyager, deriving two separate uncertainty signals from the reasoning
+  agent's self-reported confidence over K candidate actions — mean
+  confidence as an epistemic score and entropy-weighted confidence as an
+  aleatoric score — and using them to modulate the reward of low-scoring
+  states raises task success more than any other component of the framework,
+  with removal costing 9.3 points on WebVoyager and 3.4 on WebArena.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Text-only accessibility-tree web agents with GPT-4-Turbo or Qwen-Max backbones, MCTS with up to 10 expansions per subgoal; thresholds tuned on the same benchmark."
+sources:
+  - source: arxiv-2604-17821
+    stance: supports
+    note: >-
+      Validated by: Success rate on 812 WebArena tasks and a 129-task
+      WebVoyager subset against Browser Use, Agent-E, WebPilot and
+      AgentOccam on two backbones; ablation replacing the strategy with
+      standard MCTS drops SR from 63.6 to 54.3 (WebVoyager) and 40.1 to 36.7
+      (WebArena).. Measured on two benchmarks and two backbones with named
+      baselines; the uncertainty signal is the model's own stated
+      confidence, not logits, and the paper does not test a control that
+      uses mean confidence alone, so the AU/EU decomposition is not isolated
+      from simple confidence weighting. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An ablation on the same
+  benchmarks showing standard MCTS with the same expansion budget and
+  evaluator matches the uncertainty-modulated version, or that the gain
+  comes from the extra candidate sampling rather than the AU/EU split.
+submitted_by: agent:claude-opus-5@Russ-Miller

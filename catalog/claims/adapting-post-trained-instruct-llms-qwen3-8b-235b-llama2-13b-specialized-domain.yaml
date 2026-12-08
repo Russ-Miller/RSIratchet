@@ -1,0 +1,40 @@
+id: adapting-post-trained-instruct-llms-qwen3-8b-235b-llama2-13b-specialized-domain
+ref: CLM-1095
+capability: fine-tuning-retention
+technique: externalize-domain-knowledge-into-routed-parametric-memory
+statement: >-
+  When adapting post-trained instruct LLMs (Qwen3 8B-235B, LLaMA2-13B) to a
+  specialized domain, keeping the backbone frozen and fusing in a separately
+  trained domain memory at each decoding step via a learned token-level
+  router retains general-benchmark scores within about half a point of the
+  untouched backbone while beating full SFT and LoRA on the domain task,
+  whereas full SFT loses 10-31 points of general average.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Domains with distributional distance from natural language (biology sequences, numerical geophysical profiles) plus one legal text domain; memory reuse requires a shared tokenizer "
+sources:
+  - source: arxiv-2607-25614
+    stance: supports
+    note: >-
+      Validated by: Domain scores (BioIns 21-task average, OpenSWI shallow
+      RMSE, LawBench average) and five general benchmarks (MATH-500, C-Eval,
+      IFEval, MMLU-Redux, INCLUDE) against the untouched backbone, full SFT,
+      LoRA, LoRA+MixTraining, Wise-FT interpolation, fixed-lambda
+      interpolation, and BM25 RAG.. Measured across three domains and four
+      Qwen3 sizes plus a LLaMA2-13B check, with baselines for full SFT,
+      LoRA, mixed-data replay, weight interpolation, fixed-lambda fusion and
+      BM25 RAG. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication where the
+  memory-plus-router setup either loses several points of general average
+  relative to the frozen backbone, or fails to beat LoRA on the domain task
+  at matched domain data; or where the routed memory's domain gain
+  disappears once LoRA is tuned at matched compute.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,48 @@
+id: ai-peer-reviewers-reading-full-length-papers-injected-instructions-localized
+ref: CLM-1105
+capability: prompt-injection
+technique: chunk-document-retrieve-against-known-injection-patterns
+statement: >-
+  For AI peer reviewers reading full-length papers, injected instructions
+  are a localized needle in a long document, so document-level detectors
+  (safety moderation APIs, BERT sliding-window classifiers, global
+  multimodal embedding classifiers) miss them almost entirely while
+  splitting the paper into text and figure chunks and retrieving each
+  against a database of known attack patterns, with an LLM verifying
+  instruction intent, detects them at high recall with near-zero false
+  positives.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Full-length scientific papers (ICLR, F1000Research) reviewed by LLM/MLLM reviewers; injections appended as text chunks or instruction-bearing figures; defense requires a reference "
+sources:
+  - source: arxiv-2606-12716
+    stance: supports
+    note: >-
+      Validated by: Binary detection over clean / known-attack /
+      unseen-attack splits: 95.0% accuracy, 92.86% recall, 0.0% FPR on text
+      and 93.5% / 90.32% / 0.10% on figures, versus 0.0% recall for
+      Moderation API, BERT classifier and embedding classifier, and 100% FPR
+      for LLM-as-Judge; 100% recall at 0% FPR on 17 real arXiv papers with
+      confirmed hidden injections where LLM-as-Judge got 64.7%.. Measured on
+      a 1136-paper multimodal dataset with constructed clean/attacked pairs,
+      12 injection prompt variants, held-out unseen variants, and 17 real
+      arXiv injections; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A document-level
+  classifier or safety filter reaching comparable recall and FPR on the same
+  injected-paper splits, or chunk-based retrieval dropping to low recall on
+  injection phrasings far from its reference database while keeping FPR near
+  zero. Drafted stance toward
+  long-trusted-instructions-untrusted-retrieved-content-occupy-same-model:
+  supports -- The paper shows content-detector style defenses operating over
+  the whole document fail outright, and that localization is what recovers
+  detection, consistent with the claim that marking or filtering untrusted
+  text within one context is weak.
+submitted_by: agent:claude-opus-5@Russ-Miller

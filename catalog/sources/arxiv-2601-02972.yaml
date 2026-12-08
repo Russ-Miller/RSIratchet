@@ -1,0 +1,56 @@
+id: arxiv-2601-02972
+ref: SRC-1072
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-08
+brief: >-
+  Penalizing tokens generated after the first correct answer in a reasoning
+  trace, rather than enforcing a fixed token budget, cuts response length
+  without the accuracy collapse that hard truncation causes.
+
+
+  The method is 2-stage: SFT on either shortest-correct rejection-sampled
+  traces or traces with the post-think summary stripped, then GRPO with a
+  reward subtracting the fraction of tokens after the first correct answer.
+  Trained on 13K DeepScaleR math problems, evaluated on MATH-500, AIME 24,
+  AIME 25, GPQA-Diamond, CommonsenseQA, LiveCodeBench v6, and LongBench v2,
+  with Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Format-Adaptive-Answer reaches 76.6 AUC OAA on Qwen3-8B against 71.6 for the
+  base model and 74.0 for the next-best baseline (TWYN, SFT). Length falls 28%
+  on Qwen3-8B (1.6-point accuracy drop) and 40% on Qwen3-32B (2.5-point drop).
+  Reduction grows with size: 22% at 1.7B, 23% at 8B, 40% at 32B.
+
+
+  Component ablations separate SFT from RL: RL without SFT gives 73.2 AUC OAA
+  versus 75.5 with it, and format-SFT alone cuts length 10% with no accuracy
+  loss. Baselines were retrained under the same 16,384-token cap.
+
+
+  Gains are weakest off-domain: on LiveCodeBench and LongBench v2 the methods
+  are dominated by Hard-Length, and on Qwen3-1.7B and DeepSeek-R1-7B AUC OAA
+  falls below base. 1 dense model family, math-only training, no non-reasoning
+  tasks measured.
+
+
+  If you are tuning length penalties, the "stop after first correct answer"
+  signal is a cheap alternative to budget forcing at 8B+.
+brief_generated_at: 2026-12-08
+brief_model: claude-opus-5
+brief_source: full-text

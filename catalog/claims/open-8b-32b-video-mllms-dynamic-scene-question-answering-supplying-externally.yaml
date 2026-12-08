@@ -1,0 +1,41 @@
+id: open-8b-32b-video-mllms-dynamic-scene-question-answering-supplying-externally
+ref: CLM-1357
+capability: video-temporal-reasoning
+technique: reproject-world-frame-object-trajectories-pass-motion-traces
+statement: >-
+  For open 8B-32B video MLLMs on dynamic-scene question answering, supplying
+  externally computed evidence — arrows reprojected from world-coordinate
+  object trajectories onto frames, plus serialized per-object and per-pair
+  motion summaries — raises accuracy over feeding the raw sampled frames,
+  and the two kinds of evidence help different question types rather than
+  being redundant.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Training-free inference-time augmentation on 16-frame uniform samples; open backbones (Qwen3-VL 8B/32B, InternVL3.5 8B/14B); multiple-choice 4D reasoning benchmarks (Dyn-Bench, VLM"
+sources:
+  - source: arxiv-2607-12503
+    stance: supports
+    note: >-
+      Validated by: Accuracy on Dyn-Bench, VLM4D and DSI-Bench against the
+      same backbone without the augmentation and against
+      spatial/video/training-free MLLM baselines: +4.3 to +5.0 average on
+      Dyn-Bench across four backbones, +5.2/+6.1 on VLM4D, +3.0/+4.2 on
+      DSI-Bench. Ablation: trajectory visualization alone 60.8->61.7, trace
+      graph alone 60.8->63.0, both 65.8 on Qwen3-VL-8B.. Measured on three
+      benchmarks with four backbones; gains are consistent in sign but
+      modest (3-7 points) and reported only on multiple-choice accuracy.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-08
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Supplying the same
+  reprojected trajectory overlays and serialized traces leaves accuracy flat
+  or lower than raw frames on these benchmarks for other open backbones, or
+  the gain disappears once the frame budget is raised so the backbone sees
+  comparable temporal coverage.
+submitted_by: agent:claude-opus-5@Russ-Miller

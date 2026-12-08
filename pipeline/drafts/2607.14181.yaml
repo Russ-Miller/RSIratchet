@@ -1,0 +1,47 @@
+arxiv_id: "2607.14181"
+title: Quantize with Confidence? An Empirical Study of Quantization for Code
+  Generation
+url: https://doi.org/10.48550/arxiv.2607.14181
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: "For 7B code models (Qwen2.5-Coder, CodeLlama) compressed with
+  4-bit weight-only post-training quantization, functional correctness is
+  preserved on average but varies by technique and model rather than
+  uniformly: codebook-based AQLM matches or exceeds the full-precision
+  baseline while rotation-based QuIP# degrades most, with the largest and
+  statistically detectable losses on the hardest Python benchmark."
+kind: observation
+backing_strength: single-paper
+scope_condition: Two 7B instruction-tuned code model families at 4-bit
+  precision, greedy decoding, pass@1 on McEval, CoderEval and BigCodeBench in
+  Python and Java; one model size only, WikiText-2 calibration for locally
+  quantized variants.
+technique: ""
+proposed_technique: Choose the quantization method per model, not per bit-width
+technique_summary: Select among weight-only 4-bit PTQ methods (GPTQ, AWQ,
+  QuIP#, AQLM, BitsAndBytes, GGUF) by measuring correctness and code-quality
+  effects for the specific model family and prompt-complexity regime, rather
+  than assuming 4-bit behaves uniformly.
+technique_kind: training
+technique_validated_by: pass@1 against the FP16 baseline on McEval, CoderEval
+  and BigCodeBench (Python and Java), with McNemar's test, Holm-Bonferroni
+  correction and Cliff's delta; SonarCloud metrics for maintainability,
+  reliability, security and complexity.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication across more model families and sizes showing that
+  4-bit PTQ techniques produce statistically indistinguishable pass@1
+  differences, or that AQLM and QuIP# swap their relative ordering on
+  comparable code benchmarks.
+evidence_note: "Measured: 2 model families x 7 configurations x 3 benchmarks,
+  2 languages; significance concentrated on BigCodeBench-Python (QuIP#
+  degrades for both models, AQLM improves for CodeLlama), other comparisons
+  non-significant. Single model size (7B), single temperature (0), one ten-run
+  variance check. Aggregate pass@1 swings (e.g. BitsAndBytes +15 points on
+  Qwen/McEval-Java) are on small task counts and not statistically
+  significant, so the ordering beyond AQLM/QuIP# is weakly supported."
+confidence: medium

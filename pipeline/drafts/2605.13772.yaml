@@ -1,0 +1,53 @@
+arxiv_id: "2605.13772"
+title: Where Does Reasoning Break? Step-Level Hallucination Detection via
+  Hidden-State Transport Geometry
+url: https://doi.org/10.48550/arxiv.2605.13772
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: error-detection
+statement: For step-level first-error localization in LLM reasoning traces, a
+  detector built on geometric features of hidden-state transitions in a
+  label-conditioned contrastive-PCA lens transfers across model families and
+  datasets, while a label-free sequence model distilled from it matches it
+  in-domain but collapses to near-random under cross-model or cross-dataset
+  shift.
+kind: observation
+backing_strength: single-paper
+scope_condition: Single forward pass over a generated reasoning trace;
+  final-block residual hidden states mean-pooled per step; evaluated on
+  ProcessBench, PRM800K, HaluEval, TruthfulQA with Qwen, Llama, Mistral
+  instruction-tuned models; the teacher requires step correctness labels at
+  inference and so is not deployable.
+technique: ""
+proposed_technique: Score each reasoning step by hidden-state transport geometry
+technique_summary: Normalize per-trace hidden states against the correct-step
+  prefix, project through a contrastive-PCA lens that separates first-error
+  from correct states, and score each step by transition features (position,
+  velocity, acceleration, local energy, directional persistence) to flag the
+  first step whose score crosses a threshold.
+technique_kind: tooling
+technique_validated_by: Step-level AUROC and first-error accuracy against
+  TL-Entropy, TL-Perplexity, a linear probe on pooled step states, and
+  LLM-Check attention scores on the same splits; teacher best AUROC on 3 of 4
+  datasets (ProcessBench 91.0 vs 67.8 best baseline), and teacher cross-model
+  AUROC stayed 90.1-91.7 while the distilled student fell to 33.4-58.5
+  off-diagonal.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A label-free detector distilled from the same geometric teacher
+  that retains in-domain AUROC and also holds cross-model and cross-dataset
+  AUROC near the teacher's level would falsify the transfer-collapse half; a
+  teacher whose cross-model AUROC drops to baseline levels on new model
+  families would falsify the other half.
+evidence_note: Measured on four benchmarks and three model families, point
+  estimates only with no confidence intervals or repeated seeds, and the paper
+  itself cautions against reading small differences. The teacher is an oracle
+  using inference-time labels, so its stable transfer is not a usable result
+  on its own; the student result is the deployable one and it is negative
+  off-distribution. Design does not isolate whether the student's collapse
+  comes from the BiLSTM architecture, the distillation objective, or the
+  absence of trace-specific normalization.
+confidence: low

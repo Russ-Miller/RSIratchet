@@ -1,0 +1,46 @@
+arxiv_id: "2606.07549"
+title: "PathoSage: Towards Multi-Source Evidence Adjudication in Pathology via
+  Experience-Aware Agentic Workflow"
+url: https://doi.org/10.48550/arxiv.2606.07549
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For patch-level pathology VQA with a frontier host VLM
+  orchestrating specialist tools, pooling retrieved textbook knowledge and
+  tool outputs into one shared context adds little over tools alone, while
+  re-assessing each tool category in an isolated fresh context, computing
+  conflict-ranked weights, and answering from that adjudicated report recovers
+  a further gain.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Patch-level (not whole-slide) pathology multiple-choice and
+  yes/no VQA; frontier host VLMs (GPT-5.4, Gemini-3-Pro, Qwen3-VL-32B) with
+  cell-segmentation, patch-classification and pathology-VQA tools available.
+technique: ""
+proposed_technique: Adjudicate tool evidence in a fresh context, not the ReAct log
+technique_summary: Collect tool outputs without answering, then in separate
+  clean model calls judge each tool category's agreement and relevance, weight
+  and rank the evidence algorithmically including a Beta-Bernoulli reliability
+  prior per tool, and generate the answer from that conflict report.
+technique_kind: process
+technique_validated_by: "Component ablation on PathMMU-test-tiny with GPT-5.4
+  host: 72.9 base, 75.0 tools only, 75.8 tools+RAG naively combined, 76.4
+  tools+SED, 77.6 tools+RAG+SED, 79.6 with the experience system; full system
+  beats Patho-AgenticRAG and Gemini-3-Pro on the tiny split, and gains
+  replicate across three host VLMs."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation under matched tool calls and token budget where feeding
+  the same tool outputs plus retrieved knowledge into a single final prompt
+  matches the isolated-adjudication pipeline on pathology VQA accuracy and
+  hallucination rate.
+evidence_note: Measured on five pathology VQA benchmarks with a staged
+  ablation isolating RAG, tools, SED and the experience system. Design does
+  not control for the extra inference calls SED introduces, so part of the
+  gain may be sampling more compute rather than isolation per se; the
+  hallucination claim rests on one qualitative case plus accuracy, not a
+  direct hallucination metric.
+confidence: medium
