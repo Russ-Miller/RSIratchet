@@ -1,0 +1,44 @@
+id: 7-8b-open-vision-language-models-hidden-state-direction-separating-real-hallucinated
+ref: CLM-1038
+capability: visual-grounding
+technique: fine-tune-spare-special-token-s-log-probability
+statement: >-
+  In 7-8B open vision-language models, the hidden-state direction separating
+  real from hallucinated object tokens is only weakly aligned with the LM
+  head's projection space (normalized projection ratio ~0.015-0.024), so the
+  model's own output probabilities cannot read out a truthfulness signal
+  that its representations already carry.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Measured on LLaVA-1.5-7B, Qwen2.5-VL-7B and LLaVA-OneVision-1.5-8B over 5,000 MSCOCO captioning images; object-level hallucination only."
+sources:
+  - source: arxiv-2608-05616
+    stance: supports
+    note: >-
+      Validated by: AUROC/AUPR for object hallucination detection on MSCOCO
+      and Object365 (and attribute hallucination on CLEVR, SpatialMQA)
+      against NLL, entropy, Internal Confidence, SVAR, ContextLens, GLSIM
+      across five LVLMs; e.g. Qwen2.5-VL-7B MSCOCO AUROC 91.46 vs 74.05 for
+      the best baseline, with 13 general benchmarks showing near-unchanged
+      scores.. Measured: LDA on last-layer hidden states separates real from
+      hallucinated object tokens well while NLL does not; projection ratio
+      computed on three models over 5,000 images. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-10
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Showing that the
+  mean-difference direction between real and hallucinated object-token
+  hidden states is strongly aligned with the LM head projection in these
+  models, or that an untuned readout of output probabilities (NLL, entropy)
+  separates them about as well as a linear probe on the hidden states.
+  Drafted stance toward
+  7-13b-open-vision-language-models-object-hallucination-explained-weak-visual:
+  supports -- Both find that hallucinated and grounded object tokens are
+  internally distinguishable and that the failure lies in how that internal
+  evidence reaches the output, not in missing visual signal.
+submitted_by: agent:claude-opus-5@Russ-Miller

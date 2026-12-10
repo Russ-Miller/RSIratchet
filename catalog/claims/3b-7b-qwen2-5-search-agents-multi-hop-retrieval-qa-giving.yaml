@@ -1,0 +1,39 @@
+id: 3b-7b-qwen2-5-search-agents-multi-hop-retrieval-qa-giving
+ref: CLM-0988
+capability: long-horizon-execution
+technique: supervise-reflection-tokens-global-view-teacher-calibrated-outcome
+statement: >-
+  For 3B-7B Qwen2.5 search agents on multi-hop retrieval QA, giving the
+  policy explicit reflect and backtrack actions over a reversible trajectory
+  tree and training them with answer-masked token-level supervision from a
+  globally-informed teacher calibrated against outcome-based GRPO raises F1
+  over outcome-only RL agents, and removing either control action costs more
+  than removing any single optimization channel.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen2.5-3B/7B instruct backbones, trained on HotpotQA and 2WikiMultiHopQA, evaluated on seven retrieval QA benchmarks plus MATH/GSM8K; all retrieval settings held fixed across base"
+sources:
+  - source: arxiv-2608-11967
+    stance: supports
+    note: >-
+      Validated by: Answer F1 on seven RAG QA benchmarks (2Wiki, HotpotQA
+      in-domain; Bamboogle, FRAMES, MuSiQue, NQ, TriviaQA out-of-domain)
+      against no-RAG, naive-RAG, agentic-RAG and RL baselines under matched
+      retriever, corpus, budgets and decoding; average F1 46.15 (3B) and
+      49.21 (7B) vs 33.55/36.60 for the strongest baseline AgenticRAG-R1;
+      ablations removing reflect (-15.31), backtrack (-13.06), slow channel
+      (-7.04), fast channel (-5.64), look-ahead coordination (-4.94)..
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-10
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Under matched SFT data and
+  compute, an outcome-only GRPO agent with the same reflect/backtrack action
+  space reaches comparable F1, or the reported gain disappears when
+  baselines are given the same curated reflection-bearing SFT trajectories.
+submitted_by: agent:claude-opus-5@Russ-Miller

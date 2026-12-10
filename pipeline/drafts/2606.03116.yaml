@@ -1,0 +1,51 @@
+arxiv_id: "2606.03116"
+title: "AnyAudio-Judge: A Dynamic Rubric-Based Benchmark and Evaluator for
+  Audio Instruction Following"
+url: https://doi.org/10.48550/arxiv.2606.03116
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: audio-understanding
+statement: For large audio-language models judging whether generated audio
+  matches a complex instruction, decomposing the instruction into a variable
+  number of independent binary rubric items and averaging the per-item
+  yes-probabilities detects misalignment far better than a single holistic
+  match/mismatch judgment, with the largest gains on mid-size open models.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Instruction-guided audio generation across speech, sound,
+  music and mixed audio, bilingual English/Chinese, with hard negatives built
+  by instruction swapping and attribute perturbation; the strongest frontier
+  judge (Gemini-2.5-Pro) does not benefit and is slightly worse under rubric
+  prompting.
+technique: checklist-decomposition
+proposed_technique: Score audio-instruction match per binary rubric item
+technique_summary: An LLM splits each audio caption into a variable number of
+  independently verifiable binary statements, and the audio judge scores each
+  one from its yes/no logits, averaging them into one alignment score.
+technique_kind: prompting
+technique_validated_by: Classification accuracy on a 7,920-sample bilingual
+  benchmark with a 1:1 positive/negative ratio, comparing holistic versus
+  rubric prompting on seven audio-language models; e.g. Kimi-Audio-7B went
+  50.93 to 70.84 (Chinese) and Qwen3-Omni-30B 60.24 to 76.82, while
+  Gemini-2.5-Pro fell 80.01 to 78.31. A trained rubric judge reached
+  85.26/84.45 and correlated best with human preference on the external PAM
+  set.
+stance_on_existing: supports
+related_claim_id: generated-checklists-make-instruction-requirements-individually-checkable
+stance_reason: It extends the same decomposition-into-checkable-items result
+  from text instructions to cross-modal audio-instruction judging, including
+  the finding that the gain is largest on multi-constraint instructions.
+falsifier: Rubric-item decomposition failing to beat holistic prompting on a
+  held-out audio alignment benchmark for mid-size audio LLMs, or the gain
+  disappearing once holistic prompts are given a matched token budget or
+  few-shot calibration.
+evidence_note: Measured across 7 judge models in two languages and seven
+  subsets, with the paradigm effect separated from training in an ablation
+  (holistic 65.33 to rubric 76.66, then SFT 84.02, then GRPO 85.26). Benchmark
+  negatives and the judge's own training corpus were built with partly the
+  same LLM and Gemini filtering pipeline, so part of the measured advantage
+  may reflect shared construction assumptions; the reversal on Gemini is
+  unexplained.
+confidence: medium

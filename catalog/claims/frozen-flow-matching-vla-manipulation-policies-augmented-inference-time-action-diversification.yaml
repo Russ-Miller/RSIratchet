@@ -1,0 +1,38 @@
+id: frozen-flow-matching-vla-manipulation-policies-augmented-inference-time-action-diversification
+ref: CLM-1193
+capability: embodied-control
+technique: steer-vla-actions-rl-latent-policy-only-failure
+statement: >-
+  For frozen flow-matching VLA manipulation policies augmented with
+  inference-time action diversification, injecting extra action diversity
+  helps only at states where the base policy is likely to fail and degrades
+  already-accurate actions at likely-success states, so gating the
+  intervention on a failure detector beats applying it at every timestep.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Frozen pretrained VLAs (OpenVLA, pi0, pi0.5) with verifier-based action selection, on SIMPLER/PolaRiS simulation and a PiperX real arm, mostly out-of-domain prompts and environment"
+sources:
+  - source: arxiv-2607-26991
+    stance: supports
+    note: >-
+      Validated by: Normalized action error vs sample count on BridgeV2
+      validation split separately for top/bottom-1024 success and failure
+      tuples; task success rates on SIMPLER (in-domain and OOD
+      prompts/environments) and PolaRiS against vanilla, repeated-sampling
+      and rephrase baselines (up to +17.3% task-wise), plus ablations
+      removing the failure gate (adaptive beats always-compose by up to
+      +8.9% average) and real-robot tasks (+17.5% over rephrase, +14.2% over
+      always-compose).. Measured. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-10
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Applying the same
+  compositional steering unconditionally at every timestep matches or beats
+  failure-gated steering across these benchmarks, or action error under
+  steering falls as much on success-state tuples as on failure-state tuples.
+submitted_by: agent:claude-opus-5@Russ-Miller

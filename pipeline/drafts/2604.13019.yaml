@@ -1,0 +1,45 @@
+arxiv_id: "2604.13019"
+title: "PrecisionCUA: Iterative Visual Refinement for Pixel-Precise Cursor
+  Grounding in Code Editors"
+url: https://doi.org/10.48550/arxiv.2604.13019
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: self-repair
+statement: For pixel-precise cursor grounding in dense code editors,
+  re-querying the model with a red cross-hair drawn at its previous wrong
+  click raises cumulative hit rate only for frontier closed models (Claude
+  Opus 4.7 roughly 23% to 48% over five turns, GPT-5.4-Pro 11% to 41%) and
+  leaves a 9B open-weight model near zero across all five turns.
+kind: observation
+backing_strength: single-paper
+scope_condition: 5,390 annotated samples in VS Code and Cursor (Monaco
+  renderer), Dark and Light themes, 1280x1024 screenshots, character/word/line
+  cursor targets; five refinement turns with cumulative hit accounting.
+technique: ""
+proposed_technique: Re-click after marking the previous miss on the screenshot
+technique_summary: After a failed click, redraw the screenshot with a red
+  cross-hair at the previous predicted coordinate, append the numeric prior
+  coordinate, and ask the model to predict again.
+technique_kind: prompting
+technique_validated_by: Cumulative hit rate at turns 1-5 against the same
+  models' single-shot predictions on the same 5,390 samples with identical
+  prompts and coordinate parsing; also compared to single-turn specialized GUI
+  grounders and an in-domain GTA1 finetune.
+stance_on_existing: supports
+related_claim_id: self-critique-without-grounding-unreliable
+stance_reason: The correction signal here is an external rendered marker of
+  the actual prediction rather than the model's unaided critique, and it is
+  what drives the gain.
+falsifier: An equally capable small open model showing comparable multi-turn
+  gains under the same protocol, or frontier gains persisting when the
+  cross-hair overlay is replaced by an uninformative marker (showing the gain
+  is extra inference compute, not the spatial feedback).
+evidence_note: Measured on one benchmark across four system prompts and three
+  models; the paper does not run a placebo-marker control, so the gain is not
+  fully isolated from extra turns of compute. Distance metrics rise with turns
+  as an artifact of cumulative accounting. Capacity gating rests on one 9B
+  model, and GPT-5.4-Pro's gain collapses under two of four prompts, so prompt
+  scaffolding is a confound.
+confidence: medium

@@ -1,0 +1,41 @@
+id: 9b-multimodal-model-trained-frame-ordering-temporal-reasoning-supervising-auxiliary
+ref: CLM-1096
+capability: video-temporal-reasoning
+technique: predict-final-frame-s-latent-state-while-ordering
+statement: >-
+  For a 9B multimodal model trained on frame-ordering temporal reasoning,
+  supervising an auxiliary head to predict the latent embedding of the final
+  chronological frame from the shuffled candidates raises exact-order
+  accuracy over the same SFT without that head, and adding ROI attention
+  supervision plus GRPO with latent-alignment and attention-entropy rewards
+  adds further gains without lowering general vision-language benchmark
+  scores.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One 9B backbone (Qwen3.5 9B) on an image-ordering reformulation of video reasoning (Vbvr-VQA) plus IntPhys2; requires dense annotations (semantic locate cues, bounding boxes)"
+sources:
+  - source: arxiv-2608-05631
+    stance: supports
+    note: >-
+      Validated by: Exact-match ordering accuracy on Vbvr-VQA: SFT w/o head
+      66.0 overall, SFT with head 69.0, +ROI 70.2, +RL 73.2; vs best
+      proprietary baseline Claude Opus 4.6 55.8. IntPhys2 55.0 vs base 48.5.
+      Seven general VL benchmarks roughly unchanged (MMMU 78.8 vs 78.4)..
+      Measured on one benchmark the authors constructed plus IntPhys2, one
+      9B backbone, single runs with no variance reported; ablation is a
+      clean additive ladder but each step confounds added parameters with
+      the specific supervision signal, and no matched-compute control is
+      given.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-10
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Ablating the Reconstructive
+  Visual Head at matched training compute on another backbone or benchmark
+  leaves ordering accuracy unchanged, or the gains disappear once the latent
+  target is replaced by a random frame embedding.
+submitted_by: agent:claude-opus-5@Russ-Miller

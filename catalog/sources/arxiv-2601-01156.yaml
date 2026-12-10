@@ -1,0 +1,68 @@
+id: arxiv-2601-01156
+ref: SRC-1057
+kind: paper
+title: "DHI: Leveraging Diverse Hallucination Induction for Enhanced
+  Contrastive Factuality Control in Large Language Models"
+authors:
+  - Jiani Guo
+  - Xiangke Zeng
+  - Jie Wu
+  - Zuchao Li
+year: 2026
+date: 2026-01-03
+arxiv_id: "2601.01156"
+url: https://arxiv.org/abs/2601.01156
+tags:
+  - ingested
+summary: Large language models (LLMs) frequently produce inaccurate or
+  fabricated information, known as "hallucinations," which compromises their
+  reliability. Existing approaches often train an "Evil LLM" to deliberately
+  generate hallucinations on curated datasets, using these induced
+  hallucinations to guide contrastive decoding against a reliable "positive
+  model" for hallucination mitigation. However, this strategy is limited by
+  the narrow diversity of hallucinations induced, as Evil LLMs trained on
+  specific error types tend to reproduce only these particular patterns,
+  thereby restricting their overal
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a
+  training/decoding framework (DHI) that induces diverse hallucinations for
+  contrastive decoding and reports improved factuality. No claim has been
+  drafted from it yet."
+ingested_at: 2026-12-10
+brief: >-
+  Training a deliberately unreliable "evil" model by penalizing correct tokens
+  on factual data produces a better contrastive signal than fine-tuning it on
+  curated hallucination examples. DHI removes the need for pre-annotated
+  hallucination datasets entirely.
+
+
+  The setup contrasts a Llama2-7B-Chat positive model against a LoRA-finetuned
+  7B evil model. Training data came from the HaluEval QA subset, expanded into
+  declarative sentences with GPT-4o and filtered to 9,196 entries. Three
+  pieces: a loss term that reverses the gradient on factual answer tokens
+  (strength α), a causal attention mask that blocks hallucination-target
+  tokens from influencing later ones, and a decoding constraint that only
+  applies contrast where the positive model is unconfident. Evaluation on
+  TruthfulQA (817 questions, MC1/MC2/MC3) and FactScore biographies.
+
+
+  DHI scores 41.9/72.6/45.0 (avg 53.2) on TruthfulQA versus ICD's
+  40.5/69.7/41.3 (avg 50.5) and a 70B-Chat greedy baseline of 42.2. On
+  FactScore it reaches 68.1 against ICD's 66.3, with 49.9 facts per response.
+
+
+  Component ablations are present: dropping selective contrast costs 1.5
+  points, mask adaptation 0.7, loss modification 1.8. An α sweep shows an
+  inverted U, best at 0.05 (53.2), collapsing at 0.00 (49.8) and 0.20 (50.4).
+  Evidence is 1 model family, 1 base size, 2 benchmarks, no replication, and
+  no matched compute comparison against the 2x inference cost of running 2
+  models.
+
+
+  Gains over ICD are a few points, so treat this as a refinement of
+  induce-then-contrast rather than a new regime.
+brief_generated_at: 2026-12-10
+brief_model: claude-opus-5
+brief_source: full-text
+brief_unverified_figures:
+  - "1.5"
