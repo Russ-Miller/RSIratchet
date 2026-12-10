@@ -1,0 +1,45 @@
+arxiv_id: "2607.12831"
+title: "Knowledgeless Language Models: Suppressing Parametric Recall for
+  Evidence-Grounded Language Modeling"
+url: https://doi.org/10.48550/arxiv.2607.12831
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: retrieval-utilization
+statement: Pretraining small (135M-3B) language models from scratch on corpora
+  where named entities are replaced with type-indexed placeholders collapses
+  closed-book factual recall to near chance while raising accuracy on tasks
+  where the needed facts are supplied in context, including retrieval-grounded
+  QA with imperfect evidence.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Models trained from scratch at 135M-3B parameters on 2.5B-20B
+  tokens, with the same anonymization applied at fine-tuning and inference and
+  entity names restored as post-processing; not tested on frontier-scale
+  pretraining.
+technique: ""
+proposed_technique: Anonymize named entities in the pretraining corpus
+technique_summary: Replace every NER-detected named entity mention in
+  pretraining, fine-tuning and inference inputs with a document-local
+  type-indexed placeholder token, then restore the names after generation.
+technique_kind: training
+technique_validated_by: "Matched SLM/KLLM pairs with identical architecture,
+  data size, tokenizer and optimization: closed-book LAMA/SQuAD accuracy falls
+  to 0.4-3.9% vs 11-40% for baselines, while context-supplied LAMA/SQuAD/NQ,
+  FEVER, HaluBench, CommonsenseQA/StrategyQA/PIQA and BM25/DPR/tool retrieval
+  QA all improve; compared against random masking, span corruption and entity
+  shuffling controls in an appendix."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-pair replication where entity-anonymized pretraining
+  either fails to suppress closed-book recall, or suppresses it without any
+  gain on context-supplied and retrieval-grounded tasks relative to the
+  non-anonymized baseline.
+evidence_note: Measured across five architectures and three data scales with
+  tightly matched baselines, which isolates anonymization as the variable; but
+  all models are small and trained on 2.5-20B tokens, benchmark fine-tuning is
+  done per task, and the retrieval and calibration tables report only one or
+  two configurations each with no variance estimates.
+confidence: medium

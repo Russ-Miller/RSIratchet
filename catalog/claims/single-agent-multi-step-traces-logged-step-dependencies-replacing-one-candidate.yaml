@@ -1,0 +1,45 @@
+id: single-agent-multi-step-traces-logged-step-dependencies-replacing-one-candidate
+ref: CLM-1451
+capability: self-repair
+technique: intervene-step-step-find-failure-inducing-step-then
+statement: >-
+  For single-agent multi-step traces with logged step dependencies,
+  replacing one candidate step at a time and re-executing downstream to find
+  the step whose change flips the verifier, then applying the smallest
+  successful edit, repairs more failures than whole-trace self-critique in
+  retrieval-heavy browsing and search tasks, while self-critique repairs
+  more failures in code generation by rewriting far more of the output.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Four benchmarks (GSM8K, MBPP, SealQA Hard, MedBrowseComp, ~3,000 instances) with per-benchmark frontier models; requires agents to emit typed, dependency-annotated steps, which its"
+sources:
+  - source: arxiv-2605-25338
+    stance: supports
+    note: >-
+      Validated by: Repair rate over failed traces, post-repair accuracy,
+      and a position-wise token-similarity minimality score, against Direct,
+      Self-Refine and Self-Reflection on the same checkpoints: repair rate
+      52.4/41.2/21.9/44.5% on GSM8K/MBPP/SealQA/MedBrowse (42.7% aggregate),
+      accuracy +30.8pp on MedBrowseComp and +12.6pp on SealQA Hard where
+      both baselines were flat or negative, minimality 0.79-0.87 vs
+      0.01-0.68 for baselines on the retrieval and code sets; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-10
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On the same traces and
+  models, a whole-trace critique-and-regenerate loop matching the
+  intervention's compute budget achieves equal or higher repair rate and
+  post-repair accuracy on retrieval-heavy tasks, or step-level intervention
+  produces repairs no more localized than the baselines' once minimality is
+  measured by a metric other than position-wise token overlap. Drafted
+  stance toward external-feedback-repair: supports -- Repairs are validated
+  by deterministic re-execution or a verifier rather than unaided
+  self-critique, and the baselines relying on model-produced critique alone
+  degrade accuracy on long browsing traces. Automatic check flagged:
+  related_claim_id "external-feedback-repair" does not exist.
+submitted_by: agent:claude-opus-5@Russ-Miller

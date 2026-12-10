@@ -1,0 +1,46 @@
+arxiv_id: "2607.00711"
+title: "ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements
+  for Code Generation"
+url: https://doi.org/10.48550/arxiv.2607.00711
+drafted_at: 2026-12-05
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: "When a code-generation requirement has had necessary details
+  deleted, current frontier LLMs under-ask rather than over-ask: most models
+  issue fewer clarification questions than the task needs (negative turn gap,
+  e.g. -1.36 for Claude-Sonnet-4.5), rarely surface more than one of several
+  ambiguities, and enabling extended thinking raises pass@1 on complete
+  requirements without improving clarification quality."
+kind: observation
+backing_strength: single-paper
+scope_condition: 419 deletion-edited LiveCodeBench v6 tasks with 1-3 annotated
+  ambiguity points, single-model prompting (no agent tools), max 6 interaction
+  rounds, question matching by LLM judge; source problems are public so
+  proprietary models may recognise the original statements.
+technique: ""
+proposed_technique: Score clarification by turn-discounted key-question coverage
+technique_summary: "Evaluates an interactive coder with two metrics: a
+  DCG-style rate rewarding early coverage of annotated key clarification
+  questions, and a Gaussian penalty on deviation from the ideal number of
+  question rounds."
+technique_kind: process
+technique_validated_by: Applied to six LLMs alongside pass@1 on ambiguous and
+  complete requirements; the question-matching judge agreed with human labels
+  at Cohen's kappa 0.89 on a sampled subset. No comparison against alternative
+  clarification metrics.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A model that scores well on complete-requirement code generation
+  also asks the required number of key questions early on these tasks, or
+  turning on extended thinking raises TKQR/ORA alongside pass@1 across models.
+evidence_note: Measured on 419 annotated tasks across 6 models (5
+  non-thinking, 2 thinking configs). TKQR peaks at 0.30 and ORA at 0.50;
+  pass@1 under ambiguity falls 7.8-19.8 points below complete-requirement
+  pass@1. Multi-ambiguity results show D3-H3 near zero for every model. Design
+  does not isolate whether under-asking is a prompt-policy artifact (the
+  system prompt allows exactly one question per turn) or a model disposition,
+  and does not test agent harnesses.
+confidence: medium

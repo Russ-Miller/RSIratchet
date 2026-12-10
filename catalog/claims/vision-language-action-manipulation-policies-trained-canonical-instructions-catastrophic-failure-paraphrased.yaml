@@ -1,0 +1,42 @@
+id: vision-language-action-manipulation-policies-trained-canonical-instructions-catastrophic-failure-paraphrased
+ref: CLM-1521
+capability: embodied-control
+technique: encode-instruction-without-image-then-inject-model-s
+statement: >-
+  In vision-language-action manipulation policies trained on canonical
+  instructions, catastrophic failure on paraphrased instructions is not loss
+  of task semantics — the correct task identity remains decodable from
+  internal features and predicted actions — but a systematic feature shift
+  introduced by encoding the instruction jointly with the dynamic visual
+  observation, which the downstream action policy cannot absorb.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Three VLA architectures (VLA-Adapter, SmolVLA, pi-0.5) trained on canonical LIBERO-Goal demonstrations and evaluated on LIBERO-Para rewrites; one small real-robot pilot."
+sources:
+  - source: arxiv-2608-02497
+    stance: supports
+    note: >-
+      Validated by: LIBERO-Para full 4,092-episode paired evaluation with
+      matched episodes, initial states and seeds: Full Para success rose
+      46.82->70.94 (VLA-Adapter), 4.47->49.12 (SmolVLA), 73.60->75.59
+      (pi-0.5), with canonical Goal success largely preserved; controls show
+      adding T5 while keeping the native instruction gives almost nothing
+      (46.82->47.31), and adding equivalent trainable parameters or a
+      Qwen-VL encoder instead of T5 gives exactly zero gain.. Measured.
+      Probing: Retrieval@1 above chance (0.1) for all three models and
+      positive retention; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-10
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that paraphrased
+  instructions in these models do not retain task identity internally
+  (chance-level Retrieval@1 over canonical action chunks, non-positive
+  retention), or that replacing the auxiliary branch's image with a fixed
+  dummy while keeping the real image on the main visual pathway fails to
+  recover paraphrase success.
+submitted_by: agent:claude-opus-5@Russ-Miller

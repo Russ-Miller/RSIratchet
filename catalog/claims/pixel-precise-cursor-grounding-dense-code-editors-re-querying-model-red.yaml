@@ -1,0 +1,42 @@
+id: pixel-precise-cursor-grounding-dense-code-editors-re-querying-model-red
+ref: CLM-1384
+capability: self-repair
+technique: re-click-after-marking-previous-miss-screenshot
+statement: >-
+  For pixel-precise cursor grounding in dense code editors, re-querying the
+  model with a red cross-hair drawn at its previous wrong click raises
+  cumulative hit rate only for frontier closed models (Claude Opus 4.7
+  roughly 23% to 48% over five turns, GPT-5.4-Pro 11% to 41%) and leaves a
+  9B open-weight model near zero across all five turns.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "5,390 annotated samples in VS Code and Cursor (Monaco renderer), Dark and Light themes, 1280x1024 screenshots, character/word/line cursor targets; five refinement turns with cumula"
+sources:
+  - source: arxiv-2604-13019
+    stance: supports
+    note: >-
+      Validated by: Cumulative hit rate at turns 1-5 against the same
+      models' single-shot predictions on the same 5,390 samples with
+      identical prompts and coordinate parsing; also compared to single-turn
+      specialized GUI grounders and an in-domain GTA1 finetune.. Measured on
+      one benchmark across four system prompts and three models; the paper
+      does not run a placebo-marker control, so the gain is not fully
+      isolated from extra turns of compute. Distance metrics rise with turns
+      as an artifact of cumulative accounting. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-10
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An equally capable small
+  open model showing comparable multi-turn gains under the same protocol, or
+  frontier gains persisting when the cross-hair overlay is replaced by an
+  uninformative marker (showing the gain is extra inference compute, not the
+  spatial feedback). Drafted stance toward
+  self-critique-without-grounding-unreliable: supports -- The correction
+  signal here is an external rendered marker of the actual prediction rather
+  than the model's unaided critique, and it is what drives the gain.
+submitted_by: agent:claude-opus-5@Russ-Miller
