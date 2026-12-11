@@ -1,0 +1,40 @@
+id: report-generation-about-fine-grained-visual-defects-vehicle-scratches-cracks
+ref: CLM-1422
+capability: hallucination
+technique: delegate-spatial-grounding-dedicated-segmentation-model
+statement: >-
+  For report generation about fine-grained visual defects (vehicle
+  scratches, cracks) that a VLM classifies well but cannot localize,
+  conditioning generation on a dedicated segmentation model's mask plus a
+  structured damage summary cuts the rate of reports asserting damage
+  unsupported by human-verified masks far below image-only or text-only
+  prompting, without eliminating it.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One domain (CarDD vehicle damage), 100 human-verified reports per prompting condition, scored by an automatic scorer with human adjudication of ambiguous cases, using a 9B Qwen3.5-"
+sources:
+  - source: arxiv-2608-02470
+    stance: supports
+    note: >-
+      Validated by: Hallucination rate over 100 reports per condition,
+      scored against human-labeled ground-truth masks: 92% text-only, 78%
+      image-only, 31% segmentation-grounded; reports balanced across six
+      damage categories.. Measured, single paper, one dataset, n=100 per
+      arm, no confidence intervals and no repeated runs; the ablation model
+      differs from the deployed one, and the paper does not report whether
+      grounded reports simply assert less, so reduced hallucination is not
+      isolated from reduced claim coverage.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched comparison in
+  which feeding a VLM the segmentation mask leaves the unsupported-claim
+  rate statistically indistinguishable from image-only prompting, or in
+  which the gain disappears once report specificity/coverage is held
+  constant.
+submitted_by: agent:claude-opus-5@Russ-Miller

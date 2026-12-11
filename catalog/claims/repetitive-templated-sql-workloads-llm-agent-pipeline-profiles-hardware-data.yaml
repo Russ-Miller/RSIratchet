@@ -1,0 +1,41 @@
+id: repetitive-templated-sql-workloads-llm-agent-pipeline-profiles-hardware-data
+ref: CLM-1421
+capability: code-generation
+technique: generate-per-template-query-execution-code-then-profile
+statement: >-
+  For repetitive, templated SQL workloads, an LLM-agent pipeline that
+  profiles hardware and data, emits C++ execution code, and iteratively
+  rewrites it against runtime profiling can produce code that runs several
+  times faster than state-of-the-art query engines (TPC-H 249ms vs DuckDB
+  596ms), at an offline cost of tens of dollars and 1-2 hours per benchmark,
+  with correctness established only by output comparison against a DBMS plus
+  fuzz testing rather than any equivalence guarantee.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Offline generation for repetitive templated queries where upfront cost amortizes; in-memory hot runs on a two-socket Xeon server; two benchmarks (TPC-H SF10, a SQLSmith-generated S"
+sources:
+  - source: arxiv-2607-20630
+    stance: supports
+    note: >-
+      Validated by: Total execution time on five representative TPC-H
+      queries (249ms) and on SEC-EDGAR (403ms) against DuckDB, ClickHouse,
+      Umbra, MonetDB, PostgreSQL each given their best of two index
+      configurations; correctness checked by output comparison against
+      DuckDB plus fuzz testing over varied template predicates and test
+      databases.. Measured, but a demonstration paper with a small extract
+      of results: five TPC-H queries plus one new benchmark, one backbone,
+      one machine, no variance reported and no ablation separating which
+      agent stage produces the gain. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Running the generated code
+  on databases outside the fuzz-test set reveals semantic divergence from
+  the reference DBMS at a non-trivial rate, or the speedup disappears once
+  baseline engines are given comparable per-template offline tuning.
+submitted_by: agent:claude-opus-5@Russ-Miller

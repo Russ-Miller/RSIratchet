@@ -1,0 +1,40 @@
+id: streaming-video-assistants-over-hour-scale-streams-deciding-speak-re-scoring
+ref: CLM-1490
+capability: video-temporal-reasoning
+technique: verify-last-caption-s-perplexity-instead-predicting-silence
+statement: >-
+  For streaming video assistants over hour-scale streams, deciding when to
+  speak by re-scoring the perplexity of the already-emitted caption under
+  each new frame in a single forward pass, rather than training an explicit
+  silence (EOS) token, raises semantic correctness and lowers timing error
+  against EOS-based online Video-LLMs.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Online/streaming video understanding with proactive response timing; evaluated on a 7B InternVideo2.5-based model over short-horizon and hour-scale streams authored by the same gro"
+sources:
+  - source: arxiv-2606-17798
+    stance: supports
+    note: >-
+      Validated by: Reported 28.9% average gain in semantic correctness and
+      18.2% reduction in timing difference over prior online Video-LLMs on
+      the authors' own OmniStarPro benchmark plus SVBench and an Ego4D
+      narration stream; on OmniStarPro-RNG online SemCor 3.27 vs 1.93
+      (MMDuet) and 1.68 (VideoLLM-online), TimDiff 1.89 vs 2.32/2.67,
+      against a human reference of 6.09/1.08.. Measured, but the headline
+      gains are on the authors' own benchmark and against a bundle (SVeD +
+      SCAM training + hierarchical memory + new training data), so the
+      decoding gate alone is not isolated; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An EOS-trained online
+  Video-LLM matched on backbone, training data and frame rate that equals or
+  beats perplexity-verification decoding on semantic correctness and timing
+  error, or an ablation showing the gain comes from the training data or
+  memory module rather than from the verification gate.
+submitted_by: agent:claude-opus-5@Russ-Miller

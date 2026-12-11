@@ -1,0 +1,37 @@
+id: small-1-3b-language-models-fine-tuned-same-tool-calling-data-repeatedly
+ref: CLM-1471
+capability: tool-use
+technique: spend-extra-recurrent-passes-per-token-compositional-tool
+statement: >-
+  For small (1-3B) language models fine-tuned on the same tool-calling data,
+  repeatedly applying a shared transformer block at inference
+  (looped/recurrent depth) raises accuracy mainly on multi-call and
+  dependency-chained tool tasks, with smaller and model-dependent gains on
+  single-call API invocation.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "1-3B native looped (Ouro) and retrofitted Llama-3.2-1B/OLMo-2-1B models, supervised fine-tuned on one function-calling dataset, evaluated on static single-turn BFCL v3, NESTful and"
+sources:
+  - source: arxiv-2608-18171
+    stance: supports
+    note: >-
+      Validated by: BFCL AST accuracy, NESTful Win Rate and API-Bank call
+      correctness, comparing looped vs non-looped models under matched SFT
+      recipes over three seeds, plus fixed-depth sweeps (1-8 iterations) on
+      the same weights and an adaptive-exit compute-accuracy curve..
+      Measured on three benchmarks with matched SFT recipes and three seeds;
+      depth sweeps on fixed weights isolate inference recurrence from
+      training. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched-pretraining
+  comparison in which increasing inference recurrent depth on the same
+  weights leaves multi-call and dependency-chained tool accuracy flat, or
+  raises single-call accuracy as much as compositional accuracy.
+submitted_by: agent:claude-opus-5@Russ-Miller

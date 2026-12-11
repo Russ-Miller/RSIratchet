@@ -1,0 +1,42 @@
+id: 7-8b-open-video-llms-video-llava-llava-next-video-qwen2-5-3-vl-decoder
+ref: CLM-1037
+capability: video-temporal-reasoning
+technique: rebalance-decoder-frame-attention-toward-under-attended-frames
+statement: >-
+  In 7-8B open Video-LLMs (Video-LLaVA, LLaVA-NeXT-Video, Qwen2.5/3-VL),
+  decoder attention over sampled frames concentrates on one frame whose
+  temporal position stays the same when that frame's pixels are replaced
+  with black, so the concentration is a model-specific positional bias
+  rather than evidence selection, and masking that frame's tokens in decoder
+  layers raises hallucination-benchmark accuracy while masking a random or
+  non-anchor frame lowers it.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "7-8B open Video-LLMs with uniform frame sampling (8 frames default); measured on VideoHallucer Object-Relation and Temporal subsets and EventHallusion"
+sources:
+  - source: arxiv-2604-12582
+    stance: supports
+    note: >-
+      Validated by: Accuracy on EventHallusion, VideoHallucer and MVBench
+      across four backbones versus baseline decoding and three training-free
+      baselines (TCD, VCD, DINO-HEAL); e.g. VideoHallucer overall 16.90 to
+      31.78 on Video-LLaVA-7B, with MVBench roughly unchanged; attention
+      statistics (dominance ratio 0.746 to 0.195) and latency/memory also
+      reported.. Measured: black-frame substitution leaves the dominant
+      temporal position unchanged in two LLaVA-family models; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that the
+  highest-attention frame position shifts with video content under the same
+  model and sampling, or that masking the anchor frame lowers accuracy while
+  masking a non-anchor frame raises it. Drafted stance toward
+  7-8b-video-llms-inference-time-hallucination-intervention-only-effective-layer:
+  supports -- Ablation shows the attention intervention helps only in
+  middle-to-late decoder layers and hurts when applied in early layers.
+submitted_by: agent:claude-opus-5@Russ-Miller

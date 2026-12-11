@@ -1,0 +1,39 @@
+id: checking-whether-timestamped-claim-about-video-frame-supported-asking
+ref: CLM-1135
+capability: hallucination
+technique: blind-caption-cited-frame-then-judge-nli-model
+statement: >-
+  For checking whether a timestamped claim about a video frame is supported,
+  asking the same vision-language model to judge the claim while showing it
+  the frame fails from sycophancy, whereas captioning the frame blind (model
+  never sees the claim) and scoring caption-against-claim with a small
+  purpose-trained NLI entailment classifier flags most fabricated claims
+  without flagging true ones.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Small 4-bit quantized models (2-3B VLM/LLM, DeBERTa-small NLI) on a single animated video, 40 drafted claims from 12 hand-written questions; no confidence intervals; live-action, d"
+sources:
+  - source: arxiv-2608-15574
+    stance: supports
+    note: >-
+      Validated by: Same drafted claims passed through three verifier
+      designs: direct VLM yes/no caught 0 of 40 including verifiably false
+      claims; blind caption plus prompted 3B LLM judge oscillated between
+      flagging 0% and 100% with prompt wording; blind caption plus NLI
+      caught 11 of 14 adversarial false-premise claims (79%) and 0 of 19
+      factual claims, with 7 of the 11 catches labeled neutral rather than
+      contradiction.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A setup where the direct
+  VLM query, given the frame and the claim, reaches a catch rate on
+  fabricated claims comparable to the blind-caption plus NLI pipeline, or
+  where the NLI verifier falsely flags a substantial share of true claims on
+  a broader video set.
+submitted_by: agent:claude-opus-5@Russ-Miller

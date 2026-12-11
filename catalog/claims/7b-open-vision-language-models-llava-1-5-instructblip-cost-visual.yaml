@@ -1,0 +1,39 @@
+id: 7b-open-vision-language-models-llava-1-5-instructblip-cost-visual
+ref: CLM-1077
+capability: visual-grounding
+technique: run-contrastive-decoding-only-low-confidence-steps-perturbing
+statement: >-
+  In 7B open vision-language models (LLaVA-1.5, InstructBLIP), the cost of
+  visual contrastive decoding can be cut by more than half by running the
+  negative branch only at decoding steps where the top next-token
+  probability falls below ~0.5, with only a fraction of a point of accuracy
+  lost relative to contrasting at every step, because high-confidence steps
+  are mostly functional tokens driven by stable linguistic structure.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Two 7B backbones (LLaVA-1.5-7B, InstructBLIP-7B); object-hallucination benchmarks (POPE, AMBER, MME, MMHal-Bench, CHAIR); training-free inference only; gate uses maximum next-token"
+sources:
+  - source: arxiv-2605-23344
+    stance: supports
+    note: >-
+      Validated by: POPE/AMBER/MME/MMHal-Bench/CHAIR against greedy, VCD,
+      AvisC and SID on two 7B backbones; a latency/memory table on POPE
+      COCO-Adversarial (1069s vs 1170-1221s for attention-guided baselines,
+      ~1.0GB less GPU) and sensitivity sweeps over the gate threshold
+      (plateau 0.5-0.9; >50% time saved at 0.5 for a reported 0.18% accuracy
+      drop versus always-on) and sparsity ratio (best at k=0.1, better than
+      global perturbation).. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On the same backbones and
+  benchmarks, confidence-gated contrastive decoding scores materially below
+  always-on contrastive decoding, or a random/periodic gate at the same
+  trigger rate matches the confidence gate, showing the top-probability
+  signal carries no information about which steps need calibration.
+submitted_by: agent:claude-opus-5@Russ-Miller

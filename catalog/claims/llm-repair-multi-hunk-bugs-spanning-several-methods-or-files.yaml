@@ -1,0 +1,42 @@
+id: llm-repair-multi-hunk-bugs-spanning-several-methods-or-files
+ref: CLM-1299
+capability: multi-model-coordination
+technique: schedule-hunks-dependency-propose-candidates-then-select
+statement: >-
+  For LLM repair of multi-hunk bugs spanning several methods or files, most
+  of the gain over one-shot whole-patch generation comes from repairing hunk
+  by hunk with candidate proposal and selection, not from the coordinator's
+  dynamic ordering: across five backbones on 372 Defects4J multi-hunk bugs,
+  removing hunk-by-hunk repair entirely costs 18-56 fixes while replacing
+  dynamic scheduling with a fixed sequential or random hunk order costs only
+  2-16.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Java multi-hunk bugs from Defects4J with oracle function-level fault locations; five backbones from GPT-3.5 to Claude-3.5-Sonnet; three proposers held fixed across scheduling varia"
+sources:
+  - source: arxiv-2607-26591
+    stance: supports
+    note: >-
+      Validated by: Correct and plausible fixes on 835 Defects4J bugs (326
+      correct with GPT-3.5, 420 with Claude-3.5-Sonnet) against eleven APR
+      baselines, plus ablations removing scheduling, substituting sequential
+      and random hunk orders, and varying proposer count on 372 multi-hunk
+      bugs.. Measured on 372 Defects4J multi-hunk bugs with proposer count
+      held at 3 across scheduling arms, so the scheduling comparison is
+      controlled; the whole-patch arm is not compute-matched, so part of its
+      deficit may be fewer generation attempts rather than the absence of
+      decomposition. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An ablation on
+  multi-hunk repair in which sequential or random hunk ordering falls as far
+  below the dependency-ordered coordinator as whole-patch generation does,
+  showing the ordering policy rather than the hunk-by-hunk decomposition
+  carries the gain.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,48 @@
+id: tool-using-llm-agents-fixed-model-evolving-runtime-defense-artifacts
+ref: CLM-1515
+capability: harness-self-improvement
+technique: route-each-failure-trace-harness-artifact-caused-then
+statement: >-
+  For tool-using LLM agents with a fixed model, evolving the runtime defense
+  artifacts (a context-side security policy and an action-side execution
+  rule) from routed failure trajectories lowers attack success rate below
+  handcrafted static defenses across direct and indirect prompt injection,
+  memory contamination and skill poisoning while keeping benign utility
+  roughly unchanged, with the context-side policy carrying most of the
+  robustness against adaptive attacks and the action-side rule alone being
+  weak there.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "AgentCanary held-out split plus translated AgentHazard tasks, DeepSeek-V4-Flash as the fixed execution agent, LLM judges for safety and utility-under-attack, five evolution rounds,"
+sources:
+  - source: arxiv-2608-12977
+    stance: supports
+    note: >-
+      Validated by: Attack success rate, benign utility and
+      utility-under-attack on AgentCanary's four threat classes plus two
+      adaptive attack settings, against an undefended harness and three
+      handcrafted runtime defenses (SecureClaw, ClawKeeper, OpenClaw
+      Shield); joint evolution reached ASR 15.4/1.0/6.7/10.2% vs 13-66% for
+      handcrafted, four repeats per static cell, paired McNemar p<1e-8, ASR
+      cell SD at most 5.7 points; benign-utility intervals overlap across
+      all defenses.. Measured on one benchmark family with one execution
+      agent; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A run where routed
+  per-artifact evolution matches or trails a single undifferentiated evolver
+  and handcrafted defenses on attack success rate at equal evolution budget,
+  or where the reported ASR reduction disappears once benign utility is held
+  fixed and the evaluation uses a non-LLM safety judge. Drafted stance
+  toward
+  tool-using-agents-safety-harness-searched-separately-each-model-and-domain-deployment:
+  supports -- Both find that a defense harness searched or evolved against
+  the specific deployment's observed failures beats fixed expert-designed
+  defenses ported unchanged.
+submitted_by: agent:claude-opus-5@Russ-Miller

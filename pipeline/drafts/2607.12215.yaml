@@ -1,0 +1,45 @@
+arxiv_id: "2607.12215"
+title: Fine-Tuned Multi-Agent Framework for Detecting OCEAN in Life Narratives
+url: https://doi.org/10.48550/arxiv.2607.12215
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: "For three-perspective (high/neutral/low) LLM sub-agent panels with
+  a judge aggregator predicting Big Five trait levels from long life-narrative
+  transcripts, most of the measured gain comes from grounding each agent's
+  prompt in psychometric facet items rather than from the agent decomposition
+  itself: removing the facet keys costs about 15.6% average macro-F1 while
+  removing the sub-agents entirely costs about 7.9%, and the judge-only
+  configuration beats the full panel on Conscientiousness."
+kind: observation
+backing_strength: single-paper
+scope_condition: Mistral-7B sub-agents with a Qwen judge, ~770 SPAN interview
+  transcripts, trait scores tercile-binned into high/neutral/low; all macro-F1
+  scores are low in absolute terms (0.33-0.46).
+technique: ""
+proposed_technique: Ground each perspective agent in psychometric facet items
+technique_summary: Each high/low/neutral sub-agent is LoRA-fine-tuned by
+  masked language modeling on same-level narratives and prompted with
+  positively, negatively, or blended keyed IPIP-NEO facet items for its trait,
+  then a judge LLM reconciles their binary verdicts and evidence.
+technique_kind: prompting
+technique_validated_by: Macro-F1 on five OCEAN traits against a fine-tuned
+  RoBERTa baseline and single-agent chain-of-thought prompting, plus four
+  ablations (no MLM, no trait-level role cues, no facet keys, no sub-agents)
+  and a cosine-similarity alignment margin between agent evidence and facet
+  keys.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on comparable narrative personality data where removing
+  the sub-agent decomposition costs more macro-F1 than removing the facet-key
+  grounding, or where facet keys added to a single agent fail to recover most
+  of the panel's gain.
+evidence_note: Measured on one dataset with one backbone pairing; the ablation
+  arms are single runs with no seeds or confidence intervals, and 'no
+  sub-agents' is a judge-only configuration that also drops the MLM
+  fine-tuning, so the two ablation arms are not cleanly separable. Absolute
+  scores are near the range where the three-class chance baseline matters.
+confidence: low

@@ -1,0 +1,47 @@
+arxiv_id: "2607.11250"
+title: Multi-Agent LLMs Fail to Explore Each Other
+url: https://doi.org/10.48550/arxiv.2607.11250
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: "When an LLM agent must repeatedly choose which peer to query under
+  unknown peer reliability, prompting it to balance exploration and
+  exploitation with the full interaction history does not produce exploration:
+  agents commit to one peer within the first few rounds and keep it, and under
+  contextual diversity this prompted policy accumulates more regret than
+  selecting peers uniformly at random."
+kind: observation
+backing_strength: single-paper
+scope_condition: Tested on a two-armed delegation bandit (Qwen2.5-7B, GPT-4,
+  GPT-5) and on 10-agent HotpotQA distractor and 4-model Math500/GPQA setups;
+  peer selection only, not other coordination decisions.
+technique: ""
+proposed_technique: Pick peers with a contextual bandit over relational features
+technique_summary: Replace prompted peer choice with LinUCB selection over
+  features encoding response divergence from the agent's own answer, peer
+  distinctiveness in the network, peer historical success, and interaction
+  round, updated from a reward combining task performance and answer
+  improvement.
+technique_kind: process
+technique_validated_by: Cumulative regret offset relative to random peer
+  selection, plus EM/F1 on HotpotQA hard and accuracy on Math500 L4-5 and GPQA
+  Diamond, against in-context exploration, random, and fixed-neighbor
+  topologies; gains persist with parameters frozen and transfer to
+  2WikiMultiHopQA.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Showing that with the same history information in context, frontier
+  LLM agents produce peer-selection distributions resembling UCB (gradual
+  convergence, no bimodal early lock-in) and lower regret than random
+  selection on the same tasks.
+evidence_note: "Measured: 30 runs x 50 rounds on the bandit probe showing
+  bimodal selection counts for all three models versus concentrated-high for
+  UCB; regret-offset curves across HotpotQA, Math500, GPQA with standard error
+  across agents. One reported statistic (GPT-5 choosing Qwen-7B 294/297 times)
+  is a single configuration. The design does not isolate whether better
+  prompting or more rounds would change the in-context result, and
+  reward/regret are defined by the authors' own reward function."
+confidence: medium

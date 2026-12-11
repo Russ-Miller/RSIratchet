@@ -1,0 +1,40 @@
+id: test-time-training-long-context-reasoning-tasks-which-spans-trained-determines
+ref: CLM-1503
+capability: long-context-degradation
+technique: let-model-pick-own-test-time-training-spans
+statement: >-
+  For test-time training on long-context reasoning tasks, which spans are
+  trained on determines whether adaptation helps at all: with a 4B thinking
+  model on LongBench-v2, adapting on uniformly sampled spans lowers accuracy
+  below the unadapted base model (40.4 to 38.9) while adapting on
+  answer-aware oracle spans of matched token count raises it to 45.9, and
+  having the model itself mark question-relevant verbatim spans recovers
+  most of that gain, with the margin largest in the 64k-128k bucket.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Two benchmarks (LongBench-v2, LongBench-Pro English), two models (Qwen3-4B-Thinking-2507, Llama-3.1-8B-Instruct), contexts up to 128k tokens, LoRA adaptation with 16 gradient steps"
+sources:
+  - source: arxiv-2607-09415
+    stance: supports
+    note: >-
+      Validated by: Accuracy on LongBench-v2 and LongBench-Pro split by
+      context length, against base model, LongLLMLingua compression, qTTT,
+      QRHead span selection, random-span TTT and full-context TTT; also
+      compared against perplexity- and entropy-based span selectors and
+      measured end-to-end latency.. Measured, single paper, two models and
+      two benchmarks, 4 samples per instance with mean reported; no variance
+      or significance testing, gains are a few points and in one cell
+      (LongBench-Pro <64k with Qwen3) baselines beat the method; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Matched-token TTT on
+  random spans performing as well as on model-selected or oracle spans
+  across these models and benchmarks, or self-selected spans failing to beat
+  random spans once oracle spans still help.
+submitted_by: agent:claude-opus-5@Russ-Miller

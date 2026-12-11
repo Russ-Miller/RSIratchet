@@ -1,0 +1,49 @@
+arxiv_id: "2604.18364"
+title: Training and Agentic Inference Strategies for LLM-based Manim Animation
+  Generation
+url: https://doi.org/10.48550/arxiv.2604.18364
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: self-repair
+statement: "For sub-30B open models generating Manim animation code,
+  renderer-error feedback loops at inference raise visual similarity and
+  render success more than fine-tuning alone, and the gain is larger for
+  GRPO-trained checkpoints than SFT ones: SFT slightly leads under plain
+  inference while GRPO overtakes it once a feedback loop is added (mean visual
+  similarity 37.6 vs 36.8 vanilla, 42.8 vs 44.2 with renderer-in-the-loop)."
+kind: observation
+backing_strength: single-paper
+scope_condition: 17 open models 0.5B-30B, Manim code generation on
+  ManimBench's 100-item test set, one to three renderer-feedback rounds;
+  smaller models (<=4B) can lose performance under the documentation-augmented
+  loop, likely context saturation.
+technique: external-feedback-repair
+proposed_technique: Renderer-in-the-loop repair with API docs pulled from the draft code
+technique_summary: Render the generated animation code, feed back the last ten
+  lines of the renderer error plus parameter documentation for the API calls
+  extracted from that draft, and regenerate, looping until render success or a
+  round cap.
+technique_kind: process
+technique_validated_by: Visual similarity (SSIM+CLIP with DTW alignment
+  against reference videos), CodeBERTBLEU, and render success rate on the
+  100-item ManimBench test split, compared against vanilla single-pass
+  inference for every model and training variant; best cell Qwen 3 Coder 30B
+  GRPO at 85.7% VS / 94% RSR vs 61.7% / 68% vanilla.
+stance_on_existing: supports
+related_claim_id: external-feedback-repair
+stance_reason: The feedback here is a real external signal (the Manim
+  renderer's error log), and it improves outcomes across nearly all models,
+  consistent with the claim that grounding is what makes repair loops work.
+falsifier: A replication where GRPO-trained checkpoints gain no more from
+  renderer feedback than SFT ones, or where the feedback loop fails to beat
+  matched-compute resampling without feedback.
+evidence_note: Measured across 17 models x 3 training variants x 3 inference
+  variants on a 100-item test set; the training-by-inference interaction is
+  read off group means and ablation figures, not a formal significance test,
+  and there is no matched-compute baseline (resampling without feedback), so
+  part of the loop's gain may be extra sampling rather than the error signal.
+confidence: medium
+problems:
+  - related_claim_id "external-feedback-repair" does not exist

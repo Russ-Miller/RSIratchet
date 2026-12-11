@@ -1,0 +1,45 @@
+id: 7-13b-open-vision-language-models-hallucination-signal-attention-lives-per-head
+ref: CLM-1024
+capability: visual-grounding
+technique: score-each-head-s-deviation-own-faithful-attention
+statement: >-
+  In 7-13B open vision-language models, hallucination signal in attention
+  lives in the per-head pattern of deviation from each head's own faithful
+  attention-source baseline rather than in any single global attention
+  statistic: no one attention feature (image share, text/image ratio,
+  uniformity) keeps a stable direction across heads, models and tasks, and
+  pooling heads into per-layer means consistently lowers detection AUC.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Six VLMs (MiniGPT-4, LLaVA-1.5 7B/13B, InstructBLIP, Qwen3-VL-8B, Qwen3.5-9B) on discriminative (POPE, AMBER) and generative (M-HalDetect, COCO-Caption) object/attribute hallucinat"
+sources:
+  - source: arxiv-2607-29412
+    stance: supports
+    note: >-
+      Validated by: AUROC/AUPRC against uncertainty scores (AvgProb,
+      AvgEnt), hidden-state and per-head probes (RepProbing, VIB-Probe),
+      DHCP and MetaToken across 24 model-benchmark cells; best in 21 of 24,
+      average AUROC 93.23, feature dim under 5,000 vs 131K for VIB-Probe;
+      ablations shuffling head or source-channel identity, and per-layer
+      pooling, both lower AUC.. Measured on six VLMs and four benchmarks
+      with image-disjoint 80/20 splits and three seeds, plus split-half
+      reproducibility tests of the per-head deviation pattern against
+      sign-flip permutation nulls. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A detector built on
+  layer-pooled or head-shuffled versions of the same attention statistics
+  matching the head-resolved probe's AUROC on these benchmarks, or a single
+  global attention feature keeping a stable signed direction across models
+  and tasks. Drafted stance toward
+  frozen-large-vision-language-models-token-level-hallucination-evidence-distributed-across:
+  supports -- Both find hallucination evidence is distributed across the
+  structure of the attention trace rather than readable from a single pooled
+  statistic.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,52 @@
+arxiv_id: "2608.11738"
+title: "Advancing MLLM-based UAV Image Understanding and Reasoning: A
+  Benchmark and a Training-Free Multi-Agent System"
+url: https://arxiv.org/abs/2608.11738
+drafted_at: 2026-12-10
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For UAV aerial image QA with open 8B-32B multimodal backbones, a
+  training-free agent pipeline that routes each query to aerial-specific
+  visual tools, verifies each tool result at the step level before updating
+  the answer state, and prunes search branches only after two consecutive
+  low-confidence steps raises accuracy over both the bare backbone and
+  general-purpose agent frameworks using the same backbone, and reaches
+  similar accuracy to majority-vote-over-3 resampling at roughly half the
+  latency.
+kind: observation
+backing_strength: single-paper
+scope_condition: Single still aerial images, closed-ended multiple-choice and
+  bounding-box grounding; Qwen3-VL/GLM/Qwen3.5 backbones; offline inference,
+  latency far above a single forward pass.
+technique: ""
+proposed_technique: Route to aerial tools, verify each step, prune on two weak steps
+technique_summary: A training-free multi-agent loop gives each UAV-specific
+  visual tool its own binary activation agent, has a separate agent verify
+  each tool's output against the image and query before updating the
+  answer-plus-clues state, and expands a search tree whose per-query pruning
+  threshold comes from an initial difficulty score, pruning only when two
+  consecutive steps score low.
+technique_kind: process
+technique_validated_by: "Overall accuracy on 1,500 human-annotated UAVQA-Bench
+  items: 70.47% at 8B (vs 61.73% base, +8.7) and 77.00% at 32B (vs 69.60%
+  base; Gemini 3 Pro 73.00%), above Qwen-Agent and PyVision on the same
+  backbones; module ablations (DSPE alone 64.53, +CAIR 68.03, +DAAS 68.27);
+  efficiency table shows 70.47% at 112s vs 70.73% at 265s for majority-vote@3;
+  cross-dataset CHOICE subset 75.23% vs 71.82% base."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Re-running the pipeline under matched token or wall-clock budgets
+  against simple repeated sampling with the same backbone, and finding no
+  accuracy advantage, or finding the gain disappears once the aerial tool
+  suite is given to the baseline agent frameworks.
+evidence_note: Measured on the authors' own 1,500-item benchmark plus a
+  440-item CHOICE subset; module and within-module ablations reported at 8B
+  only, single backbone family for ablations. The comparison against
+  general-purpose agent frameworks does swap in the same domain toolkit (Spec.
+  rows), which isolates the reasoning machinery somewhat, but gains are not
+  matched on compute except in one efficiency table. Benchmark built by the
+  same authors who propose the system.
+confidence: low
