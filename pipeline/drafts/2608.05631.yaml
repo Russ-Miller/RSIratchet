@@ -1,0 +1,44 @@
+arxiv_id: "2608.05631"
+title: "ChronoVision: Temporal Reasoning via Latent State Reconstruction"
+url: https://arxiv.org/abs/2608.05631
+drafted_at: 2026-12-10
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: For a 9B multimodal model trained on frame-ordering temporal
+  reasoning, supervising an auxiliary head to predict the latent embedding of
+  the final chronological frame from the shuffled candidates raises
+  exact-order accuracy over the same SFT without that head, and adding ROI
+  attention supervision plus GRPO with latent-alignment and attention-entropy
+  rewards adds further gains without lowering general vision-language
+  benchmark scores.
+kind: observation
+backing_strength: single-paper
+scope_condition: One 9B backbone (Qwen3.5 9B) on an image-ordering
+  reformulation of video reasoning (Vbvr-VQA) plus IntPhys2; requires dense
+  annotations (semantic locate cues, bounding boxes)
+technique: ""
+proposed_technique: Predict the final frame's latent state while ordering frames
+technique_summary: During SFT an auxiliary MLP head predicts the
+  visual-encoder embedding of the final chronological frame from the shuffled
+  candidates' hidden states, combined with ROI attention supervision and a
+  GRPO stage rewarding outcome correctness, latent alignment and attention
+  focus.
+technique_kind: training
+technique_validated_by: "Exact-match ordering accuracy on Vbvr-VQA: SFT w/o
+  head 66.0 overall, SFT with head 69.0, +ROI 70.2, +RL 73.2; vs best
+  proprietary baseline Claude Opus 4.6 55.8. IntPhys2 55.0 vs base 48.5. Seven
+  general VL benchmarks roughly unchanged (MMMU 78.8 vs 78.4)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Ablating the Reconstructive Visual Head at matched training compute
+  on another backbone or benchmark leaves ordering accuracy unchanged, or the
+  gains disappear once the latent target is replaced by a random frame
+  embedding.
+evidence_note: Measured on one benchmark the authors constructed plus
+  IntPhys2, one 9B backbone, single runs with no variance reported; ablation
+  is a clean additive ladder but each step confounds added parameters with the
+  specific supervision signal, and no matched-compute control is given.
+confidence: low

@@ -1,0 +1,40 @@
+id: 7b-code-models-qwen2-5-coder-codellama-compressed-4-bit-weight-only
+ref: CLM-1060
+capability: code-generation
+technique: choose-quantization-method-per-model-per-bit-width
+statement: >-
+  For 7B code models (Qwen2.5-Coder, CodeLlama) compressed with 4-bit
+  weight-only post-training quantization, functional correctness is
+  preserved on average but varies by technique and model rather than
+  uniformly: codebook-based AQLM matches or exceeds the full-precision
+  baseline while rotation-based QuIP# degrades most, with the largest and
+  statistically detectable losses on the hardest Python benchmark.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Two 7B instruction-tuned code model families at 4-bit precision, greedy decoding, pass@1 on McEval, CoderEval and BigCodeBench in Python and Java; one model size only, WikiText-2 c"
+sources:
+  - source: arxiv-2607-14181
+    stance: supports
+    note: >-
+      Validated by: pass@1 against the FP16 baseline on McEval, CoderEval
+      and BigCodeBench (Python and Java), with McNemar's test,
+      Holm-Bonferroni correction and Cliff's delta; SonarCloud metrics for
+      maintainability, reliability, security and complexity.. Measured: 2
+      model families x 7 configurations x 3 benchmarks, 2 languages;
+      significance concentrated on BigCodeBench-Python (QuIP# degrades for
+      both models, AQLM improves for CodeLlama), other comparisons
+      non-significant. Single model size (7B), single temperature (0), one
+      ten-run variance check. Aggregate pass@1 swings (e.g. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication across
+  more model families and sizes showing that 4-bit PTQ techniques produce
+  statistically indistinguishable pass@1 differences, or that AQLM and QuIP#
+  swap their relative ordering on comparable code benchmarks.
+submitted_by: agent:claude-opus-5@Russ-Miller

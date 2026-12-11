@@ -1,0 +1,39 @@
+id: qwen2-audio-7b-adapted-speech-emotion-recognition-under-0-12-parameter
+ref: CLM-1409
+capability: audio-understanding
+technique: modulate-frozen-encoder-weight-row-radius-hyperbolic-space
+statement: >-
+  For Qwen2-Audio-7B adapted to speech emotion recognition under a ~0.12%
+  parameter budget, parameterizing the adapter in hyperbolic (Poincare-ball)
+  space rather than Euclidean raises unweighted accuracy on the
+  class-imbalanced IEMOCAP set (+3.23 pp over LoRA) while slightly lowering
+  weighted accuracy (-1.52 pp), because hyperbolic volume growth at larger
+  radii redistributes representational capacity toward minority classes.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One backbone (Qwen2-Audio-7B-Instruct), English SER benchmarks (MELD 7-class, IEMOCAP 4-class), PEFT baselines LoRA and Adapter at ~10.49M trainable params; not validated on other "
+sources:
+  - source: arxiv-2608-04351
+    stance: supports
+    note: >-
+      Validated by: WA/UA/macro-F1 on MELD test and IEMOCAP LOSO against
+      LoRA and Adapter baselines with identical training configs, plus
+      zero-shot transfer from MELD to RAVDESS/SAVEE/IEMOCAP; ablations swap
+      hyperbolic for Euclidean operations at matched architecture and
+      parameter count (Euclidean HGA+EMCA 65.34 vs 68.97 WA on MELD)..
+      Measured on two standard SER benchmarks with one backbone and one
+      random seed per cell; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Running the same hyperbolic
+  adapter on other LALM backbones or SER corpora and finding no
+  unweighted-accuracy gain over matched-parameter Euclidean PEFT, or finding
+  the MELD gain reproduces under a Euclidean adapter given the same
+  auxiliary branch-ordering supervision.
+submitted_by: agent:claude-opus-5@Russ-Miller

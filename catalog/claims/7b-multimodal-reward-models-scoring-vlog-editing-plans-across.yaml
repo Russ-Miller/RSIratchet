@@ -1,0 +1,42 @@
+id: 7b-multimodal-reward-models-scoring-vlog-editing-plans-across
+ref: CLM-1073
+capability: critique
+technique: reward-score-ordering-across-candidates-just-score-match
+statement: >-
+  For 7B multimodal reward models scoring vlog editing plans across several
+  quality dimensions, adding an inter-group comparison reward to GRPO
+  (rewarding the model when its predicted score ordering across different
+  candidate plans for the same raw footage matches the reference ordering)
+  raises pairwise discrimination and best-of-N selection over score-matching
+  reward alone, with increasing comparison weight trading absolute score
+  accuracy for discrimination.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Trained from a Qwen2.5-VL-7B SFT checkpoint on 40k vlog edit groups, each group containing 4 plans of known descending quality; tested on a 1.6k-item in-house benchmark and transfe"
+sources:
+  - source: arxiv-2607-22632
+    stance: supports
+    note: >-
+      Validated by: On VRMBench (400 groups, 4 ranked plans each),
+      comparison accuracy 69.4->73.5, best-of-N 65.0->67.6, score accuracy
+      50.3->51.3 over GRPO with score reward alone; sweeping the weight from
+      0 to 1 raises comparison accuracy to 78.0 while score accuracy
+      collapses to 20.3 at weight 1; reproduced on UltraFeedback with
+      Qwen2.5-7B (comparison 54.7->56.4, BoN 51.2->53.6).. Measured on one
+      benchmark the authors built, with ground-truth quality ordering
+      constructed by synthesis and tampering rather than independent human
+      ranking; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A GRPO run with the
+  comparison reward at a moderate weight that fails to improve
+  pairwise/best-of-N accuracy over score-reward-only GRPO at matched data
+  and rollout budget, or where the monotone discrimination-vs-score-accuracy
+  trade-off with weight does not appear.
+submitted_by: agent:claude-opus-5@Russ-Miller

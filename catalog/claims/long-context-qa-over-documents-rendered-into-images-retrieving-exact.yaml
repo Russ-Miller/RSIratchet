@@ -1,0 +1,40 @@
+id: long-context-qa-over-documents-rendered-into-images-retrieving-exact
+ref: CLM-1316
+capability: long-context-degradation
+technique: retrieve-source-text-only-query-selected-rendered-pages
+statement: >-
+  For long-context QA over documents rendered into images, retrieving exact
+  source text only for the few pages a query depends on recovers accuracy
+  that uniform visual compression loses on extraction-heavy tasks (names,
+  numbers, dense non-Latin script), at the cost of most of the
+  token-compression advantage.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "9B-scale VLM fine-tuned on select-retrieve-reason trajectories, evaluated on LongBench; gains concentrate where evidence sits on one to three pages and thin out when evidence is di"
+sources:
+  - source: arxiv-2608-15962
+    stance: supports
+    note: >-
+      Validated by: LongBench category macro-average 51.11% vs 48.78% for
+      the same-family Glyph-9B initialization and 47.62% for Qwen3-8B; +8.75
+      Qasper, +19.17 MultiFieldQA-Zh; ablations: selection without retrieval
+      43.00, same-data SFT without the mechanism 45.20; prompt compression
+      falls from 3.14x to 1.28x vs full text.. Measured on LongBench's 21
+      tasks with one 9B model initialized from the visual-compression
+      baseline, with an iso-training control and a page-selection F1 check.
+      Single paper, single model family, no RL or multi-seed variance
+      reported; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A controlled run where
+  query-selective text retrieval on top of visual compression gives no
+  accuracy gain over uniform visual compression on extraction-heavy
+  long-context tasks, or where an iso-training no-mechanism control matches
+  it.
+submitted_by: agent:claude-opus-5@Russ-Miller

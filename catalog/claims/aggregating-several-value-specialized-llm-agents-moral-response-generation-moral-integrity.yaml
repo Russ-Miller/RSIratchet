@@ -1,0 +1,43 @@
+id: aggregating-several-value-specialized-llm-agents-moral-response-generation-moral-integrity
+ref: CLM-1112
+capability: multi-model-coordination
+technique: fuse-decomposed-moral-claims-diversity-weighted-rank-combination
+statement: >-
+  For aggregating several value-specialized LLM agents on moral-response
+  generation (Moral Integrity Corpus), the gain over single agents comes
+  mainly from decomposing responses into stand-alone moral claims and
+  ranking candidate claim pairs by a diversity-weighted score/rank fusion,
+  not from the multi-agent decomposition itself: replacing the ranked
+  selection with random claim pairs drops F1 BERTScore from 0.9098 to
+  0.8827, and removing decomposition entirely drops it to 0.8621, below the
+  best single agent.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One 12B SFT base fine-tuned by DPO into five Moral-Foundations agents; MIC test set; F1 BERTScore against a human-revised reference; GPT-4.1-nano used for decomposition and aggrega"
+sources:
+  - source: arxiv-2608-07642
+    stance: supports
+    note: >-
+      Validated by: F1 BERTScore on 11,375 MIC test questions: 0.9098
+      multi-layer vs 0.9007 single-layer, 0.8849 prior CFA variant, 0.8698
+      multi-agent debate, and 0.8533-0.8663 for the five single agents;
+      ablations remove ranking (0.8827) and decomposition (0.8621)..
+      Measured on one dataset with one automatic similarity metric against a
+      reference answer, which rewards surface overlap and may not track
+      value alignment; no human evaluation, no confidence intervals, and the
+      comparison to multi-agent debate is not matched on token budget.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Running the same pipeline
+  with random rather than fusion-ranked claim pairs, under matched
+  aggregation and length, yields F1 BERTScore statistically
+  indistinguishable from the full method; or a single agent whose output is
+  decomposed and re-aggregated matches the multi-agent fused score.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,49 @@
+arxiv_id: "2608.06789"
+title: "EvoRIC: Reinforcement Learning Fine-Tuned LLM-empowered RAN
+  Intelligent Control Toward Autonomous O-RAN"
+url: https://doi.org/10.48550/arxiv.2608.06789
+drafted_at: 2026-12-10
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: domain-knowledge
+statement: For wireless RAN power-allocation control, a 3B instruct model
+  fine-tuned by PPO against environment throughput rewards outperforms much
+  larger general-purpose models (DeepSeek-V3, Gemini 1.5 Flash) prompted
+  zero-shot on the same task, and also beats a model-based
+  convex-approximation solver, while running inference in under a second.
+kind: observation
+backing_strength: single-paper
+scope_condition: Integrated access and backhaul networks, three topologies,
+  power allocation to maximize total throughput; gains shrink where the
+  optimal allocation is near-uniform (16.6% solver headroom over equal power
+  gave little room).
+technique: ""
+proposed_technique: RL fine-tune a compact LLM on wireless environment rewards
+technique_summary: A small instruct LLM acts as the PPO actor, receiving
+  serialized network state as a prompt and emitting a power-allocation vector,
+  trained on a composite reward of throughput plus a format-compliance penalty
+  with a KL penalty against a frozen reference model.
+technique_kind: training
+technique_validated_by: Average total throughput over 500 test examples in
+  three IAB topologies against equal-power allocation, the un-finetuned
+  backbone, DeepSeek-V3, Gemini 1.5 Flash, and an SCA convex solver; plus
+  training-curve comparison with and without the KL term and a 500-episode
+  intent-change and telemetry-corruption test.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A frontier general-purpose model with comparable prompt engineering
+  matching or exceeding the fine-tuned 3B model's throughput on the same IAB
+  topologies, or the fine-tuned model failing to beat the SCA solver on
+  topologies with larger optimization headroom.
+evidence_note: Single paper, one backbone (Llama-3.2-3B-instruct), one task
+  family (IAB power allocation), simulated environment only. Three topologies,
+  500 test examples each. Baselines include a heuristic, the un-tuned
+  backbone, two cloud models and a convex solver, which is a reasonable
+  spread. No comparison against a conventional RL agent trained on the same
+  environment, which is the obvious competitor, so the claimed advantage over
+  traditional ML generalization is argued rather than measured. Reward design
+  and the deterministic parse-and-fallback guardrail are confounded with the
+  fine-tuning itself.
+confidence: low

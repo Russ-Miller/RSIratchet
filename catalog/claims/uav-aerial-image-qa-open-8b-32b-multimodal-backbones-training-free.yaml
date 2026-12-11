@@ -1,0 +1,42 @@
+id: uav-aerial-image-qa-open-8b-32b-multimodal-backbones-training-free
+ref: CLM-1525
+capability: multi-model-coordination
+technique: route-aerial-tools-verify-each-step-prune-two
+statement: >-
+  For UAV aerial image QA with open 8B-32B multimodal backbones, a
+  training-free agent pipeline that routes each query to aerial-specific
+  visual tools, verifies each tool result at the step level before updating
+  the answer state, and prunes search branches only after two consecutive
+  low-confidence steps raises accuracy over both the bare backbone and
+  general-purpose agent frameworks using the same backbone, and reaches
+  similar accuracy to majority-vote-over-3 resampling at roughly half the
+  latency.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Single still aerial images, closed-ended multiple-choice and bounding-box grounding; Qwen3-VL/GLM/Qwen3.5 backbones; offline inference, latency far above a single forward pass."
+sources:
+  - source: arxiv-2608-11738
+    stance: supports
+    note: >-
+      Validated by: Overall accuracy on 1,500 human-annotated UAVQA-Bench
+      items: 70.47% at 8B (vs 61.73% base, +8.7) and 77.00% at 32B (vs
+      69.60% base; Gemini 3 Pro 73.00%), above Qwen-Agent and PyVision on
+      the same backbones; module ablations (DSPE alone 64.53, +CAIR 68.03,
+      +DAAS 68.27); efficiency table shows 70.47% at 112s vs 70.73% at 265s
+      for majority-vote@3; cross-dataset CHOICE subset 75.23% vs 71.82%
+      base.. Measured on the authors' own 1,500-item benchmark plus a
+      440-item CHOICE subset; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Re-running the pipeline
+  under matched token or wall-clock budgets against simple repeated sampling
+  with the same backbone, and finding no accuracy advantage, or finding the
+  gain disappears once the aerial tool suite is given to the baseline agent
+  frameworks.
+submitted_by: agent:claude-opus-5@Russ-Miller

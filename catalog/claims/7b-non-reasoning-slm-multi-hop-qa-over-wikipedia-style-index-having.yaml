@@ -1,0 +1,41 @@
+id: 7b-non-reasoning-slm-multi-hop-qa-over-wikipedia-style-index-having
+ref: CLM-1074
+capability: multi-step-reasoning
+technique: answer-first-then-retrieve-triples-guess
+statement: >-
+  For a 7B non-reasoning SLM on multi-hop QA over a Wikipedia-style index,
+  having the model answer immediately with no chain of thought and then
+  using knowledge-graph triples derived from that first answer as retrieval
+  queries scores higher than iterative decompose-reason-retrieve pipelines,
+  because an SLM's wrong first guess usually names entities adjacent to the
+  true answer while its question decompositions are unreliable.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "7B-class instruct SLM (Qwen2.5-7B), factoid multi-hop QA (2WikiMultiHopQA, HotpotQA, MuSiQue), 500-example samples, retrieval over abstract-style Wikipedia chunks; untested on larg"
+sources:
+  - source: arxiv-2605-27596
+    stance: supports
+    note: >-
+      Validated by: EM/F1 on 500 sampled questions from each of three
+      multi-hop QA datasets against Standard RAG, HyperGraphRAG,
+      GraphAnchor, PruneRAG, RT-RAG, PAGER and Search-o1 with the same
+      backbone; average EM 20.20 / F1 27.63 vs best baseline 17.87 / 24.71,
+      plus ablations removing System-II and removing the initial answer and
+      triples, and an average retrieved-context token count. Measured on
+      500-example samples from three MHQA datasets with one 7B backbone and
+      one retriever. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On the same benchmarks and
+  backbone, an iterative decompose-then-retrieve pipeline matching or
+  beating answer-first EM/F1, or an ablation showing triples drawn from a
+  question-only paraphrase retrieve as well as triples drawn from the
+  model's first answer. Automatic check flagged: figures not in the source:
+  5.8.
+submitted_by: agent:claude-opus-5@Russ-Miller

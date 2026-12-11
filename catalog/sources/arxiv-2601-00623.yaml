@@ -1,0 +1,65 @@
+id: arxiv-2601-00623
+ref: SRC-1053
+kind: paper
+title: "DA-DPO: Cost-efficient Difficulty-aware Preference Optimization for
+  Reducing MLLM Hallucinations"
+authors:
+  - Longtian Qiu
+  - Shan Ning
+  - Chuyu Zhang
+  - Sun Jiaxuan
+  - Xuming He
+year: 2026
+date: 2026-01-02
+arxiv_id: "2601.00623"
+url: https://arxiv.org/abs/2601.00623
+tags:
+  - ingested
+summary: Direct Preference Optimization (DPO) has shown strong potential for
+  mitigating hallucinations in Multimodal Large Language Models (MLLMs).
+  However, existing multimodal DPO approaches often suffer from overfitting
+  due to the difficulty imbalance in preference data. Our analysis shows that
+  MLLMs tend to overemphasize easily distinguishable preference pairs, which
+  hinders fine-grained hallucination suppression and degrades overall
+  performance. To address this issue, we propose Difficulty-Aware Direct
+  Preference Optimization (DA-DPO), a cost-effective framework designed to
+  balance the learning pro
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes
+  difficulty-aware reweighting of preference pairs in DPO and reports reduced
+  hallucination and better generalization in MLLMs. No claim has been drafted
+  from it yet."
+ingested_at: 2026-12-11
+brief: >-
+  Multimodal DPO degrades general vision-language ability because easy
+  preference pairs dominate the gradient, and down-weighting them by estimated
+  difficulty recovers much of that loss while cutting hallucination further.
+  DA-DPO scores each pair with a training-free combination of CLIP
+  ViT-L/14@336 image-text similarity gap and LLaVA v1.5 7B log-likelihood gap,
+  fuses them by each model's preference-classification accuracy, and uses the
+  result to set a per-sample beta.
+
+
+  Trained on the 180k-pair BPO dataset across LLaVA-v1.5-7B, LLaVA-v1.5-13B
+  and LLaVA-OneVision-7B, with hallucination benchmarks (AMBER, MMHal, Object
+  HalBench, POPE) and general ones (GQA, SeedBench, MME, LLaVA-Bench).
+
+
+  On LLaVA-v1.5-7B, AMBER generative HalRate falls from 35.7 under DPO to
+  28.0, LLaVA-Bench rises from 70.5 to 75.4, and GQA recovers from 45.3 to
+  59.8 against a 62.0 base. Ablations isolate each estimator: CLIP alone 31.9
+  Hal., MLLM alone 29.9, both 28.0. A matched comparison against hard
+  filtering of 10%, 25% and 50% easy samples shows filtering fluctuates with
+  no consistent gain, so soft reweighting is the operative mechanism.
+
+
+  The method does not fully restore base-model general scores, MME stays below
+  baseline, and it assumes pretrained VLMs rank difficulty well, which is
+  untested outside their pretraining domains. All models are LLaVA-family.
+
+
+  If you run multimodal DPO, reweighting by a free CLIP/MLLM score gap is
+  cheaper than curating new data.
+brief_generated_at: 2026-12-11
+brief_model: claude-opus-5
+brief_source: full-text

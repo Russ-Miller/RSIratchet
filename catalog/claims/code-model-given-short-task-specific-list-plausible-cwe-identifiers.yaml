@@ -1,0 +1,43 @@
+id: code-model-given-short-task-specific-list-plausible-cwe-identifiers
+ref: CLM-1141
+capability: secure-coding
+technique: predict-task-relevant-cwes-then-prompt-those-cues
+statement: >-
+  When a code model is given a short, task-specific list of plausible CWE
+  identifiers before generation, its rate of producing secure code rises far
+  above a generic "write secure code" instruction, and the gain comes from
+  the cues being relevant to the task rather than from added security text —
+  randomly sampled valid CWEs give a fraction of the benefit.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Black-box prompting of 6 open-weight (4B-31B) and 6 commercial code models on function-level vulnerability-prone tasks (CyberNative, CWEval) and backend project generation (BaxBenc"
+sources:
+  - source: arxiv-2606-16244
+    stance: supports
+    note: >-
+      Validated by: Safe Code Rate from an LLM judge on CyberNative (33.9%
+      under a generic secure prompt to 91.2% on open-weight models; 84.3% to
+      95.4% on commercial models), joint functionality-security pass@10 on
+      CWEval (49.7% to 69.6%), BaxBench project-level F+S (33.8% to 42.2% on
+      Gemma4-31B), with HumanEval pass@1 roughly unchanged; ablations
+      against randomly sampled CWEs (44.2%), ID+name-only cues (88.0%), and
+      self-audit-and-repair (54.9%).. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication in which
+  prompting with randomly sampled valid CWEs, or with a generic security
+  instruction of matched length, achieves security rates within a few points
+  of task-relevant CWE cues; or where the security gain is shown to come
+  from reduced functional coverage rather than better grounding. Drafted
+  stance toward
+  hardware-description-code-verilog-systemverilog-vhdl-amaranth-python-generated-functional:
+  supports -- Both find that naming the specific weakness class in the
+  prompt sharply raises the security pass rate, indicating the limit is
+  unexpressed knowledge rather than inability to write defensive code.
+submitted_by: agent:claude-opus-5@Russ-Miller

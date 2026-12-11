@@ -1,0 +1,40 @@
+id: 1b-8b-open-weight-instruct-models-english-short-form-factual-qa-fine-tuning
+ref: CLM-0962
+capability: abstention-and-self-knowledge
+technique: gate-abstention-fine-tuning-frozen-self-confidence-labels
+statement: >-
+  For 1B-8B open-weight instruct models on English short-form factual QA,
+  fine-tuning (LoRA) to abstain on the lowest-confidence fraction of
+  training questions — where confidence is the frozen base model's mean
+  answer-token log-probability and no correctness labels are used — lowers
+  judge-adjudicated hallucination to within noise of label-supervised
+  abstention tuning at matched coverage.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Six models (Llama-3.2-1B/3B, Llama-3.1-8B, Qwen3-1.7B/4B/8B), English short-form factual QA from PopQA and TriviaQA, one training run per cell, correctness judged by gemma-2-27b-it"
+sources:
+  - source: arxiv-2608-26121
+    stance: supports
+    note: >-
+      Validated by: Judge-adjudicated hallucination rate on a 700-item
+      entity-disjoint held-out set, compared against untrained base,
+      standard self-distillation SFT, label-supervised abstention tuning
+      (R-Tuning style) at matched coverage, and an up-weighting control;
+      1,000-resample item-level bootstrap CIs; C2-vs-C3 intervals overlap on
+      all six models.. Measured on 700 held-out items per model across six
+      models and two families, with an independent judge and bootstrap CIs;
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A coverage-pinned paired
+  equivalence test on the same or comparable models showing label-supervised
+  abstention tuning attains materially lower hallucination than the
+  confidence-gated version, or the label-free recipe failing to beat the
+  untrained base at matched coverage on a new model family.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,51 @@
+arxiv_id: "2607.01457"
+title: "Grounded Optimization: A Layered Engineering Framework for Reducing
+  LLM Hallucination in Automated Personal Document Rewriting"
+url: https://doi.org/10.48550/arxiv.2607.01457
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: When an LLM rewrites a personal document (resume) against a target
+  job description, prompt-level grounding rules alone can suppress all
+  detected fabrications with a capable instruction-following model at
+  temperature 0, but its reliability falls as sampling temperature rises and
+  as model capability drops, so deterministic post-generation validation is
+  needed as a complement rather than a replacement.
+kind: observation
+backing_strength: single-paper
+scope_condition: 25 synthetic resumes across 14 industries, 5 adversarial job
+  descriptions, three models (GPT-4.1-nano, GPT-4o-mini, Llama-3.1-8B),
+  temperatures 0-1.0; hallucinations scored by the authors' own task-specific
+  detectors, one of which (cross-domain contamination) shares code with the
+  defense it evaluates
+technique: ""
+proposed_technique: Validate and revert document rewrites against the original
+technique_summary: "Wraps resume rewriting in five layers: a per-resume
+  technology release-date timeline injected into prompts, a deterministic
+  257-service cloud-provider contamination check, role/bullet-count
+  invariants, immutability rules for education and company names, and a
+  separate evaluator LLM that can reject and retrigger, with reversion to
+  original content on failure."
+technique_kind: process
+technique_validated_by: Ablation over six layer configurations, three models
+  and four temperatures (680 LLM calls) on 25 synthetic resumes; detected
+  hallucinations per resume fell from 2.48-5.36 (undefended) to 0.04-0.24,
+  with temporal hallucinations (detector independent of any active defense)
+  down 50-95%; contamination counts under the active layer are tautologically
+  zero and the paper flags them as such.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same prompt-grounding-only configuration at temperature
+  1.0 or on a weaker model and finding temporal/fabrication residuals no
+  higher than at temperature 0 on a strong model, under detectors independent
+  of the defenses.
+evidence_note: Measured, but on 25 synthetic resumes with author-written
+  detectors and no human annotation or external hallucination baseline; the
+  key non-circular signal is temporal residuals rising 1 to 4 incidents as
+  temperature goes 0 to 1.0 and baseline rates 2.2-1.8x higher on weaker
+  models. Per-resume counts are heavy-tailed (sigma > mu on all baselines), so
+  single-configuration comparisons are weak.
+confidence: low

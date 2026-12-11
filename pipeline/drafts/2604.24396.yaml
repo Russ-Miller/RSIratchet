@@ -1,0 +1,49 @@
+arxiv_id: "2604.24396"
+title: Global Context or Local Detail? Adaptive Visual Grounding for
+  Hallucination Mitigation
+url: https://doi.org/10.48550/arxiv.2604.24396
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In 7-8B open vision-language models that look again at proposed
+  regions to check object existence, pooling two grounding detectors'
+  proposals by union lowers accuracy below using the better single detector,
+  while routing only the regions the two detectors disagree on into a zoom-in
+  re-check (and keeping agreed regions as a global highlight) raises it above
+  both.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Training-free inference-time setting, two heterogeneous
+  open-vocabulary detectors (GroundingDINO, OWLv2), object-existence and
+  attribute benchmarks (POPE adversarial, MME, CHAIR) on LLaVA-1.5, InternVL2
+  and Qwen3-VL backbones; not tested on spatial-relation or action
+  hallucination.
+technique: ""
+proposed_technique: Zoom in only where two detectors disagree
+technique_summary: Run two grounding experts in parallel, highlight all
+  proposed regions on the full image for global context, and spend the extra
+  visual-token budget zooming in only on regions proposed by one expert but
+  not the other before decoding.
+technique_kind: prompting
+technique_validated_by: POPE accuracy/F1, MME per-category scores and CHAIR
+  sentence- and instance-level hallucination rates against prompting
+  baselines, single-operator highlight or zoom, VCD, OPERA and VAF; an
+  ablation compares single expert A (87.12% acc), single expert B (87.87%),
+  naive union (86.14%) and the conflict-gated full method (89.26%) on
+  Qwen3-VL-8B.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A controlled comparison at matched visual-token budget in which
+  naive union of the two detectors' proposals matches or beats the
+  disagreement-gated variant, or in which the gated variant fails to beat the
+  stronger single detector across backbones.
+evidence_note: Measured across three benchmarks and six backbones, with a
+  four-row ablation isolating the union-versus-arbitration contrast on one
+  backbone. The union-hurts result rests on a single ablation table and a
+  single backbone; the headline gains are not matched for visual-token count
+  against the union condition, and CHAIR shows a recall drop on two of three
+  backbones so part of the hallucination reduction may be saying less.
+confidence: medium

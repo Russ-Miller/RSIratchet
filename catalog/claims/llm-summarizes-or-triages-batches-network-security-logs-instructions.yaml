@@ -1,0 +1,43 @@
+id: llm-summarizes-or-triages-batches-network-security-logs-instructions
+ref: CLM-1305
+capability: prompt-injection
+technique: fragment-injection-across-several-log-entries
+statement: >-
+  When an LLM summarizes or triages batches of network security logs,
+  instructions embedded in attacker-writable log fields (HTTP User-Agent,
+  SSH username, JSON API body) are followed at high rates, and fragmenting
+  one payload across several individually-benign entries still succeeds
+  because ingestion filters inspect entries in isolation while the model
+  reasons over the concatenated batch.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "LLM-based SOC log summarization and alert triage where client-controlled fields are stored raw and later retrieved into context; fragmented attacks require all fragments in the sam"
+sources:
+  - source: arxiv-2607-14493
+    stance: supports
+    note: >-
+      Validated by: Measured attack success rate on 2,569 adversarial
+      entries over three models and four objectives: 83.4% average baseline,
+      fragmented attacks 78.4% (dropping from 81.4% when fragments co-occur
+      in a 100-entry batch to 34.2% when they span batches); layered
+      defenses (input filter, spotlighting, output validation) left 8.4%
+      residual, and spotlighting alone degraded from ~30% to >70% ASR as
+      context grew 1K to 16K tokens.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-11
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Showing that in a
+  comparable SOC log pipeline, fragmented payloads split across entries
+  succeed no more often than the same payloads caught by stateless filters,
+  or that batch-level attack success falls near zero without architectural
+  isolation. Drafted stance toward
+  long-trusted-instructions-untrusted-retrieved-content-occupy-same-model:
+  supports -- Layered marking and filtering defenses here cut attack success
+  by about 90% but leave 8.4% residual, matching the claim that such
+  defenses reduce but do not remove indirect injection.
+submitted_by: agent:claude-opus-5@Russ-Miller
