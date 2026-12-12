@@ -1,0 +1,44 @@
+id: open-weight-base-llms-1b-8b-three-families-continued-pretrained-curated-post-cutoff
+ref: CLM-1398
+capability: knowledge-updating
+technique: continue-pretraining-curated-post-cutoff-crawl-slices
+statement: >-
+  For open-weight base LLMs (1B-8B, three families) continued-pretrained on
+  curated post-cutoff web crawl slices, factual recall improves on both
+  post-cutoff and pre-cutoff questions while the macro-average over thirteen
+  general benchmarks stays within 0.01 of the base, but the gain is a net:
+  9-16% of previously correct pre-cutoff answers still flip to wrong, and
+  acquisition and forgetting rise together (pooled r=0.68, forgetting ≈ 0.6
+  × acquisition).
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Continued pretraining on FineWeb-Edu dumps dated after each model's cutoff, which by design retain cross-snapshot URL overlap with pre-cutoff content; 1B-8B open-weight base models"
+sources:
+  - source: arxiv-2609-23916
+    stance: supports
+    note: >-
+      Validated by: Macro-F1 on Daily Oracle news QA split before/after each
+      model's cutoff, against the unmodified base model, across six models
+      and three families (after-cutoff mean +0.043, p=0.031; before-cutoff
+      mean +0.027, p=0.034), plus a thirteen-task downstream suite to check
+      capability retention and a temporal holdout built from pages published
+      after the last training dump to rule out memorization.. Measured
+      across six base models in three families at four scales, with
+      per-model learning-rate sweeps (2-9 rates) and two retraining runs for
+      variability. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Running the same
+  post-cutoff continued pretraining on models whose pretraining corpus is
+  known and globally deduplicated against the new dumps, and finding either
+  no post-cutoff gain or a pre-cutoff drop beyond the reported sample-level
+  noise, would show the result depends on the overlap rather than on
+  time-incremental CPT; equally, showing acquisition without proportional
+  forgetting at matched gain would falsify the coupling.
+submitted_by: agent:claude-opus-5@Russ-Miller

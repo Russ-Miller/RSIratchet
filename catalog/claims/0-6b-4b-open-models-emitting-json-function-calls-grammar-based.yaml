@@ -1,0 +1,39 @@
+id: 0-6b-4b-open-models-emitting-json-function-calls-grammar-based
+ref: CLM-0956
+capability: tool-use
+technique: separate-schema-validity-content-accuracy-scoring-structured-output
+statement: >-
+  For 0.6B-4B open models emitting JSON and function calls, grammar-based
+  constrained decoding (Outlines, XGrammar) raises schema validity to 100%
+  and fully fixes type-coercion errors, but leaves instruction-semantic
+  failures such as omitting a required second function call unchanged,
+  because token masking can only enforce what the schema expresses.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Five dense models 0.6B-4B from three families, 14 hand-designed structured-output tasks, greedy decoding; schemas permissive enough (e.g. minItems:1) to admit incomplete outputs."
+sources:
+  - source: arxiv-2609-23742
+    stance: supports
+    note: >-
+      Validated by: Applied across 5 models x 3 decoding conditions x 14
+      tasks (210 evaluations); schema validity went 78.6-92.9% to 100% under
+      both CD frameworks while content accuracy stayed at 0.929-1.000 and a
+      1B model scoring 1.000 on function-call structure produced an email
+      body reading '1. 2. 3. 4. 5.'. Field matching was normalized for
+      case/punctuation after unnormalized scoring produced 10 false-positive
+      failures.. Measured, but on a small hand-designed 14-task suite with 5
+      models and single greedy runs; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A grammar-constrained
+  decoding setup that, with the schema held equally permissive, also raises
+  multi-call function-calling scores (e.g. the model starts emitting the
+  omitted second call) would show masking does reach instruction-semantic
+  failures.
+submitted_by: agent:claude-opus-5@Russ-Miller

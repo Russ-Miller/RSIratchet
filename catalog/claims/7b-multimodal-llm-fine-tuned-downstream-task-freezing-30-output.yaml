@@ -1,0 +1,41 @@
+id: 7b-multimodal-llm-fine-tuned-downstream-task-freezing-30-output
+ref: CLM-1071
+capability: fine-tuning-retention
+technique: freeze-highest-activation-neurons-during-fine-tuning
+statement: >-
+  When a 7B multimodal LLM is fine-tuned on a downstream task, freezing the
+  ~30% of output neurons in self-attention projections and the multimodal
+  projector whose activations on a small calibration set are most salient
+  retains more upstream accuracy than LoRA, DoRA, or saliency/gradient-based
+  selective tuning at comparable downstream accuracy, and the activation
+  criterion beats both weight-magnitude and random selection at the same
+  freeze ratio.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "LLaVA-v1.5-7B (plus a Qwen2.5-VL appendix check), vision tower and MLP blocks frozen throughout; upstream = OKVQA/OCRVQA/GQA/TextVQA, downstream = IconQA, COCO-Caption, MLLM-DCL se"
+sources:
+  - source: arxiv-2608-11758
+    stance: supports
+    note: >-
+      Validated by: Knowledge-retention ratio against zero-shot upstream
+      accuracy, learning efficiency against full fine-tuning on the target,
+      and their harmonic mean; compared to Full-FT, LoRA, DoRA, DARE,
+      Orth-Reg, Model Tailor, LoRASculpt, SPIDER on IconQA and COCO-Caption,
+      and to eight continual-learning baselines on MLLM-DCL; ablated against
+      random and weight-norm selection at the same 30% ratio.. Measured on
+      one primary backbone with one appendix backbone, four upstream and two
+      downstream tasks plus a five-task continual sequence; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: At a matched freeze
+  ratio and matched downstream accuracy, weight-magnitude or random
+  selection retains as much upstream accuracy as activation saliency, or the
+  method's retention advantage over LoRA/DoRA disappears on other backbones
+  or upstream task sets.
+submitted_by: agent:claude-opus-5@Russ-Miller

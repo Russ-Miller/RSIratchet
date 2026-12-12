@@ -1,0 +1,42 @@
+id: pretrained-vision-language-action-manipulation-policy-fine-tuned-federatively-across-sites-holding
+ref: CLM-1413
+capability: embodied-control
+technique: federate-vla-fine-tuning-keep-weak-half-local
+statement: >-
+  When a pretrained vision-language-action manipulation policy is fine-tuned
+  federatively across sites holding disjoint task sets, how close it lands
+  to centralized fine-tuning tracks the breadth of the policy's pretraining:
+  heavily pretrained ~3B policies land within a few points of their
+  centralized reference, while a 0.45B policy pretrained on far less robot
+  data falls well short, because weakly pretrained clients must move far
+  toward their own tasks and round-wise parameter averaging degrades the
+  divergent updates.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Three pretrained VLAs (pi-0.5 3.2B, GR00T N1.7 3.1B, SmolVLA 0.45B) federated over 8 clients with 5 disjoint LIBERO tasks each, FedAvg, 250 local steps per round; measured as 400-e"
+sources:
+  - source: arxiv-2609-22973
+    stance: supports
+    note: >-
+      Validated by: LIBERO success rate over 40 tasks x 10 episodes against
+      centralized fine-tuning on the pooled data: pi-0.5 97.50 vs 97.00,
+      GR00T 91.00 vs 96.75, SmolVLA 75.25 vs 90.00; LoRA matched full
+      fine-tuning only for pi-0.5 (97.50) and cost 20 points for SmolVLA
+      (55.25); partial federation recovered 10.5 points for SmolVLA but
+      produced a global model scoring 0%. Real SO-101 arms: centralized led
+      federated by 15.8 and 24.5 points across two and three sites..
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A federated run of a
+  lightly-pretrained VLA that matches its centralized reference on a
+  disjoint-task partition, or a heavily-pretrained VLA that falls far short
+  under the same partition and budget, would show the gap is not governed by
+  pretraining breadth.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,41 @@
+id: large-audio-language-model-doing-instruction-following-speech-synthesis-conditioning
+ref: CLM-1257
+capability: self-repair
+technique: rl-train-draft-critique-refine-loop-audio-tokens
+statement: >-
+  For a large audio language model doing instruction-following speech
+  synthesis, conditioning a second speech pass on its own draft plus a
+  self-written textual critique lowers style adherence below the draft
+  unless the model has been RL-trained for refinement; after RL training
+  with a refinement-aware reward the two-hop output beats both the draft and
+  a one-hop RL baseline.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One LALM (Step-Audio-2-mini) on InstructTTSEval, CLSP style-adherence scoring, draft and speaker fixed across the critique conditions; pre-RL numbers come from one ablation table."
+sources:
+  - source: arxiv-2609-24163
+    stance: supports
+    note: >-
+      Validated by: InstructTTSEval (3,000 pairs, APS/DSD/RP): average CLSP
+      0.505 zero-shot, 0.527 RL one-hop, 0.538 RL two-hop; Gemini-judge
+      style consistency 61.5/64.2/65.9; blind listening test by five
+      researchers rated adherence 39.0/45.6/48.5. Reward ablation: linear
+      improvement term 0.4957 avg CLSP vs tanh 0.5191.. Measured on one
+      model and one benchmark. The headline two-hop gain is real but modest
+      (+2.1% relative CLSP over RL one-hop); [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An untrained LALM given its
+  own draft speech plus its own critique produces a second pass with higher
+  style-adherence scores than the draft, across tasks. Drafted stance toward
+  self-critique-without-grounding-unreliable: supports -- Without RL
+  training, the model's own critique of its draft speech made the refined
+  output worse (task-averaged CLSP 0.477 for the draft vs 0.452 with
+  self-critique and 0.408 with no critique).
+submitted_by: agent:claude-opus-5@Russ-Miller

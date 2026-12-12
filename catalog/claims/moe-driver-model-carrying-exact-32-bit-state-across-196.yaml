@@ -1,0 +1,46 @@
+id: moe-driver-model-carrying-exact-32-bit-state-across-196
+ref: CLM-1350
+capability: long-horizon-execution
+technique: echo-model-s-own-reasoning-channel-back-each
+statement: >-
+  For an MoE driver model carrying exact 32-bit state across 196 dependent
+  tool calls (step-by-step MD5), feeding the model's own reasoning-channel
+  trace back into context each turn is what sustains the horizon: stripping
+  it collapses success, and relocating the byte-identical reasoning text
+  into the visible assistant message does not recover it, with failures
+  appearing within the first 12-24 of 196 steps.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "One open-weight MoE model (gpt-oss-120b, ~5.5B active params) at temperature 0, short fixed prompt, single 512-bit block, seven exact or LLM-twin primitives; depends on the serving"
+sources:
+  - source: arxiv-2609-00012
+    stance: supports
+    note: >-
+      Validated by: Ablation on identical model, prompt and input: with the
+      reasoning channel echoed, the driver completes all 196 calls and
+      returns a bit-exact MD5 digest on a majority of digest-producing runs
+      (21/34 on one provider); stripped, success collapses; relocated to the
+      assistant message, it still fails early (12-24 steps). 71 of 105
+      sessions on one provider emitted no digest, nearly half halting within
+      24 calls.. Measured on one model and one task with a bit-exact
+      ground-truth trace, so failures are unambiguously localized.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An ablation on the same
+  or similar model showing equal end-to-end digest accuracy with the
+  reasoning trace stripped, or showing that placing identical reasoning
+  tokens in the visible assistant message restores long-horizon state
+  carriage. Drafted stance toward
+  llm-agents-dependent-multi-step-tasks-success-decays-geometrically-number:
+  supports -- The paper argues the geometric per-step decay wall is not
+  fundamental when the reasoning context is managed, while confirming that
+  unmanaged context produces exactly the early-collapse pattern that decay
+  predicts.
+submitted_by: agent:claude-opus-5@Russ-Miller

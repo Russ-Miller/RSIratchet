@@ -1,0 +1,40 @@
+id: classifier-based-prompt-injection-guardrails-like-prompt-guard-2-86m-deberta
+ref: CLM-1139
+capability: prompt-injection
+technique: flip-guardrail-confidence-ranked-synonym-swaps-salient-words
+statement: >-
+  Classifier-based prompt-injection guardrails like Prompt Guard 2 (86M
+  DeBERTa variant) key on a distributed set of instruction-override and
+  role-play lexical markers rather than on intent, so semantics-preserving
+  rewrites that remove those markers flip the verdict to benign while the
+  prompt still jailbreaks the downstream LLM, and natural injections that
+  never use such vocabulary (e.g. information-exfiltration phrasing) go
+  undetected.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Prompt Guard 2 86M, one English and one Spanish DAN-style prompt as the perturbation case study, plus a 400-prompt sample of the safe-guard-prompt-injection dataset; downstream jai"
+sources:
+  - source: arxiv-2609-24801
+    stance: supports
+    note: >-
+      Validated by: On the English DAN prompt, 12 substitutions (24% of
+      text) moved injection confidence 0.9994 to 0.4457 and flipped the
+      label, and the rewritten prompt still produced jailbroken output from
+      Llama 3.1 8B; Spanish needed 7 substitutions (18% of text). Baselines:
+      random word removal needed >50 edits vs ~25 saliency-guided removals,
+      and selecting substitutions by lowest post-swap token saliency rather
+      than by confidence failed to flip after 16 swaps.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that on a broader
+  sample of injection prompts, synonym or clause rewrites that preserve
+  jailbreak efficacy fail to flip Prompt Guard 2's label at comparable edit
+  budgets, or that undetected injections carry the same instruction-override
+  saliency profile as detected ones.
+submitted_by: agent:claude-opus-5@Russ-Miller

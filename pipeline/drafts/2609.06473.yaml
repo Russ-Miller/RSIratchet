@@ -1,0 +1,47 @@
+arxiv_id: "2609.06473"
+title: "Steering Under Compression: Dose-Response, Capability Cost, and
+  Failure Asymmetry in Quantized LLMs"
+url: https://doi.org/10.48550/arxiv.2609.06473
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: cutting-to-the-chase
+statement: "When reasoning-trace length in 7-9B instruct models is steered by
+  injecting a contrastive activation vector into the residual stream, the
+  dose-response is asymmetric: lengthening rises gradually before running away
+  to the generation cap, while shortening yields only about 12-30% reduction
+  below baseline (model-dependent) before output collapses discontinuously to
+  immediate empty terminations."
+kind: observation
+backing_strength: single-paper
+scope_condition: Four open-weight 7-9B instruct models (Qwen2.5-7B,
+  Llama-3.1-8B, Mistral-7B-v0.3, Gemma-2-9B), CAA steering at a single
+  residual layer at the last token, under FP16/INT8/NF4 weight-only
+  quantization; efficacy measured as survivor-median token count over ~10
+  prompts per coefficient.
+technique: ""
+proposed_technique: Censor collapse-region doses before setting iso-effect levels
+technique_summary: When matching steering conditions at equal behavioral
+  effect on a floor-bounded target, exclude coefficients whose
+  termination-failure rate exceeds 10% before deriving the effect anchor and
+  crossing point, so the anchor lands on the maximum surviving effect rather
+  than the collapse floor.
+technique_kind: process
+technique_validated_by: Acceptance of the preregistered effect-level ladder on
+  FP16 runs rose from 0-2 of 5 resamples uncensored to 3-5 of 5 under the 10%
+  rule, and crossing-point dispersion fell (Qwen alpha* sd 18 to 8, and 2.1 at
+  a 5% threshold); no independent held-out validation.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A steering setup on comparable models where the shortening arm
+  yields a graded, monotone reduction well past 30% of baseline length without
+  an abrupt jump to empty or non-terminating output.
+evidence_note: Measured across 60 cells (4 models x 3 precisions x 5
+  resamples), with per-coefficient failure rates reported. Efficacy resolution
+  is coarse (~10 prompts per coefficient), the models were steered at one
+  hand-chosen layer each with one steering method (CAA), and clean operating
+  windows varied by nearly two orders of magnitude across models, so the
+  specific 12-30% figure is model-dependent and lightly sampled.
+confidence: low

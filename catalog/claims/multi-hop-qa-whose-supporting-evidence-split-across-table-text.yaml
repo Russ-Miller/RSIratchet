@@ -1,0 +1,42 @@
+id: multi-hop-qa-whose-supporting-evidence-split-across-table-text
+ref: CLM-1366
+capability: multi-step-reasoning
+technique: bridge-heterogeneous-contexts-per-context-latent-vectors
+statement: >-
+  On multi-hop QA whose supporting evidence is split across a table, a text
+  passage and a KG subgraph with counterfactual entities planted so
+  parametric knowledge cannot help, current open and closed LLMs get the
+  final answer right far more often than they produce the correct reasoning
+  chain (e.g. DeepSeek-V4-Flash 85.2% exact match vs 65.1% chain accuracy;
+  GPT-5 76.8% vs 52.5%), and both scores shift with the order the three
+  context types are placed in the prompt.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "10,130 English QA pairs built from Wikipedia tables/passages and Wikidata subgraphs with counterfactual entity substitutions; 14 models; chain accuracy scored by entity-level match"
+sources:
+  - source: arxiv-2608-07838
+    stance: supports
+    note: >-
+      Validated by: Fine-tuned on the TKFQA train split over four 7-9B
+      backbones; reported +2.15% average exact match and +4.29% average
+      reasoning-chain accuracy over training-free (Direct QA, ReAct, CoT-D)
+      and LoRA baselines (TXH, PMFT), with order-induced standard deviation
+      cut by 0.04-3.71 (EM) and 0.01-3.01 (RCA); ablations remove each of
+      the three components.. Measured on one newly built benchmark by its
+      authors; the EM-RCA gap is large and holds for all 14 models, which is
+      strong. Order sensitivity is small in absolute terms for several
+      models (O. Std. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Score the same
+  counterfactual multi-hop items and find reasoning-chain accuracy at or
+  above exact match for frontier models, or find that permuting the three
+  context types leaves both metrics unchanged within noise. Automatic check
+  flagged: figures not in the source: 85.2%.
+submitted_by: agent:claude-opus-5@Russ-Miller

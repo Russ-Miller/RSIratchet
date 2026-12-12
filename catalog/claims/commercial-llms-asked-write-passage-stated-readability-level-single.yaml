@@ -1,0 +1,45 @@
+id: commercial-llms-asked-write-passage-stated-readability-level-single
+ref: CLM-1148
+capability: procedure-following
+technique: declare-acceptance-condition-code-edit-locally-gate-content
+statement: >-
+  For commercial LLMs asked to write a passage at a stated readability
+  level, a single prompt lands in the target grade band only about 21-32% of
+  the time, and wrapping the model in a deterministic loop that computes the
+  metric in code, applies bounded word/sentence edits, and gates each edit
+  on a content-recall check raises attainment to 92-99% within about two
+  edit rounds.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Constraints that code can evaluate numerically (readability grade band, word count); English reading passages; four hosted commercial models; success scored on the same composite m"
+sources:
+  - source: arxiv-2609-19710
+    stance: supports
+    note: >-
+      Validated by: 114 single-shot jobs and 240 closed-loop runs across
+      four models; hit rate (grade-family mean inside target band)
+      21.1-31.6% single-shot vs 92.5-98.8% closed-loop, including a
+      within-model comparison for the two models present in both settings;
+      recall-based fidelity 0.92-0.93 against a 0.72 gate; average 1.68-1.78
+      edit rounds.. Measured, but the headline hit rate is partly circular:
+      the controller optimizes the composite readability mean on which
+      success is scored. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication where the
+  same deterministic measure-edit-gate loop fails to raise code-checkable
+  constraint attainment above single-shot prompting, or where single-shot
+  prompting already meets a numeric readability band at comparable rates on
+  fresh topics and models. Drafted stance toward
+  verifiable-instructions-such-length-format-constraints-strong-models:
+  supports -- Single-shot models met the numeric difficulty band in at most
+  31.6% of cases even while length deviation stayed under about 12%,
+  confirming that verifiable constraints are often failed and that failures
+  compound when two numeric constraints apply together.
+submitted_by: agent:claude-opus-5@Russ-Miller

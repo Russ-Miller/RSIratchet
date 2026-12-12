@@ -1,0 +1,40 @@
+id: 7b-medical-vision-language-backbone-medical-vqa-adding-reward-term
+ref: CLM-1068
+capability: abstention-and-self-knowledge
+technique: reward-answer-token-confidence-only-answer-correct
+statement: >-
+  For a 7B medical vision-language backbone on medical VQA, adding a reward
+  term that multiplies the mean token probability of the answer span by +1
+  when the answer is correct and by a penalty coefficient when it is wrong,
+  inside GRPO after a Medical-CoT SFT cold start, lowers expected
+  calibration error below reasoning-tuned 7-8B medical baselines while also
+  raising accuracy, rather than trading one against the other.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen2.5-VL-7B-Instruct trained on verifier-filtered synthetic medical chain-of-thought data, evaluated on VQA-RAD, SLAKE and PathVQA against six published medical reasoning MLLMs; "
+sources:
+  - source: arxiv-2608-10964
+    stance: supports
+    note: >-
+      Validated by: Expected calibration error, accuracy/recall, and a
+      VLM-judge hallucination rate on VQA-RAD, SLAKE and PathVQA against six
+      medical reasoning MLLM baselines; e.g. SLAKE ECE 0.115 vs 0.181 for
+      the next-best model with accuracy 0.873 vs 0.831. Stage ablation
+      separates SFT, RL and SFT+RL.. Measured on three standard medical VQA
+      benchmarks with one backbone and one penalty coefficient. The
+      baselines are other published models, not matched-training ablations,
+      so the comparison confounds the reward with the CoT synthesis data and
+      the SFT stage; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Running the same SFT cold
+  start with GRPO using only format and accuracy rewards, and finding ECE
+  equal to or lower than the CAR variant at matched accuracy, would show the
+  calibration term is not what produced the gain.
+submitted_by: agent:claude-opus-5@Russ-Miller

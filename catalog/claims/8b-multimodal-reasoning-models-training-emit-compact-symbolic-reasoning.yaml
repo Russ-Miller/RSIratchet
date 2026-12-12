@@ -1,0 +1,38 @@
+id: 8b-multimodal-reasoning-models-training-emit-compact-symbolic-reasoning
+ref: CLM-1097
+capability: cutting-to-the-chase
+technique: train-compact-symbolic-traces-split-seeing-deducing
+statement: >-
+  For 8B multimodal reasoning models, training to emit compact symbolic
+  reasoning traces that separate visual observations from logical deductions
+  (SFT on rewritten traces, then GRPO with step-level process rewards) cuts
+  output tokens roughly 5.5x versus standard chain-of-thought prompting
+  while slightly raising average accuracy, whereas prompting the same base
+  model into the compact format without training keeps 3-4x more tokens.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-VL-8B-Instruct on five reasoning benchmarks (MathVista, MathVerse, LogicVista, GSM8K, Video-Holmes); requires a teacher model to build the rewritten traces and a large LLM ju"
+sources:
+  - source: arxiv-2609-21675
+    stance: supports
+    note: >-
+      Validated by: Accuracy and average output tokens on five benchmarks
+      against Qwen3-VL under direct/standard/thinking prompting and against
+      efficient-reasoning baselines (CoD, ThinkLess, VisionThink); DRT-RL
+      67.2 acc / 206.9 tokens vs Qwen-Standard 65.9 / 1139.8; ablations
+      remove SFT init, text RL data, and each reward term.. Measured on five
+      benchmarks with one backbone and one model size; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Replicating the pipeline
+  on another 7-8B multimodal backbone and finding that the compact-trace
+  model loses accuracy relative to standard CoT prompting at matched
+  benchmarks, or that a length-matched free-form CoT baseline achieves the
+  same accuracy at the same token count.
+submitted_by: agent:claude-opus-5@Russ-Miller

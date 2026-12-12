@@ -1,0 +1,40 @@
+id: sub-0-5b-vision-language-action-manipulation-policies-generate-actions-one-to-few-steps
+ref: CLM-1507
+capability: embodied-control
+technique: route-residuals-depth-wise-attention-few-step-action
+statement: >-
+  For sub-0.5B vision-language-action manipulation policies that generate
+  actions in one-to-few steps via mean-flow transport rather than iterative
+  denoising, replacing uniform residual accumulation in the policy
+  transformer with learned depth-wise attention routing over earlier layer
+  outputs is load-bearing, not incremental: on LIBERO the routed model
+  reached 88.0% average success while the same model with standard additive
+  residuals converged to 28.7%.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One 0.39B model on the LIBERO multi-task suite following the SmolVLA protocol, with 2-step mean-flow action generation; not tested with many-step sampling or on larger backbones."
+sources:
+  - source: arxiv-2606-14255
+    stance: supports
+    note: >-
+      Validated by: LIBERO success rate and inference latency against
+      SmolVLA, pi_0, OpenVLA and Diffusion Policy (88.0% at 18.3 ms vs 87.3%
+      at 74.1 ms for 0.45B SmolVLA); RoboIMI bimanual reward vs Diffusion
+      Policy; 20-trial real-robot Block Stack (90% vs 75%); ablations
+      swapping AttnRes for uniform residuals and Pseudo-Huber for MSE..
+      Measured, single paper, single ablation curve on LIBERO with one model
+      size; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An ablation on another
+  backbone or benchmark showing few-step mean-flow VLA policies with uniform
+  additive residuals matching attention-routed ones within a few points of
+  success rate, or showing the routing gain vanishes once training length or
+  learning rate is tuned for the baseline.
+submitted_by: agent:claude-opus-5@Russ-Miller

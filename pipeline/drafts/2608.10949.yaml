@@ -1,0 +1,46 @@
+arxiv_id: "2608.10949"
+title: "StreamFlow: Dynamic Memory Flows for Streaming Video Understanding"
+url: https://doi.org/10.48550/arxiv.2608.10949
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: "For a frozen 7-9B MLLM doing streaming and long-video QA with an
+  external visual memory, most of the accuracy comes from having compressed
+  long-term visual latents retrievable at all, not from timing their
+  injection: gating injection on a drop in the model's visual attention beats
+  budget-matched random or fixed-delimiter insertion by well under a point,
+  while removing injection entirely costs much more, especially on long
+  videos."
+kind: observation
+backing_strength: single-paper
+scope_condition: One frozen Qwen3.5-9B backbone with a LoRA-trained memory
+  compressor; measured on StreamingBench RTVU and VideoMME-Long under a 1 FPS
+  streaming protocol.
+technique: ""
+proposed_technique: Inject retrieved visual latents when visual attention drops
+technique_summary: Keeps recent frames as the visual prefix and, during
+  decoding, retrieves and inserts compressed long-term visual latents whenever
+  the model's averaged attention mass on visual tokens falls below a
+  threshold.
+technique_kind: architecture
+technique_validated_by: "RTVU accuracy against budget-matched insertion
+  policies: VAS-guided 81.55% vs delimiter 81.32%, random 81.06%, no injection
+  80.18%; VideoMME-Long falls 62.11% to 51.67% when long-term memory is
+  removed. Mean VAS rose 0.066 to 0.105, and matched vs shuffled memory raised
+  correct-answer log-odds by 0.27 (Spearman 0.24)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on the same setup where replacing attention-gated
+  injection with random or periodic insertion at equal token budget costs
+  several accuracy points, i.e. the timing signal rather than memory
+  availability carries the gain.
+evidence_note: Measured, single paper, single backbone. The insertion-policy
+  sweep (Fig 5b) and the component ablation (Fig 5c) directly isolate timing
+  vs availability. No confidence intervals or repeated runs are reported, and
+  sub-point differences between insertion policies are within plausible
+  run-to-run noise. Headline comparisons against other systems use different
+  backbones, so only the internal ablations support this claim.
+confidence: medium

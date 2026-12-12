@@ -1,0 +1,37 @@
+id: fine-tuning-omni-speech-llm-emit-all-speech-attributes-once
+ref: CLM-1190
+capability: audio-understanding
+technique: train-single-attributes-first-structured-multi-attribute-output
+statement: >-
+  When fine-tuning an omni speech LLM to emit all speech attributes at once
+  as a single structured JSON, training directly on that full-dimensional
+  target scores below the untuned base model, while first training on
+  single-attribute multiple-choice and open-ended questions and only then
+  shifting to the JSON target exceeds it.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Shown on Qwen3-Omni-30B-A3B (MoE) and Qwen2.5-Omni-7B (dense), LoRA fine-tuned on ~2.3M annotated spontaneous speech utterances, evaluated on a 14-dimension bilingual speech-attrib"
+sources:
+  - source: arxiv-2605-12036
+    stance: supports
+    note: >-
+      Validated by: Average accuracy over 14 speech-attribute tasks on
+      FMSU-Bench: Qwen3-Omni base 69.4%, single-stage JSON-only fine-tune
+      67.8%, three-stage curriculum 72.8%; Qwen2.5-Omni base 59.7%,
+      single-stage 55.2%, three-stage 63.9%.. Measured in a two-row ablation
+      on two backbones of different architecture and scale, each against its
+      own untuned baseline. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On a comparable
+  speech-attribute corpus and matched token budget, single-stage fine-tuning
+  directly on the full structured output matching or exceeding the staged
+  curriculum, or the staged curriculum failing to beat the untuned base
+  model.
+submitted_by: agent:claude-opus-5@Russ-Miller
