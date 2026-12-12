@@ -1,0 +1,47 @@
+arxiv_id: "2606.03179"
+title: "HyperPatch: Sequential Knowledge Editing Under n-ary Structural Drift"
+url: https://doi.org/10.48550/arxiv.2606.03179
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: knowledge-updating
+statement: When multi-hop QA knowledge is edited sequentially, storing each
+  n-ary fact as one atomic hyperedge rather than factoring it into binary
+  triples preserves hop-wise answer accuracy as edits accumulate, because
+  binary factorization lets the retriever assemble locally plausible but
+  globally inconsistent evidence from fragments of different events.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Retrieval-augmented (parameter-preserving) editing of
+  multi-hop QA over MQuAKE-CF-3K-v2 and MQuAKE-T, with Qwen3-8B or GPT-4o-mini
+  as reasoning backbone; holds under edit streams up to the full benchmark
+  edit set.
+technique: ""
+proposed_technique: Store edited facts as atomic hyperedges, not triples
+technique_summary: Represents each n-ary fact as a single hyperedge in a
+  knowledge hypergraph, resolves each edit as a replace/add/ignore operation
+  located by SimHash fingerprint, and retrieves evidence from both a text
+  embedding space and a LoRA-adapted hypergraph-network embedding space.
+technique_kind: retrieval
+technique_validated_by: Hop-wise Accuracy (H-Acc) and Multi-hop Accuracy on
+  MQuAKE-CF-3K-v2 and MQuAKE-T against MeLLo, PokeMQA, KeDKG, FT, ROME, MEMIT;
+  headline relative H-Acc gains of 96.24% (CF, all edits) and 21.06% (T) over
+  the strongest baseline, with an ablation swapping the hypergraph for
+  standard binary triples losing 42.9-88.3% H-Acc.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A triple-based variant that keeps the same SimHash linking,
+  conflict resolution, LoRA adaptation and dual-manifold retrieval but
+  represents facts as binary triples matching the hypergraph version's H-Acc
+  under the all-edits stream would show the representation is not what carries
+  the gain.
+evidence_note: Measured on two MQuAKE subsets with two backbones and six
+  baselines; the hypergraph-vs-triples contrast is a single ablation row
+  within the authors' own system, so it isolates representation against their
+  other components but not against other triple-based pipelines, and no
+  confidence intervals or repeated runs are reported. Headline relative gains
+  are computed against the strongest baseline rather than absolute, which
+  inflates apparent size.
+confidence: low

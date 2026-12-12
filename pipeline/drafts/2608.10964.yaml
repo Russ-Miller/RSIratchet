@@ -1,0 +1,47 @@
+arxiv_id: "2608.10964"
+title: "CARE: Confidence-Aware Reasoning for Reliable Medical VQA"
+url: https://doi.org/10.48550/arxiv.2608.10964
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: For a 7B medical vision-language backbone on medical VQA, adding a
+  reward term that multiplies the mean token probability of the answer span by
+  +1 when the answer is correct and by a penalty coefficient when it is wrong,
+  inside GRPO after a Medical-CoT SFT cold start, lowers expected calibration
+  error below reasoning-tuned 7-8B medical baselines while also raising
+  accuracy, rather than trading one against the other.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen2.5-VL-7B-Instruct trained on verifier-filtered synthetic
+  medical chain-of-thought data, evaluated on VQA-RAD, SLAKE and PathVQA
+  against six published medical reasoning MLLMs; confidence is read off
+  answer-token likelihood, not verbalized.
+technique: ""
+proposed_technique: Reward answer-token confidence only when the answer is correct
+technique_summary: Inside GRPO, add a reward term equal to the mean predicted
+  probability of the tokens in the <answer> span, signed positive when the
+  answer matches ground truth and negative (scaled by a penalty coefficient)
+  when it does not.
+technique_kind: training
+technique_validated_by: Expected calibration error, accuracy/recall, and a
+  VLM-judge hallucination rate on VQA-RAD, SLAKE and PathVQA against six
+  medical reasoning MLLM baselines; e.g. SLAKE ECE 0.115 vs 0.181 for the
+  next-best model with accuracy 0.873 vs 0.831. Stage ablation separates SFT,
+  RL and SFT+RL.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same SFT cold start with GRPO using only format and
+  accuracy rewards, and finding ECE equal to or lower than the CAR variant at
+  matched accuracy, would show the calibration term is not what produced the
+  gain.
+evidence_note: Measured on three standard medical VQA benchmarks with one
+  backbone and one penalty coefficient. The baselines are other published
+  models, not matched-training ablations, so the comparison confounds the
+  reward with the CoT synthesis data and the SFT stage; the internal stage
+  ablation separates SFT from RL but not the calibration term from the
+  accuracy reward within RL. No seed variance or confidence intervals
+  reported.
+confidence: low

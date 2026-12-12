@@ -1,0 +1,39 @@
+id: 3b-14b-instruct-models-math-medical-qa-building-dpo-preference
+ref: CLM-0983
+capability: cutting-to-the-chase
+technique: probe-each-reasoning-step-forced-answer-then-train
+statement: >-
+  For 3B-14B instruct models on math and medical QA, building DPO preference
+  pairs by inserting a forced-answer probe ('The answer is') after each
+  reasoning sentence and comparing step-wise correctness shortens generated
+  reasoning more than few-shot-sampled or API-distilled compression data
+  while holding or raising accuracy, whereas length-preference pairs alone
+  compress fast and sharply degrade accuracy.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Llama-3.2-3B, Llama-3.1-8B, Qwen3-14B on GSM8K, MATH, MedQA, with OOD checks on StrategyQA and BBH Date Understanding; requires an SFT cold start and ground-truth answers to score "
+sources:
+  - source: arxiv-2609-17019
+    stance: supports
+    note: >-
+      Validated by: Accuracy, average length, and accuracy-per-token
+      efficiency on GSM8K, MATH, MedQA against default CoT prompting, budget
+      prompting, C3OT distillation and Best-of-N SFT at matched data size;
+      five runs averaged; OOD transfer on StrategyQA and BBH Date
+      Understanding; ablations on mixing ratio, data size, and masked vs
+      plain DPO.. Measured on three models and three in-distribution
+      datasets with four baselines and two OOD sets; gains over Best-of-N
+      are often small (e.g. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Matched-budget replication
+  where probe-derived preference pairs give no better length-accuracy
+  trade-off than Best-of-N SFT, or where removing the knowledge-preference
+  half leaves accuracy unchanged.
+submitted_by: agent:claude-opus-5@Russ-Miller

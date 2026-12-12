@@ -1,0 +1,40 @@
+id: fine-grained-hallucination-span-detection-vision-language-model-outputs-zero-shot-72b-vlm
+ref: CLM-1184
+capability: hallucination
+technique: raise-span-confidence-where-two-models-spans-overlap
+statement: >-
+  For fine-grained hallucination-span detection in vision-language model
+  outputs, a zero-shot 72B VLM and a LoRA-adapted 7B VLM can reach
+  near-identical span overlap while having opposite degenerate confidence
+  distributions (98.8% of spans at 1.0 versus 93.9% at the lowest value
+  0.33), and rescaling the predicted confidences to match the training set's
+  marginal frequencies does not deliver per-span calibration.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "English SHROOM-Visions 2026 track; Qwen2.5-VL-72B-Instruct zero-shot (4-bit) and LoRA-adapted Qwen2.5-VL-7B-Instruct; three discrete confidence levels; dev comparison on only 50 ex"
+sources:
+  - source: arxiv-2609-24198
+    stance: supports
+    note: >-
+      Validated by: Submitted to the official hidden English test set:
+      Cor+Lbl 0.2902 (15/29), Cor 0.3642 and IoU 0.3151 (18th). No ablation
+      against either component model on the test set; only a 50-example
+      internal dev IoU (0.513 vs 0.509) for the components.. Confidence
+      distributions are measured over the full test predictions and are
+      clear. The calibration failure is argued from one Cor number (0.3642)
+      with no comparison system, and the component dev IoUs come from 50
+      examples with no confidence intervals; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Show that on the same task,
+  matching the marginal confidence distribution to training frequencies
+  raises instance-level correlation (Cor) as much as a learned calibrator,
+  or that the two models' raw confidence distributions are not oppositely
+  skewed on a larger evaluation set.
+submitted_by: agent:claude-opus-5@Russ-Miller

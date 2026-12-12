@@ -1,0 +1,38 @@
+id: detectors-hallucination-llm-generated-structured-bug-report-summaries-omissions-far
+ref: CLM-1172
+capability: hallucination
+statement: >-
+  For detectors of hallucination in LLM-generated structured bug report
+  summaries, omissions are far harder to catch than fabrications, because
+  the detector must notice information absent from the summary rather than
+  unsupported text present in it: a fine-tuned Ministral-3B reached 0.954
+  recall on injected additions and 0.888 on reorderings but only 0.383 on
+  removals, with missed implicit or omitted information the single largest
+  error category (44.8% of 163 errors).
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Synthetically injected hallucinations in structured Mozilla bug report summaries (Steps-to-Reproduce, Actual Behavior, Expected Behavior), detectors fine-tuned on 1B-8B open models"
+sources:
+  - source: arxiv-2605-24137
+    stance: supports
+    note: >-
+      Measured on a 1,354-case synthetic test split from BugsRepo with
+      controlled injection of add/remove/reorder errors; per-type
+      precision/recall reported for the best model only, plus manual coding
+      of all 163 errors by three authors (Fleiss kappa 0.200, low).
+      Injection is LLM-generated, so the distribution may not match organic
+      omissions, and removal cases were deliberately concentrated in
+      declarative AB/EB sections.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A detector trained on
+  the same benchmark reaching recall on removal-type hallucinations
+  comparable to its recall on addition-type ones, or an error analysis
+  showing omission errors are no more frequent than fabrication errors.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,69 @@
+id: arxiv-2601-02456
+ref: SRC-1068
+kind: paper
+title: "InternVLA-A1: Unifying Understanding, Generation and Action for
+  Robotic Manipulation"
+authors:
+  - Junhao Cai
+  - Zetao Cai
+  - Jiafei Cao
+  - Yilun Chen
+  - Z. -H. He
+  - Lei Jiang
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.02456"
+url: https://arxiv.org/abs/2601.02456
+tags:
+  - ingested
+summary: Prevalent Vision-Language-Action (VLA) models are typically built
+  upon Multimodal Large Language Models (MLLMs) and demonstrate exceptional
+  proficiency in semantic understanding, but they inherently lack the
+  capability to deduce physical world dynamics. Consequently, recent
+  approaches have shifted toward World Models, typically formulated via video
+  prediction; however, these methods often suffer from a lack of semantic
+  grounding and exhibit brittleness in the presence of video prediction
+  errors. To synergize semantic understanding with dynamic predictive
+  capabilities, we present InternVLA-A1.
+notes: "Filed as a source on embodied-control from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a unified
+  architecture combining semantic understanding and visual foresight that
+  raises real-robot manipulation success over prior VLA baselines like pi0.5.
+  No claim has been drafted from it yet."
+ingested_at: 2026-12-12
+brief: >-
+  Adding a lightweight future-frame prediction expert to a
+  vision-language-action policy helps most where the scene is moving, not
+  where it is static. InternVLA-A1 wires 3 experts, understanding, generation
+  and action, into one Mixture-of-Transformers with a blockwise attention mask
+  enforcing understanding to generation to action.
+
+
+  The generation expert compresses COSMOS VAE latents to 16 tokens per view
+  and decodes future frames in a single parallel pass, keeping inference at
+  ~13 Hz on one RTX 4090. Variants at 2B and 3B are built on InternVL3-1B and
+  Qwen3-VL-2B, pre-trained on 692M frames mixing InternData-A1 simulation
+  (396M), AgiBot-World (206M), EgoDex human video (68M), then tested on 12
+  real tasks across 3 robots, 30 rollouts each, plus RoboTwin 2.0.
+
+
+  InternVLA-A1 (3B) averages 75.1% on 10 static tasks against 70.7% for π0.5
+  and 60.6% for π0. On the 2 dynamic tasks the gap widens: 80.0% vs 53.3% on
+  Express Sorting, 93.3% vs 66.7% on Ingredient Picking. RoboTwin 2.0 gains
+  2.6% over π0.5.
+
+
+  The causal claim is ablated: removing the generation expert drops the
+  12-task average from 77.0% to 57.6%, with the largest losses on the dynamic
+  tasks. Removing pre-training drops 77.0% to 25.4%. Data-source ablation
+  isolates real data as the component that lifts real-world transfer (Place
+  flower 53.3% to 60.0%, Sort parts 40.0% to 53.3%).
+
+
+  No matched-compute baseline, and semantic reasoning was not evaluated; the
+  authors note the understanding expert never saw VQA data. If you are
+  building manipulation policies for conveyor-like moving-target settings,
+  foresight tokens are worth the 2 extra experts.
+brief_generated_at: 2026-12-12
+brief_model: claude-opus-5
+brief_source: full-text

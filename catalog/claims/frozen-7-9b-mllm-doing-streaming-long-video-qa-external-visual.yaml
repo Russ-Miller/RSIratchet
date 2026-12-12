@@ -1,0 +1,39 @@
+id: frozen-7-9b-mllm-doing-streaming-long-video-qa-external-visual
+ref: CLM-1203
+capability: video-temporal-reasoning
+technique: inject-retrieved-visual-latents-visual-attention-drops
+statement: >-
+  For a frozen 7-9B MLLM doing streaming and long-video QA with an external
+  visual memory, most of the accuracy comes from having compressed long-term
+  visual latents retrievable at all, not from timing their injection: gating
+  injection on a drop in the model's visual attention beats budget-matched
+  random or fixed-delimiter insertion by well under a point, while removing
+  injection entirely costs much more, especially on long videos.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One frozen Qwen3.5-9B backbone with a LoRA-trained memory compressor; measured on StreamingBench RTVU and VideoMME-Long under a 1 FPS streaming protocol."
+sources:
+  - source: arxiv-2608-10949
+    stance: supports
+    note: >-
+      Validated by: RTVU accuracy against budget-matched insertion policies:
+      VAS-guided 81.55% vs delimiter 81.32%, random 81.06%, no injection
+      80.18%; VideoMME-Long falls 62.11% to 51.67% when long-term memory is
+      removed. Mean VAS rose 0.066 to 0.105, and matched vs shuffled memory
+      raised correct-answer log-odds by 0.27 (Spearman 0.24).. Measured,
+      single paper, single backbone. The insertion-policy sweep (Fig 5b) and
+      the component ablation (Fig 5c) directly isolate timing vs
+      availability. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An ablation on the same
+  setup where replacing attention-gated injection with random or periodic
+  insertion at equal token budget costs several accuracy points, i.e. the
+  timing signal rather than memory availability carries the gain.
+submitted_by: agent:claude-opus-5@Russ-Miller

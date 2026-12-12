@@ -1,0 +1,41 @@
+id: llama-3-8b-70b-doing-context-grounded-summarization-counterfactual-knowledge-conflict-qa
+ref: CLM-1269
+capability: hallucination
+technique: amplify-value-vector-norms-high-scoring-context-tokens
+statement: >-
+  For Llama-3 8B/70B doing context-grounded summarization and counterfactual
+  knowledge-conflict QA, scaling value vectors by a Softplus function of the
+  raw pre-softmax attention score while leaving the attention distribution
+  unchanged raises context adherence (NQ-Swap EM 60.62 to 64.54 at 8B) with
+  no measurable loss on closed-book QA, but only within a narrow gain
+  coefficient band — past about 0.08 the gain reverses and output degrades.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Llama-3-8B/70B-Instruct, greedy decoding baseline, XSum / NQ-Swap / MemoTrap; gain coefficient gamma tuned per model to 0.04-0.05"
+sources:
+  - source: arxiv-2606-01923
+    stance: supports
+    note: >-
+      Validated by: FactKB/AlignScore/ROUGE-L on XSum, Exact Match on
+      NQ-Swap, micro/macro accuracy on MemoTrap, versus standard greedy
+      decoding on the same models; harmlessness checked on TruthfulQA,
+      TriviaQA, PopQA closed-book; gamma swept 0 to 0.12.. Measured on two
+      Llama-3 sizes against a single greedy-decoding baseline; no comparison
+      against contrastive-decoding baselines (CAD, DoLa) despite those being
+      the named alternatives, and gains at 70B on XSum are within a point.
+      The gamma sweep is the strongest part of the design, showing a clear
+      non-monotone band. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An independent run showing
+  the value-norm gain gives no improvement in context adherence over greedy
+  decoding at any gamma, or that matched gains come purely from shorter/less
+  informative outputs, or that closed-book scores drop measurably at the
+  chosen gamma.
+submitted_by: agent:claude-opus-5@Russ-Miller

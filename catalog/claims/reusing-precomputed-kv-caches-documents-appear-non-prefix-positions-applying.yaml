@@ -1,0 +1,40 @@
+id: reusing-precomputed-kv-caches-documents-appear-non-prefix-positions-applying
+ref: CLM-1450
+capability: long-context-degradation
+technique: learn-position-agnostic-compressed-kv-cache-via-sidecar
+statement: >-
+  When reusing precomputed KV caches for documents that appear at non-prefix
+  positions, applying a generic eviction-based KV compressor (e.g. SnapKV at
+  4x) before reuse collapses accuracy on long-context QA and summarization,
+  because standard compressed KV states are tied to their original context
+  and position; compression must be learned jointly with concatenation to
+  survive reuse.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Instruction-tuned 4B-14B LLMs (Llama-3.1-8B, Qwen2.5-7B, Qwen3-4B/14B) on LongBench multi-document QA and summarization under non-prefix KV reuse with offline-extracted document ca"
+sources:
+  - source: arxiv-2607-17715
+    stance: supports
+    note: >-
+      Validated by: LongBench F1/ROUGE-L and RULER retrieval against full
+      recompute, naive reuse, EPIC, CacheBlend and Block-Attention, plus a
+      SnapKV-stacked control showing naive compression collapse (e.g.
+      HotpotQA 0.4363 to 0.0897 for EPIC+SnapKV); TTFT and per-token decode
+      latency measured to 128k context.. Measured: Table 3 reports large
+      drops for SnapKV stacked on four reuse methods across five LongBench
+      datasets on Llama3.1-8B, and the learned alternative holds accuracy
+      near or above full recompute at 4x. Single paper, authors' own method
+      is the comparison arm; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A generic eviction or
+  quantization compressor applied before non-prefix KV reuse that retains
+  near-full-recompute accuracy at 4x compression across these benchmarks,
+  without composability-aware training.
+submitted_by: agent:claude-opus-5@Russ-Miller

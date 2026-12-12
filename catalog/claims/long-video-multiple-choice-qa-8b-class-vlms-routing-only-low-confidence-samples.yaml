@@ -1,0 +1,38 @@
+id: long-video-multiple-choice-qa-8b-class-vlms-routing-only-low-confidence-samples
+ref: CLM-1334
+capability: video-temporal-reasoning
+technique: gate-tool-augmented-video-search-answer-logit-margin
+statement: >-
+  For long-video multiple-choice QA with 8B-class VLMs, routing only
+  low-confidence samples (logit margin below threshold) into a
+  tool-augmented temporal cropping loop scores higher than running that same
+  loop on every sample, so the gain comes from selective invocation rather
+  than from the extra computation.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Multiple-choice long-video QA benchmarks (Video-MME long, MLVU, LongVideoBench, LVBench, VideoEval-Pro) with Qwen3-VL-8B as reasoner and a 4B verifier, training-free; relies on opt"
+sources:
+  - source: arxiv-2607-24582
+    stance: supports
+    note: >-
+      Validated by: Accuracy on five long-video QA benchmarks against the
+      Qwen3-VL backbone and against a 'Uniform Stage 2' ablation that routes
+      all samples into the loop: 60.1 vs 59.3 (backbone) and 59.0 (uniform)
+      on Video-MME long; 50.1 vs 46.9 and 49.8 on LVBench; Stage 2 skipped
+      on 38.6% of 7,227 samples; Stage-1 accuracy rises monotonically with
+      margin.. Measured on five benchmarks with one backbone family and a
+      single threshold set (tau=0.97, delta=0.60, K=2) fixed across
+      benchmarks. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On the same benchmarks
+  and backbone, running the tool loop on every sample matches or beats
+  confidence-gated routing, or Stage-1 accuracy shows no monotone relation
+  with the logit margin.
+submitted_by: agent:claude-opus-5@Russ-Miller

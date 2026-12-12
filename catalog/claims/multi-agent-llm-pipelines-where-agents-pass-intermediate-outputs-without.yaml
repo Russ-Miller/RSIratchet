@@ -1,0 +1,38 @@
+id: multi-agent-llm-pipelines-where-agents-pass-intermediate-outputs-without
+ref: CLM-1356
+capability: multi-model-coordination
+technique: verify-messages-inter-agent-boundaries-inside-agents
+statement: >-
+  In multi-agent LLM pipelines where agents pass intermediate outputs
+  without validating them at inter-agent boundaries, adversarial content
+  accepted at one agent is forwarded as trusted input and attack success is
+  governed by the pipeline structure rather than the backbone model, so
+  swapping the model gives only marginal resistance.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Five-layer, ten-agent pipeline with no content sanitization, quorum, or identity attestation; four attack classes; GPT-5-mini, Claude Sonnet 4.5, Kimi K2.5; 1,080 attack runs plus "
+sources:
+  - source: arxiv-2608-00718
+    stance: supports
+    note: >-
+      Validated by: Not measured — the paper argues for these checks and
+      measures only the harm from their absence (attack success 0.61-0.86,
+      recovery below 0.22, accuracy falling from a 0.80 clean baseline)..
+      Measured: success-rate spread across the three models was at most 0.07
+      for A1 versus 0.25 between attack types for a single model, a roughly
+      fourfold ratio the authors use to attribute the effect to structure.
+      Only three models and one pipeline topology, so 'structural' is argued
+      from a narrow model sample and one architecture; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-12
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A cross-model evaluation
+  under an identical pipeline where backbone choice moves attack success by
+  more than the spread across attack classes, or where a safety-tuned model
+  drives injection propagation near zero without any boundary check added.
+submitted_by: agent:claude-opus-5@Russ-Miller
