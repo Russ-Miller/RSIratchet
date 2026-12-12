@@ -1,0 +1,49 @@
+arxiv_id: "2609.22813"
+title: Commonsense-Grounded Path Planning from Abstract Instructions
+url: https://doi.org/10.48550/arxiv.2609.22813
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: For path planning on a topological map under an abstract
+  instruction, having an LLM compare regions pairwise (which of two to avoid
+  more, and whether each is worth a detour) and turning the resulting total
+  order into hierarchical edge costs for A* yields routes matching a reference
+  behavior more often than having the LLM write the route directly, select
+  among geometry-derived candidate routes, or score each region on its own
+  absolute scale.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Simulated indoor service environments (supermarket,
+  restaurant, hospital), ~50-95-node topological maps, static situations
+  observed once from overhead images before planning; judgments by Claude
+  Haiku 4.5.
+technique: ""
+proposed_technique: Rank regions pairwise, then use the ranking as search costs
+technique_summary: An LLM judges each region's detour-worthiness and compares
+  regions in pairs; the resulting total order over regions plus route length
+  becomes a lexicographic cost vector driving classical graph search, so every
+  returned route is valid.
+technique_kind: process
+technique_validated_by: On a purpose-built 1350-problem benchmark with
+  recorded reference routes, behavior match 76.0/79.6/81.3% across three
+  environments vs 64.7/70.7/64.4% for absolute scoring, 61.6/61.8/57.8% for
+  candidate selection, 38.4/40.4/34.0% for direct route writing;
+  critical-region violations 0-6.5% vs 24/0.5/9.5% for absolute scoring.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same benchmark or a comparable one, an absolute per-region
+  scoring planner (or an LLM selecting among candidate routes) matching or
+  exceeding pairwise-ranked search on behavior match and critical-violation
+  rate.
+evidence_note: "Measured on the authors' own benchmark, which they designed
+  and whose reference routes they defined, so the ground truth and the method
+  share an authoring source. All LLM-based planners used the same backbone and
+  same region descriptions, which isolates the cost-construction mechanism.
+  Ablation shows the gain is partly bottlenecked by VLM description quality:
+  giving gold descriptions raises behavior match to 95.3%, so the measured
+  margin reflects the pipeline, not the ranking idea alone. Over-conservatism
+  remains high (30-48.7%), worse than candidate selection."
+confidence: medium

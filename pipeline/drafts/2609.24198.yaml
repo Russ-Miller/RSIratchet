@@ -1,0 +1,46 @@
+arxiv_id: "2609.24198"
+title: "SKstars at SHROOM: Visions Agreement-Guided Ensembling of Zero-Shot
+  and LoRA-Adapted Vision--Language Models"
+url: https://doi.org/10.48550/arxiv.2609.24198
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For fine-grained hallucination-span detection in vision-language
+  model outputs, a zero-shot 72B VLM and a LoRA-adapted 7B VLM can reach
+  near-identical span overlap while having opposite degenerate confidence
+  distributions (98.8% of spans at 1.0 versus 93.9% at the lowest value 0.33),
+  and rescaling the predicted confidences to match the training set's marginal
+  frequencies does not deliver per-span calibration.
+kind: observation
+backing_strength: single-paper
+scope_condition: English SHROOM-Visions 2026 track; Qwen2.5-VL-72B-Instruct
+  zero-shot (4-bit) and LoRA-adapted Qwen2.5-VL-7B-Instruct; three discrete
+  confidence levels; dev comparison on only 50 examples.
+technique: ""
+proposed_technique: Raise span confidence where two models' spans overlap
+technique_summary: Seed the hallucinated-span set from a large zero-shot VLM,
+  then raise each span's confidence from the lowest to the middle level when a
+  LoRA-adapted smaller VLM predicts an overlapping span (span IoU >= 0.3),
+  discarding spans only the small model found.
+technique_kind: process
+technique_validated_by: "Submitted to the official hidden English test set:
+  Cor+Lbl 0.2902 (15/29), Cor 0.3642 and IoU 0.3151 (18th). No ablation
+  against either component model on the test set; only a 50-example internal
+  dev IoU (0.513 vs 0.509) for the components."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that on the same task, matching the marginal confidence
+  distribution to training frequencies raises instance-level correlation (Cor)
+  as much as a learned calibrator, or that the two models' raw confidence
+  distributions are not oppositely skewed on a larger evaluation set.
+evidence_note: Confidence distributions are measured over the full test
+  predictions and are clear. The calibration failure is argued from one Cor
+  number (0.3642) with no comparison system, and the component dev IoUs come
+  from 50 examples with no confidence intervals; the ensemble's contribution
+  is never isolated against either component on the test set, and the
+  dev-to-test IoU drop (0.51 to 0.3151) is confounded by human-written items
+  absent from training.
+confidence: low

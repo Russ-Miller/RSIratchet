@@ -1,0 +1,44 @@
+arxiv_id: "2609.23133"
+title: "AquaCap: A Training-Free Underwater Embodied Agent with Code-as-Policy"
+url: https://doi.org/10.48550/arxiv.2609.23133
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: "For training-free LLM code-as-policy underwater manipulation,
+  metric geometric estimation is the load-bearing component: replacing a
+  SAM3-mask plus PCA/ICP model-registration pipeline with VLM localization and
+  depth back-projection costs far more grasping success than merging the
+  planner and coder into one agent or removing the failure-correction memory."
+kind: observation
+backing_strength: single-paper
+scope_condition: Simulated BlueROV2 with a 5-DoF arm on four Stonefish
+  grasping tasks, 40 trials per configuration, DeepSeek/Qwen backbones;
+  grasping only, not navigation or tracking.
+technique: ""
+proposed_technique: Estimate target pose by ICP model registration, not VLM depth back-projection
+technique_summary: Segment the instructed target with a VLM-prompted
+  segmenter, filter the wrist depth point cloud, and fit a configured cylinder
+  model by PCA initialization plus ICP, passing only accepted pose estimates
+  with quality flags to the planning and coding agents.
+technique_kind: tooling
+technique_validated_by: "Ablation over 40 matched grasping trials: full
+  pipeline 26/40 (65.0%) vs VLM-based perception 7/40 (17.5%), vs single-agent
+  20/40 and no-memory 21/40; VLM perception failed on both pipe tasks
+  entirely."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An underwater or similar degraded-vision manipulation setup where
+  swapping explicit model-registration geometry for VLM-estimated poses costs
+  no more success than removing the agent split or the failure memory, under
+  matched trials.
+evidence_note: Measured, single paper, one simulator, 40 trials per arm with
+  wide CIs (full 49.5-77.9%, VLM 8.8-32.0%) — the perception gap is large
+  enough to clear the intervals, the agent/memory gaps are not. Real-robot
+  grasping fell to 20% (2/10), so the simulation ranking is not shown to hold
+  on hardware.
+confidence: medium
+problems:
+  - "figures not in the source: 7.9%, 8.8, 2.0%"
