@@ -1,0 +1,59 @@
+id: arxiv-2601-02972
+ref: SRC-1072
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-13
+brief: >-
+  Penalizing tokens generated after the first correct answer in a reasoning
+  trace, rather than imposing a fixed thinking budget, cuts chain-of-thought
+  length while holding accuracy roughly flat. The penalty is the share of
+  tokens after the first correct answer, applied only when the final answer is
+  correct, so self-correction stays unpunished and redundant self-verification
+  is discouraged.
+
+
+  The pipeline is SFT (shortest-correct rejection sampling, or reformatting
+  traces to drop the end summary) then GRPO with that penalty, trained on 13K
+  DeepScaleR math problems and evaluated on 7 benchmarks: MATH-500, AIME 24,
+  AIME 25, GPQA Diamond, CommonsenseQA, LiveCodeBench, LongBenchv2.
+
+
+  On Qwen3-8B, Adaptive-Answer cuts length 28% and Format-Adaptive-Answer 33%,
+  with about a 1-point accuracy drop; Qwen3-32B drops 40-41% at 2.5 points.
+  AUC OAA reaches 76.6 versus 71.6 for the base model and 74.0 for the best
+  baselines (SFT, TWYN).
+
+
+  Measured, with per-stage ablations: RL without SFT gives 73.2 AUC OAA
+  against 76.6 for the full pipeline, and reformatting SFT alone removes 10%
+  of tokens with no accuracy loss.
+
+
+  Gains do not transfer well off-domain: on LiveCodeBench and LongBenchv2
+  length falls only 8-14%, plain SFT and hard-length RL win, and the base
+  model beats everything on LiveCodeBench. On Qwen3-1.7B and
+  DeepSeek-R1-Qwen-7B-Distill, AUC OAA falls below base despite shorter
+  traces. Only dense Qwen3-family models plus 1 distilled model were tested.
+
+
+  If you are tuning for length, treat the first-correct-answer penalty as a
+  stronger default than budget forcing, but expect it to fail below roughly 8B
+  and outside math.
+brief_generated_at: 2026-12-13
+brief_model: claude-opus-5
+brief_source: full-text

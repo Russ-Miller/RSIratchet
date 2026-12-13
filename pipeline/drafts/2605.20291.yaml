@@ -1,0 +1,45 @@
+arxiv_id: "2605.20291"
+title: "Weasel: Out-of-Domain Generalization for Web Agents via
+  Importance-Diversity Data Selection"
+url: https://doi.org/10.48550/arxiv.2605.20291
+drafted_at: 2026-12-02
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: When fine-tuning 4B-8B open models on offline web-agent
+  trajectories, selecting ~19% of trajectory steps by a combined
+  goal-relevance and pairwise-diversity objective yields higher zero-shot
+  success on unseen web benchmarks than training on the full set, uniform
+  subsampling, or LLM-as-judge selection at the same budget.
+kind: observation
+backing_strength: single-paper
+scope_condition: Offline imitation training of web agents on AgentTrek and
+  NNetNav trajectories; evaluated zero-shot on WebArena-Lite, WebArena,
+  MiniWob, WorkArena with Qwen2.5-7B, Gemma3-4B, Qwen3-8B; absolute success
+  rates remain low (5-21%).
+technique: ""
+proposed_technique: Select trajectory steps by goal relevance plus pairwise diversity
+technique_summary: Greedily picks a fixed-budget subset of demonstration steps
+  maximizing BERTScore similarity to the task goal plus pairwise dissimilarity
+  across states and model answers, with AXTree states pruned to a window
+  around the ground-truth action target.
+technique_kind: training
+technique_validated_by: Success rate on four held-out web benchmarks after
+  SFT, against full-data SFT (52K steps), uniform 10K subsampling, and
+  LLM-as-judge 10K selection; ablations isolate the unary term (10.9),
+  diversity term (7.9), and both (14.5) on WebArena-Lite with Qwen2.5-7B.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Matched-budget uniform subsampling equalling or beating the
+  importance-diversity subset on out-of-domain success across models and
+  training sources, or the gain disappearing once training epochs/token
+  budgets are equalized.
+evidence_note: Measured across 3 model families, 2 training datasets, 4
+  benchmarks, with baselines at matched 10K-step budgets and component
+  ablations. Single-run numbers, no seeds or confidence intervals; absolute
+  success rates are low so a few-point gain rests on few successful episodes.
+  Qwen3-8B gains confound selection with self-generated reasoning traces,
+  though an ablation separates them (17.0 selection-only vs 21.2 combined).
+confidence: medium
