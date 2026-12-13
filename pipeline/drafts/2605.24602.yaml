@@ -1,0 +1,50 @@
+arxiv_id: "2605.24602"
+title: "Correcting Visual Blur Induced by Attention Distraction to Reduce
+  Hallucinations: Algorithm and Theory"
+url: https://doi.org/10.48550/arxiv.2605.24602
+drafted_at: 2026-12-02
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In 7B-13B open vision-language models (LLaVA-1.5, Shikra,
+  MiniGPT-4, Qwen-VL), object hallucination coincides with dispersed and
+  cross-head-inconsistent attention over image patches plus a decline of
+  visual attention mass as the response lengthens, so adding a per-layer
+  cross-head mean minus variance term to pre-softmax visual attention scores
+  and reinjecting attention from the most-attended earlier text position
+  lowers CHAIR hallucination rates without training.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Open 7B-13B VLMs, COCO-based CHAIR captioning and POPE
+  existence probing; correction applied only in mid-to-deep decoder layers and
+  gated off when peak text attention exceeds peak visual attention by a
+  threshold; gains on POPE are smaller and absent for MiniGPT-4 on some
+  splits.
+technique: ""
+proposed_technique: Enrich cross-head attention, then reinject past visual attention
+technique_summary: At decoding time, raise each visual token's pre-softmax
+  attention score by the top-k-head mean minus a scaled variance, add a
+  fraction of the attention that the most influential recent text token paid
+  to the same visual tokens, and skip the whole adjustment when peak textual
+  attention exceeds peak visual attention by a threshold.
+technique_kind: decoding
+technique_validated_by: CHAIR CS/CI and precision on five MLLMs at
+  64/128/256/512 max new tokens, and POPE accuracy/F1 on random, popular,
+  adversarial splits, against greedy, beam, OPERA, VCD, MemVR and HGAI; best
+  on all CHAIR cells (avg CS 17.5 vs 26.7 for the next best) and on POPE for
+  all models except MiniGPT-4.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Entropy and cross-head KL of visual attention fail to separate
+  hallucinated from grounded object tokens on a held-out set, or the full AFIP
+  adjustment gives no CHAIR reduction over the same backbones once the gating
+  and layer-range choices are tuned for the baseline too.
+evidence_note: "Measured: entropy and KL-divergence group comparisons on COCO
+  captions with CHAIR-derived real/hallucinated labels (p<0.01), plus CHAIR
+  and POPE benchmark tables across five models and four baselines. The
+  diagnostic evidence is correlational; causality is argued only through the
+  intervention's benchmark gains, and the paper does not report object recall
+  or coverage, which other work shows can fall alongside CHAIR."
+confidence: medium

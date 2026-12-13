@@ -1,0 +1,63 @@
+id: arxiv-2601-00623
+ref: SRC-1053
+kind: paper
+title: "DA-DPO: Cost-efficient Difficulty-aware Preference Optimization for
+  Reducing MLLM Hallucinations"
+authors:
+  - Longtian Qiu
+  - Shan Ning
+  - Chuyu Zhang
+  - Sun Jiaxuan
+  - Xuming He
+year: 2026
+date: 2026-01-02
+arxiv_id: "2601.00623"
+url: https://arxiv.org/abs/2601.00623
+tags:
+  - ingested
+summary: Direct Preference Optimization (DPO) has shown strong potential for
+  mitigating hallucinations in Multimodal Large Language Models (MLLMs).
+  However, existing multimodal DPO approaches often suffer from overfitting
+  due to the difficulty imbalance in preference data. Our analysis shows that
+  MLLMs tend to overemphasize easily distinguishable preference pairs, which
+  hinders fine-grained hallucination suppression and degrades overall
+  performance. To address this issue, we propose Difficulty-Aware Direct
+  Preference Optimization (DA-DPO), a cost-effective framework designed to
+  balance the learning pro
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes
+  difficulty-aware reweighting of preference pairs in DPO and reports reduced
+  hallucination and better generalization in MLLMs. No claim has been drafted
+  from it yet."
+ingested_at: 2026-12-13
+brief: >-
+  Standard DPO on multimodal preference data overfits the easy pairs, cutting
+  hallucination but degrading general vision-language ability; softly
+  down-weighting easy pairs recovers much of that loss. DA-DPO estimates pair
+  difficulty training-free by comparing CLIP ViT-L/14@336 image-text score
+  gaps and LLaVA-v1.5-7B log-likelihood gaps between chosen and rejected
+  responses, fuses them by each model's preference-classification accuracy,
+  and uses the result to scale per-sample beta.
+
+
+  Training on BPO's 180k pairs with LLaVA-v1.5-7B/13B and LLaVA-OneVision-7B,
+  evaluated on AMBER, MMHal, Object HalBench, POPE plus GQA, SeedBench, MME,
+  LLaVA-Bench. On 7B, AMBER generative HalRate falls from 35.7 (DPO) to 28.0;
+  LLaVA-Bench rises from 70.5 to 75.4; GQA from 45.3 to 59.8 against 62.0 for
+  the untuned base, so degradation is reduced, not erased. MME perception
+  stays below base (1406.6 vs 1510.7).
+
+
+  Effects are measured with ablations: CLIP-only, MLLM-only, and fused scores;
+  swapped estimators (EVA-CLIP 8B, LLaVA-OneVision 7B); hard-filtering
+  baselines removing 10%, 25%, 50% of easy samples, which DA-DPO beats on most
+  hallucination metrics; replication on VLFeedback and LLaVA-RLHF. Reward-gap
+  bucket training shows the 25-50% bucket helps most, not the hardest.
+
+
+  All models are LLaVA-family, 7B-13B, and difficulty has no oracle label. If
+  you run multimodal DPO, reweighting by proxy difficulty is cheap and
+  preserves general ability better than filtering.
+brief_generated_at: 2026-12-13
+brief_model: claude-opus-5
+brief_source: full-text
