@@ -1,0 +1,49 @@
+arxiv_id: "2607.15674"
+title: A Generative Partially Specified Finite State Machine Approach to
+  Complex Behaviour Planning
+url: https://doi.org/10.48550/arxiv.2607.15674
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: "When an LLM must emit a robot behaviour plan as a textual
+  artifact, expressing it as a flat event-triggered finite-state-machine graph
+  yields more syntactically and semantically valid plans in zero-shot
+  prompting than expressing it as a Behaviour Tree XML, with the gap
+  concentrated in zero-shot (frontier GPT models on 5 navigation tasks: 90%
+  success/10% partial for FSM plans vs 54% success for BT plans, BT success
+  coming almost entirely from one-shot prompts)."
+kind: observation
+backing_strength: single-paper
+scope_condition: Navigation waypoint-plus-recovery tasks in simulation; cloud
+  GPT-4o/4.1/5 models. Reverses for local 7B models (CodeLlama, LlamaChat),
+  where the FSM prompt overflows the context window and BT generation scores
+  higher.
+technique: ""
+proposed_technique: Have the LLM emit a flat FSM graph, not a behaviour tree
+technique_summary: Define robot behaviour plans as XML state/event graphs with
+  sequential, recovery, parallel-any and parallel-all control blocks, parsed
+  and validated against the robot's declared capabilities before execution,
+  instead of as hierarchical ticking behaviour trees.
+technique_kind: prompting
+technique_validated_by: 10 generations per task across 5 navigation tasks and
+  7 LLMs, zero-shot and one-shot, graded Failed/Partial/Successful on
+  syntactic and semantic correctness by three human evaluators, benchmarked
+  against BTGenBot's generation pipeline with a recovery example added to its
+  one-shot prompt.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched comparison on non-navigation task families, or with
+  prompt length and capability-description detail equalized across the two
+  representations, showing BT plans generated zero-shot at equal or higher
+  validity than FSM plans.
+evidence_note: "Measured, but the two arms differ in more than representation:
+  the FSM prompt was restricted to Nav2 waypoint info while the BT arm used
+  BTGenBot's own prompt, and the authors note the FSM prompt is long enough to
+  break small local models. Single task domain (navigation), single BT
+  baseline, human grading by three evaluators with no reported agreement
+  statistic. Complex-behaviour experiment is a demonstration with no
+  baseline."
+confidence: low
