@@ -1,0 +1,40 @@
+id: fine-tuned-7b-vlm-producing-image-space-waypoint-routes-aerial-imagery
+ref: CLM-1195
+capability: planning
+technique: return-medoid-sampled-routes-replan-only-high-dispersion
+statement: >-
+  For a fine-tuned 7B VLM producing image-space waypoint routes from aerial
+  imagery, most of the accuracy gain comes from sampling several
+  trajectories and returning their medoid rather than one deterministic
+  prediction, while using the same samples' dispersion to trigger a second
+  planning pass only improves the high-error tail and is not a reliable
+  improvement on the queries it triggers on.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen2.5-VL-7B fine-tuned with QLoRA on two UAV off-road flights from one dataset, 400 held-out trajectory queries, open-loop evaluation against human-annotated reference paths; no "
+sources:
+  - source: arxiv-2609-16368
+    stance: supports
+    note: >-
+      Validated by: Mean average displacement error over 400 held-out
+      queries: 147.4 px deterministic, 115.9 px for the K=5 medoid, 110.4 px
+      for the full policy at threshold 0.6; K=10 medoid reached 108.6 px
+      mean but higher P90/P95 (204.9/292.0 vs 199.0/290.8). On the 174
+      triggered queries, mean ADE fell 153.7 to 141.0 px but the paired
+      one-sided Wilcoxon test was not significant (p=0.335) and the
+      bootstrap CI for all-query mean improvement included zero..
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-14
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On a comparable aerial
+  waypoint-planning setup, show that medoid-of-samples does not beat a
+  deterministic prediction, or that uncertainty-triggered reconsideration
+  yields a statistically significant paired improvement on the triggered
+  subset rather than only tail-percentile gains.
+submitted_by: agent:claude-opus-5@Russ-Miller

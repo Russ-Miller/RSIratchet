@@ -1,0 +1,50 @@
+arxiv_id: "2605.25979"
+title: "LLaVA-OneVision-2: Towards Next-Generation Perceptual Intelligence"
+url: https://doi.org/10.48550/arxiv.2605.25979
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: For 8B-class video MLLMs under a matched visual-token budget,
+  allocating tokens by the compressed stream's bit-cost and motion-residual
+  profile rather than by uniform frame sampling raises temporal grounding and
+  event-ordering accuracy, while uniform frame sampling stays better for
+  detail-sensitive queries needing dense trajectory continuity.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Shown for one 8B model (LLaVA-OneVision-2) where codec-stream
+  inputs were enabled only in the final training stage; the two input modes
+  share model, data, schedule and evaluation. Gains are largest at low token
+  budgets and shrink as frame density rises.
+technique: ""
+proposed_technique: Allocate video tokens by codec bit-cost, not by elapsed time
+technique_summary: Partitions compressed video into variable-length groups
+  where accumulated P/B-frame bit-cost crosses a quota, then packs high
+  motion-residual 2x2 patch blocks into compact I/P canvases fed to a shared
+  vision encoder with 3D RoPE.
+technique_kind: architecture
+technique_validated_by: "Matched-token-budget comparison against uniform frame
+  sampling with backbone, LLM, prompts and protocol fixed: +9.7 points
+  averaged over Charades-STA, ActivityNet and QVHighlights temporal grounding;
+  +17.3 points on the authors' JumpScore cycle-localization benchmark; parity
+  or small gains on LVBench, VideoMME-Long and VideoEval-Pro; per-skill
+  VideoMME-v2 breakdown shows frame sampling ahead on motion-trajectory,
+  dyadic-interaction and future-prediction skills."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Under matched token budgets and identical training, codec
+  bit-cost-driven token allocation fails to beat uniform frame sampling on
+  temporal grounding in another model family, or its advantage disappears once
+  uniform sampling is given the same number of distinct source frames rather
+  than the same token count.
+evidence_note: Measured by the authors on their own model against their own
+  frame-sampling variant; the headline cross-model comparison (74.9 vs 30.1 on
+  JumpScore against Qwen3-VL-8B) confounds input representation with the
+  paper's 8M-clip video-caption and 4M spatial training corpora. Only the
+  matched-budget same-model ablation isolates the tokenization. JumpScore is
+  introduced by the same authors, so the largest reported gap is on a
+  benchmark chosen to suit the method. Single model, single scale, no
+  independent replication.
+confidence: medium

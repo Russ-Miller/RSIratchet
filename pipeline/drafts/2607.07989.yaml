@@ -1,0 +1,54 @@
+arxiv_id: "2607.07989"
+title: Who Broke the System? Failure Localization in LLM-Based Multi-Agent Systems
+url: https://doi.org/10.48550/arxiv.2607.07989
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For failure localization in LLM-based multi-agent trajectories, a
+  single LLM judge's one-shot attribution is unreliable, and re-analyzing the
+  same trajectory with several differently-prompted evaluators, aggregating by
+  self-reported-confidence-weighted voting, and fine-tuning the judge on that
+  aggregated feedback raises both agent-level and decisive-step accuracy over
+  counterfactual-replay and error-taxonomy baselines.
+kind: observation
+backing_strength: single-paper
+scope_condition: 7-8B open models and GPT-4o as judge/evaluators, on two
+  failure-attribution benchmarks (Who&When, Aegis-Bench) with logged failed
+  trajectories; absolute accuracy stays low (agent-level ~50-69%, step-level
+  ~17-38%)
+technique: ""
+proposed_technique: Verify a judge's failure attribution with
+  confidence-weighted evaluators, then fine-tune the judge on their feedback
+technique_summary: An LLM judge hypothesizes the responsible agent and
+  earliest decisive step, several differently-prompted evaluators re-analyze
+  the trajectory conditioned on that hypothesis with self-reported
+  confidences, their votes are confidence-weighted into an aggregate, and
+  judge-plus-evaluator instances are used for LoRA fine-tuning of the judge.
+technique_kind: process
+technique_validated_by: Agent-level and step-level localization accuracy on
+  the Who&When Algorithm-Generated and Hand-Crafted subsets and Aegis-Bench
+  against WhichAgent, AgenTracer, ECHO, AEGIS, and two poisoning-forensics
+  methods, across four judge backbones and two reveal protocols; ablations
+  isolate judge-only, evaluator-only, and direct-label fine-tuning variants,
+  plus evaluator-count and refinement-round sweeps.
+stance_on_existing: supports
+related_claim_id: fault-attribution-llm-multi-agent-systems-having-system-s-own
+stance_reason: Both find that aggregating several independent assessments of a
+  trajectory attributes faults better than a single external LLM judge given
+  the full log.
+falsifier: On the same benchmarks, a single judge fine-tuned on ground-truth
+  labels (or a plain self-consistency majority vote over identical prompts)
+  matching or beating the confidence-weighted multi-evaluator refinement at
+  equal compute would falsify it.
+evidence_note: "Measured on two benchmarks, four judge backbones, two reveal
+  protocols, with four localization baselines and two forensics baselines;
+  test splits are small (Who&When Algorithm-Generated reports percentages in
+  2.38 steps, implying ~42 test items), so individual cell differences are
+  noisy. Ablations do isolate the components: evaluator-only and judge-only
+  variants both fall below the full pipeline, and fine-tuning on ground-truth
+  labels directly also falls below, which is the strongest part of the design.
+  Evaluator diversity comes from prompt style with the same underlying model,
+  so diversity-of-model is not isolated."
+confidence: low
