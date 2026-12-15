@@ -1,0 +1,51 @@
+arxiv_id: "2605.25036"
+title: "Language Bias in LVLMs: From In-Depth Analysis to Simple and Effective
+  Mitigation"
+url: https://doi.org/10.48550/arxiv.2605.25036
+drafted_at: 2026-12-02
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In LLaVA-class LVLMs, both visual instruction tuning and multimodal
+  DPO raise the text-only likelihood of the target response (conditioning on
+  the instruction without the image) about as fast as, and for preferred DPO
+  responses faster than, the full multimodal likelihood, so standard training
+  drifts toward language modeling; adding a loss term that penalizes that
+  text-only gain lowers hallucination rates without extra data or auxiliary
+  models.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: LLaVA-v1.5 7B/13B and LLaVA-NEXT 3B; VIT on the LLaVA
+  instruction set, DPO on RLHF-V and VLFeedback; gains largest on long-form
+  generation benchmarks, modest on short discriminative tasks
+technique: ""
+proposed_technique: Penalize the text-only likelihood gain during multimodal training
+technique_summary: Adds a term to the visual-instruction-tuning loss (L1
+  penalty) and to the DPO loss (sigmoid penalty) that holds down the log-ratio
+  of the policy to the reference model computed without the image, so training
+  cannot improve by language modeling alone.
+technique_kind: training
+technique_validated_by: LBR beat the vanilla VIT baseline on most of ten-plus
+  general, text-intensive, VQA and captioning benchmarks across three models;
+  LBP beat vanilla DPO, margin-DPO, V-DPO and MFPO on MMHalBench, AMBER and
+  Object HalBench (e.g. 7B MMHalBench score 2.42 to 2.91, hallucination rate
+  0.54 to 0.43) and did not degrade eight general benchmarks; a 100-image
+  human study across six hallucination categories showed fewer errors than
+  baseline.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Tracking the text-only and multimodal log-likelihood ratios during
+  VIT/DPO on other LVLMs shows the multimodal gain consistently outpacing the
+  text-only gain, or adding the proposed penalty fails to lower hallucination
+  rates relative to matched-hyperparameter baselines.
+evidence_note: "Measured: training-curve decomposition of reward vs text-only
+  gain on one model (LLaVA-v1.5-7B) for both VIT and DPO, plus benchmark
+  results on three models and two preference datasets, plus a small human
+  evaluation (100 COCO images, six categories). Baselines include vanilla DPO
+  and margin DPO under matched data and hyperparameters, which isolates the
+  loss term. The diagnosis curve is from a single model, and the CHAIR metric
+  moved against the method on two tasks, which the authors attribute to metric
+  flaws rather than testing."
+confidence: medium

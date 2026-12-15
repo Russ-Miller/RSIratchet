@@ -1,0 +1,44 @@
+arxiv_id: "2608.02470"
+title: Grounding Agentic VLMs with Dedicated Segmentation for Fine-Grained
+  Vehicle Damage Assessment
+url: https://arxiv.org/abs/2608.02470
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For report generation about fine-grained visual defects (vehicle
+  scratches, cracks) that a VLM classifies well but cannot localize,
+  conditioning generation on a dedicated segmentation model's mask plus a
+  structured damage summary cuts the rate of reports asserting damage
+  unsupported by human-verified masks far below image-only or text-only
+  prompting, without eliminating it.
+kind: observation
+backing_strength: single-paper
+scope_condition: One domain (CarDD vehicle damage), 100 human-verified reports
+  per prompting condition, scored by an automatic scorer with human
+  adjudication of ambiguous cases, using a 9B Qwen3.5-VL for the ablation
+  rather than the 2B model actually deployed; single run.
+technique: ""
+proposed_technique: Delegate spatial grounding to a dedicated segmentation model
+technique_summary: Run a task-specific segmentation model first and feed its
+  mask overlay and structured damage summary into every VLM generation step,
+  reserving the VLM for semantic reasoning and report writing.
+technique_kind: tooling
+technique_validated_by: "Hallucination rate over 100 reports per condition,
+  scored against human-labeled ground-truth masks: 92% text-only, 78%
+  image-only, 31% segmentation-grounded; reports balanced across six damage
+  categories."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched comparison in which feeding a VLM the segmentation mask
+  leaves the unsupported-claim rate statistically indistinguishable from
+  image-only prompting, or in which the gain disappears once report
+  specificity/coverage is held constant.
+evidence_note: Measured, single paper, one dataset, n=100 per arm, no
+  confidence intervals and no repeated runs; the ablation model differs from
+  the deployed one, and the paper does not report whether grounded reports
+  simply assert less, so reduced hallucination is not isolated from reduced
+  claim coverage.
+confidence: low

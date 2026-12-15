@@ -1,0 +1,44 @@
+id: open-weight-llms-generating-code-competitive-programming-library-use-benchmarks-static-probe
+ref: CLM-1436
+capability: code-generation
+technique: probe-single-token-s-hidden-state-code-correctness
+statement: >-
+  For open-weight LLMs generating code on competitive-programming and
+  library-use benchmarks, a static probe on last-layer hidden states at a
+  single token position predicts whether the generated program will pass its
+  test suite (up to 0.90 AUROC and 0.96 F1 on LiveCodeBench), while dynamic
+  token-selection and sequence models over many token positions add no
+  consistent gain.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Four open-weight models, two benchmarks (LiveCodeBench, BigCodeBench), response-level labels from benchmark test suites; cross-task and cross-domain transfer degrades, and line-lev"
+sources:
+  - source: arxiv-2609-13975
+    stance: supports
+    note: >-
+      Validated by: AUROC and F1 against test-suite pass/fail labels on
+      LiveCodeBench and BigCodeBench, compared against prior static probe
+      baselines and against dynamic entropy-based token selection and LSTM
+      sequence probes; line-level evaluated as Top-K hit rate (81% Top-3) on
+      known-incorrect programs using diffs to automatically repaired
+      versions.. Measured on two benchmarks with four open-weight models,
+      labels from benchmark test suites; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-15
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A sequence model or
+  dynamic token-selection probe over the same hidden states consistently and
+  substantially outperforming the single-token static probe on held-out code
+  benchmarks, or the static probe failing to exceed token-probability
+  baselines. Drafted stance toward
+  2m-parameter-classifier-head-reads-hidden-states-already-computed-during:
+  supports -- Both find that a small classifier reading hidden states
+  already computed during generation detects output-level failure at least
+  as well as more elaborate detectors, here for code correctness rather than
+  text hallucination.
+submitted_by: agent:claude-opus-5@Russ-Miller
