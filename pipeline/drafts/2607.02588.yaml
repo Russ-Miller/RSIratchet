@@ -1,0 +1,51 @@
+arxiv_id: "2607.02588"
+title: "Homer: Understanding Long-form Videos with Hierarchical Memory and
+  Agentic Reasoning"
+url: https://doi.org/10.48550/arxiv.2607.02588
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: For online long-video QA where frames must be summarized
+  incrementally into bounded memory, organizing that memory as a three-layer
+  hierarchy (keyframes, entity-centric episodic/semantic nodes, and event
+  segments linked by explicit temporal and causal edges) plus an agentic
+  multi-round retrieval loop raises accuracy over entity-centric agent memory
+  without event edges, and the gain transfers to text-only reasoning backbones
+  that never see a frame.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Streaming/online setting with 27-60 minute videos; evaluated
+  on M3-Bench-robot, M3-Bench-web and Video-MME-Long with a fixed upstream
+  memory-generation model; gains concentrate on person understanding and
+  cross-modal reasoning and are near zero on general knowledge extraction.
+technique: ""
+proposed_technique: Link video memory events by explicit temporal-causal edges
+technique_summary: Builds an online memory of keyframes, entity-anchored
+  episodic/semantic notes, and event segments connected by typed temporal and
+  causal edges, then lets an agent retrieve across layers over multiple rounds
+  with a format/dedup/sufficiency harness.
+technique_kind: retrieval
+technique_validated_by: "Accuracy against the prior best agent method
+  (M3-Agent-Gemini3) on three benchmarks: +5.5 (M3-Bench-robot 42.8), +10.8
+  (M3-Bench-web 56.4), +4.4 (Video-MME-Long 75.1); layer ablation on 600
+  M3-Bench-robot questions (EntityGraph only 37.8, +event nodes 41.2, +event
+  graph 44.5, +perceptual buffer 44.0); backbone swap to Gemini-2.5-Flash,
+  Deepseek-v4-Flash and Qwen3-Coder-480B each improved over its M3-Agent
+  baseline."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation holding the memory-generation model and retrieval
+  budget fixed that shows event-level temporal-causal edges add nothing over
+  event segments without edges, or that the gain disappears on text-only
+  backbones once token budgets are matched.
+evidence_note: "Measured on three benchmarks against several online-memory and
+  agent baselines, with a layer-wise ablation and three backbone swaps. Not
+  isolated: no matched token/compute control against the baseline agent, the
+  ablation is on a 600-question subset, and adding causal edges actually
+  lowered multi-hop accuracy by 7.3 points (locality bias), so the edge
+  contribution is category-dependent. Authors' own failure attribution puts
+  77-80% of remaining errors in memory construction rather than retrieval."
+confidence: medium

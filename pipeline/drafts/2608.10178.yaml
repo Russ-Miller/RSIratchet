@@ -1,0 +1,50 @@
+arxiv_id: "2608.10178"
+title: "One Recipe, Many Harnesses: What Self-Evolution Encodes Across
+  Languages and Models"
+url: https://doi.org/10.48550/arxiv.2608.10178
+drafted_at: 2026-12-10
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: When a self-evolving harness loop is held fixed across programming
+  languages and base models on repository-level repair, its held-out gains
+  come from installing process disciplines that compensate recoverable
+  execution defects the base policy is already capable of avoiding (not
+  editing test files, verifying the code builds, running the target test
+  before submitting), so gains fall to zero in cells where those defects are
+  already rare — Python under all three models, and GPT-5-mini in every
+  language.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Multi-SWE-Bench code repair, 8 languages x 3 models, one
+  evolution recipe, 3 rounds, single run per cell; detectors cover only three
+  defect classes, and the two null regions were identified post hoc.
+technique: self-harness-loop
+proposed_technique: Route each harness edit through a typed failure signal
+technique_summary: An analyzer combines rollout trajectories with
+  verifier-side and budget-side execution records to emit a typed failure
+  diagnosis, which advises which harness slot (prompt, hook, memory, tool) an
+  edit targets, and each edit is recorded as a falsifiable prediction tested
+  in a later round.
+technique_kind: process
+technique_validated_by: Held-out mean_solve@3 on 50 instances per language
+  against a minimal seed and the hand-written mini-SWE-agent scaffold;
+  improved over the seed in most of 24 cells and matched or exceeded
+  mini-SWE-agent in 14 of 24. No ablation isolating typed routing from the
+  underlying AHE-style loop.
+stance_on_existing: supports
+related_claim_id: a-fixed-model-can-improve-its-own-harness-with-a-regression-gated-loop
+stance_reason: It replicates that a fixed model's self-edited harness beats
+  both a minimal seed and a hand-designed scaffold, and adds that the gain is
+  bounded by the base policy's rate of recoverable execution defects.
+falsifier: A cell where the evolved harness enables repairs the base policy
+  could not express under any scaffold, or a cell with near-zero measured
+  execution-defect mass that still shows a large held-out gain from evolution.
+evidence_note: "Measured: defect composition per language (non-compiling
+  source 70% of C++ defects vs under 10% of Go's; Python detector-covered
+  defect rate 5.6%), plus the absence of a test-file rule in GPT-5-mini's
+  evolved memory. Directional and partly post hoc; the detectors cover only
+  part of the recoverable space, and the authors do not claim defect mass
+  bounds available gain."
+confidence: medium

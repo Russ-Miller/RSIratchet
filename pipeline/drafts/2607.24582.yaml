@@ -1,0 +1,46 @@
+arxiv_id: "2607.24582"
+title: "CADER: Confidence-Aware Dynamic Evidence Reasoning for Long-Video
+  Understanding"
+url: https://arxiv.org/abs/2607.24582
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: For long-video multiple-choice QA with 8B-class VLMs, routing only
+  low-confidence samples (logit margin below threshold) into a tool-augmented
+  temporal cropping loop scores higher than running that same loop on every
+  sample, so the gain comes from selective invocation rather than from the
+  extra computation.
+kind: observation
+backing_strength: single-paper
+scope_condition: Multiple-choice long-video QA benchmarks (Video-MME long,
+  MLVU, LongVideoBench, LVBench, VideoEval-Pro) with Qwen3-VL-8B as reasoner
+  and a 4B verifier, training-free; relies on option logits being available
+  for margin computation.
+technique: ""
+proposed_technique: Gate tool-augmented video search on answer logit margin
+technique_summary: Answer first from uniformly sampled frames, exit early when
+  the top-1 minus top-2 option probability margin clears a threshold, and
+  otherwise enter an iterative crop-verify-resample loop that down-samples
+  segments a lightweight verifier scored as irrelevant.
+technique_kind: process
+technique_validated_by: "Accuracy on five long-video QA benchmarks against the
+  Qwen3-VL backbone and against a 'Uniform Stage 2' ablation that routes all
+  samples into the loop: 60.1 vs 59.3 (backbone) and 59.0 (uniform) on
+  Video-MME long; 50.1 vs 46.9 and 49.8 on LVBench; Stage 2 skipped on 38.6%
+  of 7,227 samples; Stage-1 accuracy rises monotonically with margin."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same benchmarks and backbone, running the tool loop on every
+  sample matches or beats confidence-gated routing, or Stage-1 accuracy shows
+  no monotone relation with the logit margin.
+evidence_note: Measured on five benchmarks with one backbone family and a
+  single threshold set (tau=0.97, delta=0.60, K=2) fixed across benchmarks.
+  The uniform-Stage-2 contrast isolates routing from added computation, but
+  margins are small (1.1 and 0.3 points) and no compute-matched alternative
+  routing signal is compared. Thresholds were chosen by the authors and not
+  tuned per benchmark, which argues against overfitting but leaves threshold
+  sensitivity unmeasured.
+confidence: medium
