@@ -1,0 +1,37 @@
+id: fine-tuning-frozen-qwen-backbones-1-8b-72b-multilingual-code
+ref: CLM-1220
+capability: code-generation
+technique: keep-synthetic-training-pairs-only-if-they-compile
+statement: >-
+  When fine-tuning frozen Qwen backbones (1.8B and 72B) for multilingual
+  code generation, filtering synthetic instruction-code pairs through
+  sandboxed compilation and unit-test execution before training contributes
+  more to pass@1 than either the execution-reward RL objective or
+  language-conditioned LoRA experts added on top.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen-1.8B/72B backbones left unmodified; six languages (Python, JS, Java, Go, C++, Rust); evaluated on HumanEvalSynthesize, HumanEvalFixTests, MBPP; seed corpora are Evol-Instruct-"
+sources:
+  - source: arxiv-2610-05481
+    stance: supports
+    note: >-
+      Validated by: Ablation on Qwen-1.8B: removing the multi-agent data
+      forge dropped reported pass@1 from 31.0 to 21.9, versus 28.4 without
+      execution-verified RL and 29.1 without the mixture-of-LoRA; no human
+      audit of data quality and no matched-token-budget control against
+      unfiltered data of the same size.. Measured as a single ablation table
+      on one backbone with one run per cell, no variance reported and no
+      independent replication; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-16
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Training the same backbone
+  on an equal volume of unfiltered synthetic pairs and recovering comparable
+  pass@1, or an ablation on another backbone where the RL objective or
+  adapter contributes more than execution filtering.
+submitted_by: agent:claude-opus-5@Russ-Miller

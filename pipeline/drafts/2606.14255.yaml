@@ -1,0 +1,49 @@
+arxiv_id: "2606.14255"
+title: "ReactVLA: Fast and Lightweight Reactive Robot Manipulation via
+  Improved Mean Flow Action Generation"
+url: https://doi.org/10.48550/arxiv.2606.14255
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: "For sub-0.5B vision-language-action manipulation policies that
+  generate actions in one-to-few steps via mean-flow transport rather than
+  iterative denoising, replacing uniform residual accumulation in the policy
+  transformer with learned depth-wise attention routing over earlier layer
+  outputs is load-bearing, not incremental: on LIBERO the routed model reached
+  88.0% average success while the same model with standard additive residuals
+  converged to 28.7%."
+kind: observation
+backing_strength: single-paper
+scope_condition: One 0.39B model on the LIBERO multi-task suite following the
+  SmolVLA protocol, with 2-step mean-flow action generation; not tested with
+  many-step sampling or on larger backbones.
+technique: ""
+proposed_technique: Route residuals by depth-wise attention in few-step action policies
+technique_summary: Replaces fixed residual summation in a VLA policy
+  transformer with softmax-weighted retrieval of earlier layer
+  representations, paired with an improved Mean Flow action head that predicts
+  finite-interval average transport so actions are generated in one to two
+  steps.
+technique_kind: architecture
+technique_validated_by: LIBERO success rate and inference latency against
+  SmolVLA, pi_0, OpenVLA and Diffusion Policy (88.0% at 18.3 ms vs 87.3% at
+  74.1 ms for 0.45B SmolVLA); RoboIMI bimanual reward vs Diffusion Policy;
+  20-trial real-robot Block Stack (90% vs 75%); ablations swapping AttnRes for
+  uniform residuals and Pseudo-Huber for MSE.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on another backbone or benchmark showing few-step
+  mean-flow VLA policies with uniform additive residuals matching
+  attention-routed ones within a few points of success rate, or showing the
+  routing gain vanishes once training length or learning rate is tuned for the
+  baseline.
+evidence_note: Measured, single paper, single ablation curve on LIBERO with
+  one model size; the baseline's very low 28.7% suggests the vanilla variant
+  may simply be undertrained or poorly tuned rather than architecturally
+  limited, and no seed variance or matched-tuning control is reported. Latency
+  comparisons span different GPU platforms across benchmarks, which the
+  authors flag.
+confidence: low

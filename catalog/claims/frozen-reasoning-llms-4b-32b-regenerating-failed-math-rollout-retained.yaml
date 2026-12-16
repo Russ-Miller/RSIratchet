@@ -1,0 +1,44 @@
+id: frozen-reasoning-llms-4b-32b-regenerating-failed-math-rollout-retained
+ref: CLM-1253
+capability: self-repair
+technique: inject-correction-new-user-turn-learned-cut
+statement: >-
+  For frozen reasoning LLMs (4B-32B) regenerating a failed math rollout from
+  a retained prefix under a fixed token budget, delivering a correction
+  instruction as a new user turn redirects the reasoning while inserting the
+  same text inline in the assistant's continuation leaves the continuation
+  near the uninjected baseline, even when the inline insertion point is
+  itself learned.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Math reasoning rollouts, prefix-regeneration under the original response-token limit, frozen reasoner; tested on Qwen3-4B/8B, DeepSeek-R1-Qwen3-8B, QwQ-32B."
+sources:
+  - source: arxiv-2610-13672
+    stance: supports
+    note: >-
+      Validated by: Average accuracy and pass rate on six math benchmarks
+      across four reasoners: UPTURN@16 beat Base@32 in every setting (mean
+      37.1% to 55.3% average accuracy), beat Reflexion, SCoRe, AlphaOne and
+      CyclicReflex under matched correction budgets, and beat
+      start/random/fresh cuts and inline injection with its own trained
+      position policy.. Measured: prefix-continuation success curves on AIME
+      2026 (16 continuations per prefix), plus a direct ablation training a
+      separate position policy for inline injection, which still trailed
+      multi-turn injection on every reasoner. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-16
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A controlled comparison
+  at matched cut positions and token budget where inline injection of the
+  same instruction yields regeneration success equal to or above user-turn
+  injection across several reasoners. Drafted stance toward
+  self-critique-without-grounding-unreliable: supports -- The method
+  deliberately avoids asking the reasoner to critique itself and instead
+  supplies an external fixed instruction plus a learned cut, outperforming
+  self-correction baselines under matched budgets.
+submitted_by: agent:claude-opus-5@Russ-Miller

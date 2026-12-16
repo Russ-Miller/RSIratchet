@@ -1,0 +1,46 @@
+arxiv_id: "2609.29410"
+title: "Large Language Models for Programming: Actually Fixing or
+  Reimplementing Incorrect Code?"
+url: https://doi.org/10.48550/arxiv.2609.29410
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: debugging
+statement: When GPT-5-family models are asked to repair a human-authored buggy
+  competitive-programming submission in a single call, they change more lines
+  than the human's own later fix and sometimes replace the solution outright,
+  and tightening the prompt to enforce minimal edits raises structural
+  preservation while lowering the share of problems actually solved.
+kind: observation
+backing_strength: single-paper
+scope_condition: 567 anchor/buggy pairs from 7 Codeforces users' real
+  submission histories, filtered to pairs at least 60% similar; three OpenAI
+  models (gpt-5-nano, gpt-5-mini, gpt-5.1); one generation per submission;
+  correctness judged by DeepSeek-R1-generated tests from Codeforces-R1.
+technique: ""
+proposed_technique: Scale the minimal-edit constraint to the size of the needed fix
+technique_summary: Instead of a fixed instruction to change as few lines as
+  possible, vary how strictly the repair prompt constrains edits according to
+  how localized the bug appears to be.
+technique_kind: prompting
+technique_validated_by: Not measured; the paper only observes that a
+  GEPA-optimized minimal-edit prompt raises the similarity ratio (e.g. 0.93 vs
+  0.83 for gpt-5.1 in the 0.9-1.0 baseline-similarity band) while lowering
+  problems solved, and proposes adaptive strictness as future work.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A prompting or decoding setup under the same single-call protocol
+  that simultaneously raises the similarity ratio toward or above 1 and
+  matches or beats the naive bug-fix prompt's solve rate, or a measurement
+  showing LLM fixes already modify no more lines than the human patch on
+  comparable paired data.
+evidence_note: Measured on 567 real buggy/accepted pairs from 7 users, split
+  by problem to avoid leakage; baseline is the same user's own later fix,
+  correctness is binary all-tests-pass on R1-generated tests. Single vendor
+  family, single call per submission, small user pool, and acknowledged
+  Codeforces contamination; the scratch-generation arm also benefits from any
+  memorization, so the scratch-vs-repair gap is not cleanly isolated from
+  contamination.
+confidence: medium

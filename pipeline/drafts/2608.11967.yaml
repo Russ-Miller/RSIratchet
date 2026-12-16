@@ -1,0 +1,50 @@
+arxiv_id: "2608.11967"
+title: "LoongReflect: Boosting Long-Horizon Reflection in Search Agents via
+  Global Perspective Distillation"
+url: https://doi.org/10.48550/arxiv.2608.11967
+drafted_at: 2026-12-10
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For 3B-7B Qwen2.5 search agents on multi-hop retrieval QA, giving
+  the policy explicit reflect and backtrack actions over a reversible
+  trajectory tree and training them with answer-masked token-level supervision
+  from a globally-informed teacher calibrated against outcome-based GRPO
+  raises F1 over outcome-only RL agents, and removing either control action
+  costs more than removing any single optimization channel.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen2.5-3B/7B instruct backbones, trained on HotpotQA and
+  2WikiMultiHopQA, evaluated on seven retrieval QA benchmarks plus MATH/GSM8K;
+  all retrieval settings held fixed across baselines.
+technique: ""
+proposed_technique: Supervise reflection tokens from a global-view teacher,
+  calibrated by outcome RL
+technique_summary: The agent emits explicit reflect and backtrack actions over
+  a reversible trajectory tree; a teacher with access to the whole tree and
+  the final outcome emits answer-masked structured hints that supervise only
+  reflection/backtrack tokens, while outcome-based GRPO on full trajectories
+  calibrates the direction of that supervision before each update.
+technique_kind: training
+technique_validated_by: Answer F1 on seven RAG QA benchmarks (2Wiki, HotpotQA
+  in-domain; Bamboogle, FRAMES, MuSiQue, NQ, TriviaQA out-of-domain) against
+  no-RAG, naive-RAG, agentic-RAG and RL baselines under matched retriever,
+  corpus, budgets and decoding; average F1 46.15 (3B) and 49.21 (7B) vs
+  33.55/36.60 for the strongest baseline AgenticRAG-R1; ablations removing
+  reflect (-15.31), backtrack (-13.06), slow channel (-7.04), fast channel
+  (-5.64), look-ahead coordination (-4.94).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Under matched SFT data and compute, an outcome-only GRPO agent with
+  the same reflect/backtrack action space reaches comparable F1, or the
+  reported gain disappears when baselines are given the same curated
+  reflection-bearing SFT trajectories.
+evidence_note: Measured on two model sizes across seven QA benchmarks plus two
+  math benchmarks, with component and stage ablations. The design does not
+  isolate the curated SFT trajectory distillation (which alone gives +4.4/+3.5
+  F1) from the teacher used in the fast channel, and baselines did not get the
+  same reflection-rich SFT data, so part of the margin may be data rather than
+  the training mechanism. Single paper, no independent replication.
+confidence: low

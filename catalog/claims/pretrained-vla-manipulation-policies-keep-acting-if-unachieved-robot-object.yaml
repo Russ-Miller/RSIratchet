@@ -1,0 +1,41 @@
+id: pretrained-vla-manipulation-policies-keep-acting-if-unachieved-robot-object
+ref: CLM-1484
+capability: embodied-control
+technique: unlearn-hallucination-sparse-features-keep-success-features
+statement: >-
+  For pretrained VLA manipulation policies that keep acting as if an
+  unachieved robot-object state had been reached (gripper closed on nothing,
+  then transport and place), LoRA fine-tuning that suppresses
+  sparse-autoencoder features associated with hallucinated rollouts while
+  reinforcing features associated with clean successes lowers hallucination
+  rate and raises task success, whereas plain gradient-ascent unlearning on
+  the same failure samples raises hallucination and collapses success.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Pick-and-place tasks with a grasp-transport-place structure, OpenVLA on LIBERO-Plus and pi-0.5 on RoboCasa plus a real Franka arm; hallucination labels come from ground-truth simul"
+sources:
+  - source: arxiv-2610-09496
+    stance: supports
+    note: >-
+      Validated by: Hallucination rate, hallucination-failure rate, overall
+      and clean success, plus per-stage grasp/transport/place hallucination
+      rates, against the unmodified pretrained policy and a gradient-ascent
+      unlearning baseline; averaged across settings hallucination fell 55.0%
+      to 33.5% and clean success rose 27.5% to 52.2%, with 89% of originally
+      successful or non-hallucinated behaviors preserved; ablations compared
+      global, per-token and region-guided feature selection and removed the
+      retain objective and the aggregation term.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-16
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched LoRA fine-tune on
+  the same hallucination/success rollouts using an ordinary behavior-cloning
+  or outcome objective, with no sparse-feature targets, reaching the same
+  hallucination reduction and clean success; or the gain failing to appear
+  on another VLA or on non-pick-and-place tasks.
+submitted_by: agent:claude-opus-5@Russ-Miller
