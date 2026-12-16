@@ -1,0 +1,41 @@
+id: humanoid-loco-manipulation-skills-executed-fixed-whole-body-controller-vlm-monitor
+ref: CLM-1283
+capability: embodied-control
+technique: judge-each-skill-against-retained-pre-skill-baseline
+statement: >-
+  For humanoid loco-manipulation skills executed by a fixed whole-body
+  controller, a VLM monitor that compares the current multi-view observation
+  against a retained pre-skill baseline plus structured contact/pose deltas
+  detects discrete state-change failures (dropped object, wrong object
+  grasped) near-perfectly while erring on failures whose physical contact is
+  visually ambiguous (hands near but not touching an object, object released
+  but still appearing held).
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "MuJoCo simulation, Unitree G1 with CEER controller, GPT-5.4-mini monitor, 100 teleoperated trials across five scripted task types with matched success/failure pairs; planner and re"
+sources:
+  - source: arxiv-2609-22538
+    stance: supports
+    note: >-
+      Validated by: 100 trials (50 failed, 50 successful) over five task
+      types: 48/50 failures detected, 46/50 successes accepted, 94.0%
+      accuracy; no comparison against a single-frame or no-baseline monitor
+      baseline.. Measured but weak: simulation only, one backbone, 20 trials
+      per task, scripted teleoperated executions rather than planner-driven,
+      and no ablation isolating the baseline-comparison or multi-view
+      components from the structured contact evidence. Error analysis of the
+      6 mistakes is the only support for the ambiguity direction.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-16
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A monitor given only the
+  current observation, with no retained baseline or structured delta,
+  matching the 94% accuracy on the same 100 trials; or failure detection on
+  contact-ambiguous tasks (approach collision, placement release) matching
+  the discrete-state tasks.
+submitted_by: agent:claude-opus-5@Russ-Miller

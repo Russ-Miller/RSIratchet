@@ -1,0 +1,55 @@
+arxiv_id: "2610.09496"
+title: Sparse Feature Policy Unlearning Mitigates State Hallucination in
+  Vision-Language-Action Models
+url: https://doi.org/10.48550/arxiv.2610.09496
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For pretrained VLA manipulation policies that keep acting as if an
+  unachieved robot-object state had been reached (gripper closed on nothing,
+  then transport and place), LoRA fine-tuning that suppresses
+  sparse-autoencoder features associated with hallucinated rollouts while
+  reinforcing features associated with clean successes lowers hallucination
+  rate and raises task success, whereas plain gradient-ascent unlearning on
+  the same failure samples raises hallucination and collapses success.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Pick-and-place tasks with a grasp-transport-place structure,
+  OpenVLA on LIBERO-Plus and pi-0.5 on RoboCasa plus a real Franka arm;
+  hallucination labels come from ground-truth simulator state or hand
+  annotation, and semantic region masks are available for region-conditioned
+  feature selection.
+technique: ""
+proposed_technique: Unlearn hallucination sparse features, keep success features
+technique_summary: Train a top-k sparse autoencoder on visual-token
+  activations, score each region-feature pair by how much more it fires on
+  hallucinated failures than on clean successes and non-hallucinated failures,
+  then LoRA-update the policy to drive the top forget features toward zero and
+  raise the top retain features.
+technique_kind: training
+technique_validated_by: Hallucination rate, hallucination-failure rate,
+  overall and clean success, plus per-stage grasp/transport/place
+  hallucination rates, against the unmodified pretrained policy and a
+  gradient-ascent unlearning baseline; averaged across settings hallucination
+  fell 55.0% to 33.5% and clean success rose 27.5% to 52.2%, with 89% of
+  originally successful or non-hallucinated behaviors preserved; ablations
+  compared global, per-token and region-guided feature selection and removed
+  the retain objective and the aggregation term.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched LoRA fine-tune on the same hallucination/success rollouts
+  using an ordinary behavior-cloning or outcome objective, with no
+  sparse-feature targets, reaching the same hallucination reduction and clean
+  success; or the gain failing to appear on another VLA or on
+  non-pick-and-place tasks.
+evidence_note: Measured on two architectures and two simulators plus 50
+  real-robot rollouts, but only on pick-and-place; the only unlearning
+  baseline is gradient ascent, which the authors adapted themselves, and there
+  is no matched-compute LoRA control that fine-tunes on the same data without
+  feature targets, so the design does not isolate the sparse-feature targeting
+  from the extra training itself. Rollout counts per cell look small
+  (percentages in 2%-steps for LIBERO-Plus).
+confidence: low

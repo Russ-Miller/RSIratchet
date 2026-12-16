@@ -1,0 +1,48 @@
+arxiv_id: "2609.26360"
+title: Hierarchical Floorplan-Guided Vision-Language Exploration for Embodied
+  Question Answering
+url: https://doi.org/10.48550/arxiv.2609.26360
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For VLM-driven embodied question answering in unseen indoor
+  environments, a topological floorplan prior raises answering success only
+  when it is wired into a dedicated room-discovery planner that weights
+  semantic frontiers by graph distance to the target room class; serialising
+  the same floorplan into the VLM's prompt gives inconsistent results, helping
+  on one benchmark and hurting on another.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Simulated HM3D single-floor scenes (OpenEQA, ExploreEQA) with
+  floorplans estimated from semantic annotations, plus a real quadruped
+  deployment; floorplans carry room labels and connectivity only, no metric
+  geometry or agent localisation.
+technique: ""
+proposed_technique: Score frontiers by floorplan graph distance to the target room
+technique_summary: Match the agent's current room label to all same-class
+  floorplan nodes, weight neighbouring room classes by exponentially decayed
+  shortest-path distance to the target room class, and combine those weights
+  with open-vocabulary frontier-text similarity to pick the next exploration
+  frontier.
+technique_kind: tooling
+technique_validated_by: Success rate, planning steps and path length on 108
+  OpenEQA and 114 ExploreEQA episodes across five VLM planners, against
+  ExploreEQA and GraphEQA baselines; ablation removing the floorplan prior
+  dropped Gemini-3.5 success from 75.0 to 64.8 (OpenEQA) and 63.2 to 53.5
+  (ExploreEQA), while adding the floorplan to GraphEQA's prompt gave 43.5 vs
+  46.3 (OpenEQA) and 57.0 vs 54.4 (ExploreEQA).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An agent that is given the same floorplan only in its prompt
+  matches or beats the dedicated frontier-scoring planner on both benchmarks
+  under matched budgets, or removing the floorplan term from the frontier
+  score leaves success rate unchanged.
+evidence_note: Measured on two simulated benchmarks with one ablation table at
+  a single backbone (Gemini-3.5), plus qualitative real-robot runs. The
+  prompt-injection comparison is a single configuration on a different base
+  system (GraphEQA), so the mechanism claim rests on one two-point contrast
+  rather than a controlled swap within the same architecture.
+confidence: low
