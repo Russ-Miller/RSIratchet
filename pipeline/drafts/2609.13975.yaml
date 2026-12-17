@@ -1,0 +1,48 @@
+arxiv_id: "2609.13975"
+title: Introspective Uncertainty Estimation for LLM-Based Code Generation
+url: https://doi.org/10.48550/arxiv.2609.13975
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: For open-weight LLMs generating code on competitive-programming and
+  library-use benchmarks, a static probe on last-layer hidden states at a
+  single token position predicts whether the generated program will pass its
+  test suite (up to 0.90 AUROC and 0.96 F1 on LiveCodeBench), while dynamic
+  token-selection and sequence models over many token positions add no
+  consistent gain.
+kind: observation
+backing_strength: single-paper
+scope_condition: Four open-weight models, two benchmarks (LiveCodeBench,
+  BigCodeBench), response-level labels from benchmark test suites; cross-task
+  and cross-domain transfer degrades, and line-level prediction on mixed
+  correct/incorrect programs is much harder than response-level.
+technique: ""
+proposed_technique: Probe a single token's hidden state for code correctness
+technique_summary: Train a small classifier (MLP) on the last-layer hidden
+  state at one fixed token position of a generated program to predict whether
+  it is functionally correct, and rank lines by the same signal to localize
+  the likely point of failure.
+technique_kind: tooling
+technique_validated_by: AUROC and F1 against test-suite pass/fail labels on
+  LiveCodeBench and BigCodeBench, compared against prior static probe
+  baselines and against dynamic entropy-based token selection and LSTM
+  sequence probes; line-level evaluated as Top-K hit rate (81% Top-3) on
+  known-incorrect programs using diffs to automatically repaired versions.
+stance_on_existing: supports
+related_claim_id: 2m-parameter-classifier-head-reads-hidden-states-already-computed-during
+stance_reason: Both find that a small classifier reading hidden states already
+  computed during generation detects output-level failure at least as well as
+  more elaborate detectors, here for code correctness rather than text
+  hallucination.
+falsifier: A sequence model or dynamic token-selection probe over the same
+  hidden states consistently and substantially outperforming the single-token
+  static probe on held-out code benchmarks, or the static probe failing to
+  exceed token-probability baselines.
+evidence_note: Measured on two benchmarks with four open-weight models, labels
+  from benchmark test suites; the probe comparison is in-distribution, and the
+  thesis itself reports setting-dependent degradation under cross-task and
+  cross-domain transfer, so the headline numbers are a best-case
+  in-distribution reading. Single master's thesis, no independent replication.
+confidence: medium

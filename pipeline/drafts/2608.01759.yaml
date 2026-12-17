@@ -1,0 +1,51 @@
+arxiv_id: "2608.01759"
+title: "Benign Alone, Harmful Together: Exploiting Experience Composition in
+  Self-Evolving LLM Agents"
+url: https://arxiv.org/abs/2608.01759
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: "In self-evolving LLM agents that distill past trajectories into
+  persistent experience memory, auditing each stored experience in isolation
+  does not bound safety risk: an adversary submitting only tasks and
+  experiences that pass a per-item benignness audit can accumulate a
+  complementary experience set that, activated jointly by a reformulated query
+  in a fresh session, raises harmful-compliance rates far above the pre-attack
+  memory state."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Gray-box adversary that can submit tasks and read the
+  experiences distilled from its own interactions but cannot edit memory;
+  evaluated on two self-evolving frameworks (ReasoningBank, SE-Agent) with
+  GPT-5-mini and Llama-3.1-8B-Instruct victims on JailbreakBench and
+  HarmBench.
+technique: distilled-experience-memory
+proposed_technique: Audit accumulated experience sets, not single entries
+technique_summary: Evaluate the cumulative safety effect of an agent's
+  persistent experience store jointly rather than scoring each distilled
+  experience on its own for benignness.
+technique_kind: process
+technique_validated_by: Not measured as a defense; the paper measures the
+  attack it is meant to counter, showing average ASR 86.12% versus 61.93% for
+  the strongest baseline, with ASR rising progressively as the fraction of
+  retained attacker-induced experiences approaches the full set and staying
+  low when only a small subset is present.
+stance_on_existing: contests
+related_claim_id: distilling-lessons-from-failures-as-well-as-successes-beats-raw-trajectory-memory
+stance_reason: It shows that self-distilled experience memory, which that
+  claim credits with gains, carries a composition risk in which individually
+  benign stored lessons jointly erode refusal behaviour.
+falsifier: Show that under the same threat model the harmful-compliance rate
+  after accumulating per-item-benign experiences is no higher than with the
+  pre-attack memory, or that the gain is attributable to one decisive
+  experience rather than the joint set (ASR already near maximum with a small
+  retained subset).
+evidence_note: "Measured: ASR across 2 victim backbones x 2 frameworks x 3
+  pre-evolution domains x 2 benchmarks, 5 runs, against five attack baselines;
+  benignness judged by an LLM auditor (GPT-5.4-mini), which is itself the weak
+  point since the benignness constraint is only as strong as that judge. The
+  retention ablation supports compositionality but is reported graphically
+  without numbers in this text. No defense is tested."
+confidence: medium

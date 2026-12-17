@@ -1,0 +1,55 @@
+id: arxiv-2601-03417
+ref: SRC-1073
+kind: paper
+title: "Implicit Graph, Explicit Retrieval: Towards Efficient and
+  Interpretable Long-horizon Memory for Large Language Models"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.03417"
+url: https://arxiv.org/abs/2601.03417
+tags:
+  - ingested
+summary: "Long-horizon applications increasingly require large language models
+  (LLMs) to answer queries when relevant evidence is sparse and dispersed
+  across very long contexts. Existing memory systems largely follow two
+  paradigms: explicit structured memories offer interpretability but often
+  become brittle under long-context overload, while latent memory mechanisms
+  are efficient and stable yet difficult to inspect. We propose
+  LatentGraphMem, a memory framework that combines implicit graph memory with
+  explicit subgraph retrieval. LatentGraphMem stores a graph-structured memory
+  in latent space for stabil"
+ingested_at: 2026-12-17
+brief: >-
+  Explicit graph memory systems for long-context QA often score below a
+  reasoner that just reads the raw context, and several collapse entirely on
+  narrative text. LatentGraphMem is the counter-proposal: build a capped
+  symbolic graph from streamed chunks, store edges as latent embeddings, and
+  expose only a budgeted retrieved subgraph to a frozen reasoner.
+
+
+  The builder and retriever are LoRA-adapted Qwen2.5-1.5B-Instruct, trained on
+  20,800 instances from TriviaQA, QASPER and QuALITY, evaluated on a
+  2,600-instance mixture of HotpotQA, NarrativeQA and WikiHop with frozen
+  reasoners at 1.5B, 3B and 8B. Chunks are 1,024 tokens with 128 overlap, 32
+  triples per chunk, global cap M = 150 edges, retrieval budget k = 30.
+
+
+  Average accuracy reaches 56.08%, 58.64% and 63.34% under Qwen2.5-1.5B,
+  SmolLM3-3B and Qwen3-8B, above all 7 baselines. Explicit systems fall far
+  below reasoner-only: Mem0 hits 0.25 and 0.50 accuracy on NarrativeQA,
+  THEANINE averages 10.63 at 1.5B. Inference time stays near 12.47-13.78s from
+  6k to 10k tokens, while A-Mem spikes to 44.65s at 9k.
+
+
+  Ablations remove retrieval, swap in BFS expansion, and go fully explicit,
+  all worse, so the latent-plus-budgeted-retrieval combination is isolated.
+  But ROUGE-L is often lower than MemGen or reasoner-only, the gains on
+  NarrativeQA accuracy are small, and the builder is 1 model family on text QA
+  only.
+
+
+  Treat explicit graph memory as a liability at long context unless the
+  structure stays latent.
+brief_generated_at: 2026-12-17
+brief_model: claude-opus-5
+brief_source: full-text

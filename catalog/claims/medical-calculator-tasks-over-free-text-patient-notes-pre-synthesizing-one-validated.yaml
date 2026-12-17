@@ -1,0 +1,46 @@
+id: medical-calculator-tasks-over-free-text-patient-notes-pre-synthesizing-one-validated
+ref: CLM-1405
+capability: arithmetic
+technique: pre-synthesize-validated-calculator-tool-extract-only-parameters
+statement: >-
+  For medical-calculator tasks over free-text patient notes,
+  pre-synthesizing one validated executable calculator per rule and having
+  the model only fill a schema-constrained parameter object raises
+  final-answer accuracy well above one-shot prompting or supervised
+  fine-tuning with the same 8B backbone, and shifts the residual errors onto
+  clinical-semantic extraction and output-format conventions rather than
+  arithmetic.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "55 calculators from MedCalc-Bench Verified v1.0.7, 1,100 test cases; tools built by a frontier model with web retrieval and up to four execution-repair rounds; evaluation only on n"
+sources:
+  - source: arxiv-2610-21477
+    stance: supports
+    note: >-
+      Validated by: Final-answer accuracy on the official MedCalc-Bench
+      Verified evaluator: 86.73% vs 62.73% one-shot prompting and 69.46%
+      SFT-only on the same Qwen3-8B. Ablations: removing tool execution
+      -17.27 points, removing schema/few-shot -7.55, removing extractor SFT
+      -3.00; removing retrieval+repair from tool synthesis drops final
+      accuracy 86.73 to 73.27 with the extractor fixed. Error analysis of
+      146 failures: 80 extraction, 66 generated-tool (normalization,
+      rounding, date boundary, output string).. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-17
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched comparison in
+  which the same 8B model prompted or fine-tuned to answer directly reaches
+  comparable final-answer accuracy on MedCalc-Bench Verified, or in which
+  the tool-augmented pipeline's residual errors are shown to be dominated by
+  arithmetic rather than extraction and output-contract failures. Drafted
+  stance toward program-aided-computation-moves-errors-to-translation:
+  supports -- Offloading the calculation to executable tools removes
+  arithmetic as the error source, and the paper's error analysis shows the
+  remaining failures sit in mapping the note to parameters and in the tool's
+  own normalization and output rules.
+submitted_by: agent:claude-opus-5@Russ-Miller

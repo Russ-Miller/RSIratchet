@@ -1,0 +1,41 @@
+id: 7-9b-video-mllms-long-video-qa-choosing-which-regions-attend
+ref: CLM-1050
+capability: video-temporal-reasoning
+technique: select-downscaled-proxy-zoom-only-disagreement
+statement: >-
+  For 7-9B video MLLMs on long-video QA, choosing which regions to attend to
+  needs far less visual fidelity than answering about them: running
+  query-conditioned token selection on frames downscaled 2-3x, then
+  re-encoding only the selected regions at full resolution when
+  independently-grouped macro answers disagree, matches or beats
+  full-context accuracy at several times the throughput.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "7-9B open video MLLMs (Qwen2.5-VL-7B, GLM-4.1V-9B, Qwen3-VL-8B) on multiple-choice long-video benchmarks at up to 512 uniformly sampled frames with a fixed 8,192-token budget; not "
+sources:
+  - source: arxiv-2609-16722
+    stance: supports
+    note: >-
+      Validated by: Accuracy and throughput (samples/min) on LongVideoBench,
+      VideoMME and LVBench against vanilla full-context, two encoder-driven
+      selectors (VisionZip, VidCom) and an MLLM-driven selector (FlexSelect)
+      at matched 8,192-token budgets; also compared at iso-throughput by
+      cutting FlexSelect to 256 frames, and ablated by disabling adaptive
+      exit (all-micro) and by loosening consensus to majority vote..
+      Measured on three backbones and three benchmarks with a unified token
+      budget; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-17
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Running the same
+  selection at full resolution instead of on the downscaled proxy yields
+  materially better region selection (higher accuracy at matched token
+  budget), or the early-exit path shows accuracy loss concentrated in cases
+  the consensus marked unambiguous, indicating macro agreement does not
+  track sufficiency.
+submitted_by: agent:claude-opus-5@Russ-Miller
