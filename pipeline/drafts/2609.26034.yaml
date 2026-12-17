@@ -1,0 +1,56 @@
+arxiv_id: "2609.26034"
+title: Domain-Adaptive Pretraining Enhances Water Treatment Semantic
+  Representation for Large-Scale Structured Literature Mining
+url: https://doi.org/10.48550/arxiv.2609.26034
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: domain-knowledge
+statement: For information extraction from water/wastewater treatment
+  literature, continually pretraining a scientific encoder (SciBERT, 110M) on
+  a ~3B-token in-domain corpus raises NER and relation-extraction F1 over
+  general-domain, scientific, and adjacent-domain encoders (bio, climate,
+  environmental), with the gains concentrated in entity and relation types
+  whose correct label depends on functional role in context rather than on
+  surface form.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Encoder-only models fine-tuned on 1,000 hand-annotated
+  abstracts; water treatment domain; five-fold cross-validation;
+  adjacent-domain encoders include an environmental one that scored worst.
+technique: ""
+proposed_technique: Continually pretrain a scientific encoder on the domain corpus
+technique_summary: Run masked-language-model pretraining with whole-word
+  masking on a large in-domain literature corpus starting from a
+  scientific-domain BERT checkpoint, then fine-tune the result for
+  classification, NER and relation extraction.
+technique_kind: training
+technique_validated_by: Validation pseudo-perplexity 2.33 vs 2.97 for SciBERT;
+  a 230-item domain cloze test (Acc@1 0.343 vs 0.224); NER F1 79.50 vs 76.13
+  (SciBERT) and 71.60 (BERT-base); RE F1 74.04 vs 70.51 and 65.11;
+  classification macro-F1 90.12 vs 88.86; category breakdown shows larger
+  gains on Dosed Material (+6.3), Reactor (+6.3) and 'targets' relation (+6.4)
+  than on the lexically explicit Value entity (+2.0) and has_value relation
+  (+0.1).
+stance_on_existing: supports
+related_claim_id: encoder-based-hallucination-claim-faithfulness-detectors-moved-general-domain-data-biomedical-claim
+stance_reason: Both find that matching the encoder's pretraining corpus to the
+  target domain drives downstream performance more than the fine-tuning stage
+  alone, with an adjacent-but-wrong domain encoder underperforming.
+falsifier: A general or adjacent-domain encoder fine-tuned on the same 1,000
+  annotations matching or exceeding the domain-pretrained model's NER/RE F1,
+  or the per-category gains being flat across context-dependent and lexically
+  explicit types.
+evidence_note: Measured on one domain and one annotation set, with six
+  baseline encoders under identical five-fold cross-validation, so the
+  comparison is controlled; the context-dependence mechanism is argued from
+  per-category deltas and two confusion-matrix examples (NaCl as pollutant vs
+  dosed material) rather than from a designed manipulation. Separately,
+  extraction F1 on 300 manually checked abstracts was 69.3 vs 72.2-80.4 for
+  frontier GPT models and 41.7-57.6 for smaller open-weight LLMs, at roughly
+  1/150th the projected corpus cost; that cost figure compares GPU rental to
+  API pricing and does not isolate model quality.
+confidence: medium
+problems:
+  - "figures not in the source: 150"
