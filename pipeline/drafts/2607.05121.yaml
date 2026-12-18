@@ -1,0 +1,47 @@
+arxiv_id: "2607.05121"
+title: "From Failing to Passing: Evolving Natural Language Prompt Optimization
+  Rules for LLM Code Generation"
+url: https://doi.org/10.48550/arxiv.2607.05121
+drafted_at: 2026-12-05
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: For LLM code generation on competitive-programming tasks, rewriting
+  the failing task description with error-agnostic surface-level clarification
+  rules fixes a largely disjoint set of failures from execution-feedback
+  repair, so composing the two recovers more failures than either alone.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Python competitive-programming and interview-tier problems
+  (LiveCodeBench v6, APPS interview) with greedy decoding; rules evolved
+  offline on a training split of the same benchmark; generators 7B-22B open
+  models plus Claude Haiku 4.5
+technique: ""
+proposed_technique: Evolve reusable IF-THEN-EXCEPT prompt-rewriting rules
+technique_summary: A genetic search over compact natural-language rule sets
+  that restate notation, terminology and naming in a task description without
+  adding information, applied as a fallback when execution-feedback repair
+  fails.
+technique_kind: prompting
+technique_validated_by: Share of baseline failures turned to passing on 300
+  held-out LiveCodeBench and 300 APPS problems, against Self-Fix and one- and
+  three-round error-based rewriting; rules alone fixed 11.9-21.6% (LCB) and
+  8.2-13.8% (APPS) of failures, with only 0-1.1% of failures fixed exclusively
+  by single-round error-based repair versus 4.5-8.4% exclusively by rules;
+  full pipeline recovered up to 30% of failures, 3-5x Self-Fix; rules evolved
+  on Codestral-22B transferred zero-shot to Claude Haiku 4.5.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On held-out tasks, the failures fixed by rule-based rewriting are
+  largely a subset of those fixed by iterative execution-feedback repair, so
+  adding the rule stage after error repair yields no additional recovered
+  failures.
+evidence_note: Measured on two benchmarks (300 test problems each) and three
+  generators, with an explicit overlap analysis isolating exclusive fixes per
+  channel and an ablation of each stage. Only pass@1 under greedy decoding,
+  Python only, and rules were evolved on the same benchmark's training split,
+  so cross-benchmark rule generality is partly untested (though cross-model
+  transfer was). 66-83% of failures remain unfixed by any approach.
+confidence: medium

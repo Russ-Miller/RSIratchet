@@ -1,0 +1,47 @@
+arxiv_id: "2607.13884"
+title: "Experience Memory Graph: One-Shot Error Correction for Agents"
+url: https://doi.org/10.48550/arxiv.2607.13884
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: self-repair
+statement: For LLM agents on long-horizon text environments (ALFWorld,
+  ScienceWorld) with paired failed-exploration and expert trajectories
+  available offline, aligning the two as directed action-decision graphs and
+  distilling the common subgraph and graph edit path into retrievable insights
+  yields higher success rate in a single test-time attempt than prompting an
+  LLM to reflect on the same trajectory pairs, and than five rounds of
+  test-time reflection.
+kind: observation
+backing_strength: single-paper
+scope_condition: Requires pre-collected expert (SFT) trajectories for training
+  tasks; measured on ALFWorld and ScienceWorld with Qwen3-4B and
+  DeepSeek-V4-Flash executors.
+technique: ""
+proposed_technique: Match failed and expert trajectory graphs to extract corrections
+technique_summary: Convert exploration and expert trajectories into directed
+  graphs with actions as nodes and preceding observations as edge labels,
+  match them with optimal transport, and distil the common subgraph and edit
+  path into retrievable natural-language insights stored on task nodes and
+  cross-task edges.
+technique_kind: retrieval
+technique_validated_by: Success rate and average reward on ALFWorld and
+  ScienceWorld seen/unseen splits against ReAct, Reflexion, ExpeL, CDMem,
+  MemP, ReasoningBank and A-Mem; ablation removing graph matching (LLM
+  reflection over the same trajectory pairs) scored far lower (e.g. ALFWorld
+  seen 21.43 vs 53.57 with Qwen3-4B).
+stance_on_existing: supports
+related_claim_id: distilling-lessons-from-failures-as-well-as-successes-beats-raw-trajectory-memory
+stance_reason: EMG also distils reusable knowledge from failed attempts rather
+  than storing raw trajectories, and beats raw-trajectory and reflection
+  memories on two agent benchmarks.
+falsifier: On the same benchmarks and trajectory pairs, an LLM-reflection
+  memory built from the same failed/expert pairs matching or exceeding the
+  graph-matched variant's one-shot success rate.
+evidence_note: Measured on two benchmarks, four metric splits, two executor
+  models, with an ablation isolating the graph-matching step. Single paper,
+  authors' own baselines; expert trajectories are externally supplied (ETO SFT
+  set), so the comparison is not against methods without that privileged
+  supervision.
+confidence: low

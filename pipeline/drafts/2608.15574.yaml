@@ -1,0 +1,48 @@
+arxiv_id: "2608.15574"
+title: "Catching Hallucinated Citations in Video-LLM Question Answering: A
+  Self-Verification Pipeline and Verifier Ablation Study"
+url: https://doi.org/10.48550/arxiv.2608.15574
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For checking whether a timestamped claim about a video frame is
+  supported, asking the same vision-language model to judge the claim while
+  showing it the frame fails from sycophancy, whereas captioning the frame
+  blind (model never sees the claim) and scoring caption-against-claim with a
+  small purpose-trained NLI entailment classifier flags most fabricated claims
+  without flagging true ones.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Small 4-bit quantized models (2-3B VLM/LLM, DeBERTa-small
+  NLI) on a single animated video, 40 drafted claims from 12 hand-written
+  questions; no confidence intervals; live-action, dialogue-heavy and long
+  videos untested.
+technique: ""
+proposed_technique: Blind-caption the cited frame, then judge with an NLI model
+technique_summary: Re-extract each cited video frame, caption it without
+  showing the model the claim, then classify caption-as-premise against
+  claim-as-hypothesis with a small NLI cross-encoder, treating both
+  contradiction and neutral as failed verification.
+technique_kind: process
+technique_validated_by: "Same drafted claims passed through three verifier
+  designs: direct VLM yes/no caught 0 of 40 including verifiably false claims;
+  blind caption plus prompted 3B LLM judge oscillated between flagging 0% and
+  100% with prompt wording; blind caption plus NLI caught 11 of 14 adversarial
+  false-premise claims (79%) and 0 of 19 factual claims, with 7 of the 11
+  catches labeled neutral rather than contradiction."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A setup where the direct VLM query, given the frame and the claim,
+  reaches a catch rate on fabricated claims comparable to the blind-caption
+  plus NLI pipeline, or where the NLI verifier falsely flags a substantial
+  share of true claims on a broader video set.
+evidence_note: Measured, but on one 596-second animated short, 40 claims,
+  hand-constructed questions, no confidence intervals and no baseline beyond
+  the authors' own two earlier designs. The same-claims protocol does isolate
+  the verifier from drafting sampling variance. The
+  neutral-versus-contradiction breakdown gives a mechanism for why the
+  decision rule must treat neutral as failure.
+confidence: low

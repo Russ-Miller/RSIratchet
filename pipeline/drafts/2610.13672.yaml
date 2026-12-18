@@ -1,0 +1,48 @@
+arxiv_id: "2610.13672"
+title: "Inject a Turn, Not a Token: Learning Where to Redirect LLM Reasoning
+  for Self-Correction"
+url: https://doi.org/10.48550/arxiv.2610.13672
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: self-repair
+statement: For frozen reasoning LLMs (4B-32B) regenerating a failed math
+  rollout from a retained prefix under a fixed token budget, delivering a
+  correction instruction as a new user turn redirects the reasoning while
+  inserting the same text inline in the assistant's continuation leaves the
+  continuation near the uninjected baseline, even when the inline insertion
+  point is itself learned.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Math reasoning rollouts, prefix-regeneration under the
+  original response-token limit, frozen reasoner; tested on Qwen3-4B/8B,
+  DeepSeek-R1-Qwen3-8B, QwQ-32B.
+technique: ""
+proposed_technique: Inject the correction as a new user turn at a learned cut
+technique_summary: A small MLP head on a frozen 0.6B encoder picks a
+  paragraph-boundary cut in a failed rollout, trained by GRPO on
+  regenerated-answer correctness; the suffix is discarded, a fixed instruction
+  is inserted as a new user turn, and the frozen reasoner regenerates.
+technique_kind: prompting
+technique_validated_by: "Average accuracy and pass rate on six math benchmarks
+  across four reasoners: UPTURN@16 beat Base@32 in every setting (mean 37.1%
+  to 55.3% average accuracy), beat Reflexion, SCoRe, AlphaOne and CyclicReflex
+  under matched correction budgets, and beat start/random/fresh cuts and
+  inline injection with its own trained position policy."
+stance_on_existing: supports
+related_claim_id: self-critique-without-grounding-unreliable
+stance_reason: The method deliberately avoids asking the reasoner to critique
+  itself and instead supplies an external fixed instruction plus a learned
+  cut, outperforming self-correction baselines under matched budgets.
+falsifier: A controlled comparison at matched cut positions and token budget
+  where inline injection of the same instruction yields regeneration success
+  equal to or above user-turn injection across several reasoners.
+evidence_note: "Measured: prefix-continuation success curves on AIME 2026 (16
+  continuations per prefix), plus a direct ablation training a separate
+  position policy for inline injection, which still trailed multi-turn
+  injection on every reasoner. Design isolates format while holding
+  instruction text, cut position and reasoner fixed. Single paper, one lab,
+  mostly Qwen-family models, so chat-template-specific effects are not ruled
+  out."
+confidence: medium

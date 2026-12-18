@@ -1,0 +1,48 @@
+arxiv_id: "2604.25642"
+title: Prefill-Time Intervention for Mitigating Hallucination in Large
+  Vision-Language Models
+url: https://doi.org/10.48550/arxiv.2604.25642
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In 7B-class vision-language models (LLaVA-1.5, Qwen-VL-Chat,
+  DeepSeek-VL-Chat), steering the initial KV cache once during prefill — with
+  separate visual and textual directions derived from object-vs-background
+  contrasts, keys steered toward object tokens and values toward filtering
+  background — lowers object-hallucination rates more than repeated
+  decoding-time hidden-state steering, and stacks additively on top of those
+  decoding-time methods.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Three LVLMs, three decoding strategies,
+  CHAIR/POPE/AMBER/MMHal/MME; directions extracted from 100 MSCOCO VQA pairs;
+  intervention strengths tuned by grid search per setting.
+technique: ""
+proposed_technique: Steer the KV cache once at prefill, per modality
+technique_summary: Adds precomputed object-vs-background contrast vectors to
+  the prefill KV cache — visual directions to all visual token keys and
+  values, textual directions to the last textual token — before any decoding
+  begins.
+technique_kind: decoding
+technique_validated_by: CHAIR_S/CHAIR_I on 500 MSCOCO captions, POPE
+  accuracy/F1, AMBER, MMHal (GPT-5 graded), MME, against Vanilla, PAI, VTI,
+  VISTA, VCD, OPERA reproduced under identical prompts and settings; ablations
+  separate modality and token position, key vs value, and contrast
+  construction.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A controlled comparison at matched hallucination-rate reduction
+  showing prefill-only steering gives no advantage over decoding-time
+  steering, or showing the gains come from reduced output informativeness
+  (fewer objects mentioned) rather than better grounding.
+evidence_note: Measured across three model architectures, three decoding
+  strategies and five benchmarks, with reproduced baselines and
+  modality/position ablations. Design does not report object coverage or
+  caption length, so the known confound where hallucination metrics fall
+  because the model says less is not ruled out. Hyperparameters were
+  grid-searched per setting, and the headline gains are from the paper's own
+  authors.
+confidence: medium

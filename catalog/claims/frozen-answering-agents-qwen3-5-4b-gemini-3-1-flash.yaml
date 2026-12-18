@@ -1,0 +1,40 @@
+id: frozen-answering-agents-qwen3-5-4b-gemini-3-1-flash
+ref: CLM-1250
+capability: long-context-degradation
+technique: pre-build-curated-filesystem-workspace-trained-rl
+statement: >-
+  For frozen answering agents (Qwen3.5-4B, Gemini 3.1 Flash Lite) reasoning
+  over document corpora, having a separate builder agent reorganize the
+  corpus into a hierarchical synthetic filesystem before any query arrives
+  raises answer accuracy over retrieval and knowledge-graph precomputation
+  baselines only when the builder is RL-trained against downstream answering
+  accuracy: the same builder without fine-tuning scores below plain
+  embedding retrieval.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Static corpora, question answering, answering agent frozen; measured on a 50-task BrowseComp-Plus held-out split and three BRIGHT domains; no matched-compute baseline reported."
+sources:
+  - source: arxiv-2610-22273
+    stance: supports
+    note: >-
+      Validated by: Accuracy on 50 held-out BrowseComp-Plus tasks (0.75 with
+      Qwen3.5-4B, 0.77 with Gemini 3.1 Flash Lite) versus embedding
+      (0.42/0.30), reranker (0.44/0.42), GraphRAG (0.36), autocompaction
+      (0.04) and an untrained builder (0.28); zero-shot BRIGHT pass@1 52.0
+      average versus 17-21 for seven retrieval baselines; construction cost
+      178,926 tokens, 9.3K answer tokens per query on 443 reused queries..
+      Measured on one training domain (680 train / 50 eval BrowseComp-Plus
+      tasks) plus three BRIGHT domains with 50 questions each; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An untrained or prompted
+  builder producing the same filesystem structure matching the RL-trained
+  builder's downstream accuracy, or a retrieval baseline given the same
+  total token budget (construction plus query) closing the gap.
+submitted_by: agent:claude-opus-5@Russ-Miller

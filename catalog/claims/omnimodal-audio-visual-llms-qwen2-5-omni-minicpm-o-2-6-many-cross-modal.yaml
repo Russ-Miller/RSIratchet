@@ -1,0 +1,42 @@
+id: omnimodal-audio-visual-llms-qwen2-5-omni-minicpm-o-2-6-many-cross-modal
+ref: CLM-1471
+capability: hallucination
+technique: steer-fused-state-toward-question-relevant-unimodal-branch
+statement: >-
+  In omnimodal audio-visual LLMs (Qwen2.5-Omni, MiniCPM-o-2.6), many
+  cross-modal hallucinations are routing failures rather than lost evidence:
+  for 31.9-74.4% of incorrect joint audio-visual predictions, running the
+  same model on only the question-relevant modality recovers the correct
+  answer, so steering the fused hidden state toward that counterfactual
+  branch at late decoder layers corrects the output without dropping either
+  modality.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Binary or multiple-choice audio-visual hallucination benchmarks (CMM, AVHBench) with a scorable discrete answer space; requires the relevant modality to be identifiable from the qu"
+sources:
+  - source: arxiv-2610-18141
+    stance: supports
+    note: >-
+      Validated by: Accuracy and F1 on CMM (Visual/Audio Dominance) and
+      AVHBench (both hallucination directions) for two OLLMs, against the
+      unmodified backbone and four inference-time baselines (VCD, ICT, AVCD,
+      MAD); best overall accuracy in every reported subset, e.g. CMM overall
+      85.9% vs 72.5% for MAD on Qwen2.5-Omni-7B. Ablations isolate layer
+      location, confidence adaptation, depth decay, and show residual
+      steering beats simply outputting the unimodal branch's answer on
+      gate-positive samples (+3.8 to +10.8 points). [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that on incorrect
+  joint predictions the question-relevant unimodal branch recovers the
+  correct answer at near chance rate, or that the residual intervention's
+  gains disappear once the gate is replaced with a random gate of matched
+  trigger rate (i.e. the gain comes from perturbation, not from the
+  counterfactual direction).
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,67 @@
+id: arxiv-2601-01580
+ref: SRC-1061
+kind: paper
+title: "The Two-Stage Decision-Sampling Hypothesis: Understanding the
+  Emergence of Self-Reflection in RL-Trained LLMs"
+authors:
+  - Zibo Zhao
+  - Yuanting Zha
+  - Haipeng Zhang
+  - Xingcheng Xu
+year: 2026
+date: 2026-01-04
+arxiv_id: "2601.01580"
+url: https://arxiv.org/abs/2601.01580
+tags:
+  - ingested
+summary: Self-reflection capabilities emerge in Large Language Models after RL
+  post-training, with multi-turn RL achieving substantial gains over SFT
+  counterparts. Yet the mechanism of how a unified optimization objective
+  gives rise to functionally distinct capabilities of generating solutions and
+  evaluating when to revise them remains opaque. To address this question, we
+  introduce the Gradient Attribution Property to characterize how reward
+  gradients distribute across policy components, formalized through the
+  Two-Stage Decision-Sampling (DS) Hypothesis, which decomposes the policy
+  into sampling ($π_{s
+notes: "Filed as a source on self-repair from the classifier's judgement that
+  the paper is about it (measures, medium): The paper offers a theoretical and
+  empirical characterization of why self-reflection emerges under RL versus
+  SFT, attributing gains to the decision/verification component, rather than
+  proposing a new fix or reporting a regression. No claim has been drafted
+  from it yet."
+ingested_at: 2026-12-18
+brief: >-
+  RL post-training's advantage over SFT on out-of-distribution reasoning comes
+  mostly from a better decision to revise, not from better candidate
+  generation. The paper splits a single next-token policy analytically into a
+  sampling policy (generate reasoning plus answer) and a decision policy (STOP
+  or RESAMPLE), and argues that trajectory-level surrogate rewards weight
+  gradients to both components by the same scalar advantage, while token-level
+  KL penalties scale as O(L_k) for sampling versus O(1) for decisions, so the
+  sampling side is heavily regularized and the decision side is left loose.
+  SFT is treated as a KL-like objective with no countervailing reward.
+
+
+  Validation is one controlled setup: Qwen2.5-7B-Instruct trained on 4x5 and
+  5x4 multiplication, evaluated on 3x3 through 3x9 (all OOD, n=100 per cell).
+  RL and reflection-SFT tie on easy cells (96-98% on 3x3), diverge at 3x6 (RL
+  90% vs SFT 49%) and at 3x9 (RL 34% vs SFT 0%). A 3-parameter calibration
+  (p_s, p_d|C, p_d|W) reproduces observed accuracy; for RL p_s falls from
+  roughly 80% to below 20% while p_d|W holds 40-60%, for SFT p_d|W collapses
+  toward 0.
+
+
+  The mechanism is proved on a simplified objective with clipping and trust
+  regions abstracted away, and binary correctness rewards only. The
+  decomposition is behavioral, with decision actions detected by lexical
+  markers like "Let me recompute" rather than by any architectural separation.
+  1 model, 1 task family; corroboration is borrowed from prior work (Kang et
+  al. p(F->T) flat at 3-5%; Chu et al. SFT degrades OOD 8-80% while RL
+  improves 3-61%).
+
+
+  If you are deciding where to spend post-training budget for self-correction,
+  this says the target is verification behavior, not generation quality.
+brief_generated_at: 2026-12-18
+brief_model: claude-opus-5
+brief_source: full-text

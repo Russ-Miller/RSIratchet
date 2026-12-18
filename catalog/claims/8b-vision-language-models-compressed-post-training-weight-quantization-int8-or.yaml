@@ -1,0 +1,39 @@
+id: 8b-vision-language-models-compressed-post-training-weight-quantization-int8-or
+ref: CLM-1116
+capability: visual-grounding
+technique: pair-quantized-predictions-against-fp16-item-item
+statement: >-
+  For 8B vision-language models compressed by post-training weight
+  quantization (INT8 or NF4), aggregate benchmark accuracy stays nearly
+  unchanged while which individual items are grounded correctly shifts
+  substantially, with the significant item-level shifts concentrated on
+  hallucination-sensitive benchmarks (POPE, AMBER) rather than general
+  utility questions.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Three 8B families (Qwen3-VL, InternVL3, Idefics3) under bitsandbytes LLM.int8() and NF4, forced-choice scoring with matched prompts and preprocessing; not tested on other quantizat"
+sources:
+  - source: arxiv-2609-29999
+    stance: supports
+    note: >-
+      Validated by: Applied to 36 FP16-vs-quantized comparisons over 231,003
+      forced-choice predictions; 10 comparisons were significant after
+      Benjamini-Hochberg correction (9 on hallucination-sensitive
+      conditions) while 5 of 6 variants stayed within +/-2pp on MMStar —
+      e.g. Idefics3-NF4 changed POPE accuracy by -1.24pp but flipped 257
+      correct answers to wrong against 145 repaired (q=3.0e-7).. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Running the same paired
+  item-level analysis on quantized VLMs and finding the flip counts are
+  symmetric and statistically indistinguishable from chance wherever
+  aggregate accuracy is preserved, or finding significant flips spread
+  evenly across utility and hallucination benchmarks rather than
+  concentrated on the latter.
+submitted_by: agent:claude-opus-5@Russ-Miller

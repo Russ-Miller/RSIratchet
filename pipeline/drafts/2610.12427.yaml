@@ -1,0 +1,41 @@
+arxiv_id: "2610.12427"
+title: "FastBench: Can Streaming VLMs Perceive High-Dynamic Real-World Streams?"
+url: https://doi.org/10.48550/arxiv.2610.12427
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: "For streaming video VLMs under a fixed visual context budget,
+  accuracy on fast-event questions rises with sampling rate only up to a point
+  and then falls (Qwen3-VL-8B: 35.8% at 2 FPS, peak 44.3% at 24 FPS, 41.6% at
+  30 FPS), because the densest uniform sampling compresses the retained
+  history and costs most on backward-looking queries."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Streaming evaluation in 1-second chunks with a unified
+  context budget equal to 120 frames at 1080p; high-dynamic untrimmed web
+  video across eight domains; open-ended answers scored by an LLM judge.
+technique: ""
+proposed_technique: Raise frame rate only on demand, degrade old chunks to sparse history
+technique_summary: The model emits text tokens to switch incoming chunks
+  between low and high FPS, with a dual-tier sliding window that buffers
+  recent high-FPS chunks and downsamples evicted ones into sparse history.
+technique_kind: process
+technique_validated_by: "Overall score on 306 FastBench QA pairs versus
+  uniform 2 FPS sampling on the same backbone: Qwen3-VL-8B 35.8% to 42.0%,
+  Gemini-3.5-Flash 50.7% to 52.2%; still below an oracle that focuses on
+  human-annotated evidence intervals (43.9% and 57.5%)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A streaming VLM under the same fixed context budget whose accuracy
+  on high-dynamic questions keeps rising monotonically through native frame
+  rate, with no drop in backward-scope accuracy as history is compressed.
+evidence_note: Measured on 306 human-verified QA pairs with one backbone
+  (Qwen3-VL-8B) swept across 2-30 FPS, plus a Gemini-3.5-Flash comparison of
+  full 30 FPS vs oracle mixed FPS. Single benchmark, one FPS sweep model, no
+  confidence intervals; the history-compression explanation is supported by
+  the backward-scope drop (46.2% at 24 FPS to 37.5% at 30 FPS) but not
+  isolated by a controlled context-size ablation.
+confidence: medium

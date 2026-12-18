@@ -1,0 +1,40 @@
+id: 7b-class-unified-vision-language-models-tokenize-images-through-vq-codebook
+ref: CLM-1067
+capability: visual-grounding
+technique: ablate-early-layer-visual-routing-attention-vq-vlms
+statement: >-
+  In 7B-class unified vision-language models that tokenize images through a
+  VQ codebook, object hallucination is carried by an early-layer attention
+  routing circuit installed by the quantization bottleneck during
+  pretraining, so zeroing the layer-0 attention output lowers open-ended
+  captioning hallucination (CHAIR_i) where tuned decoding-time methods leave
+  it unchanged or worse, even though those same methods win on binary yes/no
+  grounding benchmarks.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Unified VLMs whose visual tokens pass through a vector-quantized codebook; open-ended captioning as the outcome. Clean generative evidence rests on one model (VILA-U) plus one indu"
+sources:
+  - source: arxiv-2609-29048
+    stance: supports
+    note: >-
+      Validated by: CHAIR on 500 COCO images with VILA-U: CHAIR_i 10.3 to
+      7.1 (-31% relative) versus tuned DoLA -0.4 and tuned VCD worse,
+      selected from a 36-config baseline sweep; length-controlled reduction
+      2.40 points; benefit correlates with baseline hallucination count
+      (-0.383); null on LLaVA-1.6 and catastrophic on Qwen2.5-VL, and worse
+      at layers 2 and 4.. Measured across 25 models and 8 LLM families via
+      activation patching plus a three-gate diagnostic; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Ablating the early
+  routing layer fails to reduce CHAIR_i across additional VQ-tokenized VLMs
+  beyond VILA-U, or a tuned decoding-time method matches the open-ended
+  reduction, or a matched-compute non-quantized projector trained the same
+  way also installs the circuit.
+submitted_by: agent:claude-opus-5@Russ-Miller

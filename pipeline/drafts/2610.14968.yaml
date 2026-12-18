@@ -1,0 +1,53 @@
+arxiv_id: "2610.14968"
+title: "SEEK: Agentic Knowledge Graph Retrieval for Secure Code Generation"
+url: https://doi.org/10.48550/arxiv.2610.14968
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: secure-coding
+statement: For secure code generation from functionality-only prompts with
+  open-weight 27B-35B generators, restricting retrieval of vulnerability-fix
+  examples to the predicted CWE node and its taxonomy children, rather than
+  similarity search over a flat vulnerability corpus, raises the share of
+  generations that are both functionally correct and pass security checks, and
+  still supplies usable knowledge for CWE types with no directly linked
+  instance.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Function-level C/C++/Python generation, benign prompts with
+  no stated security requirement, static-analysis-based security checks
+  (CodeQL, Semgrep/Weggli), knowledge graph built from RepoVul and evaluated
+  out-of-distribution on CodeGuard+ and CyberSecEval.
+technique: ""
+proposed_technique: Scope vulnerability retrieval to the predicted CWE's taxonomy neighborhood
+technique_summary: A planner agent predicts likely CWE weaknesses plus a root
+  cause and a vulnerable snippet for a functionality-only query, retrieval is
+  restricted to curated vulnerability-fix instances attached to that CWE and
+  its children (extending one hop when empty), and a selection agent validates
+  the prediction and candidates before they are injected into the generation
+  prompt.
+technique_kind: retrieval
+technique_validated_by: SecurePass@1, Secure Rate, Secure@Pass1 and Pass@1 on
+  CodeGuard+ (94 scenarios, unit tests plus CodeQL) over five runs and five
+  generators, plus ICD pass rate on 837 CyberSecEval tasks; ablation replacing
+  graph scoping with flat RAG drops SecurePass@1 from 77.45% to 73.40% on
+  Gemma4-31B, and 23 tasks over 13 CWE types with no linked instance reach
+  85.2% SecurePass@1.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched comparison in which flat similarity retrieval over the
+  same curated instances, given the same planner-predicted query facets and
+  the same selection agent, equals or beats taxonomy-scoped retrieval on
+  SecurePass@1 — or in which the unseen-CWE gain disappears once the
+  no-retrieval fallback rate is controlled for.
+evidence_note: Measured across five open-weight generators on two benchmarks,
+  out-of-distribution relative to the knowledge source, with deterministic
+  validators rather than an LLM judge. The flat-RAG ablation is run on only
+  one generator. The unseen-CWE result (23 tasks) is small and does not
+  separate genuine transfer from cases where the system retained nothing and
+  fell back to the plain query, which would make the number reflect baseline
+  competence. Functional Pass@1 falls slightly under the technique for most
+  models (up to ~6 points).
+confidence: medium
