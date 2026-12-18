@@ -1,0 +1,45 @@
+arxiv_id: "2609.26853"
+title: "COPE: Continual Personalization of LLMs under Sparse User Feedback via
+  User Embeddings and Self-Evaluation"
+url: https://arxiv.org/abs/2609.26853
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-term-memory
+statement: For 1.7B-8B assistant models serving many users with explicit
+  feedback on only a fraction of interactions, assigning each user a small
+  learnable prefix embedding and updating it alongside the policy with a
+  self-evaluation-derived proxy reward for unlabeled interactions raises
+  personalized-response scores above retrieval- and profile-prompting
+  baselines, and the gain stacks with retrieval rather than replacing it.
+kind: observation
+backing_strength: single-paper
+scope_condition: Simulated users from the PersonaLens benchmark, single-turn
+  sessions, 51 optimization interactions per user, feedback probability
+  0.25-0.75, scored by an LLM user simulator and completeness evaluator.
+technique: ""
+proposed_technique: Learn a per-user embedding and self-scored proxy rewards
+technique_summary: Each user gets a learnable virtual-token prefix trained on
+  their textual feedback, while the model is also trained to predict the
+  user's numeric score so it can supply proxy rewards for interactions that
+  received no feedback.
+technique_kind: training
+technique_validated_by: "Personalization x completeness score on held-out
+  fourth-traversal tasks: COPE 4.69 vs T-PAP 4.47 and profile prompting 3.65
+  at p=0.5; COPE+retrieval 5.23 best overall; ablations removing the
+  self-evaluation objective drop to 3.36; proxy score correlates r=0.71 with
+  user score on held-out runs and ranks pairs consistently 72.6% of the time."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Matching the reported gain with the same training objectives but a
+  shared (non-per-user) prefix or with retrieval alone, or showing the
+  proxy-reward branch adds nothing once feedback-bearing data is used fully.
+evidence_note: "Measured on one benchmark with 256 simulated users, three
+  seeds, four backbones; baselines include training-matched T-PAP, which
+  isolates the embedding. Weakness: the user simulator, feedback scorer and
+  completeness judge are all LLMs and mostly same-family, though a DeepSeek-V3
+  simulator swap and a small blinded human pairwise check preserved the
+  ordering. No real users, single-turn only."
+confidence: medium

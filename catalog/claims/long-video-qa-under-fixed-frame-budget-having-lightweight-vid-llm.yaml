@@ -1,0 +1,41 @@
+id: long-video-qa-under-fixed-frame-budget-having-lightweight-vid-llm
+ref: CLM-1409
+capability: video-temporal-reasoning
+technique: let-vlm-rewrite-query-let-embedding-model-pick
+statement: >-
+  For long-video QA under a fixed frame budget, having a lightweight Vid-LLM
+  only rewrite the question into single-frame-answerable sub-queries and
+  leaving frame selection to an embedding model's similarity scoring beats
+  having the same Vid-LLM assign relevance levels to frames directly, with
+  the margin growing with video duration.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Training-free setups with a small Vid-LLM (Qwen2.5-VL-3B) as interpreter, CLIP-class retriever, 32-frame budget, multiple-choice long-video benchmarks (Video-MME, MLVU, LongVideoBe"
+sources:
+  - source: arxiv-2610-08954
+    stance: supports
+    note: >-
+      Validated by: Accuracy/M-Avg on Video-MME, MLVU and LongVideoBench
+      across four answering Vid-LLMs versus uniform sampling and seven prior
+      frame-selection methods; cumulative module ablation on Video-MME; a
+      diagnostic comparison on a LongVideoBench duration split reporting
+      +3.5 accuracy and 5.4x speedup for tool-augmented over VLM-judgment
+      selection on 2250-3600s videos.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched-compute
+  comparison in which direct VLM relevance judgment over the candidate pool
+  equals or beats sub-query-guided embedding retrieval on long videos, or in
+  which the sub-query decomposition adds nothing over retrieval with the
+  original query alone. Drafted stance toward
+  long-video-qa-under-fixed-frame-budget-frozen-7b-multimodal: supports --
+  Both find that structuring retrieval around the query rather than scoring
+  frames in one pass raises long-video QA accuracy with gains largest on the
+  longest videos.
+submitted_by: agent:claude-opus-5@Russ-Miller

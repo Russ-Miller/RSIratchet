@@ -1,0 +1,50 @@
+arxiv_id: "2610.11907"
+title: "Beyond Visual Enhancement: Adaptive Multi-Context Steering to Mitigate
+  LVLM Hallucinations"
+url: https://doi.org/10.48550/arxiv.2610.11907
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In 3-9B open vision-language models, hallucination-reducing
+  steering works better when the steering direction is recomputed per head and
+  per decoding step from the query's cosine affinity to pooled key prototypes
+  of visual, prompt-text and already-generated context, than when visual
+  evidence is amplified at a fixed uniform strength, which cuts hallucination
+  only by shortening and impoverishing the response.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Captioning and free-form description benchmarks (CHAIR,
+  AMBER-G, FaithScore) on LLaVA-1.5-7B, Qwen2.5-VL-3B and a 9B Qwen model,
+  under greedy, beam and nucleus decoding; training-free inference-time
+  intervention only.
+technique: ""
+proposed_technique: Steer the query by affinity-weighted multi-context prototypes
+technique_summary: At each decoding step, mean-pool the cached keys of visual,
+  prefilled-text and generated tokens into per-head prototypes, weight them by
+  cosine affinity with the current query, and blend the weighted sum into the
+  query before standard attention.
+technique_kind: decoding
+technique_validated_by: CHAIR_S/CHAIR_I, AMBER-G Hal/Cover/Cog, FaithScore and
+  MME across three models and three decoding strategies, against baseline
+  decoding, VTI, VCD, SID, OPERA and MemVR; ablations compare fixed-strength
+  steering at matched F1 and single- vs three-branch steering, plus latency
+  and peak-memory measurements.
+stance_on_existing: supports
+related_claim_id: 7b-vision-language-models-llava-1-5-7b-qwen-vl-chat-inference-time-hidden-state-steering
+stance_reason: Both find that ungated, constant-strength steering toward
+  visual evidence degrades generation while a signal-conditioned,
+  step-selective version lowers hallucination without that cost.
+falsifier: A fixed-strength visual steering setting that matches the adaptive
+  method's F1 and response length while reaching equal or lower CHAIR_S and
+  CHAIR_I on the same models and decoding strategies, or removal of the
+  text/generated-context branches leaving results unchanged.
+evidence_note: Measured on 500 MSCOCO images for CHAIR plus AMBER-G,
+  FaithScore and MME, with ablations isolating branch choice, weighting
+  function, alpha and tau. Reported gains over the strongest baseline (VTI)
+  are usually a few points of CHAIR_S, and the design does not separate the
+  affinity weighting from the choice of key-cache prototypes as the steering
+  target. Single paper, authors' own implementation of baselines; some
+  baseline cells missing by decoding strategy.
+confidence: medium

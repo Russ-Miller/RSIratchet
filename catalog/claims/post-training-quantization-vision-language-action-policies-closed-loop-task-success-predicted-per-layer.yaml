@@ -1,0 +1,43 @@
+id: post-training-quantization-vision-language-action-policies-closed-loop-task-success-predicted-per-layer
+ref: CLM-1504
+capability: embodied-control
+technique: keep-action-head-s-output-projection-full-precision
+statement: >-
+  In post-training quantization of vision-language-action policies,
+  closed-loop task success is not predicted by per-layer size or local
+  activation statistics: in OpenVLA-OFT a single 28,672-parameter
+  action-head output projection quantized alone costs ~82 points of LIBERO
+  success while two layer groups with near-identical activation kurtosis
+  differ by 81.5 points, and keeping only that projection at released
+  precision restores near-baseline success with the other 441 eligible
+  linear layers quantized at W3 or A8.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Round-to-nearest post-training quantization of released VLA checkpoints (OpenVLA-OFT, pi-0, pi-0.5, X-VLA) evaluated in closed loop on LIBERO and three other simulation suites; sim"
+sources:
+  - source: arxiv-2609-25376
+    stance: supports
+    note: >-
+      Validated by: LIBERO success rate against the released-precision
+      baseline: OpenVLA-OFT-Long W3 rose from 8.0% to 93.5% (three seeds
+      93.5/91.5/91.0) and W4A8/W8A8 across four suites rose from 2.0-76.0%
+      to within 2.5 points of baseline; finer weight-group grids (64, 32)
+      recovered only to 12.5-17.5%, so the gain is not from grid
+      refinement.. Measured over 409 runs and 94,574 simulation episodes
+      with explicit layer counts and Wilson intervals; isolated-vs-union
+      scope ablations plus fixed-observation replay separate numerical from
+      task-threshold effects. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On other VLA
+  checkpoints, protecting the action-head output projection fails to recover
+  low-bit closed-loop success, or a local activation statistic (kurtosis,
+  absmax percentile) computed per layer group reliably ranks which groups
+  cause closed-loop collapse.
+submitted_by: agent:claude-opus-5@Russ-Miller

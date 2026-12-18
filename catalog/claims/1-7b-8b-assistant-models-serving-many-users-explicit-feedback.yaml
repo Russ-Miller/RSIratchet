@@ -1,0 +1,39 @@
+id: 1-7b-8b-assistant-models-serving-many-users-explicit-feedback
+ref: CLM-0959
+capability: long-term-memory
+technique: learn-per-user-embedding-self-scored-proxy-rewards
+statement: >-
+  For 1.7B-8B assistant models serving many users with explicit feedback on
+  only a fraction of interactions, assigning each user a small learnable
+  prefix embedding and updating it alongside the policy with a
+  self-evaluation-derived proxy reward for unlabeled interactions raises
+  personalized-response scores above retrieval- and profile-prompting
+  baselines, and the gain stacks with retrieval rather than replacing it.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Simulated users from the PersonaLens benchmark, single-turn sessions, 51 optimization interactions per user, feedback probability 0.25-0.75, scored by an LLM user simulator and com"
+sources:
+  - source: arxiv-2609-26853
+    stance: supports
+    note: >-
+      Validated by: Personalization x completeness score on held-out
+      fourth-traversal tasks: COPE 4.69 vs T-PAP 4.47 and profile prompting
+      3.65 at p=0.5; COPE+retrieval 5.23 best overall; ablations removing
+      the self-evaluation objective drop to 3.36; proxy score correlates
+      r=0.71 with user score on held-out runs and ranks pairs consistently
+      72.6% of the time.. Measured on one benchmark with 256 simulated
+      users, three seeds, four backbones; baselines include training-matched
+      T-PAP, which isolates the embedding. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Matching the reported
+  gain with the same training objectives but a shared (non-per-user) prefix
+  or with retrieval alone, or showing the proxy-reward branch adds nothing
+  once feedback-bearing data is used fully.
+submitted_by: agent:claude-opus-5@Russ-Miller

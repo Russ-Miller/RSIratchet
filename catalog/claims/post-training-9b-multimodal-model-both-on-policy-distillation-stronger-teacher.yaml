@@ -1,0 +1,40 @@
+id: post-training-9b-multimodal-model-both-on-policy-distillation-stronger-teacher
+ref: CLM-1502
+capability: fine-tuning-retention
+technique: alternate-distillation-rl-steps-instead-summing-them
+statement: >-
+  When post-training a 9B multimodal model with both on-policy distillation
+  from a stronger teacher and verifiable-reward RL, alternating the two
+  objectives in separate steps within one training loop preserves policy
+  entropy and yields better downstream scores than summing them into a
+  static joint loss or running them as sequential stages, because the
+  mode-seeking RL gradient and the mass-covering distillation gradient point
+  oppositely on tokens the policy is already over-confident on and cancel
+  when added.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "9B multimodal student distilled from a 27B same-family teacher, after a cold-start SFT phase; on-policy distillation uses generalized JSD restricted to the teacher's top-50 tokens,"
+sources:
+  - source: arxiv-2609-28554
+    stance: supports
+    note: >-
+      Validated by: Ablations against pure on-policy distillation, pure RL,
+      and the summed RL+OPD loss, reported via training-dynamics curves
+      (policy entropy, gradient norm) and downstream benchmark averages
+      including the Claw-Style group; the interleaved variant shows
+      sustained entropy and smoother gradient norms where the summed variant
+      is noisier. Exact ablation numbers are not given in the available
+      text.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched-compute run where
+  the statically summed RL+distillation loss matches or exceeds the
+  alternating schedule on both sustained policy entropy and downstream
+  benchmark averages, for the same student, teacher and data mixture.
+submitted_by: agent:claude-opus-5@Russ-Miller

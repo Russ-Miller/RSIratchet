@@ -1,0 +1,44 @@
+arxiv_id: "2605.22896"
+title: "Agentic-VLA: Efficient Online Adaptation for Vision-Language-Action Models"
+url: https://doi.org/10.48550/arxiv.2605.22896
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For VLA manipulation policies adapted online with RL, weighting
+  each decomposed sub-goal's reward by one minus the policy's running success
+  rate on that sub-goal raises long-horizon success and convergence speed over
+  uniform sub-goal weights, fixed-schedule curricula, and learning-progress
+  sampling at matched rollout budget.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: OpenVLA-OFT backbone with GRPO, LM-generated sub-goals and a
+  pretrained progress critic, evaluated on LIBERO-Long and RoboTwin 2.0
+  simulation; no real-robot evidence.
+technique: ""
+proposed_technique: Weight sub-goal rewards by one minus measured capability
+technique_summary: During online RL adaptation, decompose the task instruction
+  into sub-goals with an LM and scale each sub-goal's dense progress reward by
+  one minus an exponential moving average of the policy's recent success on
+  that sub-goal, so effort shifts to the unmastered steps.
+technique_kind: training
+technique_validated_by: "LIBERO-Long success rate and iterations to 90%:
+  progress-reward-only 91.3% / 1,850 iters, uniform weights 92.7%, fixed
+  schedule 93.4%, learning-progress sampling 94.0%, capability-aware weighting
+  94.6% / 1,200 iters, under a matched rollout and optimization budget;
+  removing it from the full system costs 2.7 points."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-budget replication where uniform or fixed-schedule
+  sub-goal weighting equals or beats capability-aware weighting on
+  long-horizon success and convergence, or where the gain disappears once the
+  decomposition source is held fixed.
+evidence_note: Measured on one benchmark suite (LIBERO-Long) with controlled
+  substitution of the curriculum component at matched budget, plus ablation;
+  absolute margins over the best alternative are small (0.6 points SR) and the
+  controlled-comparison table reports no seed variance, so the ordering among
+  curricula is weakly separated even though the gap over no-decomposition is
+  large.
+confidence: low

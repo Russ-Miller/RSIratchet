@@ -1,0 +1,40 @@
+id: recurrent-memory-long-context-pipelines-delegating-evidence-selection-over-raw-chunks
+ref: CLM-1528
+capability: long-context-degradation
+technique: small-model-proposes-chunks-large-model-verifies-memory
+statement: >-
+  In recurrent-memory long-context pipelines, delegating evidence selection
+  over raw chunks to a small model and restricting a 7B reasoner to
+  verifying and rewriting memory only for accepted chunks improves accuracy
+  and cost only once the document is long; on short or medium inputs the
+  same scheme loses accuracy because selective processing discards usable
+  evidence.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Qwen-family backbones (Qwen3.5-2B selector, Qwen2.5-7B-Instruct reasoner) on RULER-HQA (7K-3.5M), LongBench v2, and a long-context 2WikiMultihopQA; crossover sits around 100K token"
+sources:
+  - source: arxiv-2610-19928
+    stance: supports
+    note: >-
+      Validated by: Sub-EM/option accuracy plus wall-clock speedup and
+      output-token ratio against RL-MemAgent, LycheeMemory and ReMemR1 at
+      matched context lengths; at 3.5M tokens +3.90 accuracy points with
+      49.61x speedup and 99.14% fewer output tokens, while trailing
+      baselines at 14K-56K on 2WikiMultihopQA and on LongBench v2
+      Short/Medium. Ablations remove verification, state reevaluation, and
+      each training stage.. Measured on three benchmarks with one
+      selector/reasoner pairing and mostly Qwen backbones; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication where the
+  same selector-plus-verifier scheme matches or beats full-update recurrent
+  memory on short and medium contexts as well, or where its long-context
+  accuracy advantage disappears once baselines are given equal compute,
+  would falsify the directional claim.
+submitted_by: agent:claude-opus-5@Russ-Miller

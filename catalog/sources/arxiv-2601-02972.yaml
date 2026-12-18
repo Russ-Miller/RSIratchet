@@ -1,0 +1,58 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-18
+brief: >-
+  Penalizing tokens generated after the first correct answer in a reasoning
+  trace cuts chain-of-thought length without a matching accuracy loss, and
+  does so adaptively rather than through a fixed thinking budget.
+
+
+  The method is 2-stage: SFT on either shortest-correct rejection samples
+  (Adaptive-Answer) or traces with the post-think summary stripped
+  (Format-Adaptive-Answer), then GRPO with a length penalty equal to the
+  fraction of tokens after the first correct answer. Training uses 13K
+  DeepScaleR math problems; evaluation covers 7 benchmarks (MATH-500, AIME 24,
+  AIME 25, GPQA Diamond, CommonsenseQA, LiveCodeBench, LongBenchv2) on
+  Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Response length drops 28% for 8B models and 40% for 32B, with accuracy drops
+  of 1.6 and 2.5 points. AUC OAA reaches 76.6, 5 points above the base model
+  and 2.5 above the next-best of 7 baselines including hard, soft, and
+  normalized length penalties and TWYN.
+
+
+  Component ablations separate SFT from RL: RL alone scores 73.2 AUC OAA
+  versus 76.6 for the full pipeline, so SFT is doing measurable work.
+  Comparisons are at matched max token budgets with N=64 or N=10 samples per
+  question.
+
+
+  The gains do not transfer to LiveCodeBench or LongBenchv2, where plain SFT
+  and RL without a length penalty win, and on Qwen3-1.7B and DeepSeek-R1-7B
+  AUC OAA falls below base despite shorter traces. Training was math-only, 1
+  dense model family, no MoE.
+
+
+  If you serve reasoning models, this is a cheap post-hoc length cut, but
+  verify on non-math and small models.
+brief_generated_at: 2026-12-18
+brief_model: claude-opus-5
+brief_source: full-text

@@ -1,0 +1,42 @@
+id: large-audio-language-models-hallucinate-acoustic-events-captions-frame-level-encoder
+ref: CLM-1324
+capability: hallucination
+technique: verify-event-mentions-model-s-own-encoder-states
+statement: >-
+  For large audio-language models that hallucinate acoustic events in
+  captions, the frame-level encoder states already computed during
+  generation carry enough event-presence evidence to verify each mention, so
+  a small probe over those reused states removes about as many
+  label-unsupported mentions as a separate audio tagger (92.9% vs 92.7-93.8%
+  at matched faithful-mention recall of ~0.75) without a second
+  audio-encoding pass.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Captioning with Qwen2-Audio-7B (also tested on Qwen2.5-Omni-7B and SALMONN-13B, where reduction falls to 80.1% and 74.3%); mentions must map to an AudioSet ontology class, and the "
+sources:
+  - source: arxiv-2609-26028
+    stance: supports
+    note: >-
+      Validated by: On 500 held-out AudioSet eval clips: residual
+      false-mention density 0.844 -> 0.060 (92.9% reduction) at 0.756
+      faithful-mention recall, versus CED-Tiny 92.7% and CED-Base 93.8%;
+      3.38M added parameters and 0.57 ms complete latency vs 10.32 ms for
+      CED-Base; on source-disjoint DESED mixtures micro-AUROC 0.959 vs 0.901
+      for CED-Base.. Measured on one 500-clip AudioSet test split plus
+      controlled DESED mixtures, with external-detector baselines (CLAP,
+      PANN, AST, CED-Tiny/Base) and internal baselines (token confidence,
+      decoder probe). [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-18
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A probe on reused
+  encoder states that, at matched faithful-mention recall, removes
+  substantially fewer unsupported mentions than a comparably sized external
+  detector re-encoding the same audio — or that fails to transfer once the
+  target model is not the one it was calibrated on.
+submitted_by: agent:claude-opus-5@Russ-Miller

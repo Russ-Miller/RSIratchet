@@ -1,0 +1,51 @@
+arxiv_id: "2609.16722"
+title: "VideoMM: Adaptive Macro-Micro Inference for Efficient Video MLLMs"
+url: https://doi.org/10.48550/arxiv.2609.16722
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: "For 7-9B video MLLMs on long-video QA, choosing which regions to
+  attend to needs far less visual fidelity than answering about them: running
+  query-conditioned token selection on frames downscaled 2-3x, then
+  re-encoding only the selected regions at full resolution when
+  independently-grouped macro answers disagree, matches or beats full-context
+  accuracy at several times the throughput."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 7-9B open video MLLMs (Qwen2.5-VL-7B, GLM-4.1V-9B,
+  Qwen3-VL-8B) on multiple-choice long-video benchmarks at up to 512 uniformly
+  sampled frames with a fixed 8,192-token budget; not tested on open-ended
+  generation or on models outside this scale band.
+technique: ""
+proposed_technique: Select on a downscaled proxy, zoom only on disagreement
+technique_summary: Run query-attention token selection over spatially
+  downscaled frames, split frames into interleaved groups that each answer
+  independently, and re-encode the selected regions at full resolution only
+  when the groups fail to agree.
+technique_kind: architecture
+technique_validated_by: Accuracy and throughput (samples/min) on
+  LongVideoBench, VideoMME and LVBench against vanilla full-context, two
+  encoder-driven selectors (VisionZip, VidCom) and an MLLM-driven selector
+  (FlexSelect) at matched 8,192-token budgets; also compared at iso-throughput
+  by cutting FlexSelect to 256 frames, and ablated by disabling adaptive exit
+  (all-micro) and by loosening consensus to majority vote.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same selection at full resolution instead of on the
+  downscaled proxy yields materially better region selection (higher accuracy
+  at matched token budget), or the early-exit path shows accuracy loss
+  concentrated in cases the consensus marked unambiguous, indicating macro
+  agreement does not track sufficiency.
+evidence_note: Measured on three backbones and three benchmarks with a unified
+  token budget; the adaptive-computation claim is supported by an ablation
+  (all-micro variant sits below the adaptive ones on the accuracy-throughput
+  frontier) and by early-exit rates of about 66-73% at unanimous consensus.
+  The design does not isolate how much of the accuracy gain over vanilla comes
+  from token selection per se versus from removing distractor tokens, and the
+  k=3 result shows accuracy falling 1.6 points, so the fidelity-decoupling
+  claim has a floor. Throughput figures are from the authors' own harness with
+  no latency breakdown per stage.
+confidence: medium
