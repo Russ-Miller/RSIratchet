@@ -1,0 +1,49 @@
+arxiv_id: "2610.14115"
+title: The Silent Failures in Agentic Data Science
+url: https://doi.org/10.48550/arxiv.2610.14115
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: evaluation-validity
+statement: "When agentic data-science pipelines are scored only by predictive
+  performance on the held-out test set the agent was given, the ranking
+  rewards methodological failure: across 1,761 judged pipelines from three
+  agent frameworks and three backbones on 220 tabular tasks, all five
+  data-leakage failure modes were associated with better rank (significantly
+  for peeking at test data during EDA, imputation before splitting, and
+  ignoring temporal order) while non-leakage failures and bad practices were
+  associated with worse or unchanged rank."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Tabular predictive data-science tasks where the agent is
+  handed both train and test splits and is trusted not to use the test set;
+  failure labels come from an LLM judge validated against two human experts
+  (89.5-92.6% agreement).
+technique: ""
+proposed_technique: Audit generated pipelines for methodological failures, not just score
+technique_summary: A two-stage LLM judge first extracts which pipeline stages
+  a generated data-science solution contains, then checks only the applicable
+  entries of a 15-item taxonomy of leakage and bad-practice failure modes,
+  rating each finding's severity and confidence.
+technique_kind: process
+technique_validated_by: "Agreement with two independent expert annotators on
+  19 pipelines (285 labels each): 89.5% and 92.6%, Cohen's kappa 0.62 and
+  0.71; 83% of flagged rare-mode findings confirmed by experts; 82% of
+  severity ratings accepted; results reproduced with a second judge from
+  another model family and robust to restricting to high-confidence findings."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A study on comparable tabular agent pipelines finding leakage
+  failure modes associated with equal or worse test-set rank once model and
+  framework are controlled for, or expert audit showing the judge's leakage
+  labels are mostly false positives.
+evidence_note: Measured on 1,761 pipelines over 220 tasks from five sources,
+  with effect of each failure mode on residual rank estimated while
+  controlling for model and agent framework. Scaling-before-splitting had the
+  largest estimated effect but only 17 occurrences and was not significant.
+  Rank is computed on the test split the agent could see, which is precisely
+  what makes leakage pay; the design does not isolate whether leakage would
+  also help on a truly held-out split.
+confidence: high
