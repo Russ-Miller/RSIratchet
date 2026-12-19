@@ -1,0 +1,46 @@
+id: large-audio-language-models-answering-binary-sound-presence-questions-contrastive-decoding
+ref: CLM-1329
+capability: hallucination
+technique: combine-blank-audio-language-prior-contrasts-weighted-prior
+statement: >-
+  For large audio-language models answering binary sound-presence questions,
+  contrastive decoding against an audio-free language-prior baseline raises
+  accuracy only in proportion to how much the model's overclaiming is
+  prior-driven: on Qwen2-Audio, which answers 'yes' about 93% of the time
+  with no audio at all, it lifts accuracy from 57.1% to 68.2% and to 71.9%
+  when combined with a blank-audio contrast and gated, while on Audio
+  Flamingo 3, whose per-class prior is near zero, the same corrections
+  change accuracy by 0.0 points.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Binary object-existence QA on AudioCaps/ESC-50/VocalSound; three 7B-class open audio-language models; forced yes/no next-token logits, no sampling."
+sources:
+  - source: arxiv-2610-13112
+    stance: supports
+    note: >-
+      Validated by: Accuracy on each model's own affirmative claims against
+      raw decoding and against AAD blank-audio contrast alone; swept alpha
+      in [0,3] with the literature-standard alpha=1 reported, plus 5-fold
+      cross-validated fits (71.0% flat, 71.4% gated, 71.9%
+      paraphrase-averaged, vs 57.1% raw and 64.7% AAD); fix/break breakdown
+      reported (LangPrior fixes 40.7% of hallucinations, breaks 11.1% of
+      correct claims); replicated on a shorter benchmark (HalluAudio)..
+      Measured on 4355 Qwen2-Audio affirmative claims, 1192 AF3, 1774
+      Qwen2.5-Omni, from one benchmark family. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-19
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An audio-language model
+  with a near-zero audio-free yes-prior that nonetheless gains substantially
+  from language-prior contrastive decoding, or a high-prior model that gains
+  nothing from it. Drafted stance toward
+  large-audio-language-models-answering-binary-sound-x-present-questions:
+  supports -- It measures the same affirmative bias directly by removing the
+  audio block entirely, finding mean P(yes)=0.93 regardless of the queried
+  object, and exploits that bias as a decoding correction.
+submitted_by: agent:claude-opus-5@Russ-Miller

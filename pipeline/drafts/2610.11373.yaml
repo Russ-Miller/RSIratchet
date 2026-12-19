@@ -1,0 +1,49 @@
+arxiv_id: "2610.11373"
+title: "From a Prompt to Repertoires: Evolving Functional REpertoires Enable
+  LLM Continual Learning"
+url: https://doi.org/10.48550/arxiv.2610.11373
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: When a frozen LLM is adapted across a sequence of tasks by
+  rewriting a single optimized prompt, later updates overwrite earlier
+  instructions and prior-task accuracy collapses, whereas keeping a repertoire
+  of prompt-functions and admitting an update only if it retains at least ~90%
+  of that function's stored past-example score — spawning a new function
+  otherwise — keeps prior-task loss near zero.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Three-task text stream (ToolUse, FinQA, SciKE-Bio) plus six
+  agent environments, Qwen3-8B and GPT-5.6-Luna backbones, model parameters
+  frozen, refinement by an LLM with train+validation acceptance checks.
+technique: ""
+proposed_technique: Gate prompt edits on past-example retention; spawn a new
+  prompt when incompatible
+technique_summary: Replaces a single optimized prompt with a growing set of
+  prompt-functions, each storing its recent successfully-handled examples; a
+  candidate edit is accepted only if it improves current train/validation
+  score and retains at least (1-epsilon) of the function's score on its own
+  history, otherwise the update is tried on other functions or becomes a new
+  function, with an LLM selector routing inputs at inference.
+technique_kind: prompting
+technique_validated_by: Final average on the three-task stream 58.75 vs GRPO
+  and GEPA; FinQA drop after Bio adaptation 1.56 points vs 25.10 for the base
+  prompt-optimization method; stability after Bio -0.31 vs -11.82 (GEPA) and
+  -8.32 (GRPO); tolerance ablation shows epsilon=0.1 beats epsilon=0 (strict)
+  and epsilon=1 (no constraint) on both plasticity and stability; agent
+  average 18.0 vs 9.5 (GEPA) at 8B.
+stance_on_existing: supports
+related_claim_id: agent-harness-mines-reusable-rules-tools-own-labelled-diagnosis
+stance_reason: Both find that accepting harness edits only when they fail to
+  regress a retained reference set is what prevents cumulative degradation.
+falsifier: A run where single-prompt sequential optimization shows prior-task
+  loss comparable to the gated repertoire, or where removing the
+  historical-consistency check from the repertoire leaves stability unchanged.
+evidence_note: Measured on one three-task sequence and six agent tasks, three
+  repeats with standard deviations, with ablations isolating the tolerance
+  parameter, history length and selector. Does not isolate whether the gain
+  comes from the gating rule or from simply having multiple prompts, since no
+  ungated multi-function control is reported.
+confidence: medium

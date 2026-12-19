@@ -1,0 +1,45 @@
+arxiv_id: "2609.21675"
+title: "DRT: Dense Reasoning Trace for Efficient and Grounded Multimodal Reasoning"
+url: https://doi.org/10.48550/arxiv.2609.21675
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: cutting-to-the-chase
+statement: For 8B multimodal reasoning models, training to emit compact
+  symbolic reasoning traces that separate visual observations from logical
+  deductions (SFT on rewritten traces, then GRPO with step-level process
+  rewards) cuts output tokens roughly 5.5x versus standard chain-of-thought
+  prompting while slightly raising average accuracy, whereas prompting the
+  same base model into the compact format without training keeps 3-4x more
+  tokens.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen3-VL-8B-Instruct on five reasoning benchmarks (MathVista,
+  MathVerse, LogicVista, GSM8K, Video-Holmes); requires a teacher model to
+  build the rewritten traces and a large LLM judge for step-level rewards.
+technique: ""
+proposed_technique: Train on compact symbolic traces that split seeing from deducing
+technique_summary: Rewrite CoT supervision into a structured trace with a
+  <visual> evidence block and a <think> block of symbol-connected intermediate
+  states, fine-tune on it, then run GRPO with rewards for format density,
+  matched reference steps, hallucination penalty and exploration bonus.
+technique_kind: training
+technique_validated_by: Accuracy and average output tokens on five benchmarks
+  against Qwen3-VL under direct/standard/thinking prompting and against
+  efficient-reasoning baselines (CoD, ThinkLess, VisionThink); DRT-RL 67.2 acc
+  / 206.9 tokens vs Qwen-Standard 65.9 / 1139.8; ablations remove SFT init,
+  text RL data, and each reward term.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Replicating the pipeline on another 7-8B multimodal backbone and
+  finding that the compact-trace model loses accuracy relative to standard CoT
+  prompting at matched benchmarks, or that a length-matched free-form CoT
+  baseline achieves the same accuracy at the same token count.
+evidence_note: Measured on five benchmarks with one backbone and one model
+  size; the paper's own control (VisionR1-dense, free-form CoT from the same
+  teacher and length budget) scored lower with more tokens, which partly
+  isolates the structure from mere concision, but the token-efficiency
+  comparison is against a verbose baseline and a single-seed run.
+confidence: medium

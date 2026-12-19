@@ -1,0 +1,47 @@
+id: vision-encoder-plus-decoder-only-vlms-llava-1-5-qwen2-vl-internvl3-nvila
+ref: CLM-1689
+capability: visual-grounding
+technique: bias-decoder-attention-toward-backbone-derived-roi-mid
+statement: >-
+  In vision-encoder plus decoder-only VLMs (LLaVA-1.5, Qwen2-VL, InternVL3,
+  NVILA), attention over visual tokens collapses onto nearly the same image
+  regions regardless of the prompt in early and late decoder layers while
+  mid layers shift with the query, so an additive logit bias toward a
+  query-relevant region reduces hallucination and raises grounding only when
+  applied at non-early depths, and not at all when the biased region is a
+  random token set of the same size.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Four open VLM families with token-aligned ROI masks from CLIP, ViT or DINOv3; single-image inputs; one fixed bias strength; gains concentrated on tasks whose evidence is localized "
+sources:
+  - source: arxiv-2610-11469
+    stance: supports
+    note: >-
+      Validated by: Benchmark scores vs the unmodified model on TextVQA,
+      POPE, GQA, ScienceQA, MME, MMVet and MMVP across four VLM families; a
+      single-layer sweep showing depth dependence; a fixed-layer setting
+      chosen before evaluation (TextVQA 44.0 to 54.6, GQA 57.1 to 62.3 on
+      LLaVA-1.5-7B); and a random-ROI control at matched mask size and bias
+      strength that scored at or below baseline on every benchmark..
+      Measured: IoU of per-layer top-5% visual-token sets across prompts,
+      top-1 singular-value energy ratio, and attention mass on sink vs ROI
+      tokens; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-19
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A layer sweep on these
+  or similar VLMs showing early-layer intervention performs as well as
+  mid/late, or showing random-ROI masks of equal size and bias produce
+  comparable hallucination reductions, or showing early and late layers'
+  top-attended visual tokens change substantially with the prompt. Drafted
+  stance toward
+  7b-vision-language-models-llava-1-5-7b-qwen-vl-chat-inference-time-hidden-state-steering:
+  supports -- Both find that attention-directed intervention in VLMs must be
+  selectively applied rather than applied uniformly, here selectively by
+  decoder depth.
+submitted_by: agent:claude-opus-5@Russ-Miller

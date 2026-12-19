@@ -1,0 +1,50 @@
+arxiv_id: "2609.16368"
+title: "UDAV: Uncertainty-Driven Adaptive VLM Waypoint Planner"
+url: https://doi.org/10.48550/arxiv.2609.16368
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: For a fine-tuned 7B VLM producing image-space waypoint routes from
+  aerial imagery, most of the accuracy gain comes from sampling several
+  trajectories and returning their medoid rather than one deterministic
+  prediction, while using the same samples' dispersion to trigger a second
+  planning pass only improves the high-error tail and is not a reliable
+  improvement on the queries it triggers on.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen2.5-VL-7B fine-tuned with QLoRA on two UAV off-road
+  flights from one dataset, 400 held-out trajectory queries, open-loop
+  evaluation against human-annotated reference paths; no closed-loop
+  execution.
+technique: ""
+proposed_technique: Return the medoid of sampled routes; replan only on high dispersion
+technique_summary: Sample K stochastic trajectories from the VLM in one
+  inference call, return the medoid as the nominal route, and re-prompt the
+  model for a second planning pass only when the per-waypoint sample
+  covariance exceeds a normalized threshold.
+technique_kind: decoding
+technique_validated_by: "Mean average displacement error over 400 held-out
+  queries: 147.4 px deterministic, 115.9 px for the K=5 medoid, 110.4 px for
+  the full policy at threshold 0.6; K=10 medoid reached 108.6 px mean but
+  higher P90/P95 (204.9/292.0 vs 199.0/290.8). On the 174 triggered queries,
+  mean ADE fell 153.7 to 141.0 px but the paired one-sided Wilcoxon test was
+  not significant (p=0.335) and the bootstrap CI for all-query mean
+  improvement included zero."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable aerial waypoint-planning setup, show that
+  medoid-of-samples does not beat a deterministic prediction, or that
+  uncertainty-triggered reconsideration yields a statistically significant
+  paired improvement on the triggered subset rather than only tail-percentile
+  gains.
+evidence_note: Measured on 400 held-out queries from two flights of one
+  dataset, with frame-block-level train/test splitting to limit leakage.
+  Sample dispersion correlated with error (Spearman 0.557 and 0.661). The
+  threshold was chosen from the reported sweep rather than a separate
+  validation split, so the tail-percentile advantage over the K=10 baseline is
+  selected post hoc. No closed-loop execution, one environment type, one
+  backbone.
+confidence: medium

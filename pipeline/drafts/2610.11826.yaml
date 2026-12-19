@@ -1,0 +1,54 @@
+arxiv_id: "2610.11826"
+title: "From Suppression to Repair: Mitigating Object Hallucination in Large
+  Vision-Language Models via Localized Distribution Alignment"
+url: https://doi.org/10.48550/arxiv.2610.11826
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In 7B-class LVLMs (LLaVA-1.5, mPLUG-Owl2, InstructBLIP), replacing
+  suppression of hallucination-related hidden-state components with a Gaussian
+  optimal-transport map that moves those components toward the faithful
+  distribution inside a residual subspace orthogonal to the dominant faithful
+  subspace lowers object-hallucination rates while raising caption BLEU-1 and
+  MME, whereas zeroing the same components lowers hallucination less and costs
+  caption quality.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Training-free inference-time intervention on 7B LVLMs,
+  calibrated offline on ~5,000 paired faithful/hallucinated image
+  descriptions; measured on POPE, CHAIR/BLEU-1 on COCO, and MME.
+technique: ""
+proposed_technique: Transport residual hidden states to the faithful
+  distribution instead of zeroing them
+technique_summary: At selected layers, build a low-dimensional subspace from
+  dominant hallucinated directions projected off the dominant faithful
+  subspace, fit Gaussians to faithful and hallucinated calibration
+  representations in that subspace, and at decoding move each token state
+  partway toward its closed-form Gaussian optimal-transport target under a
+  likelihood-ratio gate.
+technique_kind: decoding
+technique_validated_by: CHAIR_s/CHAIR_i, BLEU-1 and MME across three 7B
+  backbones against vanilla and ten training-free baselines (CHAIR_s
+  13.9-46.8% below vanilla; BLEU-1 +27.67% and MME +5.86% average relative);
+  GPT-4o accuracy/detailedness on 500 COCO images vs vanilla and Nullu;
+  ablations swapping the subspace (random, Nullu-style) and the operation
+  (suppression, mean-only, OT, gated OT).
+stance_on_existing: contests
+related_claim_id: training-free-inference-time-hallucination-mitigation-7b-vision-language-models-reported-gains
+stance_reason: This intervention reports lower CHAIR alongside higher BLEU-1
+  and higher GPT-4o-rated detailedness, which cuts against the claim that
+  training-free hallucination gains in 7B VLMs are inseparable from reduced
+  informativeness.
+falsifier: An independent run showing that at matched CHAIR reduction the OT
+  repair produces equal or lower caption coverage/BLEU-1 than suppression in
+  the same subspace, or that the residual-subspace OT variant does not beat
+  the suppression variant on CHAIR.
+evidence_note: Measured on three 7B backbones across POPE, CHAIR, BLEU-1, MME
+  plus a GPT-4o judge; ablation isolates subspace choice from repair operation
+  and shows mean-only alignment between suppression and full OT. Single paper,
+  authors' own method, and GPT-4o detailedness improved in only five of six
+  comparisons. No independent replication; calibration set is one source
+  (LURE).
+confidence: low

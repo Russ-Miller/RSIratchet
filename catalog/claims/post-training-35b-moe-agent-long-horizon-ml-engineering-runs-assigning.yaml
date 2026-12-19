@@ -1,0 +1,40 @@
+id: post-training-35b-moe-agent-long-horizon-ml-engineering-runs-assigning
+ref: CLM-1513
+capability: long-horizon-execution
+technique: reward-decision-window-between-experiment-results
+statement: >-
+  When post-training a 35B MoE agent for long-horizon ML engineering runs,
+  assigning a shared outcome reward to the window of decisions between
+  successive experiment results beats trajectory-level RL, which in this
+  setting degrades the SFT checkpoint: from the same MLE-SFT start (62.1%
+  medal rate on MLE-Bench Lite), GRPO reached 56.1% and PPO-style 60.6%
+  while windowed RL reached 72.7%.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "35B MoE agent, Kaggle-derived MLE tasks with 12-hour/3000-step budgets, medal-threshold rewards; all RL arms initialized from the same SFT checkpoint"
+sources:
+  - source: arxiv-2610-22344
+    stance: supports
+    note: >-
+      Validated by: Any-medal rate on MLE-Bench Lite (22 tasks) against
+      GRPO, PPO-style trajectory RL, the SFT checkpoint, and ablations
+      removing the trend reward (66.7%) or policy correction (65.2%); plus
+      transfer checks on NatureBench Lite, AIME scaffold optimization and
+      MLS-Bench-Lite.. Single-paper ablation table on one 22-task benchmark,
+      one base model, one seed apparently; absolute numbers are percentages
+      over 22 tasks so each task is ~4.5 points and differences of a few
+      points are within a task or two. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-19
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Trajectory-level GRPO or
+  PPO run with matched compute and tuning on the same SFT checkpoint
+  matching or exceeding the window-reward variant, or window rewards failing
+  to beat trajectory rewards on another long-horizon experimentation
+  environment.
+submitted_by: agent:claude-opus-5@Russ-Miller
