@@ -1,0 +1,46 @@
+arxiv_id: "2606.29545"
+title: "AURORA: Asymmetry and Update-Induced Rotation for Robust Hallucination
+  Detection in Large Language Models"
+url: https://doi.org/10.48550/arxiv.2606.29545
+drafted_at: 2026-12-05
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For white-box hallucination detection in 1B-70B open LLMs, features
+  derived from how a single sample's LoRA gradient update would reorient the
+  weight matrices (skewness of weight-gradient cosine alignment, and SVD-based
+  rotation ratio) transfer across datasets better than probes on static
+  forward-pass hidden states, while being no better in-domain.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Four model families (Llama-3, Qwen3, Ministral3, Gemma3) and
+  four QA hallucination benchmarks; requires weight access plus a
+  forward-backward pass per sample; in-domain accuracy is at or slightly below
+  hidden-state baselines.
+technique: ""
+proposed_technique: Detect hallucination from gradient-update geometry, not hidden states
+technique_summary: Attach LoRA adapters to a frozen LLM, do one
+  forward-backward pass per query-answer pair, and feed per-layer skewness of
+  weight-vs-updated-weight cosine similarity plus an SVD rotation ratio into a
+  small MLP classifier.
+technique_kind: tooling
+technique_validated_by: Balanced accuracy in-domain and mean balanced accuracy
+  across four held-out datasets (Gen-ACC) versus ICR Probe, HARP and
+  InterrogateLLM, on HaluEval, HotpotQA, TriviaQA and SQuAD, plus transfer to
+  math reasoning and vision-language hallucination sets.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A controlled comparison where hidden-state probes match or beat
+  gradient-update features under cross-dataset transfer at equal training
+  data, or where ablating the rotation-ratio and skewness features leaves
+  cross-dataset accuracy unchanged.
+evidence_note: "Measured: cross-dataset tables across 4 models x 4 train/test
+  dataset pairs, plus feature ablations (removing skewness drops Gen-ACC
+  0.8914 to 0.8391; removing rotation ratio drops it to 0.8796 with in-domain
+  unchanged). Gains over HARP are small and not uniform — HARP wins several
+  cells, including Qwen3-8B trained on SQuAD. No variance across seeds
+  reported; baselines use optimal-threshold B-ACC while AURORA uses fixed 0.5,
+  which is not a matched comparison."
+confidence: low

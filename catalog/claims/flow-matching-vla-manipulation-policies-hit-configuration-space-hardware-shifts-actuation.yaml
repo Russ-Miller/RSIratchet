@@ -1,0 +1,39 @@
+id: flow-matching-vla-manipulation-policies-hit-configuration-space-hardware-shifts-actuation
+ref: CLM-1240
+capability: embodied-control
+technique: condition-policy-token-encoding-own-failed-rollout
+statement: >-
+  For flow-matching VLA manipulation policies hit by configuration-space
+  hardware shifts (actuation bias, joint encoder offset) that drop success
+  from near 100% to near 0%, compressing the policy's own failed rollout
+  into a single latent token that modulates the denoiser via AdaLN recovers
+  roughly half the lost performance after one trial and about 80% when
+  tokens from up to six trials are summed.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Four precision bi-manual/dexterous tasks on 6-DoF Piper, 7-DoF Marvin arms and a 20-DoF hand; shifts are constant per-joint offsets fixed across trials; requires safe collection of"
+sources:
+  - source: arxiv-2609-30092
+    stance: supports
+    note: >-
+      Validated by: Success rate over 20 episodes per task with unseen
+      sampled shifts, against the base policy, base fine-tuned on shift
+      rollouts, and Gated Memory Policy: 7.5%/5.0% base under the two shift
+      types vs 45.0/46.3 single-trial and 72.5/75.0 ensembled;
+      new-workstation transfer 70%/10% base to 90%/50%.. Measured on four
+      real-robot tasks, 20 episodes each, up to 6 trials; baselines include
+      an ablation that sees the same shift data without the context encoder
+      and a memory-policy comparator trained on the same data. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-19
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On the same tasks and
+  shift distributions, summing context tokens across trials fails to improve
+  over the single-trial token, or the single-trial conditioned policy does
+  no better than the base policy fine-tuned on shift rollouts.
+submitted_by: agent:claude-opus-5@Russ-Miller

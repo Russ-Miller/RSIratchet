@@ -1,0 +1,41 @@
+id: 2b-11b-multimodal-llms-training-time-text-to-image-attention-guidance-works-only
+ref: CLM-0973
+capability: visual-grounding
+technique: concentrate-attention-mass-grounding-responsive-heads-only
+statement: >-
+  For 2B-11B multimodal LLMs, training-time text-to-image attention guidance
+  works only when it is both head-selective and loose: regularizing the
+  aggregate attention mass falling inside a segmentation-derived mask,
+  applied to the ~3-15% of heads in late layers that score high on visual
+  engagement and spatial alignment, raises zero-shot benchmark scores, while
+  applying the same guidance to all heads, to randomly chosen late-layer
+  heads, or as patch-wise cross-entropy against the normalized mask scores
+  below the untouched base model.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-VL-2B/8B and Llama3.2-11B-Vision, LoRA fine-tuned on ~0.33M image-question-mask tuples built with SAM3 from Flickr30k and RLAIF-V captions; evaluated zero-shot on POPE, Hallu"
+sources:
+  - source: arxiv-2609-29940
+    stance: supports
+    note: >-
+      Validated by: Zero-shot scores on six benchmark suites against the
+      untuned base model and against LoRA fine-tuning with next-token loss
+      only; ablations against all-head, random-late, early-layer, full-layer
+      head selection and a patch-wise cross-entropy alignment loss. Reported
+      average gain ~3% over base, up to 11.3% (HallusionBench, 2B); all-head
+      guidance trails adaptive-late by 6.24 points on average, random-late
+      by 3.9; cross-entropy alignment drops average by 9.42%.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-19
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On the same models and
+  benchmarks, applying the mass-concentration loss uniformly across all
+  attention heads, or a patch-wise cross-entropy alignment, matches or
+  exceeds the selective-late-layer variant; or the selective variant fails
+  to beat plain LoRA fine-tuning on a replication.
+submitted_by: agent:claude-opus-5@Russ-Miller

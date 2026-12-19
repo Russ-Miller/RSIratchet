@@ -1,0 +1,40 @@
+id: detecting-whether-answer-supported-supplied-context-linear-probe-trained
+ref: CLM-1209
+capability: hallucination
+technique: probe-small-frozen-proxy-s-internals-instead-prompting
+statement: >-
+  For detecting whether an answer is supported by its supplied context, a
+  linear probe trained on the internal signals (hidden states, logit
+  statistics, attention statistics) of a frozen 0.6B-8B Qwen3 proxy reading
+  the context and another model's answer detects unsupported answers better
+  than prompting that same proxy as a judge, and the 4B proxy beats the
+  strongest of nine 4-9B prompted judges on two of three benchmarks.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Teacher-forced detection where context, question and completed answer are all supplied; requires labelled training data for the probe; measured on RAGTruth QA, a filtered HaluBench"
+sources:
+  - source: arxiv-2610-21483
+    stance: supports
+    note: >-
+      Validated by: Test F1 with validation-selected threshold and AUROC on
+      three benchmarks with group-disjoint splits, against nine prompted
+      4-9B LLM judges, against specialized grounding checkers (MiniCheck-7B,
+      HHEM-2.1), and against prompting the same backbone; attention features
+      added significantly to F1 in 6 of 12 dataset-proxy pairs after Holm
+      correction and never significantly lowered it.. Measured, three
+      benchmarks, four proxy sizes, 12 pairs; the
+      probe-beats-prompting-same-backbone result holds in all 12.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-19
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On new grounded-QA
+  benchmarks with group-disjoint splits, probes on frozen small proxies
+  score at or below the same models prompted as judges, or the
+  attention-feature blocks add nothing over hidden states plus logits.
+submitted_by: agent:claude-opus-5@Russ-Miller

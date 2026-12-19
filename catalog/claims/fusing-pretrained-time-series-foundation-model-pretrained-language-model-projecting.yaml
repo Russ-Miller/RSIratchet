@@ -1,0 +1,42 @@
+id: fusing-pretrained-time-series-foundation-model-pretrained-language-model-projecting
+ref: CLM-1277
+capability: forecasting
+technique: fuse-time-series-language-shared-attention-space-language
+statement: >-
+  When fusing a pretrained time-series foundation model with a pretrained
+  language model, projecting time-series patches into the language model's
+  representation space with an MLP connector (the standard vision-language
+  recipe) leaves language-modeling loss plateaued at roughly twice the level
+  reached by interleaved global residual attention into a new shared
+  attention space, because the language geometry is a poor host for temporal
+  representations and patches collapse toward global statistics like mean
+  and standard deviation.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Measured on alignment-stage training loss curves (10k steps) for a dual-tower model combining a pretrained LLM with a pretrained time-series foundation model; not validated on othe"
+sources:
+  - source: arxiv-2609-29792
+    stance: supports
+    note: >-
+      Validated by: Ablation on 10k-step alignment runs differing only in
+      the fusion mechanism, comparing language-modeling and time-series loss
+      curves; the MLP-projector variant plateaus at about twice the
+      residual-attention language loss and the gap does not close.
+      End-to-end benchmark results (TSAQA 80.65% at 6.7B, best Macro MSE/MAE
+      on CGTSF) come from the full system, not an isolated fusion
+      comparison.. Measured, but only as training-loss curves from one pair
+      of 10k-step runs on the paper's own alignment dataset, with one
+      backbone pairing. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-19
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched-compute
+  comparison in which an MLP projector into the language space reaches equal
+  or lower language-modeling loss and equal downstream understanding and
+  forecasting scores as shared-space residual attention.
+submitted_by: agent:claude-opus-5@Russ-Miller

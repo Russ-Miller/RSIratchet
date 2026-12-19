@@ -1,0 +1,53 @@
+arxiv_id: "2606.15893"
+title: "BALTO: Balanced Token-Level Policy Optimization for Hallucination
+  Mitigation"
+url: https://doi.org/10.48550/arxiv.2606.15893
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: When RL post-training 4B-8B models for evidence-grounded QA,
+  penalizing only the minimal token span responsible for an unsupported claim
+  and compensating faithful factual tokens with equal total positive advantage
+  raises faithfulness without the loss of informativeness that response-level
+  faithfulness rewards and penalty-only token rewards cause.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Qwen3-4B/8B (plus a Llama-3.1-8B check) on retrieval-grounded
+  QA with reference documents (ConFiQA, RAGTruth, FinLLM-Eval); claims
+  verified by an LLM evaluator, so it depends on reasonably accurate claim
+  labelling.
+technique: ""
+proposed_technique: Balance negative and positive token advantages within a response
+technique_summary: Verify extracted claims against the reference context, give
+  the minimal erroneous token span an advantage of -1, give faithful factual
+  tokens +N_hallucinated/N_faithful so the per-response advantages sum to
+  zero, and zero out all other tokens.
+technique_kind: training
+technique_validated_by: "Faithfulness, informativeness and their product
+  (Q-Score) on ConFiQA, RAGTruth and FinLLM-Eval against SFT, DPO, binary- and
+  dense-reward GRPO, and FSPO; best faithfulness in all six model-benchmark
+  cells (+3.1 points average over the strongest baseline, +2.7 Q-Score).
+  Ablations: removing positive compensation drops Q-Score (e.g. 53.6 to 28.2
+  on FinLLM-Eval), fixed positive values (0.3, 1) and 0.5x/2x scaling of the
+  balanced ratio are worse, and penalizing whole claims instead of minimal
+  spans drops Q-Score to 38.6."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute run where dense response-level faithfulness
+  reward, or penalty-only token rewards, reach equal or higher Q-Score than
+  the balanced assignment on the same benchmarks and backbones; or showing the
+  gain comes from the claim-level verifier rather than the balancing, e.g. the
+  'PA = 0' variant matching BALTO under a stronger verifier.
+evidence_note: Measured on three benchmarks, two Qwen3 sizes plus a
+  Llama-3.1-8B appendix check, with an in-house LLM verifier (Qwen3.5-35B-A3B)
+  held constant across RL baselines and 90 human-annotated samples validating
+  it (claim extraction P 98.4, hallucination judgment P 81.3/R 92.4).
+  Ablations separate the balancing ratio and the minimal-span localization
+  from the fine-grained feedback itself, which is the key design isolation.
+  Informativeness is measured against a base-model reference response, not
+  human judgment, and FSPO beats BALTO on informativeness in several cells, so
+  the trade-off claim rests on the product metric the authors defined.
+confidence: medium
