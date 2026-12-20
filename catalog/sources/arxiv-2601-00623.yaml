@@ -1,0 +1,69 @@
+id: arxiv-2601-00623
+ref: SRC-1053
+kind: paper
+title: "DA-DPO: Cost-efficient Difficulty-aware Preference Optimization for
+  Reducing MLLM Hallucinations"
+authors:
+  - Longtian Qiu
+  - Shan Ning
+  - Chuyu Zhang
+  - Sun Jiaxuan
+  - Xuming He
+year: 2026
+date: 2026-01-02
+arxiv_id: "2601.00623"
+url: https://arxiv.org/abs/2601.00623
+tags:
+  - ingested
+summary: Direct Preference Optimization (DPO) has shown strong potential for
+  mitigating hallucinations in Multimodal Large Language Models (MLLMs).
+  However, existing multimodal DPO approaches often suffer from overfitting
+  due to the difficulty imbalance in preference data. Our analysis shows that
+  MLLMs tend to overemphasize easily distinguishable preference pairs, which
+  hinders fine-grained hallucination suppression and degrades overall
+  performance. To address this issue, we propose Difficulty-Aware Direct
+  Preference Optimization (DA-DPO), a cost-effective framework designed to
+  balance the learning pro
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes
+  difficulty-aware reweighting of preference pairs in DPO and reports reduced
+  hallucination and better generalization in MLLMs. No claim has been drafted
+  from it yet."
+ingested_at: 2026-12-20
+brief: >-
+  Multimodal DPO overfits the easy half of its preference data: pairs where
+  the chosen and rejected responses are obviously different dominate the
+  gradient, hallucination gains stall, and general multimodal ability drops.
+  Down-weighting those pairs instead of deleting them recovers both.
+
+
+  DA-DPO estimates pair difficulty training-free by combining a CLIP
+  ViT-L/14@336 image-text score gap with a LLaVA v1.5 7B log-likelihood gap,
+  fused by weights set from each model's preference-classification accuracy,
+  then uses the score to scale per-sample beta. Tested on LLaVA-v1.5 7B/13B
+  and LLaVA-OneVision 7B, trained on BPO's 180k pairs, evaluated on 4
+  hallucination and 4-5 general benchmarks.
+
+
+  On LLaVA-v1.5-7B, AMBER generative hallucination rate falls from 35.7 under
+  DPO to 28.0, and LLaVA-Bench recovers from 70.5 to 75.4 (base 63.8).
+  SeedBench goes 57.8 to 64.8. Gains repeat on VLFeedback and human-annotated
+  LLaVA-RLHF.
+
+
+  Evidence includes an ablation separating CLIP-only, MLLM-only, and fused
+  scores, a matched filtering baseline removing 10%, 25%, 50% of easy samples
+  (which DA-DPO beats and which shows no monotone trend), 3-seed
+  reward-dynamics curves, and a VLM-swap check with EVA-CLIP 8B.
+
+
+  All models are LLaVA-family; the difficulty estimators may not transfer to
+  domains far from CLIP/LLaVA pretraining, and MME perception still degrades
+  versus base.
+
+
+  If you run multimodal DPO, audit your pairs for difficulty imbalance before
+  adding data.
+brief_generated_at: 2026-12-20
+brief_model: claude-opus-5
+brief_source: full-text

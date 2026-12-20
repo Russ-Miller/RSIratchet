@@ -1,0 +1,47 @@
+arxiv_id: "2605.02443"
+title: "HalluScan: A Systematic Benchmark for Detecting and Mitigating
+  Hallucinations in Instruction-Following LLMs"
+url: https://doi.org/10.48550/arxiv.2605.02443
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For compact open-weight instruct models (1.5-3B) answering factual
+  QA, sampling-based hallucination detectors that reuse the model's own
+  outputs (self-evaluation of confidence, self-consistency over K=5 samples)
+  discriminate hallucinated from correct responses better than NLI, LLM-judge,
+  semantic-entropy and retrieval-verification detectors, several of which
+  score at or below chance on these models.
+kind: observation
+backing_strength: single-paper
+scope_condition: 600 model-response pairs from four 1.5-3B open-weight
+  instruct models on TruthfulQA, Natural Questions and ARC-Challenge (50
+  questions each); pooled AUROC, single seed, no larger models tested
+technique: ""
+proposed_technique: Check detector score direction before trusting its AUROC
+technique_summary: Before comparing hallucination detectors, verify
+  empirically whether each detector assigns higher scores to hallucinated or
+  to correct responses, and invert the ones that are reversed on the target
+  model class.
+technique_kind: process
+technique_validated_by: Three of six detectors (semantic entropy, LLM-judge,
+  retrieval-augmented verification) assigned higher hallucination scores to
+  correct responses on compact-model outputs; after inversion their pooled
+  AUROCs became 0.527, 0.510 and 0.454, and a composite quality metric's
+  correlation with held-out quality flipped from r=-0.208 to r=+0.103.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable set of compact instruct models and factual QA
+  domains, NLI- or retrieval-based detectors matching or exceeding
+  self-evaluation and self-consistency pooled AUROC, with correct score
+  direction, would falsify it.
+evidence_note: "Measured: 72 configurations (6 detectors x 4 models x 3
+  domains), 600 response pairs, bootstrap CIs with 10,000 resamples; only 4 of
+  8 pairwise comparisons reached significance and per-configuration
+  macro-averaging reorders SE and SC. 18 of 72 configurations undefined due to
+  single-class subsets; the strongest SC result rests on 5 positive samples.
+  Single seed, no larger models, so the finding does not isolate whether the
+  ordering is specific to compact models."
+confidence: low

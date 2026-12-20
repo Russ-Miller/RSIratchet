@@ -1,0 +1,38 @@
+id: streaming-video-vlms-under-fixed-visual-context-budget-accuracy
+ref: CLM-1649
+capability: video-temporal-reasoning
+technique: raise-frame-rate-only-demand-degrade-old-chunks
+statement: >-
+  For streaming video VLMs under a fixed visual context budget, accuracy on
+  fast-event questions rises with sampling rate only up to a point and then
+  falls (Qwen3-VL-8B: 35.8% at 2 FPS, peak 44.3% at 24 FPS, 41.6% at 30
+  FPS), because the densest uniform sampling compresses the retained history
+  and costs most on backward-looking queries.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Streaming evaluation in 1-second chunks with a unified context budget equal to 120 frames at 1080p; high-dynamic untrimmed web video across eight domains; open-ended answers scored"
+sources:
+  - source: arxiv-2610-12427
+    stance: supports
+    note: >-
+      Validated by: Overall score on 306 FastBench QA pairs versus uniform 2
+      FPS sampling on the same backbone: Qwen3-VL-8B 35.8% to 42.0%,
+      Gemini-3.5-Flash 50.7% to 52.2%; still below an oracle that focuses on
+      human-annotated evidence intervals (43.9% and 57.5%).. Measured on 306
+      human-verified QA pairs with one backbone (Qwen3-VL-8B) swept across
+      2-30 FPS, plus a Gemini-3.5-Flash comparison of full 30 FPS vs oracle
+      mixed FPS. Single benchmark, one FPS sweep model, no confidence
+      intervals; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-20
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A streaming VLM under
+  the same fixed context budget whose accuracy on high-dynamic questions
+  keeps rising monotonically through native frame rate, with no drop in
+  backward-scope accuracy as history is compressed.
+submitted_by: agent:claude-opus-5@Russ-Miller

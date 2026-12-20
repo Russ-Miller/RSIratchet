@@ -1,0 +1,55 @@
+id: arxiv-2601-03417
+ref: SRC-1073
+kind: paper
+title: "Implicit Graph, Explicit Retrieval: Towards Efficient and
+  Interpretable Long-horizon Memory for Large Language Models"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.03417"
+url: https://arxiv.org/abs/2601.03417
+tags:
+  - ingested
+summary: "Long-horizon applications increasingly require large language models
+  (LLMs) to answer queries when relevant evidence is sparse and dispersed
+  across very long contexts. Existing memory systems largely follow two
+  paradigms: explicit structured memories offer interpretability but often
+  become brittle under long-context overload, while latent memory mechanisms
+  are efficient and stable yet difficult to inspect. We propose
+  LatentGraphMem, a memory framework that combines implicit graph memory with
+  explicit subgraph retrieval. LatentGraphMem stores a graph-structured memory
+  in latent space for stabil"
+ingested_at: 2026-12-20
+brief: >-
+  Explicit graph memory systems can be worse than giving the model the raw
+  context: across 3 long-horizon QA benchmarks, THEANINE, Mem0, PREMem and
+  A-Mem often fall below a reasoner-only baseline, collapsing to single-digit
+  accuracy on NarrativeQA.
+
+
+  LatentGraphMem keeps a graph in latent space and exposes only a compact
+  retrieved subgraph. A LoRA-adapted Qwen2.5-1.5B builder streams 1,024-token
+  chunks (128 overlap), caps extraction at 32 triples per chunk and 150 edges
+  globally; a retriever picks k = 30 edges via bilinear scoring with a
+  straight-through top-k estimator, serialized for a frozen reasoner. Trained
+  on 20,800 instances from TriviaQA, QASPER, QuALITY; evaluated on 2,600
+  held-out instances from HotpotQA, NarrativeQA, WikiHop.
+
+
+  Average accuracy is best at every scale: 56.08% (Qwen2.5-1.5B), 58.64%
+  (SmolLM3-3B), 63.34% (Qwen3-8B), against reasoner-only 52.11/50.70/54.74 and
+  MemGen 44.03/49.58/54.56. Inference time stays 12.47–13.78s from 6k to 10k
+  tokens, while A-Mem reaches 44.65s at 9k.
+
+
+  Effects are measured with 7 baselines and a structural ablation (full-graph
+  reasoning, BFS retrieval, fully explicit) plus a capacity sweep around M =
+  150. The same 1.5B memory module is reused across reasoners, which MemGen
+  cannot do, but the comparison is self-run, 1 builder size, text QA only.
+  ROUGE-L is not best everywhere: MemGen beats it on NarrativeQA R-L.
+
+
+  If you were assuming graph memory buys interpretability at no accuracy cost,
+  the explicit baselines here say otherwise.
+brief_generated_at: 2026-12-20
+brief_model: claude-opus-5
+brief_source: full-text

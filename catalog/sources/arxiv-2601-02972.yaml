@@ -1,0 +1,56 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-20
+brief: >-
+  Penalizing only the tokens generated after a reasoning trace first reaches a
+  correct answer cuts chain-of-thought length substantially without much
+  accuracy loss, and does so adaptively rather than via a fixed thinking
+  budget. The penalty is the fraction of tokens after the first correct
+  answer; it leaves self-correction unpunished because traces that never reach
+  a correct answer get no penalty.
+
+
+  The pipeline is SFT (either shortest-of-8 rejection sampling, or
+  reformatting traces to drop the post-think summary) then GRPO with that
+  penalty, trained on 13K DeepScaleR math problems, evaluated on MATH-500,
+  AIME 24, AIME 25, GPQA Diamond, CommonsenseQA, LiveCodeBench, LongBenchv2.
+
+
+  On Qwen3-8B, Format-Adaptive-Answer cuts tokens 28% with accuracy 69.9 to
+  68.7 and AUC OAA 71.6 to 76.6, 2.5 above the next best baseline (TWYN and
+  SFT at 74.0). Qwen3-32B drops 40% of tokens for 2.5 points.
+
+
+  Component ablations isolate the stages: RL without SFT gives 73.2 AUC OAA
+  versus 75.5-76.6 with it. Baselines include hard, soft and normalized length
+  penalties and a ground-truth first-answer truncation.
+
+
+  Training is math-only; on LiveCodeBench and LongBenchv2 plain SFT or RL
+  without any penalty wins, and on Qwen3-1.7B and DeepSeek-R1-Qwen-7B-Distill
+  AUC OAA falls below the base model. Only dense Qwen3 models plus 1 distilled
+  model, no MoE.
+
+
+  If you are tuning for inference cost, this suggests the cut should target
+  post-answer verification, not total length.
+brief_generated_at: 2026-12-20
+brief_model: claude-opus-5
+brief_source: full-text

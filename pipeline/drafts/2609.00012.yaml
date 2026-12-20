@@ -1,0 +1,51 @@
+arxiv_id: "2609.00012"
+title: "Long-Horizon State Tracking in LLMs: Executing MD5 through a Deep
+  Sequence of Dependent Tool Calls"
+url: https://doi.org/10.48550/arxiv.2609.00012
+drafted_at: 2026-12-10
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: "For an MoE driver model carrying exact 32-bit state across 196
+  dependent tool calls (step-by-step MD5), feeding the model's own
+  reasoning-channel trace back into context each turn is what sustains the
+  horizon: stripping it collapses success, and relocating the byte-identical
+  reasoning text into the visible assistant message does not recover it, with
+  failures appearing within the first 12-24 of 196 steps."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One open-weight MoE model (gpt-oss-120b, ~5.5B active params)
+  at temperature 0, short fixed prompt, single 512-bit block, seven exact or
+  LLM-twin primitives; depends on the serving stack accepting the echoed
+  reasoning field.
+technique: ""
+proposed_technique: Echo the model's own reasoning channel back each turn
+technique_summary: Keep the model's dedicated reasoning-channel output in its
+  input context on every subsequent turn of a long tool-calling loop, rather
+  than stripping it or copying it into the visible message.
+technique_kind: process
+technique_validated_by: "Ablation on identical model, prompt and input: with
+  the reasoning channel echoed, the driver completes all 196 calls and returns
+  a bit-exact MD5 digest on a majority of digest-producing runs (21/34 on one
+  provider); stripped, success collapses; relocated to the assistant message,
+  it still fails early (12-24 steps). 71 of 105 sessions on one provider
+  emitted no digest, nearly half halting within 24 calls."
+stance_on_existing: supports
+related_claim_id: llm-agents-dependent-multi-step-tasks-success-decays-geometrically-number
+stance_reason: The paper argues the geometric per-step decay wall is not
+  fundamental when the reasoning context is managed, while confirming that
+  unmanaged context produces exactly the early-collapse pattern that decay
+  predicts.
+falsifier: An ablation on the same or similar model showing equal end-to-end
+  digest accuracy with the reasoning trace stripped, or showing that placing
+  identical reasoning tokens in the visible assistant message restores
+  long-horizon state carriage.
+evidence_note: Measured on one model and one task with a bit-exact
+  ground-truth trace, so failures are unambiguously localized. Counts are from
+  a logged corpus rather than a frozen balanced grid, N per cell is small and
+  uneven across providers, and the authors flag the numbers as provisional.
+  The channel-vs-visible-message contrast is the strongest part of the design
+  because it holds tokens constant; it is not replicated on another model
+  family, and it may be entangled with provider-specific serving behaviour.
+confidence: medium

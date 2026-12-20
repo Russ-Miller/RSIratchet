@@ -1,0 +1,40 @@
+id: large-audio-language-models-doing-dense-captioning-temporal-grounding
+ref: CLM-1342
+capability: hallucination
+technique: penalize-predictions-survive-silencing-their-own-audio-evidence
+statement: >-
+  For large audio language models doing dense captioning and temporal
+  grounding on audio up to 5 minutes, hallucinated events rise with clip
+  duration, and GRPO training that penalizes a predicted segment for
+  surviving removal of its own acoustic evidence lowers the hallucination
+  rate more than supervised fine-tuning or vanilla outcome-reward GRPO on
+  the same data.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Qwen2.5-Omni and AudioFlamingo 3 backbones, LoRA GRPO on AudioSet-SL plus Ego4D-derived long audio; hallucination measured by FLAM similarity below 0.15 on unmatched predicted segm"
+sources:
+  - source: arxiv-2610-17149
+    stance: supports
+    note: >-
+      Validated by: Dense captioning FENSE@0.5 and FLAM-based hallucination
+      rate on EgoSCAPE and AudioSet-SL, plus zero-shot temporal grounding
+      recall on Clotho-Moment, UnAV-100 and CASTELLA, against SFT, vanilla
+      GRPO and TimePro-RL with the same data and backbones; ablation
+      removing the counterfactual reward raises hallucination from 30.5% to
+      37.2% on EgoSCAPE.. Measured on two open backbones across two
+      dense-captioning sets and three grounding sets, with a component
+      ablation separating the counterfactual reward, attention-density
+      reward and token-wise advantage. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-20
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An equal-compute GRPO
+  run with only the correctness and format rewards reaching the same or
+  lower hallucination rate on long clips, or the counterfactual-reward
+  ablation showing no hallucination increase on a replication.
+submitted_by: agent:claude-opus-5@Russ-Miller
