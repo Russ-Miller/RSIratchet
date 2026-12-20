@@ -1,0 +1,53 @@
+arxiv_id: "2605.24024"
+title: Mitigating Hallucinations in Large Vision-Language Models via Causal
+  Route Gating
+url: https://arxiv.org/abs/2605.24024
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In 7B-class open vision-language models, attention mass on visual
+  tokens is a poor proxy for how much the image drives the next token, because
+  a head's decision-aligned effect depends on value content as well as
+  attention weights and softmax normalization lets visual share rise merely
+  from weakened textual competition; gating only the text route of heads whose
+  visual and text route effects oppose each other lowers object-hallucination
+  rates while leaving general multimodal scores intact.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: White-box 7B LVLMs (LLaVA-1.5-7B, Qwen-VL-Chat,
+  Qwen2.5-VL-7B-Instruct) with access to internal activations and gradients;
+  targets conflict-mediated hallucination, not errors where vision and text
+  share the same bias or that stem from perception/OCR/multi-step reasoning.
+technique: ""
+proposed_technique: Suppress only the text route in decision-conflicting heads
+technique_summary: Split each attention head's output into visual and text
+  route components, estimate each route's effect on the current token's
+  decision score with one forward pass and one gradient, and at decode time
+  scale down only the text route of the top-k heads whose two route effects
+  have opposite signs.
+technique_kind: decoding
+technique_validated_by: POPE accuracy/F1, CHAIR C_S/C_I with recall and
+  length, MME category scores, MMHal-Bench, AMBER, on three 7B backbones
+  against Regular decoding, VCD, OPERA, PAI, VTI; plus ablations removing each
+  conflict type, layer-range and k/gamma sweeps, and latency/memory
+  measurement (2.27x latency, 1.00x memory).
+stance_on_existing: supports
+related_claim_id: 7-13b-open-vision-language-models-object-hallucination-explained-weak-visual
+stance_reason: The paper argues and shows empirically that visual attention
+  share (VAR) flattens in middle layers while decision-aligned visual route
+  effects still vary, so attention mass does not explain hallucination.
+falsifier: Show that ranking heads by visual attention share and gating them
+  yields hallucination reductions equal to or better than ranking by
+  decision-aligned route effects on the same backbones and benchmarks, or that
+  the text-route gating gain disappears once response length and object
+  coverage are held constant.
+evidence_note: Measured on five benchmarks and three 7B backbones with four
+  training-free baselines; CHAIR drops (52.8/15.9 to 34.2/11.2 on
+  LLaVA-1.5-7B) come with slightly longer outputs and roughly flat recall,
+  which partly addresses the usual say-less confound. The VAR critique is
+  argued analytically plus one qualitative per-head heatmap, not a
+  head-selection ablation against VAR in the main text. Single paper, authors'
+  own method.
+confidence: medium

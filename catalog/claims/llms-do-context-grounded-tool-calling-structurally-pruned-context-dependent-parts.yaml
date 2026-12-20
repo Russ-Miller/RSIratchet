@@ -1,0 +1,39 @@
+id: llms-do-context-grounded-tool-calling-structurally-pruned-context-dependent-parts
+ref: CLM-1412
+capability: tool-use
+technique: score-pruning-damage-per-action-slot-per-task
+statement: >-
+  When LLMs that do context-grounded tool calling are structurally pruned,
+  the context-dependent parts of an action (target device, argument value)
+  degrade more than the schema-level parts (operation, argument name),
+  because schema slots come from a small repeated vocabulary while device
+  and value require grounding in the supplied environment state.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Four Qwen-family models (dense Transformer, dense hybrid, MoE), depth/width/hybrid/expert pruning, each followed by the same supervised fine-tuning; smart-home tool-calling dataset"
+sources:
+  - source: arxiv-2609-17515
+    stance: supports
+    note: >-
+      Validated by: Applied over 19,500+ instances from three smart-home
+      datasets; at 50% pruning mean losses were 24.2% (device) vs 21.1%
+      (operation) and 20.7% (value) vs 14.5% (argument), gaps invisible in
+      aggregate accuracy. No baseline alternative diagnostic compared..
+      Measured, not argued: component-wise accuracy deltas across four
+      models, four pruning families and three datasets, averaged over dense
+      configurations. All models from one family (Qwen) and one domain
+      (smart home); pruning methods are not fully factorial since some are
+      architecture-incompatible.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-20
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A pruning sweep on
+  context-grounded tool calling where operation/argument-name accuracy falls
+  at least as fast as device/value accuracy, or where the specificity gap
+  does not widen with pruning ratio.
+submitted_by: agent:claude-opus-5@Russ-Miller

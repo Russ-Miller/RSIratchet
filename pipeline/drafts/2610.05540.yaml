@@ -1,0 +1,50 @@
+arxiv_id: "2610.05540"
+title: "SALUS: Automated Auditing of NL-to-SQL Benchmarks through Weak
+  Supervision of Multi-Agent Output"
+url: https://doi.org/10.48550/arxiv.2610.05540
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: evaluation-validity
+statement: On widely used NL-to-SQL benchmarks (BIRD, Spider development
+  sets), a substantial fraction of gold annotations are wrong — calibrated
+  estimates around 37% for BIRD and 27% for Spider — which exceeds the 1-3
+  point accuracy gaps separating top leaderboard systems, so reported rankings
+  cannot distinguish the top system from the next 20.
+kind: observation
+backing_strength: replicated
+scope_condition: BIRD and Spider development sets as released (including the
+  November 2025 BIRD re-annotation); error rate estimated by calibrating an
+  automated detector against a manually verified 200-task random sample.
+technique: ""
+proposed_technique: Audit benchmark gold labels by weak supervision over multi-agent SQL
+technique_summary: Prompt several independent LLM agents to answer each
+  benchmark task, turn their execution, structural and intent signals into
+  labeling functions, aggregate the noisy votes with a generative label model
+  to get pseudo-labels, and train per-agent reliability models conditioned on
+  gold-SQL features to produce a final annotation-error verdict.
+technique_kind: process
+technique_validated_by: "F1 for detecting erroneous gold annotations on
+  BIRD-Clean-xs (298 manually verified tasks): 0.9194 vs 0.8895 for 4-agent
+  majority vote, 0.8389 for SAR-Agent, 0.6456 for SQLDriller; also 0.8552 on
+  an independent 200-task random sample, with paired bootstrap p<0.03 against
+  all baselines."
+stance_on_existing: supports
+related_claim_id: text-to-sql-benchmarks-aggregate-accuracy-hides-steep-difficulty-gradient-pre-trained-language-model-based
+stance_reason: Both find that headline text-to-SQL accuracy misrepresents
+  system ability, here because the reference annotations themselves are wrong
+  rather than because difficulty is pooled.
+falsifier: An independent expert re-annotation of a representative BIRD or
+  Spider development sample finding gold-annotation error rates in the low
+  single digits, or showing that correcting all flagged errors leaves the
+  leaderboard ordering of top systems unchanged.
+evidence_note: "Measured: 298-task manually double-annotated set (Cohen's
+  kappa 0.73, professor adjudication) plus a 200-task random sample checked
+  against population difficulty and database distributions; error rate on the
+  full set is a Rogan-Gladen calibration of detector output, so it inherits
+  the detector's TPR/FPR estimates. Independent prior audits report 7%-62%
+  error rates, so the direction is replicated but the magnitude varies widely
+  with error definition. The indistinguishability analysis is an upper-bound
+  variance argument, not a measurement."
+confidence: medium

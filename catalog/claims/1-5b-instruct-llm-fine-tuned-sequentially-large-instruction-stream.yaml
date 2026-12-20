@@ -1,0 +1,45 @@
+id: 1-5b-instruct-llm-fine-tuned-sequentially-large-instruction-stream
+ref: CLM-0958
+capability: fine-tuning-retention
+technique: route-each-example-cognition-attributed-subnetwork
+statement: >-
+  In a 1.5B instruct LLM fine-tuned sequentially on a large instruction
+  stream, restricting parameter updates and optimizer state to the
+  top-gradient-attribution coordinates associated with the input's cognitive
+  category retains more general-benchmark ability than full-parameter AdamW
+  and than selecting the same number of minimum-attribution or random
+  coordinates.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "One 1.5B base model (Qwen3-1.5B), one 1.4M-instruction stream, five Chinese/code/math generative benchmarks; six Bloom's-taxonomy categories with a frozen classifier doing the rout"
+sources:
+  - source: arxiv-2610-21537
+    stance: supports
+    note: >-
+      Validated by: Average accuracy across HumanEval-CN, GaokaoBench_2010,
+      CMMLU, CEVAL and GSM8K (38.92% vs 24.23% full-parameter AdamW, 27.36%
+      min-gradient ablation, 25.95% random ablation), plus per-benchmark
+      forgetting and incremental-learning rates against the base model, and
+      SVD subspace-overlap and principal-angle comparisons to the base
+      weights.. Measured on one backbone and one instruction stream against
+      ~15 PEFT/MEFT baselines; the two ablations isolate the attribution
+      criterion from the sparsity itself, which is the strongest part of the
+      design. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-20
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Selecting the same number
+  of coordinates at random, or by minimum attribution, gives equal or better
+  average benchmark accuracy and equal forgetting rates than the
+  cognition-attributed selection under the same budget. Drafted stance
+  toward
+  7-8b-open-weight-instruct-models-fully-fine-tuned-single-domain-dataset:
+  supports -- Both find that confining updates to a selected subset of
+  parameters, chosen by an activation or gradient criterion, retains far
+  more general-benchmark ability than full-parameter fine-tuning.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,49 @@
+arxiv_id: "2610.08954"
+title: "RACER: Reflective Agent Coupling Query Interpretation and Tool-Based
+  Retrieval for Frame Selection in Long Video Understanding"
+url: https://doi.org/10.48550/arxiv.2610.08954
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: For long-video QA under a fixed frame budget, having a lightweight
+  Vid-LLM only rewrite the question into single-frame-answerable sub-queries
+  and leaving frame selection to an embedding model's similarity scoring beats
+  having the same Vid-LLM assign relevance levels to frames directly, with the
+  margin growing with video duration.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Training-free setups with a small Vid-LLM (Qwen2.5-VL-3B) as
+  interpreter, CLIP-class retriever, 32-frame budget, multiple-choice
+  long-video benchmarks (Video-MME, MLVU, LongVideoBench).
+technique: ""
+proposed_technique: Let the VLM rewrite the query; let an embedding model pick frames
+technique_summary: A lightweight Vid-LLM watches a uniform overview and
+  decomposes the question into complementary single-frame sub-queries, an
+  embedding model scores candidate frames against the original query and
+  sub-queries with entropy-weighted fusion plus DPP diversity selection, and
+  retrieved frames are fed back to refine the sub-queries over two rounds.
+technique_kind: retrieval
+technique_validated_by: Accuracy/M-Avg on Video-MME, MLVU and LongVideoBench
+  across four answering Vid-LLMs versus uniform sampling and seven prior
+  frame-selection methods; cumulative module ablation on Video-MME; a
+  diagnostic comparison on a LongVideoBench duration split reporting +3.5
+  accuracy and 5.4x speedup for tool-augmented over VLM-judgment selection on
+  2250-3600s videos.
+stance_on_existing: supports
+related_claim_id: long-video-qa-under-fixed-frame-budget-frozen-7b-multimodal
+stance_reason: Both find that structuring retrieval around the query rather
+  than scoring frames in one pass raises long-video QA accuracy with gains
+  largest on the longest videos.
+falsifier: A matched-compute comparison in which direct VLM relevance judgment
+  over the candidate pool equals or beats sub-query-guided embedding retrieval
+  on long videos, or in which the sub-query decomposition adds nothing over
+  retrieval with the original query alone.
+evidence_note: Measured on three benchmarks and four answering models with
+  consistent gains (average +4.3 to +6.6 over uniform sampling) and a
+  cumulative ablation isolating retrieval, interpretation and reflection (58.5
+  -> 60.6 -> 61.5 -> 61.9 on Video-MME). The duration-dependence claim rests
+  mainly on one LongVideoBench split and on larger MLVU gains; no
+  matched-compute control against VLM judgment at equal token budget.
+confidence: medium

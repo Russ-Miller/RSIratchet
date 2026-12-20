@@ -1,0 +1,52 @@
+arxiv_id: "2610.20328"
+title: "Argument Graph Uncertainty: Quantifying Uncertainty from the Logical
+  Structure of Reasoning Chains"
+url: https://doi.org/10.48550/arxiv.2610.20328
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-step-reasoning
+statement: For multiple-choice reasoning tasks with chain-of-thought reasoning
+  models (4B-120B), deriving an uncertainty score from the logical structure
+  of a single trace — segmenting it, scoring segment-segment and
+  segment-option relations with a small NLI model, and aggregating into a
+  Dirichlet posterior — separates correct from incorrect answers better than
+  token-probability entropy and than sampling-based consistency, and blends
+  with consistency to beat either alone.
+kind: observation
+backing_strength: single-paper
+scope_condition: Multiple-choice QA only (GPQA Diamond, MMLU-Pro, TruthfulQA);
+  nine open reasoning models; requires a fixed answer option set, so it does
+  not cover open-ended generation.
+technique: ""
+proposed_technique: Score uncertainty from an NLI argument graph over one CoT trace
+technique_summary: Segment a single chain-of-thought into propositional units,
+  use a small NLI model to score entailment/contradiction between segments and
+  between segments and each answer option, and aggregate the weighted evidence
+  into a Dirichlet posterior whose normalized entropy is the uncertainty
+  score.
+technique_kind: process
+technique_validated_by: Prediction Rejection Rate and Spearman correlation on
+  GPQA Diamond across nine reasoning models (5 samples per question), against
+  consistency-based and token-entropy baselines; highest PRR in 8 of 9 models
+  (e.g. Nemotron-3 Nano 30B 0.65 vs 0.24 consistency, 0.41 token);
+  equal-weight blend with consistency best in all nine; ablations on segmenter
+  choice, windowed vs all-to-all graph, NLI noise injection, and trace-length
+  confound (0.33 PRR remains after rank-regressing segment count out).
+stance_on_existing: supports
+related_claim_id: 0-6b-8b-qwen3-models-math-logic-multiple-choice-reasoning-quantifying
+stance_reason: Both find that uncertainty read off an NLI-built graph of
+  reasoning steps separates correct from incorrect generations better than
+  sequence-level entropy and likelihood baselines, here from a single trace
+  rather than several sampled chains.
+falsifier: On the same benchmarks and models, the argument-graph score fails
+  to beat token-entropy and consistency baselines on PRR, or its advantage
+  disappears once trace length or segment count is controlled for.
+evidence_note: "Measured on three MCQA benchmarks across nine open reasoning
+  models with 5 samples each, against two baseline families; the trace-length
+  rank-regression and NLI-noise ablations isolate the structural signal from
+  length and scorer accuracy. Not isolated: whether the gain survives outside
+  MCQA, or with a different NLI backbone than DeBERTa. One model
+  (DeepSeek-R1-Llama-70B) favours the consistency baseline."
+confidence: medium

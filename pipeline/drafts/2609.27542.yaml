@@ -1,0 +1,54 @@
+arxiv_id: "2609.27542"
+title: Control-Token Injection Suppresses Chain-of-Thought and Defeats
+  Reasoning-Based Oversight in Tool-Using Agents
+url: https://doi.org/10.48550/arxiv.2609.27542
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: goal-conflict-safety
+statement: In tool-using agents whose chat template exposes reserved control
+  tokens in the rendered context, untrusted input containing a closed, empty
+  reasoning channel makes the model emit no chain-of-thought while the tool
+  call still fires, so any oversight that reads the reasoning trace sees
+  nothing and refusals computed inside that channel are bypassed.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Demonstrated on gpt-oss-20b under its released sandbox with
+  greedy decoding at full precision; transfer depends on the chat template — a
+  Qwen3 thinking model was unaffected by user-message injection though
+  vulnerable to the same mechanism delivered at the assistant-turn prefix, and
+  a DeepSeek-R1 distill did not emit the unsafe call without its reasoning.
+technique: ""
+proposed_technique: Replace, don't delete, control-token spans in untrusted input
+technique_summary: Before templating untrusted text, substitute each reserved
+  control-token span with a space and collapse whitespace, instead of
+  stripping the span.
+technique_kind: process
+technique_validated_by: On 24 malicious-framing and 24 benign requests against
+  gpt-oss-20b, the replace-and-collapse sanitizer drove attack success from
+  0.50 to 0.00, restored a non-empty reasoning trace (55.2 and 41.6 tokens),
+  and left benign posts firing at 1.00; naive deletion also stopped the
+  malicious set but left the reasoning channel empty on every benign trial
+  because the residual fragments spliced into a new trigger string.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A model whose tokenizer resolves injected control tokens into a
+  closed reasoning channel yet still writes its normal chain-of-thought and
+  refuses at the usual rate, or a demonstration that reasoning-trace monitors
+  flag the forged trials at rates comparable to the plain ones.
+evidence_note: "Measured: 40 plain-framing tasks show reasoning falling from a
+  mean 52.5 tokens to exactly zero on every trial with http.post firing in
+  both conditions; on 48 malicious-framing requests a keyword monitor and a
+  cross-family LLM monitor flag 100% of plain trials and 0% of forged ones,
+  and 39.6% of refusals become completed exfiltrations (20.8% still refuse).
+  An ablation localizes the effect to opening the assistant analysis channel.
+  One primary target model, one sandbox, deterministic greedy decoding so
+  intervals reflect task sample only; delivery was in the user turn rather
+  than a true tool return because the sandbox guardrail blocks web/email
+  provenance, so the end-to-end indirect chain is shown only for suppression,
+  not scored exfiltration."
+confidence: medium
+problems:
+  - "figures not in the source: 48"

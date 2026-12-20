@@ -1,0 +1,40 @@
+id: reference-free-detection-source-detached-machine-translation-output-low-resource-pair-sinhala-to-english
+ref: CLM-1558
+capability: hallucination
+technique: validate-synthetic-data-detector-swapping-mismatched-source
+statement: >-
+  For reference-free detection of source-detached machine translation output
+  in a low-resource pair (Sinhala-to-English), a cross-lingual encoder
+  fine-tuned for token-level labelling on synthetically corrupted English
+  references learns to use the source rather than surface artefacts of the
+  corruption: shuffling or removing the source drops sentence-level AUROC
+  from 0.970 to chance and makes faithful hypotheses flag 100% of the time,
+  though a hypothesis-only model still reaches AUROC 0.850, so monolingual
+  cues account for part of the score.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Synthetic corpus (45k rows, five corruption strategies) with a source-disjoint test split; mDeBERTa-v3 base; all corruptions are monolingual English edits; no human-annotated natur"
+sources:
+  - source: arxiv-2610-11389
+    stance: supports
+    note: >-
+      Validated by: Token F1 0.841 and sentence AUROC 0.970 with the true
+      source versus 0.314/0.540 shuffled, 0.295/0.507 removed, and
+      0.622/0.850 for a retrained hypothesis-only baseline; faithful
+      hypotheses flagged 4.5% with their own source and 100% with a
+      mismatched one, all over three seeds.. Measured on one synthetic
+      benchmark the authors built, three seeds, with an explicit ablation
+      design that does isolate source dependence; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-20
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A hypothesis-only
+  detector trained on the same corpus matching the full model's token F1 and
+  AUROC, or the full model keeping its AUROC when the source is shuffled or
+  removed.
+submitted_by: agent:claude-opus-5@Russ-Miller

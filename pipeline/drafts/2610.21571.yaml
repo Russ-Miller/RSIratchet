@@ -1,0 +1,49 @@
+arxiv_id: "2610.21571"
+title: Rethinking the Role of Tool Graph Memory in Multi-Turn Tool Use
+url: https://doi.org/10.48550/arxiv.2610.21571
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: "For multi-turn tool-use agents, storing past experience as a graph
+  of tool-to-tool transitions and suggesting the next tool rarely beats a
+  memory-free baseline, and where it does the gain is not caused by the
+  suggestions: random suggestions or no suggestions retain most of it, because
+  the real driver is the agent attempting more tool calls."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Nine open-weight models (2B-120B) plus two proprietary ones
+  on two multi-turn tool-use benchmarks (ToolSandbox, BFCL-v4 multi-turn
+  subset); ablations limited to three models on ToolSandbox; applies to graph
+  memories whose nodes are tools and edges are transitions, not richer
+  state-bearing graphs.
+technique: ""
+proposed_technique: Store experience as situation-level insights, not tool transitions
+technique_summary: Cluster episodic summaries of past trajectories (successes
+  and failures) and have the model distill what to do and what to avoid per
+  cluster, injecting the most relevant insights into the prompt each turn
+  instead of suggesting the next tool.
+technique_kind: retrieval
+technique_validated_by: Task score on ToolSandbox and BFCL-v4 multi-turn,
+  three runs per setting with paired significance tests, against a memory-free
+  base agent and two tool-graph memories (ToolNet, H-EPM); insight memory was
+  best in most settings, significant over base in more settings than either
+  graph memory, kept LLM calls near base, and recovered most scenarios H-EPM
+  degraded including every dependency and argument failure.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where tool-graph next-tool suggestions beat the base
+  agent significantly across most model-benchmark pairs, and where
+  substituting random suggestions or an instruction to keep calling tools
+  gives substantially less of the gain.
+evidence_note: "Measured: 9 open models x 2 benchmarks x 3 runs with paired
+  tests; H-EPM significant over base in only 4 settings, ToolNet worse in
+  most. Ablations on 3 models show random-suggestion and no-suggestion
+  variants comparable to H-EPM, and a one-line 'keep trying tools' instruction
+  matching or beating it at far lower cost. Mechanism attribution rests on a
+  tool-call-count analysis plus manual annotation of decisive turns on one
+  model, so the causal story is argued on a narrower base than the headline
+  comparison."
+confidence: medium

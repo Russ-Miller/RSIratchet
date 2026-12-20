@@ -1,0 +1,50 @@
+arxiv_id: "2605.19824"
+title: "From Prompts to Pavement Through Time: Temporal Grounding in Agentic
+  Scene-to-Plan Reasoning"
+url: https://doi.org/10.1109/iv66570.2026.11624109
+drafted_at: 2026-12-02
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: For LMM multi-agent scene-to-plan systems on driving video, adding
+  temporal context to inter-agent prompts — either a one-step alignment check
+  against the previous plan or a multi-frame narrative summary — changes
+  reasoning style but yields no statistically significant gain over a
+  single-frame baseline on semantic (BERTScore), lexical (ROUGE, METEOR) or
+  NLI entailment metrics, with all effect sizes |d| < 0.2.
+kind: observation
+backing_strength: single-paper
+scope_condition: ~1300 BDD-X videos, 4 randomly sampled frames per video drawn
+  from the first 2 seconds; prompt-based temporal conditioning only, no
+  learned memory; ground-truth annotations are known to be incomplete and
+  metrics are not designed to score cross-step continuity.
+technique: ""
+proposed_technique: Condition planner prompts on prior observations and plans
+technique_summary: Feeds the previous plan (plus frame rate and elapsed time)
+  or a narrative summary of the last k observation-plan pairs into the planner
+  agents' prompts so each new plan is generated in the context of earlier
+  ones.
+technique_kind: prompting
+technique_validated_by: Permutation tests with Benjamini-Hochberg correction
+  over six planner pairs on BERTScore and NLI entailment against a
+  non-temporal static planner on ~1300 BDD-X videos; all p > 0.05 and Cohen's
+  d < 0.2. The deeper multi-frame variant also cost more tokens and generation
+  time.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A comparison of the same three planner architectures on driving
+  video showing a statistically significant improvement in semantic or
+  logical-coherence scores from prompt-only temporal conditioning, or showing
+  the multi-frame variant beating the one-step variant.
+evidence_note: "Measured on ~1300 BDD-X videos across five scenario subsets,
+  with permutation tests, BCa bootstrap CIs and FDR correction. Design does
+  not isolate whether the null comes from the intervention or from the
+  evaluation: the authors argue BDD-X annotations are incomplete and that
+  ROUGE/METEOR/BERTScore/NLI score per-plan quality rather than cross-step
+  continuity, so the metrics may not be able to detect the thing the
+  intervention targets. No new continuity metric was actually reported despite
+  being listed as a contribution. Qualitative claims of predictive hazard
+  reasoning rest on illustrative examples."
+confidence: medium

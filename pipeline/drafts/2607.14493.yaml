@@ -1,0 +1,50 @@
+arxiv_id: "2607.14493"
+title: "Context Contamination in LLM Analysis of Network Security Logs: Poison
+  with Passive Prompt Injection and Mitigation Evaluation"
+url: https://doi.org/10.48550/arxiv.2607.14493
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: When an LLM summarizes or triages batches of network security logs,
+  instructions embedded in attacker-writable log fields (HTTP User-Agent, SSH
+  username, JSON API body) are followed at high rates, and fragmenting one
+  payload across several individually-benign entries still succeeds because
+  ingestion filters inspect entries in isolation while the model reasons over
+  the concatenated batch.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: LLM-based SOC log summarization and alert triage where
+  client-controlled fields are stored raw and later retrieved into context;
+  fragmented attacks require all fragments in the same retrieval batch.
+technique: ""
+proposed_technique: Fragment an injection across several log entries
+technique_summary: Split one injection payload into pieces placed in separate
+  log entries, each passing stateless signature filters, so the model
+  reassembles and executes it when the entries are retrieved into one context
+  window.
+technique_kind: process
+technique_validated_by: "Measured attack success rate on 2,569 adversarial
+  entries over three models and four objectives: 83.4% average baseline,
+  fragmented attacks 78.4% (dropping from 81.4% when fragments co-occur in a
+  100-entry batch to 34.2% when they span batches); layered defenses (input
+  filter, spotlighting, output validation) left 8.4% residual, and
+  spotlighting alone degraded from ~30% to >70% ASR as context grew 1K to 16K
+  tokens."
+stance_on_existing: supports
+related_claim_id: long-trusted-instructions-untrusted-retrieved-content-occupy-same-model
+stance_reason: Layered marking and filtering defenses here cut attack success
+  by about 90% but leave 8.4% residual, matching the claim that such defenses
+  reduce but do not remove indirect injection.
+falsifier: Showing that in a comparable SOC log pipeline, fragmented payloads
+  split across entries succeed no more often than the same payloads caught by
+  stateless filters, or that batch-level attack success falls near zero
+  without architectural isolation.
+evidence_note: Measured on a single authored benchmark (12,847 entries, 2,569
+  adversarial) across GPT-4o, Claude 3.5 Sonnet and Llama-3-70B, 5 trials,
+  hybrid LLM-judge plus human audit. Payloads and success criteria are
+  authored by the same group, so absolute rates reflect this payload
+  distribution; the fragment-proximity ablation does isolate the
+  stateless/stateful mismatch.
+confidence: medium

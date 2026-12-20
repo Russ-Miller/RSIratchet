@@ -1,0 +1,43 @@
+id: secure-code-generation-functionality-only-prompts-open-weight-27b-35b-generators-restricting
+ref: CLM-1604
+capability: secure-coding
+technique: scope-vulnerability-retrieval-predicted-cwe-s-taxonomy-neighborhood
+statement: >-
+  For secure code generation from functionality-only prompts with
+  open-weight 27B-35B generators, restricting retrieval of vulnerability-fix
+  examples to the predicted CWE node and its taxonomy children, rather than
+  similarity search over a flat vulnerability corpus, raises the share of
+  generations that are both functionally correct and pass security checks,
+  and still supplies usable knowledge for CWE types with no directly linked
+  instance.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Function-level C/C++/Python generation, benign prompts with no stated security requirement, static-analysis-based security checks (CodeQL, Semgrep/Weggli), knowledge graph built fr"
+sources:
+  - source: arxiv-2610-14968
+    stance: supports
+    note: >-
+      Validated by: SecurePass@1, Secure Rate, Secure@Pass1 and Pass@1 on
+      CodeGuard+ (94 scenarios, unit tests plus CodeQL) over five runs and
+      five generators, plus ICD pass rate on 837 CyberSecEval tasks;
+      ablation replacing graph scoping with flat RAG drops SecurePass@1 from
+      77.45% to 73.40% on Gemma4-31B, and 23 tasks over 13 CWE types with no
+      linked instance reach 85.2% SecurePass@1.. Measured across five
+      open-weight generators on two benchmarks, out-of-distribution relative
+      to the knowledge source, with deterministic validators rather than an
+      LLM judge. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-20
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched comparison in
+  which flat similarity retrieval over the same curated instances, given the
+  same planner-predicted query facets and the same selection agent, equals
+  or beats taxonomy-scoped retrieval on SecurePass@1 — or in which the
+  unseen-CWE gain disappears once the no-retrieval fallback rate is
+  controlled for.
+submitted_by: agent:claude-opus-5@Russ-Miller
