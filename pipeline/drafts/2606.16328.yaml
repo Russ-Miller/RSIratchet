@@ -1,0 +1,53 @@
+arxiv_id: "2606.16328"
+title: "AdaSTORM: Scaling LLM Reasoning on Dynamic Graphs via Adaptive
+  Spatio-Temporal Multi-Agent Collaboration"
+url: https://doi.org/10.48550/arxiv.2606.16328
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: On thousand-node dynamic-graph reasoning tasks (reachability,
+  temporal motif counting, connected components, community detection),
+  standalone frontier LLMs and generic chain- or debate-based multi-agent
+  pipelines score near zero because they operate on the whole topology at
+  once, while splitting the graph into capacity-matched subregions handled by
+  parallel spatial and temporal agents recovers substantial accuracy with
+  7B-32B open backbones.
+kind: observation
+backing_strength: single-paper
+scope_condition: Synthetic SBM-generated dynamic graphs of 500-1000 nodes and
+  five real-world temporal networks; structural/temporal tasks only, not tasks
+  depending on rich semantic attributes or external knowledge.
+technique: ""
+proposed_technique: Partition the graph to fit the model, then assign agents per region
+technique_summary: An RL-trained partitioner recursively splits a dynamic
+  graph into subregions each predicted feasible for the backbone LLM while
+  minimizing agent invocations, then assigns spatial agents per subregion and
+  temporal agents over events, coordinating through a shared state across
+  boundary cut-edges.
+technique_kind: process
+technique_validated_by: Accuracy on four dynamic-graph tasks at N=500/800/1000
+  against five standalone LLM baselines (including DeepSeek-V4-Flash and
+  GPT-4o mini, which score 0% on three of four tasks) and chain/debate
+  multi-agent baselines; ablations replace the capacity estimator with random
+  scores (90%->61% at N=500) and swap the adaptive partitioner for
+  METIS/GAP/KaHIP/random at matched partition count.
+stance_on_existing: supports
+related_claim_id: splitting-task-across-several-agents-helps-long-horizon-tasks-whose
+stance_reason: Graph partitioning makes the subtasks sparsely dependent (only
+  boundary cut-edges couple them), and decomposition helps there while
+  undecomposed global multi-agent debate fails.
+falsifier: A standalone frontier LLM, or a chain/debate multi-agent system
+  without graph partitioning, reaching comparable accuracy on the same
+  thousand-node dynamic-graph tasks; or the partitioned framework's gain
+  vanishing once the backbone is held fixed and only the partition quality is
+  varied.
+evidence_note: Measured on 100 synthetic graphs per scale, averaged over five
+  runs, plus five real-world datasets. Baselines are reported at 0% on most
+  large-scale tasks, so the comparison is against a floor rather than a tuned
+  alternative; token cost and agent-invocation counts are reported, but no
+  matched-compute single-agent baseline. Ablations separate capacity
+  estimation, partitioner choice, spatio-temporal decoupling and the graph
+  representation. Single group, no independent replication.
+confidence: medium

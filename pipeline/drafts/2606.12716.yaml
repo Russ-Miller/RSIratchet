@@ -1,0 +1,55 @@
+arxiv_id: "2606.12716"
+title: Does AI Reviewer See the Full Picture? Attacking and Defending
+  Multimodal Peer Review
+url: https://doi.org/10.48550/arxiv.2606.12716
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: For AI peer reviewers reading full-length papers, injected
+  instructions are a localized needle in a long document, so document-level
+  detectors (safety moderation APIs, BERT sliding-window classifiers, global
+  multimodal embedding classifiers) miss them almost entirely while splitting
+  the paper into text and figure chunks and retrieving each against a database
+  of known attack patterns, with an LLM verifying instruction intent, detects
+  them at high recall with near-zero false positives.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Full-length scientific papers (ICLR, F1000Research) reviewed
+  by LLM/MLLM reviewers; injections appended as text chunks or
+  instruction-bearing figures; defense requires a reference database of attack
+  patterns, though held-out variants and 17 real arXiv injections were also
+  caught.
+technique: ""
+proposed_technique: Chunk the document and retrieve against known injection patterns
+technique_summary: Split a paper into sentence-bounded text chunks and
+  per-figure visual chunks, embed them in a shared multimodal space, retrieve
+  the nearest known attack patterns by cosine similarity, and flag the paper
+  only when an LLM verifier confirms a retrieved chunk carries active
+  malicious instruction intent.
+technique_kind: retrieval
+technique_validated_by: "Binary detection over clean / known-attack /
+  unseen-attack splits: 95.0% accuracy, 92.86% recall, 0.0% FPR on text and
+  93.5% / 90.32% / 0.10% on figures, versus 0.0% recall for Moderation API,
+  BERT classifier and embedding classifier, and 100% FPR for LLM-as-Judge;
+  100% recall at 0% FPR on 17 real arXiv papers with confirmed hidden
+  injections where LLM-as-Judge got 64.7%."
+stance_on_existing: supports
+related_claim_id: long-trusted-instructions-untrusted-retrieved-content-occupy-same-model
+stance_reason: The paper shows content-detector style defenses operating over
+  the whole document fail outright, and that localization is what recovers
+  detection, consistent with the claim that marking or filtering untrusted
+  text within one context is weak.
+falsifier: A document-level classifier or safety filter reaching comparable
+  recall and FPR on the same injected-paper splits, or chunk-based retrieval
+  dropping to low recall on injection phrasings far from its reference
+  database while keeping FPR near zero.
+evidence_note: Measured on a 1136-paper multimodal dataset with constructed
+  clean/attacked pairs, 12 injection prompt variants, held-out unseen
+  variants, and 17 real arXiv injections; baselines include a moderation API,
+  BERT sliding-window, global embedding classifier and LLM-as-Judge. Single
+  paper, authors' own benchmark and own defense; the reference database is
+  built from the same attack family the authors designed, so generalisation
+  rests mainly on the 17 real-paper check.
+confidence: medium

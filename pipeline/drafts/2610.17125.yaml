@@ -1,0 +1,46 @@
+arxiv_id: "2610.17125"
+title: "ToolHACE: A Dataset for Detecting Hallucinations in Tool-Based LLM
+  Responses"
+url: https://doi.org/10.48550/arxiv.2610.17125
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For detecting hallucinated spans in the natural-language answer an
+  LLM writes after a correct tool call, detectors trained on tool-agnostic
+  hallucination corpora (RAGTruth, PsiloQA, HAD) transfer poorly — span-level
+  F1 in the 5-45 range — while the same backbones fine-tuned on in-domain
+  tool-augmented data reach roughly 65-79, and zero-shot prompted frontier
+  LLMs land in between.
+kind: observation
+backing_strength: single-paper
+scope_condition: English single- and multi-hop tool-calling traces built on
+  ToolACE, five error categories (answer mismatch, overgeneration,
+  undergeneration, missing tool); ModernBERT-base/large and Qwen3.5-0.8B/2B
+  backbones; largely synthetically constructed hallucinations.
+technique: ""
+proposed_technique: Train hallucination span detectors on tool-trace data, not RAG data
+technique_summary: Fine-tune a span-level detector on tool-call traces paired
+  with answers carrying controlled injected errors, instead of reusing RAG-era
+  hallucination corpora.
+technique_kind: training
+technique_validated_by: Span-level and response-level F1 on an 11,606-example
+  held-out ToolHACE test split, compared against zero/few-shot GPT-4o,
+  GPT-5.4-mini, Kimi 2.6 and against the same backbones trained on RAGTruth,
+  PsiloQA, HAD and Glaive synthetic data.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A detector trained only on general RAG or tool-agnostic
+  hallucination corpora matching in-domain-trained span F1 on post-tool-call
+  traces, or in-domain gains disappearing on naturally occurring
+  (non-synthetic) tool responses.
+evidence_note: Measured on a mostly synthetic benchmark the authors built;
+  hallucinations are injected by LLM edits and JSON perturbation, with one
+  naturally generated route and a 500-example human spot-check (90-97%
+  agreement). The in-domain advantage is partly expected since train and test
+  share the construction pipeline, so the design does not isolate domain
+  mismatch from generation-procedure mismatch. Undergeneration, which has no
+  span, stays weak for all systems.
+confidence: medium

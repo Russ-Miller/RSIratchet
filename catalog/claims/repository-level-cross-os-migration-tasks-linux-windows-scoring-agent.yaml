@@ -1,0 +1,38 @@
+id: repository-level-cross-os-migration-tasks-linux-windows-scoring-agent
+ref: CLM-1579
+capability: evaluation-validity
+technique: re-run-migration-patch-source-platform-too
+statement: >-
+  On repository-level cross-OS migration tasks (Linux<->Windows), scoring an
+  agent patch only on target-platform tests overstates success, because a
+  patch can restore target behavior while breaking source-platform code that
+  the target test suite never compiles or runs.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "140 executable migration tasks from 111 repos in C, C++, C#, Go, Rust; six models across SWE-agent, Claude Code, OpenHands and a native Windows harness; correctness judged by repos"
+sources:
+  - source: arxiv-2610-19368
+    stance: supports
+    note: >-
+      Validated by: Measured as the gap between stage-I-only and two-stage
+      success: GPT-5.6-Sol with Claude Code fell from 50 of 91
+      target-accepted patches (54.9%) to 22 (24.2%), with 56.0% of
+      target-accepted patches lacking a validated source-platform pass; best
+      overall rates were 26.4% Linux-target and 20.4% Windows-target..
+      Measured on one benchmark the authors built; the headline drop is
+      reported in detail for one model-harness pair and summarized for
+      another. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-21
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Showing that patches
+  passing the target suite nearly always pass the source suite too (small
+  two-stage gap), or that the measured drop comes from flaky source
+  environments rather than from the patches breaking source-platform
+  behavior.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,47 @@
+arxiv_id: "2606.11906"
+title: When Does Language Matter? Multilingual Instructions Reveal Step-wise
+  Language Sensitivity in Vision-Language-Action Models
+url: https://doi.org/10.48550/arxiv.2606.11906
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For vision-language-action manipulation policies on LIBERO
+  (OpenVLA-OFT, pi-0.5) given instructions translated into nine non-English
+  languages, average success rate falls by roughly 30-45 points relative to
+  English, and the representational deviation from English is concentrated in
+  a minority of execution steps where action prediction leans more on language
+  tokens than on visual tokens, with the resulting failures dominated by
+  navigating to the wrong target.
+kind: observation
+backing_strength: single-paper
+scope_condition: Simulation only (LIBERO four suites), two VLA architectures,
+  ten languages via Google Translate; not tested on real robots.
+technique: ""
+proposed_technique: Align hidden states only at language-critical steps
+technique_summary: Score each execution step by the ratio of language-token to
+  visual-token gradient magnitude on English rollouts, and at inference nudge
+  the hidden state toward similarity-weighted nearest English reference
+  representations only on steps flagged as language-critical.
+technique_kind: decoding
+technique_validated_by: LIBERO success rate across nine non-English languages
+  against no intervention, English chain-of-thought prompting, and a uniform
+  average-shift alignment; critical-step selection also compared against
+  random-step and all-step alignment at matched alignment mechanism, and
+  against random-step selective fine-tuning.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Showing that non-English deviation is spread evenly across
+  execution steps, or that intervening on randomly chosen steps of the same
+  count recovers as much success rate as intervening on the
+  gradient-ratio-selected steps, would break the claim.
+evidence_note: "Measured: per-language success rates on four LIBERO suites for
+  two models, step-wise cosine deviation heatmaps, per-step correlation
+  between deviation and text-image gradient ratio, and a 100-case manual
+  failure attribution (53% navigation, 18% grasp). Correlation between
+  gradient ratio and deviation is observational, not causally isolated;
+  translation quality checked only by human spot-check and back-translation,
+  so some degradation could be translation artifacts."
+confidence: medium

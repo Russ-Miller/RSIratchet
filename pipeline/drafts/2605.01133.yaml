@@ -1,0 +1,49 @@
+arxiv_id: "2605.01133"
+title: "When Embedding-Based Defenses Fail: Rethinking Safety in LLM-Based
+  Multi-Agent Systems"
+url: https://doi.org/10.48550/arxiv.2605.01133
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: In LLM multi-agent systems where defenses prune agents by
+  text-embedding anomaly scores, an attacker who keeps malicious messages
+  close to the benign embedding support (gradual drift, a benign wrapper
+  around a short payload, or seeding disagreement among benign agents) evades
+  detection, because a scorer trained on well-separated malicious/benign
+  embeddings accepts a whole neighborhood around benign support, while
+  token-level confidence still separates such messages in early rounds.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: LLM MAS with a compromised agent, 3 backbones (LLaMA-3.1-8B,
+  Qwen3-4B, GPT-4o-mini) on MMLU/GSM8K/BBH, star/chain/sparse topologies;
+  confidence advantage holds only in early rounds and decays faster in dense
+  topologies
+technique: ""
+proposed_technique: Prune or down-weight agent messages by token-level confidence
+technique_summary: Compute a confidence score from top-k token entropy of each
+  agent's generated message and either block low-confidence messages before
+  propagation or attach the score so receiving agents discount uncertain
+  content.
+technique_kind: process
+technique_validated_by: Task accuracy under three near-benign attacks vs no
+  defense, G-Safeguard and GUARDIAN on MMLU/GSM8K/BBH across three backbones;
+  e.g. LLaMA-3.1-8B BBH attack-average accuracy 56.0 vs 38.3 (no defense),
+  23.3 (G-Safeguard), 20.2 (GUARDIAN); also AUROC of malicious-agent
+  separation per round.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An embedding-based detector that keeps its detection AUROC and task
+  accuracy under Slow Drift / Benign Wrapper / Chaos Seeding attacks, or a
+  setting where token-confidence pruning gives no robustness gain over no
+  defense at matched clean accuracy.
+evidence_note: Measured on three datasets, three backbones, three topologies,
+  with a Lipschitz-margin theorem motivating the failure mode and
+  cosine-distance tables showing the attacks shrink benign-malicious
+  separation. Single paper, authors' own attacks and own defense, so the
+  comparison favors the proposed method; confidence thresholds were tuned on a
+  held-out split. Round-wise AUROC numbers are coarse and reported without
+  variance.
+confidence: medium
