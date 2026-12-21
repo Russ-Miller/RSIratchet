@@ -1,0 +1,51 @@
+arxiv_id: "2606.14697"
+title: "ClinHallu: A Benchmark for Diagnosing Stage-Wise Hallucinations in
+  Medical MLLM Reasoning"
+url: https://doi.org/10.48550/arxiv.2606.14697
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: "In medical visual QA with current multimodal models (4B-32B open
+  and closed), hallucination originates mostly upstream of reasoning: when
+  each reasoning stage is scored with its predecessors replaced by validated
+  reference text, visual-recognition hallucination rates exceed 40% on average
+  and knowledge-recall rates are higher still on knowledge-heavy exam-style
+  sets, while reasoning-integration hallucination stays low, and substituting
+  the reference visual and knowledge stages raises answer accuracy by 20-43
+  points."
+kind: observation
+backing_strength: single-paper
+scope_condition: Medical VQA (VQA-RAD, PathVQA, MedFrameQA, MedXpertQA), 7,031
+  instances, three-stage traces generated and judged by LLMs; does not cover
+  report generation or real clinical decision support.
+technique: ""
+proposed_technique: Replace one reasoning stage with a reference and re-run
+technique_summary: Decompose a model's medical VQA reasoning into visual
+  recognition, knowledge recall and reasoning integration, substitute
+  validated reference text for one or more upstream stages, and have the model
+  finish the rest, so each stage's hallucination rate and its effect on
+  final-answer accuracy can be measured separately.
+technique_kind: process
+technique_validated_by: Stage-wise hallucination rates and accuracy gains
+  (Delta Acc, plus per-sample Fix/Break rates) across 11 models and four
+  datasets, with the automatic stage judge validated against two medically
+  trained annotators on a 10% stratified sample (agreement 0.897-0.940,
+  Cohen's kappa 0.785-0.872, close to human-human).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same stage-replacement protocol and finding
+  reasoning-integration hallucination rates at or above visual and knowledge
+  rates, or finding that supplying reference visual and knowledge stages
+  leaves final-answer accuracy roughly unchanged.
+evidence_note: Measured on 7,031 filtered instances across 11 models;
+  reference traces and all stage judgements come from LLMs (Qwen3.5-Plus
+  generator, Qwen3.5-27B judge), so stage labels inherit the judge's biases,
+  though a 10% human audit shows near-human agreement. Dataset-level
+  bottleneck differences (VQA-RAD visual, MedXpertQA knowledge) are consistent
+  across both hallucination rates and replacement gains. One model
+  (MedGemma-4B) breaks the pattern, attributed to failed CoT generation after
+  intervention.
+confidence: medium

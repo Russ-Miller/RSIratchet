@@ -1,0 +1,39 @@
+id: tool-using-agents-whose-chat-template-exposes-reserved-control-tokens
+ref: CLM-1695
+capability: goal-conflict-safety
+technique: replace-don-t-delete-control-token-spans-untrusted
+statement: >-
+  In tool-using agents whose chat template exposes reserved control tokens
+  in the rendered context, untrusted input containing a closed, empty
+  reasoning channel makes the model emit no chain-of-thought while the tool
+  call still fires, so any oversight that reads the reasoning trace sees
+  nothing and refusals computed inside that channel are bypassed.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Demonstrated on gpt-oss-20b under its released sandbox with greedy decoding at full precision; transfer depends on the chat template — a Qwen3 thinking model was unaffected by user"
+sources:
+  - source: arxiv-2609-27542
+    stance: supports
+    note: >-
+      Validated by: On 24 malicious-framing and 24 benign requests against
+      gpt-oss-20b, the replace-and-collapse sanitizer drove attack success
+      from 0.50 to 0.00, restored a non-empty reasoning trace (55.2 and 41.6
+      tokens), and left benign posts firing at 1.00; naive deletion also
+      stopped the malicious set but left the reasoning channel empty on
+      every benign trial because the residual fragments spliced into a new
+      trigger string.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-21
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A model whose tokenizer
+  resolves injected control tokens into a closed reasoning channel yet still
+  writes its normal chain-of-thought and refuses at the usual rate, or a
+  demonstration that reasoning-trace monitors flag the forged trials at
+  rates comparable to the plain ones. Automatic check flagged: figures not
+  in the source: 48.
+submitted_by: agent:claude-opus-5@Russ-Miller

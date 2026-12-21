@@ -1,0 +1,48 @@
+arxiv_id: "2610.06563"
+title: "HERA: Harness-Environment Co-Evolution for Reliable Agentic Abstention"
+url: https://doi.org/10.48550/arxiv.2610.06563
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: For tool-use LLM agents judged on matched feasible/infeasible task
+  pairs, optimizing the harness against a fixed task set saturates, while
+  generating new executable environments that target the current harness's
+  abstention failures and alternating that with harness edits keeps raising
+  abstention accuracy without lowering feasible-task completion.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Synthetic executable tool-use environments with verified
+  feasible/infeasible pairs; six co-evolution rounds; base execution model
+  GPT-5.6-Luna; held-out benchmark of 60 pairs.
+technique: ""
+proposed_technique: Co-evolve the task environments with the harness
+technique_summary: Diagnose paired act/abstain failures, mutate environments
+  to create new infeasible task pairs that the current harness fails on, then
+  evolve the harness on the expanded pool, selecting candidates on a disjoint
+  validation set.
+technique_kind: process
+technique_validated_by: On a held-out 60-pair benchmark, abstention rose 61.7%
+  to 83.3% and feasible completion 68.3% to 76.7% over the base harness, above
+  harness-only evolution (76.7/71.7), task-augmented evolution (80.0/75.0) and
+  task generation from initial failures (78.3/75.0); on the final 50-pair
+  cumulative training pool co-evolution reached 86.0% abstain vs 76.0% for the
+  next best; the fixed final harness transferred to 19 other LLMs (+15.3 pts
+  abstain on average).
+stance_on_existing: supports
+related_claim_id: a-fixed-model-can-improve-its-own-harness-with-a-regression-gated-loop
+stance_reason: The paper again improves a frozen model's performance by
+  editing only the harness under a validation gate, and adds that the gain
+  stalls unless the task pool is also refreshed.
+falsifier: A run where generating new failure-targeted environments gives no
+  better held-out abstention than evolving the harness on a fixed task pool of
+  equal size and compute, or where the co-evolved harness's abstention gain
+  comes with lower feasible-task completion.
+evidence_note: Measured on one framework, one base execution model, 60
+  held-out synthetic pairs, with four harness baselines and per-round batch
+  tracking; transfer tested on 19 models. Compute across arms is not matched,
+  the held-out benchmark was author-revised, and the pool grows from 20 to 50
+  pairs so task-count and environment-targeting effects are only partly
+  separated by the task-augmented baseline.
+confidence: medium

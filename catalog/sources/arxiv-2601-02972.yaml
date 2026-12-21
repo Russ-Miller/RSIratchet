@@ -1,0 +1,54 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-21
+brief: >-
+  Penalizing only the tokens a reasoning model generates after it first
+  reaches the correct answer cuts chain-of-thought length more cleanly than
+  fixed thinking budgets, because the budget becomes input-dependent rather
+  than shared across all problems. The length penalty is the proportion of
+  tokens after the first correct answer, applied only when the final answer is
+  correct, so self-correction is not punished.
+
+
+  The recipe is SFT (either shortest-correct rejection sampling or stripping
+  the post-think summary) followed by GRPO with that penalty, trained on 13K
+  DeepScaleR math problems, evaluated on MATH-500, AIME 24, AIME 25, GPQA
+  Diamond, CommonsenseQA, LiveCodeBench and LongBenchv2.
+
+
+  On Qwen3-8B, Adaptive-Answer shortens responses 28% and
+  Format-Adaptive-Answer 33%, with about a 1-point accuracy drop; Qwen3-32B
+  drops 40-41% in tokens for 2.5 points. Format-Adaptive-Answer reaches 76.6
+  AUC OAA versus 71.6 for the base model and 74.0 for the best baseline tier.
+
+
+  Measured against 7 efficient-reasoning baselines at the same decoding
+  settings, with component ablations separating SFT from RL: RL without SFT
+  gives 73.2 AUC OAA, below both full variants. Gains are smallest off-domain;
+  on LiveCodeBench the base model beats every efficient method, and on
+  Qwen3-1.7B and DeepSeek-R1-Qwen-7B-Distill AUC OAA falls below base despite
+  shorter traces. Only dense Qwen3-family models and verifiable tasks were
+  tested.
+
+
+  If you serve reasoning models above 8B, this is a cheap post hoc length cut.
+brief_generated_at: 2026-12-21
+brief_model: claude-opus-5
+brief_source: full-text

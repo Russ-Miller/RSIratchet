@@ -1,0 +1,54 @@
+arxiv_id: "2609.24885"
+title: "The Copy Ceiling: An Input-Exposure Control for Ontology-Grounded
+  Generation over Curated Corpora"
+url: https://doi.org/10.48550/arxiv.2609.24885
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: retrieval-utilization
+statement: "In retrieval-augmented QA where the questions and gold answers are
+  derived from the same curated corpus that is injected into the prompt, a
+  large apparent grounding uplift in target-name recall is explained by the
+  answer strings already being present in context: across ten models recall
+  rose from 0.265 unaided to about 0.92 grounded, yet every model scored
+  0.022-0.067 below the 0.964 a verbatim copy of the shown context achieves,
+  and recovery of gold the context did not expose was 3 items in 11,360
+  observations."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Holds where questions, gold targets and injected context are
+  generated from one graph/corpus, and the metric is surface recall of gold
+  target names; the comparison says nothing about whether reasoning occurred,
+  since a reasoned answer and a copy score alike when the answer name is in
+  context.
+technique: ""
+proposed_technique: Report recall against a verbatim-copy baseline of the shown context
+technique_summary: Before reporting a retrieval uplift, score a no-op
+  extractor that returns the injected context verbatim with the same matcher,
+  and report four counts (gold exposed/not exposed by context, crossed with
+  recovered/not recovered in the answer) alongside the signed gain over that
+  copy baseline.
+technique_kind: process
+technique_validated_by: Computed on 510 graph-derived questions across ten API
+  models (11,360 item-by-model observations); the copy baseline is
+  deterministic and model-free, an executable invariant checks that scoring
+  the visible input as an answer equals the reported per-item ceiling on all
+  510 questions, and re-scoring with a paraphrase-tolerant embedding matcher
+  at three thresholds left the gain negative with 95% CI excluding zero in all
+  30 model-by-threshold cells.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A corpus-grounded setup of this kind where grounded recall sits
+  meaningfully above the verbatim-copy baseline, with non-trivial recovery of
+  gold the context never exposed, under a matcher applied identically to
+  context and answer.
+evidence_note: "Measured, not argued: ten models, 510 templated questions from
+  one ontology snapshot, deterministic surface matcher, plus an embedding
+  re-score on reconstructed (not byte-identical) copy contexts and a
+  423-observation model-judged audit. Single corpus, single question-template
+  family, gold sets not uniformly conjunctive so some omissions are compliant;
+  no matched comparison against flat-text retrieval, so it does not isolate
+  what graph structure contributes."
+confidence: medium

@@ -1,0 +1,41 @@
+id: pretrained-large-audio-language-model-given-typed-decision-head
+ref: CLM-1545
+capability: audio-understanding
+technique: read-audio-decisions-off-typed-decision-token-head
+statement: >-
+  When a pretrained large audio language model is given a typed decision
+  head that reads the hidden state at a decision token instead of generating
+  an answer, robustness to where the correct option sits in the candidate
+  list tracks backbone scale: a 35B-A3B MoE backbone's mean accuracy moves
+  under 0.3 points between native-option and 64-slot rotations on MMAU-mini,
+  MMSU and MMAR, while a 0.8B dense backbone loses 5.9-8.5 points and its
+  answer consistency falls from ~88-91% to ~73-78%.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Multiple-choice audio QA benchmarks (MMAU-mini, MMSU, MMAR); two variants of one model family sharing the same decision-head design and position-permutation training augmentation; "
+sources:
+  - source: arxiv-2610-21614
+    stance: supports
+    note: >-
+      Validated by: 32 dataset-task configurations: 79.23% on MMAU and
+      82.38% on MMSU (Choice), 94.20% accuracy on VoxCeleb1-O (Noul),
+      normalized MAE 0.1110 on NISQA overall quality (Score); no matched
+      autoregressive-generation baseline on the same backbone is reported..
+      Measured on 1,000 MMAU-mini, 5,000 MMSU and 1,000 MMAR questions under
+      cyclic native-option rotation and a 64-slot sweep rotating the answer
+      through every position. Only two models compared, and they differ in
+      audio encoder and attention type as well as LLM size, so scale is
+      confounded with encoder design. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-21
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A small-backbone
+  decision-head audio model that shows position-rotation accuracy loss
+  comparable to a large one on the same benchmarks, or a large-backbone one
+  that degrades sharply under 64-slot rotation.
+submitted_by: agent:claude-opus-5@Russ-Miller

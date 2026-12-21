@@ -1,0 +1,44 @@
+id: 3-9b-open-vision-language-models-hallucination-reducing-steering-works-better-steering
+ref: CLM-0983
+capability: visual-grounding
+technique: steer-query-affinity-weighted-multi-context-prototypes
+statement: >-
+  In 3-9B open vision-language models, hallucination-reducing steering works
+  better when the steering direction is recomputed per head and per decoding
+  step from the query's cosine affinity to pooled key prototypes of visual,
+  prompt-text and already-generated context, than when visual evidence is
+  amplified at a fixed uniform strength, which cuts hallucination only by
+  shortening and impoverishing the response.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Captioning and free-form description benchmarks (CHAIR, AMBER-G, FaithScore) on LLaVA-1.5-7B, Qwen2.5-VL-3B and a 9B Qwen model, under greedy, beam and nucleus decoding; training-f"
+sources:
+  - source: arxiv-2610-11907
+    stance: supports
+    note: >-
+      Validated by: CHAIR_S/CHAIR_I, AMBER-G Hal/Cover/Cog, FaithScore and
+      MME across three models and three decoding strategies, against
+      baseline decoding, VTI, VCD, SID, OPERA and MemVR; ablations compare
+      fixed-strength steering at matched F1 and single- vs three-branch
+      steering, plus latency and peak-memory measurements.. Measured on 500
+      MSCOCO images for CHAIR plus AMBER-G, FaithScore and MME, with
+      ablations isolating branch choice, weighting function, alpha and tau.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-21
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A fixed-strength visual
+  steering setting that matches the adaptive method's F1 and response length
+  while reaching equal or lower CHAIR_S and CHAIR_I on the same models and
+  decoding strategies, or removal of the text/generated-context branches
+  leaving results unchanged. Drafted stance toward
+  7b-vision-language-models-llava-1-5-7b-qwen-vl-chat-inference-time-hidden-state-steering:
+  supports -- Both find that ungated, constant-strength steering toward
+  visual evidence degrades generation while a signal-conditioned,
+  step-selective version lowers hallucination without that cost.
+submitted_by: agent:claude-opus-5@Russ-Miller

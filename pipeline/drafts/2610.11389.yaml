@@ -1,0 +1,46 @@
+arxiv_id: "2610.11389"
+title: "Fact over Fiction: Detection of Pathological Hallucinations in
+  Sinhala-to-English Neural Machine Translation"
+url: https://doi.org/10.48550/arxiv.2610.11389
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: "For reference-free detection of source-detached machine
+  translation output in a low-resource pair (Sinhala-to-English), a
+  cross-lingual encoder fine-tuned for token-level labelling on synthetically
+  corrupted English references learns to use the source rather than surface
+  artefacts of the corruption: shuffling or removing the source drops
+  sentence-level AUROC from 0.970 to chance and makes faithful hypotheses flag
+  100% of the time, though a hypothesis-only model still reaches AUROC 0.850,
+  so monolingual cues account for part of the score."
+kind: observation
+backing_strength: single-paper
+scope_condition: Synthetic corpus (45k rows, five corruption strategies) with
+  a source-disjoint test split; mDeBERTa-v3 base; all corruptions are
+  monolingual English edits; no human-annotated natural translation errors, so
+  precision on real NMT output is unmeasured.
+technique: ""
+proposed_technique: Validate a synthetic-data detector by swapping in a mismatched source
+technique_summary: Train a token-level detector on source-plus-hypothesis
+  pairs from synthetic corruptions, then test it with the source shuffled,
+  removed, or paired with faithful but mismatched hypotheses, to separate
+  genuine source-grounding from recognition of corruption artefacts.
+technique_kind: training
+technique_validated_by: Token F1 0.841 and sentence AUROC 0.970 with the true
+  source versus 0.314/0.540 shuffled, 0.295/0.507 removed, and 0.622/0.850 for
+  a retrained hypothesis-only baseline; faithful hypotheses flagged 4.5% with
+  their own source and 100% with a mismatched one, all over three seeds.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A hypothesis-only detector trained on the same corpus matching the
+  full model's token F1 and AUROC, or the full model keeping its AUROC when
+  the source is shuffled or removed.
+evidence_note: Measured on one synthetic benchmark the authors built, three
+  seeds, with an explicit ablation design that does isolate source dependence;
+  it does not establish accuracy on naturally occurring hallucinations, and
+  the labels carry known paraphrase noise that the authors expect to cause
+  false positives at deployment.
+confidence: medium

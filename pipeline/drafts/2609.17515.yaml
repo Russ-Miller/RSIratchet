@@ -1,0 +1,42 @@
+arxiv_id: "2609.17515"
+title: What Breaks Under Pruning in Smart Homes, and When? Evaluating LLM
+  Degradation Across Architectures and Task Complexity
+url: https://doi.org/10.48550/arxiv.2609.17515
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: When LLMs that do context-grounded tool calling are structurally
+  pruned, the context-dependent parts of an action (target device, argument
+  value) degrade more than the schema-level parts (operation, argument name),
+  because schema slots come from a small repeated vocabulary while device and
+  value require grounding in the supplied environment state.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Four Qwen-family models (dense Transformer, dense hybrid,
+  MoE), depth/width/hybrid/expert pruning, each followed by the same
+  supervised fine-tuning; smart-home tool-calling datasets; gap grows with
+  pruning ratio and is measured on dense pruning averages.
+technique: ""
+proposed_technique: Score pruning damage per action slot, not per task
+technique_summary: Decompose each predicted tool call into operation, device,
+  argument and value and report accuracy change for each separately against
+  the unpruned model, instead of a single task accuracy.
+technique_kind: process
+technique_validated_by: Applied over 19,500+ instances from three smart-home
+  datasets; at 50% pruning mean losses were 24.2% (device) vs 21.1%
+  (operation) and 20.7% (value) vs 14.5% (argument), gaps invisible in
+  aggregate accuracy. No baseline alternative diagnostic compared.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A pruning sweep on context-grounded tool calling where
+  operation/argument-name accuracy falls at least as fast as device/value
+  accuracy, or where the specificity gap does not widen with pruning ratio.
+evidence_note: "Measured, not argued: component-wise accuracy deltas across
+  four models, four pruning families and three datasets, averaged over dense
+  configurations. All models from one family (Qwen) and one domain (smart
+  home); pruning methods are not fully factorial since some are
+  architecture-incompatible."
+confidence: medium

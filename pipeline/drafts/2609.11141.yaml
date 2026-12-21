@@ -1,0 +1,56 @@
+arxiv_id: "2609.11141"
+title: Can LLMs Normalize Databases? A Benchmark and Multi-Agent Framework for
+  Schema Normalization
+url: https://doi.org/10.48550/arxiv.2609.11141
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For LLM database schema normalization where functional dependencies
+  must be inferred rather than given, splitting the task into
+  evidence-extraction, diagnosis/planning, DDL-generation and a deterministic
+  rule-based verifier with a targeted repair loop raises lossless-join rate
+  far above both single-prompt generation and an LLM-verifier self-refinement
+  loop, and ablating the FD-evidence agent drops the whole system below the
+  single-prompt baseline.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One 30B open MoE backbone (Qwen3-30B-A3B) on 1,285 test
+  schemas derived from Spider and BIRD with injected 1NF-BCNF violations,
+  FD-withheld setting, at most three generation attempts per sample and about
+  five model calls.
+technique: ""
+proposed_technique: Split normalization into evidence, diagnosis, generation
+  and a rule-based verifier
+technique_summary: Decomposes schema normalization into separate LLM agents
+  for functional-dependency extraction, violation diagnosis and decomposition
+  planning, and DDL generation, followed by a deterministic non-LLM verifier
+  that checks FDs against sample rows, column coverage, per-relation normal
+  forms, lossless join and PK/FK validity and routes failures back to the
+  agent that caused them.
+technique_kind: process
+technique_validated_by: "DNB-Score (geometric mean of structural and logical
+  scores, gated by a chase-algorithm lossless-join check) on the DNBench test
+  split: 0.499 zero-shot versus 0.248 for single-prompt and 0.381 for the
+  Miffie dual-LLM self-refinement baseline at matched iteration cap; lossless
+  join 0.891 versus 0.482 and 0.633. Agent-removal ablation: dropping the
+  evidence agent gives 0.238, below baseline; dropping diagnosis 0.346,
+  dropping the verifier 0.419. Three repeated runs, coefficient of variation
+  1.68%."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute single-prompt or self-refinement condition (same
+  backbone, same ~5 calls and token budget) reaching comparable lossless-join
+  and DNB-Score, or the evidence-agent ablation not being the largest drop on
+  another backbone or benchmark.
+evidence_note: "Measured on one benchmark the authors built, with one
+  backbone, so framework effect is isolated from model choice but not from
+  compute: MARS uses about five calls per sample against the baseline's one,
+  and the paper only argues token parity against the few-shot Miffie
+  condition. Component breakdown shows the gain is concentrated in lossless
+  join and a smaller FK gain (0.303, still low), and the paper reports a
+  countervailing cost: MARS leaves 37.1% of genuinely violating schemas
+  untouched while the baseline over-decomposes 57.0% of valid ones."
+confidence: medium

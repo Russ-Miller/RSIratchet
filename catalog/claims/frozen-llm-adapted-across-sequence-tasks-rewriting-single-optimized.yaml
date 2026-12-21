@@ -1,0 +1,43 @@
+id: frozen-llm-adapted-across-sequence-tasks-rewriting-single-optimized
+ref: CLM-1278
+capability: harness-self-improvement
+technique: gate-prompt-edits-past-example-retention-spawn-new
+statement: >-
+  When a frozen LLM is adapted across a sequence of tasks by rewriting a
+  single optimized prompt, later updates overwrite earlier instructions and
+  prior-task accuracy collapses, whereas keeping a repertoire of
+  prompt-functions and admitting an update only if it retains at least ~90%
+  of that function's stored past-example score — spawning a new function
+  otherwise — keeps prior-task loss near zero.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Three-task text stream (ToolUse, FinQA, SciKE-Bio) plus six agent environments, Qwen3-8B and GPT-5.6-Luna backbones, model parameters frozen, refinement by an LLM with train+valida"
+sources:
+  - source: arxiv-2610-11373
+    stance: supports
+    note: >-
+      Validated by: Final average on the three-task stream 58.75 vs GRPO and
+      GEPA; FinQA drop after Bio adaptation 1.56 points vs 25.10 for the
+      base prompt-optimization method; stability after Bio -0.31 vs -11.82
+      (GEPA) and -8.32 (GRPO); tolerance ablation shows epsilon=0.1 beats
+      epsilon=0 (strict) and epsilon=1 (no constraint) on both plasticity
+      and stability; agent average 18.0 vs 9.5 (GEPA) at 8B.. Measured on
+      one three-task sequence and six agent tasks, three repeats with
+      standard deviations, with ablations isolating the tolerance parameter,
+      history length and selector. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-21
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A run where
+  single-prompt sequential optimization shows prior-task loss comparable to
+  the gated repertoire, or where removing the historical-consistency check
+  from the repertoire leaves stability unchanged. Drafted stance toward
+  agent-harness-mines-reusable-rules-tools-own-labelled-diagnosis: supports
+  -- Both find that accepting harness edits only when they fail to regress a
+  retained reference set is what prevents cumulative degradation.
+submitted_by: agent:claude-opus-5@Russ-Miller
