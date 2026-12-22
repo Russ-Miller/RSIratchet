@@ -1,0 +1,46 @@
+arxiv_id: "2610.22316"
+title: Learning to Steer LLM Agents and Multi-Agent Systems
+url: https://doi.org/10.48550/arxiv.2610.22316
+drafted_at: 2026-12-21
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: "For frozen 7-8B search-agent executors on retrieval-augmented QA,
+  an external supervisor that intervenes mid-execution only helps if it is
+  RL-trained: zero-shot supervision adds little in the single-agent case
+  (+1.84 F1) and lowers performance when supervising a five-role multi-agent
+  pipeline (-1.04 at a 25% intervention rate, -7.14 when firing at every
+  handoff), while the same interface after RL gains +6.66 and +3.90/+5.34
+  respectively."
+kind: observation
+backing_strength: single-paper
+scope_condition: Information-seeking multi-hop and single-hop QA with a
+  Wikipedia retrieval server; Qwen2.5-7B-Instruct executor, Qwen3-8B
+  supervisor backbone; executor weights frozen.
+technique: ""
+proposed_technique: Train a steering agent to decide when and how to intervene
+technique_summary: An external agent watches the execution trace, scores each
+  state's steering priority with a single-token yes/no forward pass (fast
+  path), and on threshold crossing generates a reasoned intervention (slow
+  path), with both paths trained jointly by a pairwise ranking loss plus GRPO
+  on task outcome.
+technique_kind: process
+technique_validated_by: F1 on seven retrieval QA benchmarks against a
+  no-intervention baseline and against planning and verification supervisors
+  on the same backbone, with steering actions and executor turns per task
+  reported; also tested on three out-of-domain online-search benchmarks and
+  three unseen executor families.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A zero-shot external supervisor on the same interface matching the
+  RL-trained one's gains, or the RL-trained supervisor failing to beat
+  no-intervention on a comparable executor and task set.
+evidence_note: Measured on seven QA benchmarks plus three out-of-domain ones,
+  single paper, one executor family for training. Baselines include planning
+  and verification with the same backbone and matched intervention budget, and
+  filtered behaviour cloning as an offline control. No matched-compute control
+  for the extra supervisor calls, and the multi-agent setting uses one fixed
+  five-role pipeline.
+confidence: medium

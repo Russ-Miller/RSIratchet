@@ -1,0 +1,48 @@
+arxiv_id: "2610.14481"
+title: "Optimize Once, Execute Fast: Latency-Aware Multi-Agent Workflow
+  Learning for Recurrent Queries"
+url: https://doi.org/10.48550/arxiv.2610.14481
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: In LLM multi-agent workflows run as DAGs of agent calls, much of
+  the declared dependency structure is not load-bearing, so removing nodes and
+  converting sequential dependencies into parallel ones to shorten the
+  critical path cuts end-to-end wall-clock latency while leaving task accuracy
+  roughly unchanged.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Workflows over a fixed pool of role-specialized agents on one
+  backbone (Qwen3-30B-A3B), seven math/code/knowledge benchmarks,
+  full-parallelism execution assumed; edits are filtered by a learned graph
+  evaluator trained on measured workflow scores.
+technique: ""
+proposed_technique: Edit the workflow DAG to shorten its critical path
+technique_summary: Iteratively apply node-removal and parallel-rewiring edits
+  to a multi-agent workflow graph, ranked by predicted makespan and filtered
+  by a learned evaluator that estimates downstream accuracy, keeping only
+  edits that do not lower predicted performance.
+technique_kind: process
+technique_validated_by: Wall-clock makespan per query and accuracy over three
+  runs on seven benchmarks against ten baselines (DyLAN, AgentPrune,
+  AgentDropout, AFlow, LAMaS, random graph/chain, 3-round discussion); lowest
+  makespan on six of seven benchmarks and best average accuracy rank; as a
+  plug-in on four baseline topologies, makespan fell 2.2-8.7s with
+  non-negative mean accuracy change.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Applying the same critical-path edits to workflows from several
+  generators and finding accuracy drops systematically as makespan falls, or
+  finding that at matched accuracy the edited graphs are no faster than the
+  originals.
+evidence_note: "Measured, not argued: real wall-clock latency and accuracy
+  across seven benchmarks, three runs each, with ablations showing each edit
+  type contributes. Single backbone and one agent pool; the
+  accuracy-preservation result depends on a trained evaluator whose own
+  quality is only probed by random decision flips up to alpha=0.2. Makespan is
+  measured under full parallelism with only a limited-executor variant in an
+  appendix."
+confidence: medium

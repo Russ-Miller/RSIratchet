@@ -1,0 +1,53 @@
+arxiv_id: "2609.28570"
+title: "DEEPO: Dual-Entropy Enhanced Policy Optimization for Hallucination in MLLMs"
+url: https://doi.org/10.48550/arxiv.2609.28570
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: "In group-relative RL post-training (GRPO-style) of multimodal
+  models, the correction signal fails exactly on hallucinations for two
+  structural reasons: on high-semantic-entropy queries all sampled responses
+  are wrong, so the group-relative advantage collapses to zero, and for
+  confident tokens the expected score-gradient norm equals 1-exp(-H2) and
+  vanishes as the token distribution sharpens, so confidently wrong
+  predictions receive the weakest updates."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Group-relative, binary/verifiable-reward RL with
+  sequence-level advantages broadcast to tokens and softmax policies;
+  demonstrated on a 7B multimodal backbone.
+technique: ""
+proposed_technique: Inject grounded prefixes on high-entropy queries and
+  upweight negative-advantage confident tokens
+technique_summary: When a query's semantic entropy exceeds an adaptive
+  threshold, condition one rollout on a truncated answer-free expert
+  chain-of-thought prefix scored against the shared group baseline, and scale
+  each token's advantage by an inverse-collision-entropy factor when the
+  advantage is negative and by the collision entropy when positive.
+technique_kind: training
+technique_validated_by: Four-seed means on Qwen2.5-VL-7B against GRPO, DAPO,
+  PAPO, SFT on POPE, VideoHallucer, HallusionBench, MMBench, MMSTAR,
+  VideoMMMU; branch ablations, rate-matched random trigger,
+  symmetric/entropy-only weighting controls, shared-vs-separated baseline
+  ablation, equal-compute and SFT-then-GRPO fairness controls, and a diagnosis
+  showing all-wrong group fraction rising 12%->63% across semantic-entropy
+  deciles.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that in the same setup confident wrong tokens receive gradient
+  magnitudes comparable to uncertain tokens, or that all-wrong group fraction
+  does not rise with semantic entropy, or that removing the
+  sign-aware/entropy-trigger components leaves hallucination scores unchanged.
+evidence_note: Mechanism argued from a standard Fisher-trace identity plus a
+  gradient-masking pilot, and measured on the training distribution (all-wrong
+  group fraction by entropy decile; failed-rollout mean advantage moving 0 to
+  -0.212 after hint activation). End-to-end gains are modest and mostly within
+  or near seed noise except VideoMMMU; the interaction term's CI excludes zero
+  only there. Single backbone mainly, with one transfer check to
+  InternVL2.5-8B. Design does not separate grounding-content supervision from
+  advantage reshaping cleanly (the self-hint variant retains ~71% of the gain
+  but differs in source and coverage).
+confidence: medium

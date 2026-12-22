@@ -1,0 +1,68 @@
+id: arxiv-2601-00269
+ref: SRC-1051
+kind: paper
+title: "FaithSCAN: Model-Driven Single-Pass Hallucination Detection for
+  Faithful Visual Question Answering"
+authors:
+  - Chaodong Tong
+  - Qi Zhang
+  - Chen Li
+  - Lei Jiang
+  - Yanbing Liu
+year: 2026
+date: 2026-01-01
+arxiv_id: "2601.00269"
+url: https://arxiv.org/abs/2601.00269
+tags:
+  - ingested
+summary: "Faithfulness hallucinations in VQA occur when vision-language models
+  produce fluent yet visually ungrounded answers, severely undermining their
+  reliability in safety-critical applications. Existing detection methods
+  mainly fall into two categories: external verification approaches relying on
+  auxiliary models or knowledge bases, and uncertainty-driven approaches using
+  repeated sampling or uncertainty estimates. The former suffer from high
+  computational overhead and are limited by external resource quality, while
+  the latter capture only limited facets of model uncertainty and fail to
+  sufficientl"
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a
+  lightweight detector using internal VLM signals that outperforms existing
+  hallucination detection methods, improving the ability to catch ungrounded
+  answers. No claim has been drafted from it yet."
+ingested_at: 2026-12-22
+brief: >-
+  Hallucination in visual question answering can be detected from a single
+  forward pass of the model itself, without repeated sampling or an external
+  verifier, and token-level decoding signals carry most of that information
+  while visual-patch signals only help on object-existence questions.
+
+
+  FaithSCAN is a lightweight supervised classifier over 3 internal signal
+  types extracted from a frozen VLM: token-level log-likelihood and entropy,
+  decoder hidden embeddings, raw patch-level visual features, and cross-modal
+  aligned features, fused by branch encoders (d = 64) and attention. Training
+  labels come from a Visual-NLI judge (Qwen2.5-VL-32B-Instruct, T = 0.1)
+  rather than human annotation. Backbones: IB-T5-XL, LLaVA-8B, Qwen3-VL-8B.
+  Datasets: HalLoc-VQA, POPE, HaloQuest, VQA v2, sampled to 2,000 train /
+  1,000 eval per split, 3 seeds.
+
+
+  AUROC gains over 8 baselines reach up to 8%, e.g. 0.754 vs 0.675 on
+  HalLoc-VQA with IB-T5-XL. Inference latency is 0.605–1.191 s per 100 samples
+  against 4.913–367.522 s for SE and SelfCheckGPT. Judge labels agree with
+  human annotation on 100 samples per dataset at 0.950–0.990, Cohen's Kappa
+  0.798–0.947.
+
+
+  Evidence includes ablations isolating each signal source, layer-wise sweeps,
+  and a logistic-regression supervised control. Cross-dataset transfer often
+  fails: HalLoc-VQA to HaloQuest gives 0.393 on LLaVA-8B, below chance.
+  F1@Best is sometimes worse than baselines (0.494 vs 0.564). Human
+  verification is small and by the authors.
+
+
+  Treat this as evidence that cheap single-pass detectors work
+  in-distribution, not across hallucination types.
+brief_generated_at: 2026-12-22
+brief_model: claude-opus-5
+brief_source: full-text

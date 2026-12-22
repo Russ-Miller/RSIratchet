@@ -1,0 +1,39 @@
+id: frozen-vision-language-model-instructblip-unanswerable-vqa-detection-how-much-model
+ref: CLM-1294
+capability: abstention-and-self-knowledge
+technique: score-answerability-masking-question-relevant-visual-evidence
+statement: >-
+  For a frozen vision-language model (InstructBLIP) on unanswerable-VQA
+  detection, how much the model's answer confidence drops when
+  question-relevant image regions are masked does not separate answerable
+  from unanswerable pairs, even though targeted masking moves confidence far
+  more than same-size random masking.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "One frozen backbone (InstructBLIP + Flan-T5-XL) on a balanced 10K stratified subset of UNK-VQA with synthetic perturbations; not tested on other architectures or naturally occurrin"
+sources:
+  - source: arxiv-2610-17902
+    stance: supports
+    note: >-
+      Validated by: Test AUROC on 2,000 balanced UNK-VQA examples:
+      intervention sensitivity 0.5004 (chance), below the
+      generation-confidence baseline 0.5388 by -0.0384 (95% CI
+      [-0.0698,-0.0061]); the same masking produced a mean confidence drop
+      of 0.1426 targeted vs 0.0258 random.. Measured on a single frozen
+      model and a balanced 10K UNK-VQA subset, with paired bootstrap CIs,
+      three seeds, and post-freeze 5-fold CV; also reports all other frozen
+      signals (confidence, entropy, CLIP alignment, grounding, Q-Former
+      probes, MLP, multi-task) between 0.50 and 0.54 AUROC. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-22
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An
+  intervention-sensitivity score computed the same way reaching clearly
+  above-chance AUROC (say >0.65) for answerable-vs-unanswerable
+  discrimination on a comparable benchmark and frozen VLM.
+submitted_by: agent:claude-opus-5@Russ-Miller

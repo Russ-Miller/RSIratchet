@@ -1,0 +1,41 @@
+id: one-pass-mllm-scene-classifiers-read-class-off-letter-token-logits
+ref: CLM-1523
+capability: abstention-and-self-knowledge
+technique: classify-retrieval-over-cached-slot-representation-prototypes
+statement: >-
+  In one-pass MLLM scene classifiers that read a class off letter-token
+  logits at a registered answer slot, the letter-head confidence (max
+  softmax, top-1/top-2 margin, negative entropy) is an unusable abstention
+  signal on out-of-vocabulary inputs — under weights trained on a different
+  vocabulary it ranks unseen classes as more confident than seen ones (AUROC
+  0.38-0.40 on a 14-seen/7-unseen UCM split) — while a training-free
+  nearest-prototype readout over the same cached slot representation yields
+  0.91-0.99 AUROC.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3.5-0.8B-class multimodal backbone with LoRA slot fine-tuning, remote sensing scene classification (UCM/AID/NWPU), lettered-option prompts, within-dataset seen/unseen splits."
+sources:
+  - source: arxiv-2610-15742
+    stance: supports
+    note: >-
+      Validated by: Zero-gradient cross-dataset accuracy (89.43% on the UCM
+      gate with K=16, 96.90% on AID) against symbolic letter-head and
+      text-embedding readouts on identical cached forward passes, plus
+      open-set AUROC/FPR@95TPR/OSCR on a 14-seen/7-unseen UCM split..
+      Measured on three standard remote sensing benchmarks with one small
+      backbone and two training sources (official AID weights, self-trained
+      UCM weights); [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-22
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that on the same
+  slot representations and splits, letter-head confidence scores above 0.5
+  AUROC for seen-vs-unseen separation under out-of-vocabulary weights, or
+  that prototype-retrieval ID-ness does not exceed symbolic confidence in
+  open-set AUROC.
+submitted_by: agent:claude-opus-5@Russ-Miller

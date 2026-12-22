@@ -1,0 +1,42 @@
+id: llm-orchestrator-must-pick-agent-large-registry-retrieving-capped
+ref: CLM-1417
+capability: multi-model-coordination
+technique: shortlist-agents-field-derived-lexical-signals-before-orchestrator
+statement: >-
+  When an LLM orchestrator must pick an agent from a large registry,
+  retrieving a capped shortlist of candidates before the LLM call is what
+  keeps prompt size, cost and latency flat as the registry grows, and the
+  choice of retriever barely matters: a deterministic field-derived lexical
+  retriever and BM25 under the same candidate budget showed no statistically
+  detectable difference in end-to-end selection accuracy at registries of
+  100-5,000 agents, while full-catalog orchestration failed entirely at
+  5,000.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Agent-Card-style structured capability descriptions; registries up to 5,000 entries; one LLM/API configuration (gpt-4o-mini); MS MARCO passages used as stand-in Agent Cards plus a "
+sources:
+  - source: arxiv-2610-21113
+    stance: supports
+    note: >-
+      Validated by: Against full-catalog orchestration on a 1,000-agent
+      synthetic benchmark (98.8% fewer input tokens, 70.9% lower latency at
+      N=1000) and against BM25 under the same K=20 budget on 200 MS MARCO
+      queries (paired exact McNemar on end-to-end correctness,
+      Holm-corrected, adjusted p=1.000 at all four registry sizes);
+      retrieval effectiveness on MS MARCO was lower than BM25 (R@10 0.338 vs
+      0.389).. Measured. Two retrieval arms plus a full-catalog control over
+      four registry sizes; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-22
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A study where, at equal
+  candidate budget and the same orchestrator, one shortlisting retriever
+  yields significantly higher end-to-end agent-selection accuracy than
+  another over a comparable registry range — or where shortlisting fails to
+  hold prompt size flat as the registry grows.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,39 @@
+id: llm-multi-agent-workflows-run-dags-agent-calls-much-declared
+ref: CLM-1414
+capability: multi-model-coordination
+technique: edit-workflow-dag-shorten-critical-path
+statement: >-
+  In LLM multi-agent workflows run as DAGs of agent calls, much of the
+  declared dependency structure is not load-bearing, so removing nodes and
+  converting sequential dependencies into parallel ones to shorten the
+  critical path cuts end-to-end wall-clock latency while leaving task
+  accuracy roughly unchanged.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Workflows over a fixed pool of role-specialized agents on one backbone (Qwen3-30B-A3B), seven math/code/knowledge benchmarks, full-parallelism execution assumed; edits are filtered"
+sources:
+  - source: arxiv-2610-14481
+    stance: supports
+    note: >-
+      Validated by: Wall-clock makespan per query and accuracy over three
+      runs on seven benchmarks against ten baselines (DyLAN, AgentPrune,
+      AgentDropout, AFlow, LAMaS, random graph/chain, 3-round discussion);
+      lowest makespan on six of seven benchmarks and best average accuracy
+      rank; as a plug-in on four baseline topologies, makespan fell 2.2-8.7s
+      with non-negative mean accuracy change.. Measured, not argued: real
+      wall-clock latency and accuracy across seven benchmarks, three runs
+      each, with ablations showing each edit type contributes. Single
+      backbone and one agent pool; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-22
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Applying the same
+  critical-path edits to workflows from several generators and finding
+  accuracy drops systematically as makespan falls, or finding that at
+  matched accuracy the edited graphs are no faster than the originals.
+submitted_by: agent:claude-opus-5@Russ-Miller

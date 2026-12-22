@@ -1,0 +1,66 @@
+id: arxiv-2601-01580
+ref: SRC-1061
+kind: paper
+title: "The Two-Stage Decision-Sampling Hypothesis: Understanding the
+  Emergence of Self-Reflection in RL-Trained LLMs"
+authors:
+  - Zibo Zhao
+  - Yuanting Zha
+  - Haipeng Zhang
+  - Xingcheng Xu
+year: 2026
+date: 2026-01-04
+arxiv_id: "2601.01580"
+url: https://arxiv.org/abs/2601.01580
+tags:
+  - ingested
+summary: Self-reflection capabilities emerge in Large Language Models after RL
+  post-training, with multi-turn RL achieving substantial gains over SFT
+  counterparts. Yet the mechanism of how a unified optimization objective
+  gives rise to functionally distinct capabilities of generating solutions and
+  evaluating when to revise them remains opaque. To address this question, we
+  introduce the Gradient Attribution Property to characterize how reward
+  gradients distribute across policy components, formalized through the
+  Two-Stage Decision-Sampling (DS) Hypothesis, which decomposes the policy
+  into sampling ($π_{s
+notes: "Filed as a source on self-repair from the classifier's judgement that
+  the paper is about it (measures, medium): The paper offers a theoretical and
+  empirical characterization of why self-reflection emerges under RL versus
+  SFT, attributing gains to the decision/verification component, rather than
+  proposing a new fix or reporting a regression. No claim has been drafted
+  from it yet."
+ingested_at: 2026-12-22
+brief: >-
+  RL's advantage over SFT on out-of-distribution reasoning comes from the
+  model learning when to reject its own wrong answer, not from producing
+  better answers. SFT models that fluently emit reflective text keep the
+  answers they already had.
+
+
+  The authors split a single LLM policy analytically into a sampling policy
+  (generate a candidate with reasoning) and a decision policy (STOP vs
+  RESAMPLE), and prove that trajectory-level surrogate rewards weight both
+  components by the same scalar advantage, while token-level KL penalties
+  scale as O(L_k) for sampling and O(1) for decisions, leaving the decision
+  policy under-regularized. Empirically, Qwen2.5-7B-Instruct is trained on 4x5
+  and 5x4 multiplication and tested OOD on 3x3 through 3x9.
+
+
+  RL and reflection-SFT tie on easy OOD tasks (96–98% on 3x3), diverge at 3x6
+  (RL 90% vs SFT 49%), and separate fully at 3x9 (34% vs 0%). A 3-parameter
+  calibration fits observed accuracy: p_d|C stays near ceiling for both, but
+  p_d|W holds at 40–60% for RL and collapses toward zero for SFT.
+
+
+  Evidence is 1 model family, 1 task type, n=100 per cell, with decision
+  actions detected by lexical markers like "Let me recompute" — an
+  operationalization that is not validated separately. The theory is proven
+  under simplifying assumptions (no clipping, binary reward); supporting
+  cross-domain numbers are cited from other papers, not replicated.
+
+
+  If you are building self-correction, train the verification decision with
+  outcome reward rather than adding more reflective traces to SFT data.
+brief_generated_at: 2026-12-22
+brief_model: claude-opus-5
+brief_source: full-text
