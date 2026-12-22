@@ -1,0 +1,45 @@
+id: hierarchical-agent-as-tool-systems-where-each-agent-separately-enforces-trusted-control-flow
+ref: CLM-1327
+capability: prompt-injection
+technique: pass-untrusted-values-sub-agents-separate-data-channel
+statement: >-
+  In hierarchical agent-as-tool systems where each agent separately enforces
+  trusted-control-flow/untrusted-data separation (CaMeL), that protection
+  does not compose: a parent agent can embed tool-derived untrusted text
+  into the natural-language instruction it sends a child agent, where the
+  child's planner reads it as trusted user input and alters its control
+  flow.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Hierarchical systems where parent agents invoke child agents as tools and the child treats the parent's message as its user instruction; shown for CaMeL-style defenses with trivial"
+sources:
+  - source: arxiv-2610-05640
+    stance: supports
+    note: >-
+      Validated by: On MultiAgentDojo (an agent-as-tool extension of
+      AgentDojo, 949 injected instances per model, 5 backends), attack
+      success rate was 12.9% with no CaMeL, 0.2% with per-agent CaMeL, and
+      0.0% with multi-CaMeL; benign utility measured on AssetOpsBench (112
+      tasks) and MultiAgentDojo, where multi-CaMeL cost on average 3.2
+      points over per-agent CaMeL (0.85 for the two strongest models), with
+      overlapping confidence intervals.. Measured: a worked three-agent
+      counterexample with inspected planner programs, plus ASR across 5
+      backends on a benchmark the authors built; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-22
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A hierarchical system
+  whose agents each enforce control-flow integrity individually, where no
+  user instruction can cause a parent to place tool-derived content into a
+  child's instruction channel, or where injections crossing that boundary
+  never alter the child's plan. Drafted stance toward
+  long-trusted-instructions-untrusted-retrieved-content-occupy-same-model:
+  supports -- The attack works precisely because untrusted content re-enters
+  a downstream agent's instruction context, and the fix is channel isolation
+  rather than marking or weighting the text.
+submitted_by: agent:claude-opus-5@Russ-Miller

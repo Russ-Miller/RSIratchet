@@ -1,0 +1,40 @@
+id: large-audio-language-models-doing-temporal-audio-grounding-making-model
+ref: CLM-1356
+capability: audio-understanding
+technique: draft-intervals-declare-count-boundary-actions-then-revise
+statement: >-
+  For large audio-language models doing temporal audio grounding, making the
+  model emit a draft interval set, a discrete count action (keep/add/remove)
+  and boundary action (keep/left/right/expand/shrink/adjust), then revised
+  intervals in one response raises mIoU over supervised fine-tuning on the
+  final intervals alone, but the gain concentrates on short environmental
+  clips and is near zero on long-form recordings where finding the relevant
+  evidence, not fixing counts or endpoints, is the limit.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "One 30B omni audio backbone (Qwen3-Omni-30B-A3B-Instruct), 8,228 queries across Clotho-derived grounding, LAT-Audio long-form, and TAG-Bench; frozen audio tower; single-run results"
+sources:
+  - source: arxiv-2610-16217
+    stance: supports
+    note: >-
+      Validated by: Query-weighted mIoU over 8,228 queries against a matched
+      final-answer-only SFT baseline sharing initialization, data and
+      schedule: +1.74 points; TAG-Bench mIoU 36.55 to 38.26, further to
+      38.50 with RL; drafts scored 24.28 points of quality above a count-
+      and width-matched random-placement baseline; revision raised quality
+      0.6487 to 0.7526 overall but -0.0034 on LAT-Audio.. Measured on three
+      datasets with a matched-supervision SFT control that differs only in
+      response structure, which isolates the protocol. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-22
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched final-answer
+  SFT baseline equalling or beating Re-CoT-SFT mIoU on short-clip grounding,
+  or long-form datasets showing draft-to-final revision gains comparable to
+  short-clip ones.
+submitted_by: agent:claude-opus-5@Russ-Miller

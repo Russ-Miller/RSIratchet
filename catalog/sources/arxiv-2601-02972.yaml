@@ -1,0 +1,59 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-22
+brief: >-
+  Penalizing only the tokens a reasoning model generates after it first
+  reaches the correct answer cuts chain-of-thought length by roughly a quarter
+  to a half with little accuracy loss, and does so adaptively rather than via
+  a fixed thinking budget.
+
+
+  The method is 2-stage: SFT on either shortest-correct rejection samples or
+  traces with the post-think summary stripped, then GRPO with a penalty equal
+  to the fraction of tokens after the first correct answer (lambda = 1).
+  Training used 13K DeepScaleR math problems; evaluation covered 7 benchmarks
+  including MATH-500, AIME 24/25, GPQA Diamond, CommonsenseQA, LiveCodeBench,
+  LongBenchv2, on Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Response length fell 28% for Qwen3-8B (1.6-point drop) and 40% for Qwen3-32B
+  (2.5-point drop). Format-Adaptive-Answer scored 76.6 AUC OAA versus 71.6 for
+  the base model and 74.0 for the best baseline; MATH-500 shortened by 50%.
+  Trained models produced fewer intermediate correct answers, i.e. less
+  redundant self-verification.
+
+
+  Evidence includes component ablations (RL without SFT reaches 73.2 AUC OAA,
+  below 75.5 and 76.6) and 7 competing length-control baselines at matched
+  16,384-token caps. AUC OAA depends on a threshold set from base-model mean
+  length.
+
+
+  Gains do not hold everywhere: on Qwen3-1.7B and DeepSeek-R1-7B, AUC OAA fell
+  below base; on LiveCodeBench and LongBenchv2 plain SFT or hard truncation
+  won. 1 model family (dense Qwen3), math-only training, and the reward needs
+  a verifiable answer.
+
+
+  If you are chasing shorter traces, target post-answer tokens rather than a
+  global budget.
+brief_generated_at: 2026-12-22
+brief_model: claude-opus-5
+brief_source: full-text

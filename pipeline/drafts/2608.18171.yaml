@@ -1,0 +1,44 @@
+arxiv_id: "2608.18171"
+title: Looped Language Models Improve Compositional Tool Calling
+url: https://doi.org/10.48550/arxiv.2608.18171
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For small (1-3B) language models fine-tuned on the same
+  tool-calling data, repeatedly applying a shared transformer block at
+  inference (looped/recurrent depth) raises accuracy mainly on multi-call and
+  dependency-chained tool tasks, with smaller and model-dependent gains on
+  single-call API invocation.
+kind: observation
+backing_strength: single-paper
+scope_condition: 1-3B native looped (Ouro) and retrofitted
+  Llama-3.2-1B/OLMo-2-1B models, supervised fine-tuned on one function-calling
+  dataset, evaluated on static single-turn BFCL v3, NESTful and API-Bank; no
+  identically pretrained non-looped counterpart exists for the native looped
+  models.
+technique: ""
+proposed_technique: Spend extra recurrent passes per token on compositional tool calls
+technique_summary: Use a looped transformer that re-applies a shared block
+  several times per token before emitting a tool call, with a learned exit
+  gate that stops early on easy tokens.
+technique_kind: architecture
+technique_validated_by: BFCL AST accuracy, NESTful Win Rate and API-Bank call
+  correctness, comparing looped vs non-looped models under matched SFT recipes
+  over three seeds, plus fixed-depth sweeps (1-8 iterations) on the same
+  weights and an adaptive-exit compute-accuracy curve.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-pretraining comparison in which increasing inference
+  recurrent depth on the same weights leaves multi-call and dependency-chained
+  tool accuracy flat, or raises single-call accuracy as much as compositional
+  accuracy.
+evidence_note: "Measured on three benchmarks with matched SFT recipes and
+  three seeds; depth sweeps on fixed weights isolate inference recurrence from
+  training. Weakest point: the headline Ouro-vs-baseline comparison lacks an
+  identically pretrained non-looped control, and the retrofitted models that
+  do share a backbone score near zero on full NESTful and lose on API-Bank
+  parse rate."
+confidence: low

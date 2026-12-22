@@ -1,0 +1,51 @@
+arxiv_id: "2607.11414"
+title: "Confidently Wrong: Detecting Hallucinations in Financial Question
+  Answering from LLM Internal States"
+url: https://arxiv.org/abs/2607.11414
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For 8-9B instruct models on numerical financial QA over real
+  filings, a large share of answers that are unanimous across eight resamples
+  are still wrong (15-23% on FinQA), and in that confident subset output-level
+  signals (token log-probability, P(True), and a supervised combination of
+  them) fall toward chance (0.55-0.65 AUROC) while a linear probe on the
+  mid-depth residual stream holds 0.68-0.77 AUROC.
+kind: observation
+backing_strength: single-paper
+scope_condition: Greedy-decoded prompted chain-of-thought, mechanically
+  gradable numeric answers, FinQA and TAT-QA (TAT-QA confident subset too
+  small to establish the gap); probes trained per task and do not transfer
+  across the two benchmarks (0.07-0.16 AUROC loss); requires white-box
+  activation access.
+technique: probe-fixed-mid-network-layer-truthfulness
+proposed_technique: Rank answers for human review by internal probe score
+technique_summary: Train a logistic-regression probe on the mean-pooled
+  residual stream at two-thirds network depth over the generated answer tokens
+  and route the lowest-scoring answers to human review under a fixed budget.
+technique_kind: tooling
+technique_validated_by: Document-grouped 5-fold CV with document-clustered
+  bootstrap intervals on FinQA/TAT-QA; AUROC and PR-AUC against token
+  log-probability, P(True), a supervised combination of output signals, and
+  self-consistency; at a 20% review budget on Qwen3-8B/FinQA probe routing
+  caught 45% of all errors vs 37% for P(True), 38% for the output combination,
+  20% random; read against a random-initialization placebo at 0.625 AUROC
+  rather than 0.5.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same confident (unanimous-resample) subset, a cheap
+  output-level signal matching or exceeding the mid-depth probe's AUROC, or
+  the probe falling to the placebo level (~0.63) once document-grouped folds
+  and label-noise controls are applied.
+evidence_note: Measured across three model families (Qwen3-8B, Llama-3.1-8B,
+  Gemma-2-9B) on two benchmarks; FinQA gaps of +0.131 to +0.151 AUROC with
+  bootstrap intervals excluding zero, TAT-QA gaps of +0.06 to +0.12 with two
+  of three intervals including zero (44-74 wrong confident answers). Grader
+  validated against an LLM judge with estimated 4-6% residual label noise;
+  unit-scale matches re-graded as errors as a bound without changing
+  conclusions. Does not isolate whether the gap persists for larger models,
+  free-text answers, or native reasoning modes.
+confidence: medium

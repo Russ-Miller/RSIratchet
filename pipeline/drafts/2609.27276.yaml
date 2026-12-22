@@ -1,0 +1,48 @@
+arxiv_id: "2609.27276"
+title: "DRSR: Learning Set-Level Deletion Risk for Efficient Long-Horizon Agents"
+url: https://doi.org/10.48550/arxiv.2609.27276
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: context-hygiene
+statement: When an agent's accumulated history is pruned, the harm of deleting
+  several history blocks together is not recoverable from the harm each block
+  causes alone, because redundant evidence and accumulating small effects make
+  joint deletion risk depend on what remains after the edit.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Measured on serialized tool-using agent trajectories where
+  harm is the change in teacher-forced likelihood of the same recorded next
+  output; interaction magnitude grows with deletion-set size and is small for
+  pairs.
+technique: ""
+proposed_technique: Score deletion sets jointly, not blocks independently
+technique_summary: Train a lightweight scorer on offline counterfactual labels
+  (jointly delete protocol-valid history blocks, rescore the same recorded
+  next output) that predicts set-level deletion risk from relations between
+  candidate blocks, retained blocks, and the current pre-action state, then
+  delete the largest feasible set passing a risk gate and abstain if none
+  does.
+technique_kind: process
+technique_validated_by: "On WorkBuddyBench Full260, mean reward 0.699 to 0.802
+  with 20.8% fewer tokens; on Eval40, 0.794 reward at 1.211M tokens vs 0.675
+  at 1.887M uncompressed, above 15 context-management baselines. Ablations:
+  removing retained-context features, pair pooling, or abstention each lowers
+  overall reward (to 0.750, 0.757, 0.752)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An aggregation of independently measured per-block deletion harms
+  (e.g. summation) that ranks candidate deletion sets as accurately as a
+  set-level scorer, or measured interaction residuals near zero as set size
+  grows.
+evidence_note: Measured on 566 external trajectories, 1,698 decision states,
+  ~24k jointly measured deletion-set labels. Singleton summation reaches only
+  58.94% meaningful-gap pair accuracy; mean absolute interaction residual
+  rises 0.000/0.008/0.016/0.027 for sets of size 1-4 against a 0.020 harm
+  threshold; adding exact pair interactions cuts joint-harm MAE 0.018 to
+  0.008. End-to-end gains confound the set-level scorer with the surrounding
+  candidate-construction and abstention machinery, though ablations separate
+  three components. Single benchmark family, single team.
+confidence: medium

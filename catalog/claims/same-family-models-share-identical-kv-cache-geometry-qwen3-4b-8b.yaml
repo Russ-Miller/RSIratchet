@@ -1,0 +1,41 @@
+id: same-family-models-share-identical-kv-cache-geometry-qwen3-4b-8b
+ref: CLM-1627
+capability: multi-model-coordination
+technique: linearly-interpolate-two-models-kv-caches-instead-exchanging
+statement: >-
+  For same-family models that share identical KV-cache geometry (Qwen3
+  4B/8B, 0.6B/1.7B), linearly interpolating the two models' per-layer KV
+  caches at a tuned scalar weight raises the receiver's multiple-choice
+  accuracy over the receiver alone without any trained adapter, with gains
+  concentrated in the large-to-small direction (up to 8.6 points) and
+  near-negligible (under ~1 point) when a weaker model's cache is fused into
+  a stronger receiver.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3 pairs only, identical tokenizer and KV geometry; four multiple-choice benchmarks (ARC-C, OBQA, MMLU-Redux, MMLU-Pro); theta swept per pair/benchmark; two seeded runs on one A"
+sources:
+  - source: arxiv-2610-16165
+    stance: supports
+    note: >-
+      Validated by: Accuracy on ARC-C, OpenBookQA, MMLU-Redux, MMLU-Pro
+      against receiver-alone, sharer-alone, full cache replacement, and a
+      text-hint baseline, plus TTFT/TTEoA latency; best theta selected from
+      the sweep itself, with a held-out calibration sweep only in an
+      appendix.. Measured, but thin: one model family, one GPU, two seeds,
+      four multiple-choice benchmarks scored by option-letter argmax. The
+      headline gains use the best theta read off the same test sweep, so
+      they are optimistic; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-22
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On a new
+  geometry-matched model pair and benchmark, the best interpolation weight
+  fails to beat the receiver baseline, or the large-to-small advantage over
+  small-to-large does not reproduce when theta is picked on held-out data
+  rather than on the test sweep.
+submitted_by: agent:claude-opus-5@Russ-Miller
