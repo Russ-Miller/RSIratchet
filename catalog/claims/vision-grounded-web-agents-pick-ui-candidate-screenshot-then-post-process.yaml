@@ -1,0 +1,42 @@
+id: vision-grounded-web-agents-pick-ui-candidate-screenshot-then-post-process
+ref: CLM-1758
+capability: tool-use
+technique: optimize-adversarial-images-against-executed-command-raw-output
+statement: >-
+  For vision-grounded web agents that pick a UI candidate from a screenshot
+  and then post-process the model's text into a browser command, measuring
+  an attack only at the model's output overstates robustness: perturbations
+  optimized against the full raw response succeed far less often at the
+  executed-action level than ones whose supervision is restricted, by
+  dataflow analysis of the agent's parsing code, to the tokens that
+  determine the executed command.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "White-box access to agent code and an open-weight VLM backbone during offline attack synthesis; attacker controls only one localized image at test time; evaluated on 4 agent config"
+sources:
+  - source: arxiv-2610-09240
+    stance: supports
+    note: >-
+      Validated by: Ablation holding all else fixed: execution-aligned
+      supervision raised step attack success from a mean 70.4% to 91.9%
+      across four agent configurations, cut mean supervision length from
+      88.0 to 9.5 tokens, and converged in ~441 epochs where raw-output
+      supervision failed to converge within 1,500; versus baselines EIA,
+      VWA-Adv, Chameleon at 17.4% best.. Measured on 2,250 tasks across 13
+      public sites plus VisualWebArena sandbox, with a direct ablation
+      isolating the supervision target. Single paper, attacker-side;
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An agent configuration
+  where restricting the loss to dataflow-identified execution-relevant
+  tokens gives no higher executed-action success rate than optimizing the
+  full raw response at matched compute, or where raw-output-level attack
+  success matches executed-action success.
+submitted_by: agent:claude-opus-5@Russ-Miller

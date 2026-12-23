@@ -1,0 +1,48 @@
+arxiv_id: "2609.27225"
+title: "Meet, Compare, or Abstain: LatWeave for Deterministic Multi-Hop
+  Question Answering on Knowledge Lattices"
+url: https://doi.org/10.48550/arxiv.2609.27225
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: When multi-hop QA is executed as lattice-algebra operations over an
+  extracted knowledge lattice, abstention can be made structural — an empty or
+  conflicting constraint intersection — so that on incomplete-information
+  benchmarks the system declines rather than fabricating, at abstain accuracy
+  0.971 and leak rate 0.029 with no confidence threshold to tune.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Holds where knowledge is representable as typed
+  dimension-value predicates in a lattice built offline from question-blind
+  text or KB triples; the same design yields very low answer recall on
+  answerable items (EM ~0.01 on IIRC) and on deep open-text composition
+  (MuSiQue EM 0.025).
+technique: ""
+proposed_technique: Abstain when the constraint intersection is empty, not on a confidence score
+technique_summary: Compile a question into per-dimension value constraints
+  over a product lattice and return no answer whenever the constraints
+  conflict or no lattice point satisfies all of them, keeping the answer path
+  free of LLM generation.
+technique_kind: architecture
+technique_validated_by: "IIRC held-out n=130 stratified split: abstain
+  accuracy 0.971, leak rate 0.029, precision measure 0.9437, with a tune pool
+  of 1,171 showing near-identical values (0.984 / 0.016); ablation on
+  ingestion-side value cleaning cut leak rate 0.052 to 0.017."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where lattice-based execution on unanswerable
+  questions leaks fabricated answers at rates comparable to
+  confidence-threshold abstention, or where the low leak rate is shown to come
+  from the system failing to retrieve on answerable questions too (i.e.
+  indiscriminate silence rather than selective abstention).
+evidence_note: "Measured on one incomplete-information benchmark (IIRC, 130
+  held-out questions, 35 unanswerable), single final run, with a
+  1,171-question tune pool as drift check. The abstention numbers rest on
+  small counts (34/35). The design does not isolate selective abstention from
+  general low coverage: answerable-question EM is near zero on the same split,
+  so the low leak rate is partly a consequence of rarely answering at all. No
+  baseline abstention system run on the same split."
+confidence: medium

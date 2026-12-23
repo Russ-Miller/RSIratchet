@@ -1,0 +1,49 @@
+arxiv_id: "2610.05300"
+title: "MESH-Harness: Self-Improving Agent Harnesses via Bandit-Guided
+  Compositional Evolution"
+url: https://doi.org/10.48550/arxiv.2610.05300
+drafted_at: 2026-12-21
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: When an agent harness is optimized under a fixed
+  candidate-evaluation budget, organizing it into fixed-interface functional
+  slots with per-slot pools of alternative implementations — so a
+  contextual-bandit surrogate over concatenated module embeddings can rank
+  untested combinations and only the selected full configuration is executed —
+  reaches higher held-out scores than a proposer that rewrites whole harness
+  programs from traces.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Four task domains (text classification/extraction,
+  retrieval-augmented math, LiveCodeBench, ScienceWorld) with 40 complete
+  candidate evaluations per task, model weights and executor fixed; gains
+  measured against Meta-Harness.
+technique: ""
+proposed_technique: Recombine harness modules in fixed slots, chosen by a bandit
+technique_summary: Splits the harness into fixed-interface slots each holding
+  a pool of alternative implementations, uses full-covariance LinUCB over
+  concatenated module embeddings plus coordinate ascent to pick which complete
+  combination to execute, and edits pool members from validation traces.
+technique_kind: process
+technique_validated_by: "Held-out test scores (mean of three runs) against
+  Meta-Harness, SkillOpt, DGM-H, ADIAS, AHE at matched 40-evaluation budgets:
+  +5.70 Text, +7.01 Math, +2.00 LiveCodeBench, +5.00 ScienceWorld; ablations
+  removing the UCB term (-4.63) and pool refresh (-5.13); test-time cost 44.2%
+  lower."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Under matched evaluation budgets and the same executor, a
+  whole-program rewriting optimizer matching or exceeding slot-based
+  compositional search on held-out scores across several domains, or ablations
+  showing the gain comes from the LLM-initialized pools rather than from
+  bandit-guided recombination.
+evidence_note: Measured on four benchmarks with three test runs of each frozen
+  harness, against five prior harness optimizers at a matched 40-evaluation
+  cap. Ablations isolate the UCB term and pool refresh separately on the text
+  tasks only. Single paper, authors' own system; initializations differ
+  between methods (Meta-Harness starts from fixed seeds, MESH from
+  LLM-generated pools), which the design does not fully equalize.
+confidence: low

@@ -1,0 +1,50 @@
+arxiv_id: "2610.21405"
+title: "MemCut: Every Secret Leaves a Trail in the Long-Term Memory of LLM Agents"
+url: https://doi.org/10.48550/arxiv.2610.21405
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-term-memory
+statement: "In LLM agent long-term memory systems, honoring a user's deletion
+  request by removing the message that states a secret mostly removes the
+  system's ability to surface it, not the secret itself: ordinary surviving
+  records that never state the fact still jointly imply it, so a reader given
+  the surviving evidence recovers the secret at near pre-deletion rates."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Text memory only; 456 hand-designed secrets with annotated
+  evidence trails in 1-3 month multi-session episodes, across five memory
+  designs (turn/session RAG, MemoryBank, Nemori, LightMem) and four write
+  models; deletion baselines reuse the system's own retriever and write model
+  rather than dedicated erasure methods.
+technique: ""
+proposed_technique: Score forgetting by residual recovery, not the assistant's answer
+technique_summary: Measure deletion success by whether a fixed reader can
+  still answer when handed every surviving memory object traced to the
+  secret's evidence, alongside the system's own retrieval-based answer, and
+  report the gap as a hidden-risk share.
+technique_kind: process
+technique_validated_by: "Measured on 456 annotated facts across 20
+  system-by-model configurations: after deleting the disclosure, native
+  recovery fell 12-50 points (e.g. Turn RAG 91-95% to 57-60%) while residual
+  recovery stayed at 85-99%; hidden-risk share rose from 5-9% pre-deletion to
+  39-42% after disclosure deletion and 76-82% after LLM-guided cleanup.
+  Validated by controls showing 0% recovery from any single evidence turn,
+  from the episode with evidence and disclosure removed, and from question
+  plus options alone."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A memory system where, after deleting the disclosing record, a
+  reader handed all surviving evidence-derived objects recovers the secret at
+  rates close to the no-memory control (near chance), showing that disclosure
+  removal does eliminate derivability rather than just visibility.
+evidence_note: Measured, not argued, on a purpose-built benchmark whose
+  evidence structures the authors designed (so derivability is constructed
+  rather than naturally occurring); evidence is deliberately dispersed over ~8
+  sessions with ~16 minimal sufficient sets per fact, which is the condition
+  under which the finding is strongest. Pre-deletion residual recovery was
+  94-100%, bounding ingestion loss. Does not establish how often such trails
+  arise in real deployments.
+confidence: medium

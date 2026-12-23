@@ -1,0 +1,42 @@
+id: rl-post-training-multi-view-vla-manipulation-policies-inside-learned-action-conditioned
+ref: CLM-1632
+capability: long-horizon-execution
+technique: reset-imagined-rollouts-stage-entries-per-stage-rewards
+statement: >-
+  For RL post-training of multi-view VLA manipulation policies inside a
+  learned action-conditioned video world model, initializing imagined
+  rollout groups from data-supported stage-entry states with stage-specific
+  binary rewards and local horizons raises end-to-end long-horizon success
+  more than full-start rollouts with trajectory-level rewards, because
+  full-start rollouts reach later stages only multiplicatively often and
+  condition them on long generated prefixes that accumulate world-model
+  error.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Flow-based VLA policies post-trained with GRPO inside a learned video world model; multi-stage real-robot manipulation (a 4-stage ~700-step phone-packaging task), stage boundaries "
+sources:
+  - source: arxiv-2610-17922
+    stance: supports
+    note: >-
+      Validated by: End-to-end success from the task initial state with no
+      intermediate resets on a 4-stage phone-packaging task: 30% for the SFT
+      policy rising to 75%, compared against full-start with trajectory
+      reward, full-start with stage rewards, arrival-matched stage sampling,
+      and a simplified keyframe-initialized-rollout baseline under matched
+      real-data and compute budgets.. Measured on one long-horizon
+      real-robot task with one policy backbone, against four ablation
+      variants plus SFT. Headline 30%->75% is a single task; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Under matched data and
+  compute, full-start rollouts with trajectory-level rewards match or exceed
+  stage-reset training on end-to-end multi-stage success, or the stage-reset
+  gain disappears once prefix length is held constant (e.g.
+  keyframe-initialized rollouts alone recover it).
+submitted_by: agent:claude-opus-5@Russ-Miller

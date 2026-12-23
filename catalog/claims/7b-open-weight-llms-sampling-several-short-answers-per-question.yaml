@@ -1,0 +1,38 @@
+id: 7b-open-weight-llms-sampling-several-short-answers-per-question
+ref: CLM-1102
+capability: hallucination
+technique: score-answer-set-disagreement-embedding-rbf-kernel-nli
+statement: >-
+  For 7B open-weight LLMs sampling several short answers per question,
+  building the semantic-uncertainty graph from an RBF kernel over dense
+  sentence embeddings, instead of pairwise NLI entailment scores, detects
+  confabulation at least as well while needing only one batched encoder
+  pass.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Short-answer QA (TriviaQA, SQuAD, NQ, SVAMP, BioASQ), 10 samples at T=1.0, six 7B base and instruct models; the question is prepended to each answer before encoding; RBF bandwidth "
+sources:
+  - source: arxiv-2610-14214
+    stance: supports
+    note: >-
+      Validated by: AUROC and AUARC across 30 model-dataset settings against
+      SE, DSE, PE, P(True) and KLE(heat); reported highest average AUROC
+      (0.793) and AUARC (0.553), beating KLE in 24/30 settings on AUROC and
+      22/30 on AUARC; AUROC against SE largely tied.. Measured on 400
+      examples per dataset across 5 QA sets and 6 7B models, with win-rate
+      heatmaps and reported averages. Margins over SE are small and partly
+      ties; no cost measurements are reported, so the efficiency claim is
+      argued from the single batched pass rather than timed. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On the same datasets and
+  models, the embedding-RBF variant scoring below NLI-based KLE or SE on
+  AUROC/AUARC in the majority of settings, or its advantage disappearing
+  once the NLI baselines use the same question-prepended inputs.
+submitted_by: agent:claude-opus-5@Russ-Miller

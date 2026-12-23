@@ -1,0 +1,54 @@
+arxiv_id: "2610.18173"
+title: "TRACESTEER: Trace Driven Activation Steering for Hallucination
+  Mitigation in Diffusion Language Models"
+url: https://doi.org/10.48550/arxiv.2610.18173
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: In masked diffusion language models (LLaDA-8B-Instruct,
+  Dream-7B-Instruct), activation-steering vectors fixed in advance and applied
+  at uniform strength across denoising steps give small factuality gains,
+  while a steering vector recomputed each step from the previous step's
+  tentative response and scaled by a gate over prediction entropy and timestep
+  raises TruthfulQA truthfulness and multiple-choice scores substantially
+  more.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two open masked diffusion LLMs (7-8B); steering modules
+  trained with supervised factual target responses on TruthfulQA, backbone
+  frozen; evaluated on TruthfulQA plus five multiple-choice downstream
+  benchmarks.
+technique: ""
+proposed_technique: Rebuild the steering vector each denoising step from the last prediction
+technique_summary: At each diffusion denoising step, encode the previous
+  tentative full response through the frozen backbone, cross-attend it with
+  current hidden states to build a step-specific steering vector, and scale it
+  by a learned gate over the previous step's predictive entropy and the
+  timestep, trained with factual supervision plus a magnitude penalty.
+technique_kind: decoding
+technique_validated_by: "TruthfulQA MC1/MC2/MC3 and judge-scored TRUE/INFO
+  (Qwen3-8B judge) against vanilla, few-shot ICL, OSCAR decoding, and the CAA
+  and L2S steering baselines; e.g. LLaDA MC average 30.89 vanilla, 32.69 CAA,
+  45.42 ours; TRUE x INFO 40.31 to 51.25. Also five downstream benchmarks,
+  including transfer with modules trained only on TruthfulQA. Ablations:
+  removing feedback, removing the gate, and removing the magnitude penalty
+  each lower scores, with the penalty removal collapsing TRUE to 11.47 and
+  INFO to 10.65."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A fixed steering vector with a tuned constant strength, or the same
+  vector with a hand-set entropy schedule, matching the trace-conditioned
+  version's TruthfulQA TRUE x INFO on these backbones; or the gain
+  disappearing once the baselines' steering strengths are tuned on the same
+  supervised data.
+evidence_note: Measured on two diffusion backbones against four baselines plus
+  vanilla, with ablations isolating the feedback encoder, the gate, and the
+  magnitude regularizer. Single paper, authors' own implementation of
+  baselines; baselines were designed for autoregressive models, so part of the
+  margin may be porting disadvantage rather than the mechanism. Training uses
+  labeled factual targets, which the prompting and decoding baselines do not
+  get, so the comparison is not budget-matched on supervision.
+confidence: low

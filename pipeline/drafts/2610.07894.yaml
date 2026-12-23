@@ -1,0 +1,50 @@
+arxiv_id: "2610.07894"
+title: "Rethinking Faithfulness in LLMs: A Pairwise Context-Sensitive Perspective"
+url: https://doi.org/10.48550/arxiv.2610.07894
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: When the same question is paired with a sufficient and a
+  minimally-edited insufficient context, 35 of 39 instruction-tuned LLMs
+  (0.6B-70B, seven families) err far more by answering without support than by
+  abstaining with support, and the over-answering is accompanied by producing
+  the correct ground-truth answer from parametric memory, which rises with
+  model size within most families.
+kind: observation
+backing_strength: single-paper
+scope_condition: Context-grounded QA (multi-hop, single-hop, counterfactual)
+  where the model is explicitly instructed to answer only from context and say
+  'I don't know' otherwise; insufficient contexts built by removing, blurring
+  or swapping the key supporting fact.
+technique: ""
+proposed_technique: Score abstention on paired sufficient/insufficient contexts for one question
+technique_summary: Hold the question fixed and vary only the key supporting
+  evidence in the context, then score whether the model switches between
+  answering and abstaining across the pair rather than scoring each instance
+  alone.
+technique_kind: process
+technique_validated_by: Built PFaithBench (1,000 multi-hop, 762 single-hop,
+  791+791 counterfactual pairs, LLM-rewritten insufficient contexts manually
+  verified by two annotators) and reported over-answering/over-abstention plus
+  joint decision and strict accuracies for 39 models; joint pairwise accuracy
+  is consistently lower than the marginal answer and abstention accuracies the
+  usual instance-level protocols report.
+stance_on_existing: supports
+related_claim_id: instruction-tuning-forces-answer-every-question-teaches-models-fabricate
+stance_reason: The over-answering bias is attributed to outcome-based
+  post-training that rewards answers and treats abstention as incorrect,
+  matching the claim that answer-forcing tuning drives fabrication.
+falsifier: A comparable pairwise evaluation on a similar model spread finding
+  over-abstention to dominate, or finding that high marginal answer and
+  abstention accuracy predicts joint pairwise accuracy without a bias toward
+  answering.
+evidence_note: Measured on a purpose-built benchmark across 39 models; the
+  sufficiency manipulation is controlled per question, which isolates context
+  variation from question variation. Abstention is judged by an LLM judge over
+  three response categories, so category boundaries depend on that judge.
+  Counterfactual subsets are small (791) and the
+  correct-answer-under-insufficient-context leakage metric cannot separate
+  memorisation from residual cues left in the edited context.
+confidence: medium

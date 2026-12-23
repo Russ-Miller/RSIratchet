@@ -1,0 +1,51 @@
+arxiv_id: "2610.22273"
+title: "Librarian Agents: Training LLMs to Curate Long-Context Workspaces that
+  Anticipate Future Queries"
+url: https://doi.org/10.48550/arxiv.2610.22273
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-context-degradation
+statement: "For frozen answering agents (Qwen3.5-4B, Gemini 3.1 Flash Lite)
+  reasoning over document corpora, having a separate builder agent reorganize
+  the corpus into a hierarchical synthetic filesystem before any query arrives
+  raises answer accuracy over retrieval and knowledge-graph precomputation
+  baselines only when the builder is RL-trained against downstream answering
+  accuracy: the same builder without fine-tuning scores below plain embedding
+  retrieval."
+kind: observation
+backing_strength: single-paper
+scope_condition: Static corpora, question answering, answering agent frozen;
+  measured on a 50-task BrowseComp-Plus held-out split and three BRIGHT
+  domains; no matched-compute baseline reported.
+technique: ""
+proposed_technique: Pre-build a curated filesystem workspace, trained by RL
+technique_summary: A builder agent issues create/merge/delete edits that turn
+  a flat document corpus into a hierarchical filesystem of synthetic files
+  with provenance links back to raw documents, and is trained with GRPO on
+  periodic answerability probes plus terminal answer correctness from a frozen
+  downstream answering agent.
+technique_kind: training
+technique_validated_by: Accuracy on 50 held-out BrowseComp-Plus tasks (0.75
+  with Qwen3.5-4B, 0.77 with Gemini 3.1 Flash Lite) versus embedding
+  (0.42/0.30), reranker (0.44/0.42), GraphRAG (0.36), autocompaction (0.04)
+  and an untrained builder (0.28); zero-shot BRIGHT pass@1 52.0 average versus
+  17-21 for seven retrieval baselines; construction cost 178,926 tokens, 9.3K
+  answer tokens per query on 443 reused queries.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An untrained or prompted builder producing the same filesystem
+  structure matching the RL-trained builder's downstream accuracy, or a
+  retrieval baseline given the same total token budget (construction plus
+  query) closing the gap.
+evidence_note: "Measured on one training domain (680 train / 50 eval
+  BrowseComp-Plus tasks) plus three BRIGHT domains with 50 questions each;
+  answering agent held fixed across all arms, which isolates memory quality.
+  Not isolated: total compute — the RL builder spends 179K construction tokens
+  and its answering agent reads ~10x more tokens per query (26.9 files vs
+  2.72) than the base builder, and no matched-compute retrieval baseline is
+  run. Amortization figures beyond 10 queries per corpus are projections, and
+  the reuse queries were synthesized by one of the evaluated models."
+confidence: medium

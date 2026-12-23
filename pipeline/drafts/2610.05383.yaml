@@ -1,0 +1,47 @@
+arxiv_id: "2610.05383"
+title: "Sibyl: An Efficient Small-large Model Collaboration Framework for
+  Long-horizon Tasks"
+url: https://doi.org/10.48550/arxiv.2610.05383
+drafted_at: 2026-12-20
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For sub-2B on-device SLM agents on long-horizon text-interactive
+  tasks (ALFWorld, WebShop), making 'consult the cloud model' an action inside
+  the SLM's own policy and training it from trajectory outcomes reaches higher
+  task success at far fewer cloud calls than an external router that allocates
+  steps between fixed device and cloud policies.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen3-0.6B/1.7B agents assisted by a frontier cloud model, on
+  two text-agent benchmarks with sparse trajectory rewards; requires a
+  three-stage training pipeline and substantial training-time API spend
+  ($105-146) that only pays back after ~1,800-2,200 tasks.
+technique: ""
+proposed_technique: Make cloud consultation an action of the small model, not a router
+technique_summary: Adds a call_cloud action to the small model's action space
+  and optimizes it jointly with local actions from trajectory returns, with a
+  cold start on states where one cloud action reverses a failure and a
+  distillation term that internalizes cloud guidance.
+technique_kind: training
+technique_validated_by: "Success rate and cloud-call ratio on ALFWorld and
+  WebShop against device-only RL (GRPO, GiGPO), cloud-assisted training (SEED,
+  SFT+RL) and router baselines (RouteLLM, Hera): 95.2% / 80.4% with Qwen3-0.6B
+  at 0.8 and 3.9 calls per episode, vs 65.7% / 26.2% for routers at 5-12
+  calls; Pareto curves over call budgets and a per-stage ablation."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A router trained over the same fixed device and cloud policies
+  matching or beating in-policy consultation on success at equal or lower call
+  ratio on these or comparable long-horizon benchmarks, or the gain
+  disappearing once the baselines get the same three-stage local-policy
+  strengthening.
+evidence_note: Measured on two benchmarks, two SLM sizes, three runs with
+  standard deviations, plus call-ratio Pareto curves and a stage ablation.
+  Confounded in that Sibyl's baseline local policy is itself strengthened by
+  stages 1-2, so the comparison against routers over untrained device policies
+  is not a clean isolation of in-policy consultation; ablation against random
+  consultation at matched call ratio partly addresses this.
+confidence: medium

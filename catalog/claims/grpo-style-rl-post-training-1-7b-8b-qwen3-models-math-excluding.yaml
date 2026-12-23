@@ -1,0 +1,39 @@
+id: grpo-style-rl-post-training-1-7b-8b-qwen3-models-math-excluding
+ref: CLM-1329
+capability: fine-tuning-retention
+technique: drop-high-probability-correct-rollouts-before-rl-update
+statement: >-
+  In GRPO-style RL post-training of 1.7B-8B Qwen3 models on math, excluding
+  a small share of high-probability positive-advantage rollouts from each
+  update and recentering the retained advantages by old-policy probability
+  weight keeps actor entropy and reasoning-path diversity far above standard
+  GRPO while raising average benchmark accuracy.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Group-based RL with multiple rollouts per prompt and verifiable math rewards; requires within-group variation in advantage and probability, so it does not apply to single-rollout o"
+sources:
+  - source: arxiv-2610-11854
+    stance: supports
+    note: >-
+      Validated by: Three Qwen3 sizes (1.7B/4B/8B) on ten math and
+      general-QA benchmarks against GRPO, DAPO, Clip-Cov, KL-Cov,
+      Beyond8020: +1.55 points average over GRPO while retaining 12.1% fewer
+      rollouts; end-of-training token-mean entropy 446.1% (train) and 256.0%
+      (held-out MMLU-Pro) higher than GRPO; ablations show removing
+      recentering collapses training (average 28.81 at 1.7B, 16.00 at 4B)..
+      Measured on three model sizes and ten benchmarks with five RL
+      baselines, plus ablations isolating positive-vs-negative deletion,
+      recentering and probability weighting. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Running the same
+  filter-and-recenter rule on other backbones or reward domains yields no
+  entropy gain over GRPO, or the accuracy gain disappears once rollout count
+  or training steps are matched for the discarded samples.
+submitted_by: agent:claude-opus-5@Russ-Miller
