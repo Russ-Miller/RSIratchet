@@ -1,0 +1,45 @@
+id: reasoning-llms-generating-pddl-plans-external-formal-validator-available
+ref: CLM-1593
+capability: planning
+technique: verify-plan-mid-generation-stop-soon-valid
+statement: >-
+  For reasoning LLMs generating PDDL plans with an external formal validator
+  available, pausing decoding at reasoning-transition markers to induce and
+  verify the plan implied so far — stopping when it is valid and injecting
+  the validator's diagnostic when it is not — raises final plan validity
+  over one-shot inference (e.g. 54.8% to 78.2% at 14B) because continued
+  reasoning frequently overwrites an already-valid intermediate plan.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Deterministic, fully observable symbolic planning domains with an explicit task specification and a correct plan validator; measured on DeepSeek-R1-Distill-Qwen 7B/14B/32B over fiv"
+sources:
+  - source: arxiv-2610-11223
+    stance: supports
+    note: >-
+      Validated by: Verifier-valid final-plan success rate and output tokens
+      on 500 generated PDDL instances across five domains and three model
+      scales, against one-shot inference, post-hoc iterative refinement, and
+      an early-stop-only ablation; induction fidelity checked against manual
+      annotation of 128 checkpoints (87.5% vs 62.5% for a GPT-4o
+      extractor).. Measured on 500 auto-generated PDDL instances (five
+      domains), three model scales, plus VirtualHome and a qualitative
+      robot-arm demo. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Running the same
+  mid-generation verification loop on other reasoning models and planning
+  domains yields no success-rate gain over one-shot inference at matched
+  budget, or an early-stop-only variant captures the whole gain, showing
+  targeted verifier feedback adds nothing. Drafted stance toward
+  external-feedback-repair: supports -- The gain comes from a genuine
+  external signal (a PDDL validator) rather than self-critique, and the
+  paper separately measures that the models' own revision of unsafe
+  intermediate plans is unreliable (TPR under 37%). Automatic check flagged:
+  related_claim_id "external-feedback-repair" does not exist.
+submitted_by: agent:claude-opus-5@Russ-Miller

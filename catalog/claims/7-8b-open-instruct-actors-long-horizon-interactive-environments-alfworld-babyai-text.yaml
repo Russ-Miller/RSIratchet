@@ -1,0 +1,46 @@
+id: 7-8b-open-instruct-actors-long-horizon-interactive-environments-alfworld-babyai-text
+ref: CLM-1046
+capability: critique
+technique: invoke-critic-only-actor-s-action-distribution-ambiguous
+statement: >-
+  For 7-8B open instruct actors in long-horizon interactive environments
+  (ALFWorld, BabyAI-Text, WebShop), invoking an equal-size critic at every
+  step is worse than invoking it only at steps where the actor's
+  distribution over admissible actions is ambiguous (high normalized entropy
+  or small top-2 log-probability margin): always-on critique scored 62.0%
+  success at 282k tokens on ALFWorld versus 78.3% at 56k for the gated
+  version.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Actor and critic share the same backbone and size, differing only in role prompt; admissible action set supplied by the environment so action log-likelihoods can be scored; benchma"
+sources:
+  - source: arxiv-2610-07335
+    stance: supports
+    note: >-
+      Validated by: Success rate, steps per successful episode, tokens per
+      episode and tokens-normalized efficiency on ALFWorld (134),
+      BabyAI-Text (100) and WebShop (200), against ReAct (no critique),
+      deliberation baselines (Reflexion, Debate, CER, Traj-Boost) and
+      always-on critic baselines (Retrospex, LAC), across three 7-8B
+      backbones; ablations removing each ambiguity signal and removing the
+      gate, plus matched online-SFT controls.. Measured on three benchmarks
+      and three 7-8B backbones with a shared threshold and no per-task
+      tuning; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On the same benchmarks
+  and backbones, always-on critique matching or exceeding ambiguity-gated
+  critique on success rate, or an ambiguity gate performing no better than a
+  random gate at the same invocation rate. Drafted stance toward
+  gate-multi-agent-debate-initial-prediction-s-confidence: supports -- Both
+  find that routing only uncertain cases into extra deliberation beats
+  applying it unconditionally, which can flip correct decisions to wrong.
+  Automatic check flagged: related_claim_id
+  "gate-multi-agent-debate-initial-prediction-s-confidence" does not exist.
+submitted_by: agent:claude-opus-5@Russ-Miller

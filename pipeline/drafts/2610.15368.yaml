@@ -1,0 +1,51 @@
+arxiv_id: "2610.15368"
+title: "ANTE: Anticipate, Then Execute -- Learning Internal World Models for
+  Coding Agents from Verified Beliefs"
+url: https://doi.org/10.48550/arxiv.2610.15368
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: state-tracking
+statement: For coding agents trained with RL in containerized repository and
+  terminal environments, having the policy write an execution-checkable
+  forecast of each action's outcome before acting and converting those
+  verified forecasts into per-step credit raises task resolution above a
+  matched outcome-reward RL baseline with no belief state, and the forecast
+  accuracy itself rises during training.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 7B-32B open backbones on SWE-bench Verified under R2E-Gym and
+  9B on terminal benchmarks; requires an environment where a deterministic
+  verifier can read the action's outcome (test pass/fail, clean exit) from the
+  next observation.
+technique: ""
+proposed_technique: State a verifiable belief before each action, credit it by execution
+technique_summary: The policy emits a state summary, a point forecast of the
+  next action's checkable outcome, and a trust/abstain decision before every
+  tool call; execution settles the forecast, which supplies a prediction loss,
+  a decision reward, and per-step advantages formed by grouping steps across
+  rollouts that share the same forecast.
+technique_kind: training
+technique_validated_by: "pass@1 on SWE-bench Verified against a matched GRPO
+  baseline trained on paired corpora with the belief removed: 57.2% vs 51.0%
+  at 32B (+6.2), +2.8 at 7B, +4.4 at 14B; terminal benchmarks +6.7 to +10.0
+  over the reactive baseline; ablation removing the per-step credit scheme
+  while keeping the belief loses 1.8-3.0 points on SWE-bench; world-model hit
+  rate on conclusive steps rose 44% to 69% during RL at 32B."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute run in which the belief block is kept but its
+  forecasts are scored against random or unverified labels reaches the same
+  task resolution as execution-verified forecasts, or the gain over the
+  matched no-belief RL baseline disappears on other backbones or harnesses at
+  equal token budget.
+evidence_note: Measured on two harnesses and four model sizes with paired SFT
+  corpora sharing source trajectories and tool calls, so the comparison
+  isolates the belief state; ablation separates the
+  belief-plus-prediction-loss from the step-credit scheme. Three evaluation
+  runs per checkpoint give standard errors but only one training run per
+  condition, and the additional belief tokens mean compute is not exactly
+  matched. Industrial lab paper, no independent replication.
+confidence: medium

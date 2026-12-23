@@ -1,0 +1,41 @@
+id: frozen-backbone-linear-reward-heads-vision-language-models-preference-benchmark-accuracy-does
+ref: CLM-1285
+capability: evaluation-validity
+technique: train-reward-head-policy-s-own-verifier-labelled
+statement: >-
+  For frozen-backbone linear reward heads on vision-language models,
+  preference-benchmark accuracy does not identify what the head rewards:
+  retraining it on the policy's own verifier-labelled Best-of-N candidates
+  lowers caption hallucination (5.1 CHAIR points below greedy) and raises
+  image-generation pass rate while scoring lower on every reward benchmark,
+  and two heads trained on disjoint halves of the same perturbation data tie
+  on the benchmark yet differ by 6.4 points in hallucination judging.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Linear reward heads on an intermediate layer of a frozen Qwen3-VL (2B-32B) or GLM-4.1V-9B backbone, trained by in-batch Bradley-Terry on caption perturbations or verifier-labelled "
+sources:
+  - source: arxiv-2610-12707
+    stance: supports
+    note: >-
+      Validated by: Caption hallucination CHAIRs@16 fell 5.1 points below
+      greedy and 4.1 on an untrained task; image-generation verifier pass
+      rate rose 5.4 points over random selection at 8B (95% CI +0.5 to
+      +10.3) on 160 held-out compositional prompts; the same head scored
+      .615 on VL-RewardBench against .669/.682 for the perturbation-trained
+      heads it replaced.. Measured end-to-end on one paper's runs: three
+      reward benchmarks, eight Best-of-N cells, plus an image-generation
+      arm. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that across several
+  samplers and backbones, reward-benchmark pair accuracy does predict
+  Best-of-N utility and hallucination-judging ability, or that
+  verifier-bootstrapped heads improve both benchmark score and deployment
+  ranking together.
+submitted_by: agent:claude-opus-5@Russ-Miller

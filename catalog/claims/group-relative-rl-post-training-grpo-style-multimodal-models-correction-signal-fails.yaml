@@ -1,0 +1,40 @@
+id: group-relative-rl-post-training-grpo-style-multimodal-models-correction-signal-fails
+ref: CLM-1328
+capability: hallucination
+technique: inject-grounded-prefixes-high-entropy-queries-upweight-negative
+statement: >-
+  In group-relative RL post-training (GRPO-style) of multimodal models, the
+  correction signal fails exactly on hallucinations for two structural
+  reasons: on high-semantic-entropy queries all sampled responses are wrong,
+  so the group-relative advantage collapses to zero, and for confident
+  tokens the expected score-gradient norm equals 1-exp(-H2) and vanishes as
+  the token distribution sharpens, so confidently wrong predictions receive
+  the weakest updates.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Group-relative, binary/verifiable-reward RL with sequence-level advantages broadcast to tokens and softmax policies; demonstrated on a 7B multimodal backbone."
+sources:
+  - source: arxiv-2609-28570
+    stance: supports
+    note: >-
+      Validated by: Four-seed means on Qwen2.5-VL-7B against GRPO, DAPO,
+      PAPO, SFT on POPE, VideoHallucer, HallusionBench, MMBench, MMSTAR,
+      VideoMMMU; branch ablations, rate-matched random trigger,
+      symmetric/entropy-only weighting controls, shared-vs-separated
+      baseline ablation, equal-compute and SFT-then-GRPO fairness controls,
+      and a diagnosis showing all-wrong group fraction rising 12%->63%
+      across semantic-entropy deciles.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that in the same
+  setup confident wrong tokens receive gradient magnitudes comparable to
+  uncertain tokens, or that all-wrong group fraction does not rise with
+  semantic entropy, or that removing the sign-aware/entropy-trigger
+  components leaves hallucination scores unchanged.
+submitted_by: agent:claude-opus-5@Russ-Miller

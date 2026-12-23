@@ -1,0 +1,47 @@
+arxiv_id: "2610.11352"
+title: "RL-ARC: Calibrating Large Reasoning Models via Reasoning-guided Uncertainty"
+url: https://doi.org/10.48550/arxiv.2610.11352
+drafted_at: 2026-12-21
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: For 7-8B reasoning models trained with calibration-aware RL, having
+  the model verbalize a separate confidence in its reasoning process and using
+  it as a regularizer on answer confidence when correct and an extra
+  overconfidence penalty when wrong lowers Brier and ECE on both
+  in-distribution math and out-of-distribution reasoning/factual QA while
+  losing less accuracy than calibration-aware RL that scores only answer
+  confidence.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen2.5-7B, Qwen3-8B and a DeepSeek-R1-distilled Llama-8B
+  trained with GRPO on Big-Math or HotpotQA; evaluated on math benchmarks plus
+  StrategyQA/GPQA/HotpotQA and SimpleQA/NQ-Open/TriviaQA.
+technique: ""
+proposed_technique: Penalize answer confidence using self-reported reasoning confidence
+technique_summary: During calibration-aware RL, the model emits confidence in
+  both its reasoning process and its answer; the reasoning confidence pulls
+  answer confidence toward it on correct predictions and adds a squared
+  penalty on incorrect ones.
+technique_kind: training
+technique_validated_by: Accuracy, AUROC, Brier, ECE and risk-coverage (AURC)
+  against Base, RLVR with verbalized/probability/post-hoc confidence,
+  Behavioral Calibration and RLCR, averaged over 6 ID math and 6 OOD
+  benchmarks; ablation separates the correct-case regularizer from the
+  incorrect-case penalty.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where adding the reasoning-confidence terms leaves
+  OOD Brier/ECE unchanged or worse than RLCR at matched accuracy, or where the
+  gain disappears once the two hyperparameters are tuned equally for both
+  methods.
+evidence_note: Measured on three backbones and two training distributions
+  against six baselines; gaps on OOD are small in absolute terms (e.g. ECE
+  0.20 vs 0.16, accuracy 46.02 vs 47.27 on Qwen2.5-7B) and the ablation shows
+  the two auxiliary terms trade accuracy against calibration rather than both
+  improving. Reasoning-correctness metrics rely on an LLM judge the authors
+  say is error-prone. Hyperparameter sensitivity is acknowledged, and no
+  matched-tuning baseline is reported.
+confidence: low

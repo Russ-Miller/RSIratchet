@@ -1,0 +1,44 @@
+arxiv_id: "2610.17902"
+title: "Visual Dependence Does Not Imply Answerability: A Systematic Analysis
+  of Answerability Signals in Frozen InstructBLIP"
+url: https://doi.org/10.48550/arxiv.2610.17902
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: For a frozen vision-language model (InstructBLIP) on
+  unanswerable-VQA detection, how much the model's answer confidence drops
+  when question-relevant image regions are masked does not separate answerable
+  from unanswerable pairs, even though targeted masking moves confidence far
+  more than same-size random masking.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One frozen backbone (InstructBLIP + Flan-T5-XL) on a balanced
+  10K stratified subset of UNK-VQA with synthetic perturbations; not tested on
+  other architectures or naturally occurring unanswerability.
+technique: ""
+proposed_technique: Score answerability by masking question-relevant visual evidence
+technique_summary: Localize the question-relevant region with Grounding DINO
+  plus SAM, replace it with mean pixels, re-score the original answer, and use
+  the confidence drop as an answerability signal.
+technique_kind: prompting
+technique_validated_by: "Test AUROC on 2,000 balanced UNK-VQA examples:
+  intervention sensitivity 0.5004 (chance), below the generation-confidence
+  baseline 0.5388 by -0.0384 (95% CI [-0.0698,-0.0061]); the same masking
+  produced a mean confidence drop of 0.1426 targeted vs 0.0258 random."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An intervention-sensitivity score computed the same way reaching
+  clearly above-chance AUROC (say >0.65) for answerable-vs-unanswerable
+  discrimination on a comparable benchmark and frozen VLM.
+evidence_note: Measured on a single frozen model and a balanced 10K UNK-VQA
+  subset, with paired bootstrap CIs, three seeds, and post-freeze 5-fold CV;
+  also reports all other frozen signals (confidence, entropy, CLIP alignment,
+  grounding, Q-Former probes, MLP, multi-task) between 0.50 and 0.54 AUROC.
+  Localization succeeded for only 54.7% of test examples and failures were
+  kept in with zero masks, so the figure is end-to-end pipeline utility, not
+  an upper bound on a clean-mask version. Test set was inspected during
+  development.
+confidence: medium

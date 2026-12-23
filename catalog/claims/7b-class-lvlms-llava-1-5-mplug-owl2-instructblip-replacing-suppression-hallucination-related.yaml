@@ -1,0 +1,46 @@
+id: 7b-class-lvlms-llava-1-5-mplug-owl2-instructblip-replacing-suppression-hallucination-related
+ref: CLM-1072
+capability: visual-grounding
+technique: transport-residual-hidden-states-faithful-distribution-instead-zeroing
+statement: >-
+  In 7B-class LVLMs (LLaVA-1.5, mPLUG-Owl2, InstructBLIP), replacing
+  suppression of hallucination-related hidden-state components with a
+  Gaussian optimal-transport map that moves those components toward the
+  faithful distribution inside a residual subspace orthogonal to the
+  dominant faithful subspace lowers object-hallucination rates while raising
+  caption BLEU-1 and MME, whereas zeroing the same components lowers
+  hallucination less and costs caption quality.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Training-free inference-time intervention on 7B LVLMs, calibrated offline on ~5,000 paired faithful/hallucinated image descriptions; measured on POPE, CHAIR/BLEU-1 on COCO, and MME"
+sources:
+  - source: arxiv-2610-11826
+    stance: supports
+    note: >-
+      Validated by: CHAIR_s/CHAIR_i, BLEU-1 and MME across three 7B
+      backbones against vanilla and ten training-free baselines (CHAIR_s
+      13.9-46.8% below vanilla; BLEU-1 +27.67% and MME +5.86% average
+      relative); GPT-4o accuracy/detailedness on 500 COCO images vs vanilla
+      and Nullu; ablations swapping the subspace (random, Nullu-style) and
+      the operation (suppression, mean-only, OT, gated OT).. Measured on
+      three 7B backbones across POPE, CHAIR, BLEU-1, MME plus a GPT-4o
+      judge; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-23
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An independent run showing
+  that at matched CHAIR reduction the OT repair produces equal or lower
+  caption coverage/BLEU-1 than suppression in the same subspace, or that the
+  residual-subspace OT variant does not beat the suppression variant on
+  CHAIR. Drafted stance toward
+  training-free-inference-time-hallucination-mitigation-7b-vision-language-models-reported-gains:
+  contests -- This intervention reports lower CHAIR alongside higher BLEU-1
+  and higher GPT-4o-rated detailedness, which cuts against the claim that
+  training-free hallucination gains in 7B VLMs are inseparable from reduced
+  informativeness.
+submitted_by: agent:claude-opus-5@Russ-Miller
