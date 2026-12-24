@@ -1,0 +1,50 @@
+arxiv_id: "2610.08993"
+title: "Verify Less, Evolve More: Training Idea-Level Critics for
+  Verification-Efficient ML Evolving Agents"
+url: https://doi.org/10.48550/arxiv.2610.08993
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: critique
+statement: For predicting whether a proposed modification to an ML solution
+  will beat its parent, a 9B-35B model fine-tuned on execution-labelled
+  parent-child pairs with a fixed criterion-by-criterion reasoning format
+  judges better than a frontier model prompted zero-shot, and the trained
+  critic's selections raise final solution quality under a fixed verification
+  budget where the frontier-model selector adds little.
+kind: observation
+backing_strength: single-paper
+scope_condition: AI4ML evolving agents (OpenEvolve, MLE-Dojo, MLS-Bench tasks)
+  where empirical verification is expensive; critics trained on ~11K
+  synthesized critiques plus 15.5K GRPO examples from the same task families;
+  proposer and implementer held fixed as Gemini-3.1-Pro.
+technique: ""
+proposed_technique: Train an idea-level critic on execution outcomes, with a
+  fixed criterion rubric
+technique_summary: Collect parent-child ML modification pairs labelled by
+  actual execution outcome, synthesize soft-rubric critiques that compare the
+  two under each task-specific criterion, then SFT and GRPO a mid-size model
+  to predict the outcome and use it to screen ideas before running them.
+technique_kind: training
+technique_validated_by: Three-way directional accuracy on a held-out
+  1.5K-example benchmark (Qwen-3.5-9B 60.7%, 35B 63.3% vs Gemini-3.1-Pro
+  46.6%, base models 41.3/36.4%, DeepSeek-GRM 57.8/58.1%); downstream,
+  normalized MLS-Lite-Bench domain average 41.51 (9B critic) vs 38.77 no
+  screening and 39.85 Gemini-as-selector, and 34.24 vs 30.44 on 20 tasks held
+  out of critic training.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A frontier model prompted as idea selector matching or beating the
+  trained critic on held-out idea-outcome prediction and on downstream
+  solution quality at matched verification budget, or the critic's downstream
+  gains vanishing on task families outside its training distribution.
+evidence_note: Measured on one static benchmark built from the authors' own
+  collected trajectories plus one agent framework (OpenEvolve, 29 MLS-Lite
+  tasks, 30 verifications per task). Downstream margins are small (about 2-3
+  normalized points over no screening) and the held-out-task split is the
+  stronger evidence. Baselines include the frontier model, base models and two
+  generalist generative reward models. Single seed per setting is not
+  reported; no variance given.
+confidence: medium

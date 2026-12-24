@@ -1,0 +1,52 @@
+arxiv_id: "2610.17869"
+title: "ECMR: Evidence-Aware Deliberation Control for Multi-Agent LLM Reasoning"
+url: https://doi.org/10.48550/arxiv.2610.17869
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: "In multi-agent LLM deliberation over medical, legal and financial
+  QA with frozen role-conditioned agents, what drives accuracy is the mapping
+  from the current evidence state to the next action rather than the number of
+  rounds: shuffling the state fed to the controller while keeping the same
+  action set and nearly the same round count costs more accuracy than any
+  other ablation, and the controller's best-accuracy setting has worse
+  accuracy-per-token than a cheaper workflow baseline."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Three multiple-choice/numeric QA domains (MedQA, CaseHOLD,
+  FinQA), one frozen strong backbone, fixed role inventory and action set,
+  deliberation budget up to six rounds; false-consensus and evidence-support
+  labels come from frozen LLM judges with sampled human audit.
+technique: ""
+proposed_technique: Pick the next deliberation act from an evidence state, not a schedule
+technique_summary: A trained controller reads answer concentration, support
+  diversity and independence, contradictions, role drift/overlap, verification
+  history and remaining budget from the partial trace, then selects propose,
+  challenge, verify, arbitrate, diversify, correct-role, or stop, with a
+  calibrated risk head vetoing stop under concentrated-but-duplicated support.
+technique_kind: process
+technique_validated_by: Pooled accuracy 62.1% to 84.9%, false-consensus rate
+  40.7% to 17.0%, evidence-support 58.0% to 88.7% on 9,000 held-out records,
+  against Direct, Self-Refine, two debate methods, AutoGen, MetaGPT, and a
+  Fixed-ECMR control sharing the same roles and actions under a fixed
+  schedule; ablations include state shuffling, fixed schedule, no risk head,
+  no role memory. Main result is aggregate only, with no paired tests on the
+  9,000 records.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where shuffling the controller's input state costs no
+  more than matching the shuffled run's round count would cost, or where a
+  fixed schedule at equal round count and token budget matches the
+  state-conditioned controller on accuracy and false-consensus rate.
+evidence_note: "Measured on 9,000 declared held-out records across three
+  domains with a fixed backbone, parser and judge; the
+  fixed-schedule-versus-adaptive contrast and the state-shuffle ablation do
+  isolate state conditioning from action availability. Weaknesses: no paired
+  statistics or raw prediction file for the main evaluation, false-consensus
+  and evidence-support are frozen-judge constructs, token budgets are not
+  equalized, and several reported numbers are described as
+  registration-corrected to match the headline aggregate."
+confidence: low

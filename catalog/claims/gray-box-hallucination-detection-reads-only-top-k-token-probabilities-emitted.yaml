@@ -1,0 +1,41 @@
+id: gray-box-hallucination-detection-reads-only-top-k-token-probabilities-emitted
+ref: CLM-1333
+capability: hallucination
+technique: feed-candidate-token-identities-just-their-probabilities
+statement: >-
+  For gray-box hallucination detection that reads only the top-K token
+  probabilities emitted during generation, the probability-only
+  representation discards which tokens carried the mass, so attaching a
+  fixed per-token identity code to each candidate probability raises
+  answer-level detection AUROC, and the identities of the non-selected
+  candidates carry most of that added signal.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Short-answer QA (HotpotQA, TriviaQA, NQ-with-context), top-K=10 candidates, three open-weight models (Gemma-4-12B, Llama-3.2-3B, Ministral-3-8B) plus GPT-4.1; labels are automatic "
+sources:
+  - source: arxiv-2610-19996
+    stance: supports
+    note: >-
+      Validated by: Test ROC-AUC against a probability-only learned baseline
+      (LOS-Net) and classical confidence scoring across nine model-dataset
+      cells: mean 72.09% to 79.09%, better in all nine; GPT-4.1 67.39% to
+      71.84%; better than transferred LOS-Net in 17 of 18 cross-model
+      transfers; ablation retraining with only non-actual identity codes
+      matched or exceeded the full detector in all nine cells.. Measured on
+      3 open-weight models x 3 QA benchmarks plus GPT-4.1, means over 36
+      hyperparameter-seed runs, with a strong learned probability-only
+      baseline. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An identity-aware
+  detector built this way fails to beat a matched probability-only detector
+  on new QA suites or models, or an ablation shows the gain comes from extra
+  parameters rather than from identity information (e.g. identity codes
+  randomized per occurrence give the same lift).
+submitted_by: agent:claude-opus-5@Russ-Miller

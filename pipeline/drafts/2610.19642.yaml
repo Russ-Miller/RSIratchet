@@ -1,0 +1,46 @@
+arxiv_id: "2610.19642"
+title: "Model What Matters: Decision-Guided Selective World Modeling for
+  Language Agents"
+url: https://doi.org/10.48550/arxiv.2610.19642
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: state-tracking
+statement: When an auxiliary world-modeling loss is co-trained with RL for
+  1.5B-8B language agents on retrieval QA and web-shopping tasks, supervising
+  only the observation units that best support the policy's actual next
+  response beats supervising the full next observation, which can itself fall
+  below plain RL because decision-irrelevant observation content adds
+  prediction pressure without training signal.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Text agents with structured textual observations (retrieval
+  sentences, web UI blocks) under on-policy RL (GRPO, PPO, RLOO, GMPO);
+  observation units must be segmentable.
+technique: ""
+proposed_technique: Supervise only decision-relevant observation units in world modeling
+technique_summary: Split each environment observation into semantic units,
+  keep only units whose presence raises the sampling policy's log-likelihood
+  of the true next response above a within-observation mean+k*sd threshold,
+  and weight the resulting world-modeling loss down where the model is already
+  confident.
+technique_kind: training
+technique_validated_by: Exact Match on single-hop (NQ, TriviaQA, PopQA) and
+  multi-hop QA (HotpotQA, 2Wiki, MuSiQue, Bamboogle) plus WebShop
+  success/score, against RL-only and full-observation world modeling (ECHO);
+  gains across 2 primary and 3 extra backbones and 4 RL algorithms; ablations
+  removing selection (-1.32/-1.75 EM) and confidence weighting (-0.95/-0.40
+  EM).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A run where full-observation world modeling matches or beats
+  response-support-selected targets at equal compute on the same benchmarks,
+  or where removing the selection step costs nothing.
+evidence_note: Measured on 8 public benchmarks, 5 backbones (1.5B-8B), 4 RL
+  algorithms, LoRA rank 32, greedy decoding. Gains are modest (1-4 EM points)
+  and single-seed with no variance reported. The authors themselves note the
+  support score is correlational, not causal evidence that a unit drove the
+  decision.
+confidence: low

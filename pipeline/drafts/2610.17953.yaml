@@ -1,0 +1,48 @@
+arxiv_id: "2610.17953"
+title: "Agent-Reflex: Teaching Language Agents to Act Reflectively"
+url: https://doi.org/10.48550/arxiv.2610.17953
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For an 8B open backbone on long-horizon tool-use tasks with
+  injected tool-return failures, mining environment-indexed recovery rules
+  from matched success/failure trajectory pairs sampled across a diverse model
+  pool, internalizing them by supervised fine-tuning, and then adding a
+  token-level distillation signal from a skill-conditioned teacher during RL,
+  raises scores over per-trajectory correction learning, inference-time
+  self-critique, and environment-scaling baselines.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen3-8B backbone; five long-horizon tool-use benchmarks plus
+  a noisy-interaction benchmark; perturbations drawn from eight failure
+  families mined from real tool error returns; all baselines retrained from
+  the same backbone.
+technique: ""
+proposed_technique: Mine environment-level recovery rules from success-failure pairs
+technique_summary: Injects real-derived tool failures into executable
+  environments, contrasts successful and failed rollouts from a diverse model
+  pool into per-environment reflection rules, fine-tunes on verifier-validated
+  recoveries with the rule stripped from the stored input, then uses the rule
+  as a privileged teacher context to re-score on-policy tokens during RL.
+technique_kind: training
+technique_validated_by: Overall 58.6 across five tool-use benchmarks vs 53.6
+  for Agent-World-8B, 50.9 for EnvScaler-8B, 43.4 for NoisyAgent-8B, 44.7 for
+  Reflexion-8B; 29.1 vs 25.9 on AgentNoiseBench. Ablations remove each
+  supervision type and the distillation term; removing self-reflection
+  sampling costs most.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute rerun in which the environment-level skill mining
+  adds nothing over per-trajectory correction data at equal token budget, or
+  in which the gain disappears when the RL task pool is held fixed and only
+  the distillation term is ablated on another backbone.
+evidence_note: Measured on six benchmark suites against retrained
+  same-backbone baselines, which isolates method from model. Single backbone,
+  single scale, no matched-compute control across data pipelines, and the
+  mined skills come from the same environment family used to build
+  evaluation-adjacent tasks; noise-robustness gains reported but absolute
+  scores remain low (12.3 on the harder noisy split).
+confidence: low

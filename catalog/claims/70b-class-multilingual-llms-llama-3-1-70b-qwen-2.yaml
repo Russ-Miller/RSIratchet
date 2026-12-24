@@ -1,0 +1,38 @@
+id: 70b-class-multilingual-llms-llama-3-1-70b-qwen-2
+ref: CLM-1064
+capability: multi-step-reasoning
+technique: amplify-bridge-routing-attention-heads-rescue-cross-lingual
+statement: >-
+  In 70B-class multilingual LLMs (Llama 3.1 70B, Qwen 2.5 72B), many two-hop
+  questions answered correctly in English but wrongly in another language
+  are routing failures rather than knowledge gaps: scaling up the outputs of
+  a small shared set of 'bridge routing' attention heads at inference
+  recovers a substantial share of those failures with no parameter update.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Two-hop Wikidata-derived factual queries in five languages (EN/KO/ZH/JA/ES), restricted to items whose single-hop facts the model already answers correctly; two 70B-class instructi"
+sources:
+  - source: arxiv-2610-09733
+    stance: supports
+    note: >-
+      Validated by: On English-correct/target-language-wrong items (baseline
+      accuracy 0 by construction), amplifying general bridge heads at
+      alpha=1.0 recovered 41-51.7% for Llama and 12-34.8% for Qwen, versus
+      10.2% and 5.4% for layer-matched random head sets; ablating the same
+      heads raised two-hop NLL 39-89x the random baseline; English MMLU
+      moved at most 2.1 points.. Measured on a Wikidata-built five-language
+      two-hop set with knowledge-verified filtering, two models, Wilson CIs
+      reported, random-head controls with 20 repeats. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Amplifying the
+  identified heads rescues no more cross-lingual failures than layer-matched
+  random heads of equal size, or the same rescue rate is obtained without
+  the hop-differential selection step.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,38 @@
+id: mllms-asked-localize-sound-sources-wearable-microphone-arrays-fine-tuning
+ref: CLM-1488
+capability: audio-understanding
+technique: feed-beamformed-ambisonics-through-localization-pretrained-encoder
+statement: >-
+  For MLLMs asked to localize sound sources from wearable microphone arrays,
+  fine-tuning on spatially labelled data through a monaural audio pathway
+  does not confer localization ability (azimuth MAE stays at or above the
+  untuned model's), whereas routing beamformed First-Order Ambisonics
+  through a dedicated encoder pretrained on sound-event localization and
+  wearer voice activity cuts azimuth and elevation error several-fold.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Synthetic 30-second simulated scenes with up to three sources, 1,211 array configurations derived from two smart-glasses geometries with 4-9 microphones; Gemma-4-E4B-it backbone; n"
+sources:
+  - source: arxiv-2610-05610
+    stance: supports
+    note: >-
+      Validated by: Azimuth MAE 14.9 deg vs 80.6 deg for a frozen-SELDNet
+      spatial encoder, 87.5 deg for mono fine-tuning and 67.9 deg for the
+      vanilla model on holistic sound localization; elevation 12.8 vs
+      27.4/27.7/27.7 deg; location-bin accuracy 84.1% vs 42.0%; also better
+      temporal IoU, hallucination and missing-source rates, and WER on most
+      transcription tasks, with the LLM backbone, SFT data and two-stage
+      curriculum held fixed across arms.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A monaural MLLM
+  fine-tuned on the same spatially labelled data reaching azimuth error
+  comparable to the ambisonics-encoder model, or the spatial-encoder
+  advantage disappearing on held-out array geometries or real recordings.
+submitted_by: agent:claude-opus-5@Russ-Miller

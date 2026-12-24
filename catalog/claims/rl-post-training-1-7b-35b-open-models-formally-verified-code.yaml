@@ -1,0 +1,42 @@
+id: rl-post-training-1-7b-35b-open-models-formally-verified-code
+ref: CLM-1644
+capability: code-generation
+technique: reward-discharged-proof-obligations-verifier-s-verdict
+statement: >-
+  For RL post-training of 1.7B-35B open models on formally verified code
+  generation (write implementation plus proof against a fixed
+  specification), rewarding the weighted fraction of proof obligations the
+  verifier reports as discharged beats a binary verified/not-verified reward
+  under otherwise identical settings, because when every sampled episode in
+  a group fails the binary reward gives no gradient while the graded one
+  still ranks candidates.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Static-verifier languages (Dafny, Nagini, Verus) where the verifier emits per-obligation diagnostics; obligation counts fixed from the instance before the episode so the model cann"
+sources:
+  - source: arxiv-2610-19298
+    stance: supports
+    note: >-
+      Validated by: Held-out verified rate on DafnyBench code generation at
+      35B: 93.5% for the diagnostic-graded reward vs 71.0% for a binary
+      outcome reward matched on environment, hyperparameters, steps and
+      episode batch, 53.2% for SFT on reference proofs, 66.1% untrained; on
+      annotation repair the margin nearly vanishes (76.7 vs 75.2).. Measured
+      on two benchmarks (DafnyBench, SWE-Proof) with a controlled
+      binary-reward ablation holding environment, hyperparameters, step
+      count and episode batch fixed; checkpoints selected by held-out rate,
+      which weakens the held-out reading. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched-compute
+  comparison in which a binary pass/fail verifier reward reaches the same or
+  higher held-out verified rate on code generation, or showing the gain
+  comes from the integrity audit or the frozen specialist rather than from
+  the graded obligation signal.
+submitted_by: agent:claude-opus-5@Russ-Miller

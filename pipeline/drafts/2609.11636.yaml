@@ -1,0 +1,48 @@
+arxiv_id: "2609.11636"
+title: "MAPLE: Memory-Augmented Planning with Language and Evolution"
+url: https://arxiv.org/abs/2609.11636
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: For optimization planning delivered through a sequence of
+  natural-language revisions (selection, scheduling, rostering, routing,
+  resource placement), agents that regenerate a solver program per request
+  lose continuity after a few updates, while keeping the executable program,
+  accepted plans, update records and candidate solutions as persistent state
+  and editing them in place keeps producing valid plans across the whole
+  trajectory.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 15 trajectories of 12 cumulative updates each on one
+  synthetic benchmark (NLDO), single- and multi-objective; baselines were
+  adapted to the multi-turn interface rather than designed for it.
+technique: ""
+proposed_technique: Keep the optimization program executable and revise it in place
+technique_summary: The agent maintains input tables, a typed solver program,
+  accepted plans and the prior candidate population as committed state,
+  locating and editing only the parts a new natural-language request changes,
+  and commits only after compile and output checks pass.
+technique_kind: process
+technique_validated_by: On NLDO's 15 trajectories (180 updates), the system
+  completed all trajectories with strict-prefix online scalar quality 0.951
+  and Pareto HV ratio 0.875, versus 0.501/0.042 for a Persistent ReAct
+  baseline and lower for ReAct, OptiMUS, ORLM, OptimAI, OR-LLM-Agent; a
+  relaxed 'mathematical prefix' scoring raised baselines (0.763/0.185) but not
+  the proposed system.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A multi-turn revision benchmark on which a stateless
+  regenerate-per-request agent, given the same cumulative request text,
+  matches a persistent-state agent on solve rate and plan quality across a
+  dozen updates.
+evidence_note: "Measured on one self-introduced synthetic benchmark built by
+  the same authors, with baselines adapted by the authors to an interface they
+  did not target; main comparison uses one model-output sequence per episode
+  with ten numerical seeds, so model-side variance is thinly sampled.
+  Ablations (removing typed scaffolding: feasibility 100% to 80.6%, HV 0.879
+  to 0.665) support the state/typing component specifically, but no
+  independent replication."
+confidence: low

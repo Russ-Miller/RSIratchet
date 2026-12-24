@@ -1,0 +1,48 @@
+arxiv_id: "2609.30092"
+title: Self-Adaptive VLA for Robust Robot Deployment
+url: https://doi.org/10.48550/arxiv.2609.30092
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For flow-matching VLA manipulation policies hit by
+  configuration-space hardware shifts (actuation bias, joint encoder offset)
+  that drop success from near 100% to near 0%, compressing the policy's own
+  failed rollout into a single latent token that modulates the denoiser via
+  AdaLN recovers roughly half the lost performance after one trial and about
+  80% when tokens from up to six trials are summed.
+kind: observation
+backing_strength: single-paper
+scope_condition: Four precision bi-manual/dexterous tasks on 6-DoF Piper,
+  7-DoF Marvin arms and a 20-DoF hand; shifts are constant per-joint offsets
+  fixed across trials; requires safe collection of a failing rollout and scene
+  reset between trials; no in-trial adaptation.
+technique: ""
+proposed_technique: Condition the policy on a token encoding its own failed rollout
+technique_summary: Post-train a plug-in encoder that compresses a failure
+  rollout's video, proprioception and actions into one token, added to the
+  diffusion timestep conditioning, with tokens from multiple trials summed to
+  iteratively compensate hardware shifts.
+technique_kind: training
+technique_validated_by: "Success rate over 20 episodes per task with unseen
+  sampled shifts, against the base policy, base fine-tuned on shift rollouts,
+  and Gated Memory Policy: 7.5%/5.0% base under the two shift types vs
+  45.0/46.3 single-trial and 72.5/75.0 ensembled; new-workstation transfer
+  70%/10% base to 90%/50%."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same tasks and shift distributions, summing context tokens
+  across trials fails to improve over the single-trial token, or the
+  single-trial conditioned policy does no better than the base policy
+  fine-tuned on shift rollouts.
+evidence_note: Measured on four real-robot tasks, 20 episodes each, up to 6
+  trials; baselines include an ablation that sees the same shift data without
+  the context encoder and a memory-policy comparator trained on the same data.
+  Small per-task sample (20 episodes) and single base architecture; recovery
+  ratios are computed against the paper's own nominal base rate. Shifts are
+  injected and constant, so robustness to time-varying or
+  non-configuration-space shifts (camera calibration) is untested by the
+  authors' own admission.
+confidence: medium

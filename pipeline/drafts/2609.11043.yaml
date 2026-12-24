@@ -1,0 +1,48 @@
+arxiv_id: "2609.11043"
+title: "LTLDiff: Finite Linear Temporal Logic-Guided Data Generation and
+  Diffusion Policies for Multi-agent Robotic Manipulation"
+url: https://doi.org/10.48550/arxiv.2609.11043
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For offline-trained multi-agent manipulation diffusion policies,
+  conditioning both demonstration generation and the policy on a
+  fixed-dimensional embedding of a task's temporal-logic specification raises
+  success on coordination-heavy tasks (simultaneous lifting, multi-agent
+  alignment) but not on contact-precision tasks or long-horizon pipelines,
+  where it can score below the unconditioned baseline or stay at zero.
+kind: observation
+backing_strength: single-paper
+scope_condition: RoboFactory benchmark, 1-4 agents, egocentric RGB imitation
+  learning with 50/150 demos per task; LTLf formulas authored by an LLM from
+  task descriptions.
+technique: ""
+proposed_technique: Condition the diffusion policy on a temporal-logic AST embedding
+technique_summary: Parse an LLM-generated finite-LTL task specification into
+  an abstract syntax tree, recursively encode it as a 128-dim vector, and use
+  that vector both to bias motion-planner parameters during demonstration
+  generation and as a global conditioning input to a multi-agent diffusion
+  policy with regressor-predicted satisfaction guidance.
+technique_kind: training
+technique_validated_by: Task success rate on 11 RoboFactory manipulation tasks
+  at 50/100/150 demos against an unconditioned diffusion policy and a
+  multi-agent port of LTLDOG-R; per-agent-count averages plus ablations
+  separating logic use in data generation from logic use in policy training.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where logic-conditioned diffusion policies also
+  improve on precision-contact tasks (Stack Cube) and long-horizon multi-agent
+  pipelines, or where the gains on coordination tasks disappear once
+  demonstration quality is matched.
+evidence_note: "Measured, single paper, no seeds or variance reported.
+  Averages improve over baseline at every agent count (e.g. 3-agent 8->33 at
+  50 demos), but per-task results invert: Stack Cube falls from 44 to 21 at
+  150 demos, Pass Shoe from 12 to 7, and Long Pipeline Delivery is 0% for all
+  three methods at all sizes. Ablations attribute more of the gain to policy
+  conditioning than to data generation, but the two were not varied
+  independently of the shared LTLf generator, so LLM formula quality is not
+  isolated."
+confidence: low

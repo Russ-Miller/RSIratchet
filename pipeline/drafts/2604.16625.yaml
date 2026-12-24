@@ -1,0 +1,46 @@
+arxiv_id: "2604.16625"
+title: "AdaExplore: Failure-Driven Adaptation and Diversity-Preserving Search
+  for Efficient Kernel Generation"
+url: https://doi.org/10.48550/arxiv.2604.16625
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: For LLM agents generating GPU kernels in a low-resource DSL
+  (Triton), distilling recurring execution failures from self-synthesized
+  tasks into a compact memory of validity rules raises first-pass correctness
+  across model families more than putting static language documentation in the
+  prompt.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Kernel generation in Triton on KernelBench Level-2, with
+  GPT-5-mini, GPT-5, Claude-4.6-Opus and Qwen3-Coder-Next; memory built from
+  200 synthesized tasks, keeping only rules seen at least 3 times.
+technique: ""
+proposed_technique: Distill recurring execution failures into reusable validity rules
+technique_summary: The agent generates its own practice tasks, runs them,
+  summarizes each failed generation into a one-line constraint rule, and keeps
+  the rules that recur above a frequency threshold as a system-prompt memory
+  for later generations.
+technique_kind: process
+technique_validated_by: "KernelBench Level-2 correctness: GPT-5-mini Pass@1
+  22% direct, 34% with static docs, 54% with skill memory; Pass@25 76/94/100%.
+  Same ordering for Qwen3-Coder-Next, GPT-5 and Claude-4.6-Opus. Ablation on
+  the full pipeline: removing skill memory drops speedup 2.63x to 2.23x. 1,178
+  raw failures reduce to 78 retained rules."
+stance_on_existing: supports
+related_claim_id: distilling-lessons-from-failures-as-well-as-successes-beats-raw-trajectory-memory
+stance_reason: Both find that distilled lessons from failed attempts,
+  retrieved later, beat raw or no accumulated memory with weights unchanged.
+falsifier: A matched comparison where a frequency-filtered failure-rule memory
+  gives no correctness gain over equally long static documentation in the
+  prompt, or where the gain disappears once the documentation is matched in
+  token length and specificity.
+evidence_note: Measured on one benchmark family (KernelBench L2, with a
+  TritonBench transfer check reporting +28% accuracy) across four models; the
+  static-docs arm is the key control, though the paper does not report
+  token-length matching between docs and memory, so prompt length is not fully
+  isolated. Memory was collected on an A6000 and transferred across GPU
+  generations.
+confidence: medium

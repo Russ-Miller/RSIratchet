@@ -1,0 +1,51 @@
+arxiv_id: "2610.09240"
+title: Adversarial Images Hijack Web Agents from Visual Grounding to Browser
+  Execution
+url: https://doi.org/10.48550/arxiv.2610.09240
+drafted_at: 2026-12-20
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: "For vision-grounded web agents that pick a UI candidate from a
+  screenshot and then post-process the model's text into a browser command,
+  measuring an attack only at the model's output overstates robustness:
+  perturbations optimized against the full raw response succeed far less often
+  at the executed-action level than ones whose supervision is restricted, by
+  dataflow analysis of the agent's parsing code, to the tokens that determine
+  the executed command."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: White-box access to agent code and an open-weight VLM
+  backbone during offline attack synthesis; attacker controls only one
+  localized image at test time; evaluated on 4 agent configurations, 6 VLM
+  backbones, 2,250 shopping-style tasks.
+technique: ""
+proposed_technique: Optimize adversarial images against the executed command, not the raw output
+technique_summary: Uses static dataflow analysis of the agent's
+  post-processing code to find which model-output tokens reach the
+  browser-action call, and restricts the adversarial-image loss to those
+  tokens while recomposing pages so the target candidate's identifier varies.
+technique_kind: tooling
+technique_validated_by: "Ablation holding all else fixed: execution-aligned
+  supervision raised step attack success from a mean 70.4% to 91.9% across
+  four agent configurations, cut mean supervision length from 88.0 to 9.5
+  tokens, and converged in ~441 epochs where raw-output supervision failed to
+  converge within 1,500; versus baselines EIA, VWA-Adv, Chameleon at 17.4%
+  best."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An agent configuration where restricting the loss to
+  dataflow-identified execution-relevant tokens gives no higher
+  executed-action success rate than optimizing the full raw response at
+  matched compute, or where raw-output-level attack success matches
+  executed-action success.
+evidence_note: Measured on 2,250 tasks across 13 public sites plus
+  VisualWebArena sandbox, with a direct ablation isolating the supervision
+  target. Single paper, attacker-side; all numbers are the authors' own and
+  the clean-run filtering (only tasks the agent solves cleanly and picks a
+  non-target) selects a favourable subset. Transfer across model families was
+  weak (4.5-23.8%), so the result is about pipeline alignment, not universal
+  perturbations.
+confidence: medium

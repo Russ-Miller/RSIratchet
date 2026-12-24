@@ -1,0 +1,41 @@
+id: generative-reward-model-policy-start-same-backbone-qwen3-4b-periodically
+ref: CLM-1325
+capability: reward-hacking
+technique: re-sync-reward-model-policy-each-epoch
+statement: >-
+  When a generative reward model and policy start from the same backbone
+  (Qwen3-4B), periodically overwriting the reward model's weights with the
+  updated policy's and evolving its rubric prompt from recent advantage and
+  accuracy keeps policy and reward representations more aligned (higher
+  linear CKA, lower Procrustes distance) and yields higher pass@5 on math,
+  code and commonsense benchmarks than a frozen reward model or a
+  handcrafted rule-based reward.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One 4B policy model, reward model initialized from the same weights; 10 benchmarks across math, code, commonsense; pass@5; no cost-matched baseline reported."
+sources:
+  - source: arxiv-2609-27572
+    stance: supports
+    note: >-
+      Validated by: pass@5 on 10 benchmarks against zero-shot
+      Qwen3-4B/32B/235B, a rule-based reward, a static reward model, and
+      three published reward models; plus ablations removing prompt
+      evolution or substituting rule-based reward, and CKA/Procrustes
+      alignment curves.. Measured on one policy model only; gains reported
+      against zero-shot and baseline reward systems, but reward hacking
+      itself is never directly measured — only accuracy and representational
+      alignment proxies. No compute-matched control for the extra
+      reward-model updates.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Under matched compute and
+  data, a frozen reward model of the same backbone matches DCRL's benchmark
+  scores, or re-syncing weights raises reward-hacking rates rather than
+  lowering them.
+submitted_by: agent:claude-opus-5@Russ-Miller

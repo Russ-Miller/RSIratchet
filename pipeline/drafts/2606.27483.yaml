@@ -1,0 +1,46 @@
+arxiv_id: "2606.27483"
+title: "Internalizing the Future: A Unified Agentic Training Paradigm for
+  World Model Planning"
+url: https://doi.org/10.48550/arxiv.2606.27483
+drafted_at: 2026-12-05
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: For small (2B) agentic LLMs, teaching look-ahead planning by
+  post-training alone (SFT and RL on traces containing simulated futures)
+  produces well-formed but ungrounded foresight blocks, whereas injecting the
+  predictive capability earlier via mid-training on agentic trajectories
+  augmented with future-experience summaries makes the same look-ahead format
+  raise task accuracy on search QA and math.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Shown on one 2B model (Youtu-LLM-2B) with 200B-token agentic
+  mid-training, evaluated on 7 search QA datasets and AIME 2024-2026; not
+  tested at larger scale or on other model families.
+technique: ""
+proposed_technique: Inject world-model capability at mid-training, then elicit the format
+technique_summary: Augment large-scale agentic mid-training trajectories with
+  inserted blocks containing a compressed future rollout plus a verbalized
+  success-probability estimate, then supervised-fine-tune to emit that block
+  in a fixed structure, then RL with rewards for predicted-milestone recall
+  and Brier-calibrated confidence.
+technique_kind: training
+technique_validated_by: "Average LLM-judged score across 7 QA datasets:
+  format-eliciting SFT scored 37.4 without world-model mid-training vs 41.8
+  with it; final pipeline 50.6 vs 47.0-48.4 for post-training-only and
+  state-only-prediction baselines. AIME mean@30 29.5 vs 27.1-28.6."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A model fine-tuned only at post-training on look-ahead traces
+  matching or beating the mid-trained variant on the same benchmarks, or the
+  mid-training gain disappearing when the inserted blocks are replaced with
+  content-free placeholders of equal length.
+evidence_note: Measured on one 2B backbone with a full stage-ablation grid
+  across SFT and RL stages; gains are a few points per stage and concentrated
+  on multi-hop QA. The mid-training arms differ in data augmentation but not
+  token budget, which isolates the augmentation reasonably; no seed variance
+  or confidence intervals reported, and the ungrounded-foresight diagnosis
+  rests on qualitative appendix examples.
+confidence: low

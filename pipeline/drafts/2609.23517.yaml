@@ -1,0 +1,45 @@
+arxiv_id: "2609.23517"
+title: "VSpector: Specification-Driven Bug Detection for RISC-V CPUs"
+url: https://doi.org/10.48550/arxiv.2609.23517
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: error-detection
+statement: When an LLM is used to check hardware RTL against natural-language
+  specifications, extracting the specification into individual rules and
+  checking each one separately against located code finds substantially more
+  real bugs than handing the model a whole specification section at once.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Two open-source RISC-V CPUs (CVA6 SystemVerilog, XiangShan
+  Chisel), four official RISC-V specification documents, DeepSeek-V4-Flash in
+  thinking mode; same prompts, tools and audit in both arms.
+technique: ""
+proposed_technique: Check one extracted spec rule at a time, not a section
+technique_summary: Split each specification section into self-contained rules,
+  locate the RTL implementing each rule via grep-driven seed search plus LLM
+  file slicing, judge violation with on-demand repository retrieval, then
+  audit candidates with separate specification-side and code-side review
+  agents.
+technique_kind: process
+technique_validated_by: On the 94 sections containing a rule behind one of 73
+  known bugs, the whole-section variant recovered 34 of 73 (46.6% recall)
+  while rule-level checking found all 73; the two-stage audit cut 1,083
+  candidates to 217 and raised manual-inspection precision from 13.7% to
+  68.2%; 42 of the bugs were previously unknown and a SOTA fuzzer (DiveFuzz)
+  found none of them in 24-hour runs.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute comparison in which whole-section (or
+  whole-document) checking finds as many or more confirmed violations than
+  rule-by-rule checking on the same repository and specification.
+evidence_note: "Measured, but the recall comparison is biased: the 94 test
+  sections were selected because rule-level checking found bugs in them, so
+  rule-level recall is 100% by construction and only the section-variant
+  figure is informative. Precision figures rest on two-author manual
+  labelling. Audit ablation precision for non-pipeline arms is a lower bound
+  since only pipeline-kept candidates were inspected. Single model used for
+  both detection and review."
+confidence: medium

@@ -1,0 +1,57 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-24
+brief: >-
+  Penalizing tokens generated after the first correct answer in a reasoning
+  trace cuts chain-of-thought length by 22-41% with accuracy drops under 2.5
+  points, and beats fixed thinking budgets. The penalty is adaptive: it only
+  fires when the model has already reached a correct answer, so
+  self-correction is left alone while redundant self-verification is removed.
+
+
+  The method is SFT (either rejection sampling of the shortest correct trace,
+  or reformatting to delete the post-think summary) followed by GRPO with that
+  penalty, trained on 13K math problems from DeepScaleR and evaluated on 7
+  benchmarks: MATH-500, AIME 24, AIME 25, GPQA Diamond, CommonsenseQA,
+  LiveCodeBench, LongBenchv2.
+
+
+  On Qwen3-8B, Format-Adaptive-Answer scores 76.6 AUC OAA against 71.6 for the
+  base model and 74.0 for the best prior method (TWYN), with tokens falling
+  from 8,298 to 5,918 and accuracy from 69.9 to 68.7. Reduction grows with
+  scale: 22% at 1.7B, 40-41% at 32B.
+
+
+  Component ablations isolate each stage: RL without SFT reaches 73.2 AUC OAA
+  versus 76.6 for the full pipeline, and 7 baselines including hard, soft and
+  normalized length penalties are run at a matched 16,384-token cap.
+
+
+  Training is math-only; on LiveCodeBench and LongBenchv2 plain SFT and
+  RL-without-penalty win, and all tests are dense Qwen3 plus 1 DeepSeek
+  distill. The reward needs a verifiable answer, so open-ended tasks are
+  untouched.
+
+
+  If you are paying for overthinking, this is a cheaper lever than budget
+  forcing.
+brief_generated_at: 2026-12-24
+brief_model: claude-opus-5
+brief_source: full-text

@@ -1,0 +1,49 @@
+arxiv_id: "2610.09007"
+title: "Sigma-Hunter: A Domain-Specific Language Model for Threat Hunting and
+  Detection Engineering"
+url: https://arxiv.org/abs/2610.09007
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: domain-knowledge
+statement: For generating Sigma detection rules from analyst-supplied threat
+  descriptions plus detection hints, LoRA fine-tuning a 7B instruct model on
+  instruction examples derived from validated open-source Sigma rules raises
+  judged rule quality far above the untuned base model (4.61 to 8.17 on a 0-10
+  composite) and slightly above the strongest untuned general-purpose baseline
+  tested (7.88), with gains in detection logic, completeness and selectivity
+  rather than only in YAML formatting.
+kind: observation
+backing_strength: single-paper
+scope_condition: 188 held-out rule-generation examples, source-rule-level
+  train/test split, scores from an LLM judge (gpt-oss:20b) rather than human
+  detection engineers; prompts already supply log-source and condition hints,
+  so this is guided rather than unconstrained generation from raw threat
+  reports.
+technique: ""
+proposed_technique: Fine-tune on validated detection rules, split by source rule
+technique_summary: Expands each validated Sigma rule into several instruction
+  tasks (generation, explanation, ATT&CK mapping, false-positive analysis) and
+  LoRA fine-tunes a compact model, assigning every rule to one split before
+  expansion so no rule's derived tasks straddle train and test.
+technique_kind: training
+technique_validated_by: Syntax validity, approximate field consistency against
+  a curated log-source field dictionary, and LLM-judge scores for detection
+  logic, completeness, selectivity and log-source match on 188 held-out
+  rule-generation examples, compared against the matched untuned base models
+  and six general-purpose baselines.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Human detection engineers scoring the same held-out generations
+  find the fine-tuned 7B model no better than the untuned general-purpose
+  baselines, or the gap disappears when prompts omit the detection hints.
+evidence_note: Measured on one benchmark of 188 examples with two tuned model
+  families and six baselines; matched tuned/untuned comparison isolates domain
+  adaptation, but the semantic metric is a single local LLM judge (itself one
+  of the baselines), the margin over the best baseline is 0.29 points with no
+  variance reported, and the corpus is 84.5% generic detection rules.
+confidence: low
+problems:
+  - "figures not in the source: 0.29"
