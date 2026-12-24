@@ -1,0 +1,44 @@
+arxiv_id: "2607.08375"
+title: "WCog-VLA: A Dual-Level World-Cognitive Vision-Language-Action Model
+  for End-to-End Autonomous Driving"
+url: https://doi.org/10.48550/arxiv.2607.08375
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For camera-only VLA driving planners on NAVSIM, forecasting
+  surrounding agents semantically and generating joint multi-agent
+  trajectories rather than an ego-only trajectory contribute separately and
+  combine super-additively (PDMS 86.5 baseline, 88.1 semantic-only, 87.4
+  generative-only, 89.3 both under identical three-stage SFT).
+kind: observation
+backing_strength: single-paper
+scope_condition: 2B VLM backbone with a diffusion transformer action decoder,
+  NAVSIM navtest closed-loop PDMS, three-stage supervised fine-tuning only (no
+  RL stage).
+technique: ""
+proposed_technique: Generate joint multi-agent trajectories, not ego-only
+technique_summary: A diffusion transformer conditioned on VLM hidden states
+  denoises trajectories for the ego vehicle and all detected surrounding
+  agents together, with a decoupled condition encoder whose latent is aligned
+  to a pretrained scene-trajectory VAE representation.
+technique_kind: architecture
+technique_validated_by: NAVSIM v1 navtest PDMS against ego-only generation and
+  against no-world-cognition baselines under matched three-stage SFT (89.3 vs
+  87.4 vs 86.5); also 92.9 PDMS after RL stage vs 92.4 for the best prior VLA,
+  and 5-step inference at 0.106s vs 0.388s for a 20-step standard DiT at lower
+  PDMS.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on the same benchmark where adding joint multi-agent
+  generation on top of semantic agent forecasting yields no PDMS gain over
+  semantic forecasting alone, or where the combined score falls at or below
+  the sum of the two individual gains across backbones.
+evidence_note: Measured as a 6-row ablation on one benchmark with one 2B
+  backbone and a single run per cell; no seeds or confidence intervals
+  reported, and the semantic/generative components share the same agent-token
+  supervision, so the two arms are not fully independent. Headline SOTA margin
+  over prior VLA is 0.5 PDMS, small relative to the ablation deltas.
+confidence: low

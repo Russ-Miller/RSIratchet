@@ -1,0 +1,42 @@
+id: personalizing-frozen-llm-user-sparse-interaction-history-retrieving-query-relevant
+ref: CLM-1577
+capability: long-term-memory
+technique: steer-forward-pass-query-retrieved-per-interaction-activation
+statement: >-
+  For personalizing a frozen LLM to a user from a sparse interaction
+  history, retrieving query-relevant past interactions and injecting their
+  contrastive activation directions (extracted separately at the
+  post-attention residual and the MLP output) into the forward pass beats
+  in-context history, per-user LoRA, and fixed user-level steering vectors
+  on headline generation, abstract writing and web function calling, with
+  the largest relative margin when fewer than about six prior interactions
+  are available.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Tested on three personalization datasets with 200 users each, a single frozen backbone, temporal train/test split; gains are small in absolute terms (e.g. ROUGE-1 0.1816 vs 0.1779 "
+sources:
+  - source: arxiv-2610-14970
+    stance: supports
+    note: >-
+      Validated by: ROUGE-1/L and METEOR on LaMP headline generation and
+      LongLaMP abstract writing, accuracy on PersonalWAB function calling,
+      against zero-shot, ICL at k=1-10, ReLLa, OPPU, PER-PCS, SynthesizeMe,
+      REPE, PersonaVector and StyleVector; plus data-fraction sweeps
+      (5-50%), three temporal ranges, latency and per-user storage
+      measurements.. Measured across three datasets and many baselines with
+      significance tests, but margins over the strongest steering baselines
+      are small (e.g. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On the same datasets and
+  backbone, a matched comparison showing retrieval-augmented prompting with
+  a tuned context budget equals or beats the steering method, or that the
+  fine-grained two-interface injection gives no gain over post-block
+  injection once hyperparameters are tuned per variant.
+submitted_by: agent:claude-opus-5@Russ-Miller

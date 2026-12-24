@@ -1,0 +1,53 @@
+arxiv_id: "2610.08917"
+title: "CARE: Certifying Acceleration for Vision-Language-Action Inference"
+url: https://doi.org/10.48550/arxiv.2610.08917
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For accelerated VLA inference in closed-loop manipulation (action
+  chunking, visual-token pruning, feature caching, reduced flow steps),
+  average task success cannot identify how often acceleration breaks episodes
+  the full-compute reference would have solved, because shared failures and
+  newly-solved tasks offset regressions and action deviations compound over
+  the trajectory; only paired rollouts from identical task, scene and seed
+  expose that risk.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Closed-loop episodic control where one changed action changes
+  all later observations; holds for OpenVLA-OFT and pi-0.5 on LIBERO and for
+  compute-reduced LLM agents in Crafter.
+technique: ""
+proposed_technique: Certify accelerator choice on paired rollouts against a risk budget
+technique_summary: Before deployment, run each candidate accelerated policy
+  and the reference from identical initial conditions on a calibration set,
+  record only terminal success, and deploy the fastest candidate whose rate of
+  turning a reference success into a failure is statistically certified below
+  a user-set budget, otherwise keep the reference.
+technique_kind: process
+technique_validated_by: On four LIBERO suites with OpenVLA-OFT, certified
+  9.0-10.8x speedups with a 95% simultaneous lower bound that 85.8-95.7% of
+  reference-solved episodes are preserved; under tighter budgets (2.0-2.5%)
+  latency-only, average-success, validation-tuned and unpaired-test selectors
+  exceeded the budget in 13-75% of 10,000 resampled trials while this
+  procedure never did; sequential fastest-first testing with failure-triggered
+  reference rollouts cut certification from 9,000 to 1,997 rollouts (38.6 to
+  7.0 hours).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that episode-level acceleration-induced failure rate is
+  predictable from the two policies' marginal success rates or from
+  per-decision signals (confidence, action coverage) across suites, so that
+  paired rollouts add no information; or show a selector using only average
+  success that stays within a tight AIF budget as reliably as the certified
+  one.
+evidence_note: Measured on 500 matched scenes per suite across four LIBERO
+  suites (18,000 rollouts) plus pi-0.5 flow-step and Crafter LLM-agent
+  settings; the separation between local and episode-level rates is shown by
+  example (4.3% vs 1.0% on Object, 9.5% vs 2.7% on Long). The resampling
+  comparison draws from a fixed 500-episode empirical population per suite, so
+  it isolates selector behaviour but not generalisation to other benchmarks or
+  accelerators. Single paper, authors' own method.
+confidence: medium

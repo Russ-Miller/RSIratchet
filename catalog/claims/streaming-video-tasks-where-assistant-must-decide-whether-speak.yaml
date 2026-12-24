@@ -1,0 +1,42 @@
+id: streaming-video-tasks-where-assistant-must-decide-whether-speak
+ref: CLM-1712
+capability: video-temporal-reasoning
+technique: score-proactive-responses-redundancy-penalized-timing-decay
+statement: >-
+  On streaming video tasks where an assistant must decide whether and when
+  to speak without a user query, general-purpose offline MLLMs adapted to
+  causal streaming and models natively trained for proactive interaction
+  fail in opposite directions: the adapted offline models emit repeated
+  responses inside a single ground-truth window (one 3B model produced three
+  or more responses in 53 of 100 accident-warning windows), while native
+  proactive models stay silent through most warranted windows (79% and 100%
+  missed on the same task for two of them).
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "533 video-query samples over daily event/object monitoring, accident and crime warning, and goal-conditioned intervention; 12 models, 1 FPS causal streaming, scored by a timing-dec"
+sources:
+  - source: arxiv-2610-21568
+    stance: supports
+    note: >-
+      Validated by: Not measured as an intervention; used as the benchmark
+      metric, with the paper showing one model's accident-warning score
+      moves from 21.27 to 71.39 when the redundancy penalty is removed, and
+      that the bidirectional variant sits 6-15 points above the
+      unidirectional one, exposing premature responding.. Measured on 836
+      ground-truth response targets across 429 videos, with per-model
+      response-count histograms per window and first-response latency
+      distributions. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A streaming evaluation
+  under the same protocol in which adapted offline models and natively
+  proactive models show the same response-frequency distribution, or in
+  which the over-response/over-silence split does not track which group a
+  model belongs to.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,40 @@
+id: generating-sigma-detection-rules-analyst-supplied-threat-descriptions-plus-detection
+ref: CLM-1323
+capability: domain-knowledge
+technique: fine-tune-validated-detection-rules-split-source-rule
+statement: >-
+  For generating Sigma detection rules from analyst-supplied threat
+  descriptions plus detection hints, LoRA fine-tuning a 7B instruct model on
+  instruction examples derived from validated open-source Sigma rules raises
+  judged rule quality far above the untuned base model (4.61 to 8.17 on a
+  0-10 composite) and slightly above the strongest untuned general-purpose
+  baseline tested (7.88), with gains in detection logic, completeness and
+  selectivity rather than only in YAML formatting.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "188 held-out rule-generation examples, source-rule-level train/test split, scores from an LLM judge (gpt-oss:20b) rather than human detection engineers; prompts already supply log-"
+sources:
+  - source: arxiv-2610-09007
+    stance: supports
+    note: >-
+      Validated by: Syntax validity, approximate field consistency against a
+      curated log-source field dictionary, and LLM-judge scores for
+      detection logic, completeness, selectivity and log-source match on 188
+      held-out rule-generation examples, compared against the matched
+      untuned base models and six general-purpose baselines.. Measured on
+      one benchmark of 188 examples with two tuned model families and six
+      baselines; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Human detection engineers
+  scoring the same held-out generations find the fine-tuned 7B model no
+  better than the untuned general-purpose baselines, or the gap disappears
+  when prompts omit the detection hints. Automatic check flagged: figures
+  not in the source: 0.29.
+submitted_by: agent:claude-opus-5@Russ-Miller

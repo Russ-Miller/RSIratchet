@@ -1,0 +1,47 @@
+arxiv_id: "2605.18073"
+title: "A-ProS: Towards Reliable Autonomous Programming Through Multi-Model
+  Feedback"
+url: https://arxiv.org/abs/2605.18073
+drafted_at: 2026-11-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: For LLM agents solving competitive programming problems over up to
+  three refinement rounds against a live judge, carrying the full conversation
+  history (prior failed solutions, verdicts and critic hints) into each
+  refinement raises final acceptance over stateless refinement that embeds the
+  same failure text in a fresh prompt.
+kind: observation
+backing_strength: single-paper
+scope_condition: Competitive programming problems (ICPC World Finals and
+  Codeforces 1200-1800) with GPT-4/GPT-5 generators paired with a separate
+  debugging critic model; four total submissions per problem; ablation on 47
+  sampled problems.
+technique: ""
+proposed_technique: Keep generator and critic conversation state across refinement rounds
+technique_summary: Separate the solution generator from a debugging critic
+  model and pass each agent its full accumulated message history (problem,
+  every prior failed solution, judge verdict and critic feedback) at each
+  refinement round, rather than resetting context between rounds.
+technique_kind: process
+technique_validated_by: "Paired ablation on 47 problems with the stateless
+  condition receiving identical verdict and hint text but cleared context:
+  +8.5-10.6 percentage points at Itr3 and 2.9-3.5x lower error repetition;
+  bootstrap 95% CIs [0.00,+0.15] (GPT-5) and [0.00,+0.11] (GPT-4), exact
+  McNemar p approx 0.063; full-set runs show GPT-5 going from 39 to 85-90
+  accepted of 367."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A larger paired ablation in which stateless refinement, given the
+  same verdict and critic text in each fresh prompt, matches stateful
+  refinement's final acceptance rate and error-repetition rate at equal
+  submission budget.
+evidence_note: Measured, but the key causal claim rests on a 47-problem paired
+  ablation whose bootstrap confidence intervals touch zero and whose McNemar p
+  is above 0.05; headline 367-problem numbers compare workflows, not context
+  conditions. Baseline comparison reports 2.2-2.3x larger gains than
+  multi-round stateless, but no matched-compute accounting for the extra
+  tokens persistent context consumes.
+confidence: low

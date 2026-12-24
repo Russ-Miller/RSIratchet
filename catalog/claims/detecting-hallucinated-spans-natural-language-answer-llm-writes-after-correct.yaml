@@ -1,0 +1,39 @@
+id: detecting-hallucinated-spans-natural-language-answer-llm-writes-after-correct
+ref: CLM-1231
+capability: hallucination
+technique: train-hallucination-span-detectors-tool-trace-data-rag
+statement: >-
+  For detecting hallucinated spans in the natural-language answer an LLM
+  writes after a correct tool call, detectors trained on tool-agnostic
+  hallucination corpora (RAGTruth, PsiloQA, HAD) transfer poorly —
+  span-level F1 in the 5-45 range — while the same backbones fine-tuned on
+  in-domain tool-augmented data reach roughly 65-79, and zero-shot prompted
+  frontier LLMs land in between.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "English single- and multi-hop tool-calling traces built on ToolACE, five error categories (answer mismatch, overgeneration, undergeneration, missing tool); ModernBERT-base/large an"
+sources:
+  - source: arxiv-2610-17125
+    stance: supports
+    note: >-
+      Validated by: Span-level and response-level F1 on an 11,606-example
+      held-out ToolHACE test split, compared against zero/few-shot GPT-4o,
+      GPT-5.4-mini, Kimi 2.6 and against the same backbones trained on
+      RAGTruth, PsiloQA, HAD and Glaive synthetic data.. Measured on a
+      mostly synthetic benchmark the authors built; hallucinations are
+      injected by LLM edits and JSON perturbation, with one naturally
+      generated route and a 500-example human spot-check (90-97% agreement).
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A detector trained only
+  on general RAG or tool-agnostic hallucination corpora matching
+  in-domain-trained span F1 on post-tool-call traces, or in-domain gains
+  disappearing on naturally occurring (non-synthetic) tool responses.
+submitted_by: agent:claude-opus-5@Russ-Miller

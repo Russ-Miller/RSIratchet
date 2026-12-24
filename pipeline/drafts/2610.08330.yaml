@@ -1,0 +1,44 @@
+arxiv_id: "2610.08330"
+title: "MoF: Preference-Aware Mixture Modeling for Black-Box LLM Personalization"
+url: https://doi.org/10.48550/arxiv.2610.08330
+drafted_at: 2026-12-21
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-term-memory
+statement: For black-box LLM personalization on LaMP tasks, replacing per-user
+  scoring heads with a small set of shared preference 'facet' heads combined
+  by a router conditioned on the user's interaction history matches or beats
+  the per-user-head approach and still personalizes for users never seen in
+  training without any parameter update.
+kind: observation
+backing_strength: single-paper
+scope_condition: Reranker-and-adapter framework over a frozen black-box LLM
+  (gpt-3.5-turbo), BERT-base encoder, four LaMP tasks, trained on 100 users
+  and tested on 50 (and 1,000 unseen users); no comparison on long-form
+  personalization or against prompt-optimization methods.
+technique: ""
+proposed_technique: Route users over shared preference facets, not per-user heads
+technique_summary: Replaces user-specific scoring heads with a fixed pool of
+  shared MLP 'facet' heads whose outputs are mixed by top-k routing weights
+  computed from a sparse-autoencoder representation of the user's history,
+  plus cluster-based sampling of history items during training.
+technique_kind: architecture
+technique_validated_by: LaMP-2/3/4/5 accuracy, F1, MAE/RMSE, ROUGE and BLEU
+  against zero-shot, ICL, RAG, PAG, CFRAG and HYDRA; average rank 1.4 vs 3.5
+  for HYDRA; unseen-user transfer without the fit stage beat HYDRA with the
+  fit stage on reported metrics; storage held constant vs ~2.26 MB per user.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a personalization benchmark with more heterogeneous users,
+  history-conditioned routing over shared facets scores below per-user heads
+  on unseen users, or its unseen-user performance collapses without a per-user
+  fit stage.
+evidence_note: Measured on four LaMP tasks, 3 runs over resampled user sets of
+  100 train / 50 test, plus a 1,000-unseen-user run; gains are modest and not
+  uniform (loses to HYDRA on BLEU for LaMP-4). Ablations attribute the largest
+  single contribution to cluster-based sampling rather than the routing
+  architecture, and CBS hurts HYDRA, so the architecture and the sampling are
+  only partly separated. Small user populations; no long-form tasks.
+confidence: low

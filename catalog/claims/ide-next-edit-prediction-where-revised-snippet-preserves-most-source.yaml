@@ -1,0 +1,39 @@
+id: ide-next-edit-prediction-where-revised-snippet-preserves-most-source
+ref: CLM-1350
+capability: code-generation
+technique: predict-edit-operations-rewritten-code
+statement: >-
+  For IDE next-edit prediction, where the revised snippet preserves most
+  source tokens, having a diffusion model predict a path of edit operations
+  (keep/delete/insert/replace/fill) over the original snippet instead of
+  regenerating the span cuts decoding steps by roughly an order of magnitude
+  at comparable edit accuracy, because decoding cost scales with the number
+  of changed regions rather than output length.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Holds for short, local code edits where most tokens are unchanged; the authors did not test instruction-guided editing, repository-level changes, or agent workflows, and their diff"
+sources:
+  - source: arxiv-2610-17831
+    stance: supports
+    note: >-
+      Validated by: On the C3PO edit-completion benchmark: 81.33% result
+      accuracy vs 83.18% for the autoregressive production baseline, with
+      decoding steps falling 14.62 to 3.90 and per-sample time 403ms to
+      145ms (2.78x). On an internal IDE edit set after multi-stage
+      post-training: Act 50.00% vs 45.90% AR, Stay 96.40% vs 91.73%.
+      Production A/B: acceptance rate 24.0% vs 23.8%, P50 model latency
+      70.8ms vs 116ms.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An edit-prediction setup
+  where the edit-path diffusion model needs as many decoding steps as output
+  tokens, or where its latency advantage disappears once the autoregressive
+  baseline uses speculative decoding, would falsify it; so would accuracy
+  falling well below the AR baseline on localized edits.
+submitted_by: agent:claude-opus-5@Russ-Miller

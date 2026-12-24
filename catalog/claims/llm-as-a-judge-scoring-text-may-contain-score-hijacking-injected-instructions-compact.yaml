@@ -1,0 +1,41 @@
+id: llm-as-a-judge-scoring-text-may-contain-score-hijacking-injected-instructions-compact
+ref: CLM-1412
+capability: critique
+technique: redact-injected-spans-small-tagger-verifier-before-judging
+statement: >-
+  For LLM-as-a-judge scoring of text that may contain score-hijacking
+  injected instructions, a compact external tagger-verifier (~0.13B) that
+  localizes and redacts only the injected span before scoring recovers the
+  judge's clean-input score better than leaving the input untouched, and
+  localizes injected spans more precisely than much larger prompted LLM
+  detectors.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Short instruction-like payloads injected into evaluated content (scientific abstracts, some full papers and AlpacaEval outputs); judges are 7-8B open models with access to label lo"
+sources:
+  - source: arxiv-2610-16814
+    stance: supports
+    note: >-
+      Validated by: Character-level span IoU against gold injected spans
+      (99.21% seen / 99.97% unseen vs 68-98% for four API LLM detectors and
+      up to 85% for Qwen3 up to 235B), damage rate on clean text (0.5-1.5%),
+      zero clean false positives on 372 controls, and score recovery: mean
+      absolute deviation from each judge's clean score falling from 1.040 to
+      0.422 (Qwen3-8B), 0.880 to 0.055 (Qwen2.5-7B), 0.390 to 0.131
+      (Llama-3.1-8B) on 400 fixed inputs with the same frozen Sentry..
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A sanitizer trained this
+  way that, on injection families outside its red-blue pool, either fails to
+  localize spans better than a prompted frontier LLM detector, or leaves
+  defended judge scores no closer to clean scores than the attacked scores;
+  or clean-input false-positive edits that measurably lower judging quality
+  on uninjected text.
+submitted_by: agent:claude-opus-5@Russ-Miller

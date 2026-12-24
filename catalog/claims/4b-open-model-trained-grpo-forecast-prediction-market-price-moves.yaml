@@ -1,0 +1,41 @@
+id: 4b-open-model-trained-grpo-forecast-prediction-market-price-moves
+ref: CLM-1025
+capability: forecasting
+technique: train-market-prices-via-group-decomposition-hindsight-regret
+statement: >-
+  For a 4B open model trained with GRPO to forecast prediction-market price
+  moves, the forecasting reward transfers to zero-shot simulation of
+  individual users only when training combines an explicit group-level
+  behavioral decomposition with a curriculum that upweights transitions
+  where a hindsight hint about the driving groups improves the forecast; the
+  decomposition alone, SFT on its traces, or plain GRPO on the same data
+  leave user-simulation scores at or below the untrained backbone.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One 4B backbone (Qwen3-4B) trained on SWM-Bench market transitions, evaluated zero-shot on four user-simulation benchmarks; no replication across backbones or scales."
+sources:
+  - source: arxiv-2610-07062
+    stance: supports
+    note: >-
+      Validated by: Directional accuracy and correlation on SWM-Bench
+      Polymarket (0.674 DA, 0.362 corr, best in table) and zero-shot scores
+      on Humanual, OvertonBench, PRISM, CAD against same-backbone zero-shot,
+      plain GRPO, prompting simulators and supervised simulators; additive
+      ablation on Humanual isolating decomposition, SFT, GRPO and the
+      curriculum.. Measured on one backbone with one training corpus.
+      Ablation (Figure on Humanual) separates decomposition, SFT, GRPO and
+      curriculum, which is what supports the directional claim; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An ablation under matched
+  compute showing plain GRPO on market data, or the behavioral decomposition
+  used as a prompt alone, yields the same zero-shot user-simulation gains as
+  the full curriculum; or the curriculum failing to transfer on other
+  backbones.
+submitted_by: agent:claude-opus-5@Russ-Miller

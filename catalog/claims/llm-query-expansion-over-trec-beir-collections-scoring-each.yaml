@@ -1,0 +1,40 @@
+id: llm-query-expansion-over-trec-beir-collections-scoring-each
+ref: CLM-1441
+capability: hallucination
+technique: drop-expansion-terms-recur-across-randomised-prompts-lack
+statement: >-
+  For LLM query expansion over TREC and BEIR collections, scoring each
+  candidate term by corpus grounding minus its cross-context reproducibility
+  and then selecting a grounded, coverage-maximising subset cuts the number
+  of unsupported injected terms per query sharply (4.3 vs 27.8 for Query2doc
+  and 57.5 for HyDE) while leaving nDCG@10 statistically indistinguishable
+  from generative and corpus-steered expansion.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Six collections (TREC DL'19/'20, TREC-COVID, NFCorpus, FiQA, SciFact) with BM25, SPLADE and Contriever first stages; open instruction-tuned generators 0.5B-9B; grounding threshold "
+sources:
+  - source: arxiv-2610-13810
+    stance: supports
+    note: >-
+      Validated by: nDCG@10 and a new Hallucinated Expansion Term Rate
+      (fraction of injected terms unsupported by any judged relevant
+      document) plus absolute hallucinated-term load, against no-expansion,
+      Query2doc, HyDE, CSQE and MILL on six collections and three
+      retrievers, with paired t-tests and Bonferroni correction over BEIR
+      per-query scores.. Measured on six collections and three retrievers
+      with one main generator (Gemma-2-9B) plus a four-model generator
+      sweep; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication where
+  removing high-reproducibility, ungrounded expansion terms lowers nDCG@10
+  significantly, or where the reduction in unsupported injected terms does
+  not survive against corpus-steered baselines at matched expansion
+  footprint.
+submitted_by: agent:claude-opus-5@Russ-Miller

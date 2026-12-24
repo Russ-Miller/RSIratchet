@@ -1,0 +1,43 @@
+id: 2b-scale-vision-language-action-manipulation-policies-supervising-physical-change-between-current
+ref: CLM-0981
+capability: embodied-control
+technique: supervise-physical-state-deltas-during-pretraining-only
+statement: >-
+  For 2B-scale vision-language-action manipulation policies, supervising the
+  physical change between current and future states during pretraining only
+  — structured state slots, dense optical flow, and natural-language
+  difference text, all read out of dedicated learnable query tokens — raises
+  downstream task success after action-only fine-tuning over the same
+  architecture pretrained with action supervision alone, with no extra
+  inference cost because the auxiliary targets are never decoded at
+  deployment.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "2B VLM backbone with a diffusion action expert, pretrained on ~484 hours of multi-source robot demonstrations with automatically generated transition annotations; evaluated on LIBE"
+sources:
+  - source: arxiv-2610-21306
+    stance: supports
+    note: >-
+      Validated by: LIBERO average success 98.40% vs 95.70% for the
+      dense-VLM-feature baseline and 96.45% for queries pretrained with
+      action supervision only; each of the three signals added alone gave
+      96.90-97.35%. RoboTwin 2.0 90.06% Clean / 89.74% Random vs 88.70/87.98
+      for ZR-0. Real robot 68.0% average over 5 tasks x 40 episodes, +5.5%
+      over pi-0.5. LIBERO-Plus Language perturbation 89.0% vs 82.6% for
+      pi-0.5.. Measured on two simulators plus 200 real-robot trials, with
+      an ablation table separating query mechanism, pretraining data, and
+      each of the three supervision signals. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched-compute
+  replication where pretraining with the three transition losses gives no
+  advantage over pretraining with action loss alone on the same data, or
+  where the gain disappears once the extra annotation compute is given to
+  the action-only baseline as additional demonstrations.
+submitted_by: agent:claude-opus-5@Russ-Miller

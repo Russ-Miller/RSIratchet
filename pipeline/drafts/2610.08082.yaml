@@ -1,0 +1,44 @@
+arxiv_id: "2610.08082"
+title: "POLAR: Ontology-Guided Risk Prevention for Tool-Calling LLM Agents"
+url: https://doi.org/10.48550/arxiv.2610.08082
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: Vetoing a tool-calling agent's mutating calls when no admissible
+  inverse action sequence can be derived raises mean task reward only for
+  weaker agents in state-change-dominated domains (airline), and regresses for
+  high-baseline agents and intent-dominated domains (retail), improving only 8
+  of 18 model-domain cells on tau2-bench.
+kind: observation
+backing_strength: single-paper
+scope_condition: tau2-bench airline/retail/telecom, six agents from 8B to
+  120B, 150 runs per cell, hand-authored per-domain reversibility ontology,
+  hard veto at a fixed threshold; task reward is the only outcome measured.
+technique: ""
+proposed_technique: Veto tool calls with no derivable inverse sequence
+technique_summary: Before a mutating tool call executes, a reverse search over
+  a hand-authored typed action ontology plus the current environment state
+  tries to compose an inverse action sequence and scores it by its weakest
+  step; calls scoring below a threshold are blocked.
+technique_kind: tooling
+technique_validated_by: Mean task reward on tau2-bench over three domains and
+  six agents (150 attempted runs per cell) against an unguarded baseline plus
+  adapted InferAct and saga_lite arms; a paired re-analysis of the primary
+  cell (qwen3-8B airline) gives +0.119 with bootstrap CI [+0.057, +0.184].
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A run where the same gate raises task reward for high-baseline
+  agents or in retail, or where the gain does not decline with baseline reward
+  across a larger set of agents.
+evidence_note: Measured on a public synthetic benchmark; 18 cells, three arms
+  plus baseline. The per-domain slope fits are six points each and the
+  baseline appears on both axes, so the trend is coupled rather than causal.
+  The paper's own tier ablation shows a T1-only configuration, which admits no
+  inverse edge and so acts as a blanket veto, matching the full ontology
+  (+0.087 vs +0.080, overlapping intervals), so the structural reverse search
+  is not shown to contribute beyond conservative refusal. Reward is not a harm
+  label and blocked calls carry no independent harm annotation.
+confidence: medium

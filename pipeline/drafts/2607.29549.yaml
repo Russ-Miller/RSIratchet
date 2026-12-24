@@ -1,0 +1,50 @@
+arxiv_id: "2607.29549"
+title: "AMTFV: Agentic Mathematical Tool-Flow Verification for LLM Self-Correction"
+url: https://arxiv.org/abs/2607.29549
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: self-repair
+statement: For math self-correction on competition problems, having the model
+  first state the verification target as a structured context-object-return
+  request and delegating execution to a separate math-tool agent corrects more
+  initially wrong answers than program-driven verification where the model
+  writes the verification code directly, and than natural-language reflection.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Five competition math datasets (AIME 2024/2025, BRUMO 2025,
+  HMMT Feb 2025, AMO Bench; 170 problems) across seven DeepSeek/GPT/Gemini
+  configurations, max 3 correction rounds, same initial candidate answer for
+  every method; gains concentrate where verification needs 2+ tool calls and
+  vanish on low-complexity items.
+technique: ""
+proposed_technique: Specify the verification target before writing any code
+technique_summary: The verifying model pauses mid-reasoning to emit a
+  structured mathematical request (context, object, return operation), a
+  separate toolbox agent turns it into a SymPy/itertools/Fraction call, and
+  the returned exact result drives answer adjudication, answer revision, or
+  revision of the verification workflow itself.
+technique_kind: tooling
+technique_validated_by: Final-answer accuracy against natural-language
+  reflection (Self-Refine, Reflexion, CheckList), self-consistency CoT, and
+  ProgCo/ProgCo-Py program-driven verification on the same initial answers and
+  iteration budget; best average over the strongest baseline by up to 8.3
+  points, with transition matrices over 1190 instances showing
+  wrong-to-correct 18.4% vs 12.2% and correct-to-wrong 2.8% vs 4.2%.
+stance_on_existing: supports
+related_claim_id: external-feedback-repair-works-only-with-real-grounding
+stance_reason: Exact symbolic tool output is the grounding signal, and the
+  methods relying on unaided self-critique mostly lost accuracy relative to
+  the initial answer under the strong thinking-model setting.
+falsifier: A matched comparison where a model asked to write verification
+  programs directly, at equal token and iteration budget, corrects as many
+  wrong answers as the decoupled request-plus-tool-agent interface across
+  several model families.
+evidence_note: Measured, single paper, 170 problems x 7 model settings, with a
+  fair shared initial answer and fixed iteration cap, plus transition-matrix
+  and complexity-bin breakdowns. The design does not separate the decoupled
+  interface from the added workflow-revision agent and the exact-arithmetic
+  backend, so the attribution to specification-before-code is argued rather
+  than isolated; no ablation of MTF alone.
+confidence: low

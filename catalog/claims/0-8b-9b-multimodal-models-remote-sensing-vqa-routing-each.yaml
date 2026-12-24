@@ -1,0 +1,41 @@
+id: 0-8b-9b-multimodal-models-remote-sensing-vqa-routing-each
+ref: CLM-0957
+capability: visual-grounding
+technique: gate-self-revision-diagnosis-plus-answer-correctness
+statement: >-
+  For 0.8B-9B multimodal models on remote sensing VQA, routing each response
+  through a gate that skips revision when a hallucination detector finds
+  nothing, rewrites fully when both reasoning and answer are wrong, and
+  revises only the reasoning when the answer is already correct, raises
+  average benchmark accuracy over the same backbone and over RL without the
+  reflection step, while keeping the rate of revisions that break a correct
+  answer low throughout training.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3.5 backbones at 0.8B/4B/9B, remote sensing image QA; requires a trained structured hallucination detector that outputs type, cause and supporting visual evidence; gains are no"
+sources:
+  - source: arxiv-2610-18369
+    stance: supports
+    note: >-
+      Validated by: Average score over MME-RealWorld-RS, RSVQA-HR, CHOICE
+      and LHRS against the untuned Qwen3.5 backbone (+11.64 at 0.8B, +5.90
+      at 4B, +3.29 at 9B) and against ablations removing RL or removing
+      self-reflection, plus training-dynamics plots showing
+      answer-degradation rate staying flat as reward rises.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-24
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An ablation replacing the
+  gate with unconditional full rewriting that matches the gated version's
+  benchmark average and answer-degradation rate would show the routing adds
+  nothing. Drafted stance toward
+  7b-vision-language-models-llava-1-5-7b-qwen-vl-chat-inference-time-hidden-state-steering:
+  supports -- Both find that hallucination correction must be gated on a
+  grounding signal rather than applied to every output, since indiscriminate
+  correction damages already-good generations.
+submitted_by: agent:claude-opus-5@Russ-Miller
