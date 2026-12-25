@@ -1,0 +1,56 @@
+arxiv_id: "2607.03751"
+title: "Look Before You Leap: Distilling Tree Search into Action Evaluation
+  for Frozen VLA Models"
+url: https://doi.org/10.48550/arxiv.2607.03751
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: "For frozen vision-language-action policies on manipulation and
+  embodied-reasoning tasks, much of the single-shot failure is an
+  action-selection failure rather than a missing-skill failure: successful
+  actions already sit in the sampled output distribution (33% pass@1 rising to
+  92% pass@32), so reranking several sampled candidates with a learned
+  long-horizon value model raises success without touching the backbone."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Holds in the intermediate-difficulty regime; tasks the base
+  policy nearly saturates gain little (0.84 to 0.99 at pass@4) and tasks far
+  outside its capability gain little (0.02 to 0.50 at pass@32). Gains measured
+  on EmbodiedBench, RoboTwin 2.0, SimplerEnv and a dual-arm Agilex PiperX; the
+  evaluator was trained from simulator-backed search.
+technique: ""
+proposed_technique: Distil tree-search returns into a Q-model that reranks frozen-policy actions
+technique_summary: Run Monte-Carlo tree search over a frozen VLA's own output
+  distribution in simulation, distil the empirical returns into a small
+  LoRA-tuned Q-value model with an ensemble of value heads, and at deployment
+  have the frozen policy propose N candidate actions and execute the one with
+  the highest uncertainty-regularised Q-value, with no simulator access at
+  runtime.
+technique_kind: process
+technique_validated_by: "Success rate against direct execution of the same
+  frozen proposer: EmbodiedBench +15.4 (EB-Habitat) and +13.2 (EB-Navigation)
+  averaged over five backbones; RoboTwin 2.0 pi-0.5 62.72 to 67.78 and FastWAM
+  77.72 to 79.72; SimplerEnv pi-0 38.5 to 50.7 against RoboMonkey at 46.3 and
+  TACO/V-GPS selectors on RoboTwin; real robot 42.8% to 55.6% over 250 trials.
+  Ablations: replacing the Q-model with majority voting drops EB-Navigation
+  56.11 to 43.33, dropping MCTS supervision drops it to 50.83,
+  single-candidate drops it to 39.17."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A frozen VLA whose pass@k curve stays flat as k grows (so successes
+  are genuinely absent from the output distribution), or a setting where a
+  trained candidate reranker fails to beat single-shot execution of the same
+  frozen proposer at matched candidate budgets.
+evidence_note: "Measured, not argued. Pass@k from 50 rollouts per task on
+  three benchmarks with two proposers. Technique validated against the same
+  frozen proposer and against two prior selectors (V-GPS, TACO) plus
+  RoboMonkey, with component ablations and a search-data scaling curve that
+  has not saturated. Weaknesses: evaluator supervision comes from simulator
+  search, so the design does not isolate how much transfers without simulator
+  access during training; real-robot evaluator was additionally adapted on 500
+  demonstrations, so the real-world gain is not purely from distilled search;
+  several per-category results regress even where averages rise."
+confidence: medium

@@ -1,0 +1,46 @@
+id: discrete-token-vision-language-action-policies-decomposing-each-pose-increment-into-unit
+ref: CLM-1239
+capability: embodied-control
+technique: tokenize-action-direction-magnitude-separately
+statement: >-
+  For discrete-token vision-language-action policies, decomposing each pose
+  increment into a unit direction plus a separate magnitude channel before
+  normalization and tokenization raises manipulation success over tokenizing
+  raw normalized pose increments, and the gap is largest under
+  mixed-embodiment co-training, where raw binning degrades as datasets are
+  added.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Discrete-token (autoregressive) VLA models with delta end-effector action spaces; shown with a 0.23B Florence-2 backbone on LIBERO, SimplerEnv Bridge tasks, and four Franka real-ro"
+sources:
+  - source: arxiv-2609-28865
+    stance: supports
+    note: >-
+      Validated by: Success rate against the same tokenizer on raw pose
+      increments: LIBERO average 88.5->92.3 (uniform binning) and 88.0->91.9
+      (BEAST); SimplerEnv five-dataset co-training 33.0% vs 43.3% overall
+      (10.3 points, bootstrap CI 5.0-15.7, McNemar p=0.003, 300 matched
+      trials); real-robot four-task average 60.0->73.3 without pretraining
+      and 65.0->76.7 with; path-tracking DTW 20.5% lower than binning under
+      speed-varied demonstrations.. Measured across three settings with
+      matched backbones and tokenizers; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A controlled comparison
+  where direction-scale decomposition is applied to a discrete-token VLA and
+  success rates match or fall below raw-increment tokenization, particularly
+  where adding heterogeneous datasets helps both representations equally.
+  Drafted stance toward
+  vision-language-action-manipulation-policies-trained-pooled-multi-embodiment-data-making-same:
+  supports -- It is a second instance of making the same physical motion
+  numerically consistent across sources being what turns added
+  multi-embodiment data from harmful into helpful: raw binning fell from
+  40.0% to 33.0% when four datasets were added while the decomposed
+  representation rose from 40.7% to 43.3%.
+submitted_by: agent:claude-opus-5@Russ-Miller

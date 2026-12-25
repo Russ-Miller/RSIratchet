@@ -1,0 +1,39 @@
+id: streaming-video-language-models-must-answer-3d-spatial-questions-mid-stream
+ref: CLM-1727
+capability: video-temporal-reasoning
+technique: fuse-causal-geometry-tokens-per-frame-supervise-expected
+statement: >-
+  For streaming video-language models that must answer 3D spatial questions
+  mid-stream, adding per-frame geometry tokens from a frozen causal geometry
+  encoder contributes most of the accuracy gain, while a differentiable
+  response-time loss mainly improves when the model answers and only on
+  questions whose evidence arrives after the query.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "7-8B-class streaming VLM fine-tuned on a ScanNet-derived streaming spatial QA split; evaluated on streaming conversions of VSTI-Bench and VSI-Bench"
+sources:
+  - source: arxiv-2610-08713
+    stance: supports
+    note: >-
+      Validated by: Cumulative ablation on StreamVSTI-Bench over a
+      fine-tuned Streamo baseline: geometry tokens raised charitable
+      accuracy 44.05 to 48.37 and cut mean response-time error 0.35s to
+      0.18s; adding the response-time loss gave 49.20 and 0.12s overall,
+      with future-only timing error falling 0.52s to 0.35s. Strict-mode
+      average 48.80 vs 43.99 for the best streaming baseline.. Measured on
+      one architecture and one training split, with a single cumulative
+      ablation (no seeds or confidence intervals). [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An ablation on
+  comparable streaming spatial QA in which the response-time loss raises
+  accuracy as much as or more than the geometry tokens, or in which its
+  timing gain is no larger on query-precedes-evidence questions than on
+  immediately answerable ones.
+submitted_by: agent:claude-opus-5@Russ-Miller

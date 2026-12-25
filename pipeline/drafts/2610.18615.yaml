@@ -1,0 +1,46 @@
+arxiv_id: "2610.18615"
+title: "VideoJev: System One Model for Video Understanding and Interaction"
+url: https://doi.org/10.48550/arxiv.2610.18615
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: For video MLLMs doing temporal grounding and multiple-choice video
+  QA, replacing autoregressive answer decoding with a shared head that scores
+  candidate intervals and textual options against the video raises accuracy
+  over the same backbone fine-tuned autoregressively on identical data (+1.3
+  mean grounding mIoU, +1.9 mean QA), and cuts per-query latency several-fold
+  because the video prefix is encoded once and reused.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 4B dense and 35B-A3B MoE Qwen backbones; closed candidate
+  sets (timestamp intervals, 4-5 answer options); three grounding and four
+  long-video QA benchmarks; does not cover open-ended generation.
+technique: ""
+proposed_technique: Score candidate intervals and options instead of decoding answers
+technique_summary: Strip the LM output head from a video MLLM and attach a
+  shared scorer that rates each candidate time interval or answer option
+  against the video, decoding a span or option from the scores while reusing
+  the cached video prefix across queries.
+technique_kind: architecture
+technique_validated_by: Compared against the untuned backbones (Instruct and
+  Thinking modes) and, critically, against an autoregressive fine-tune of the
+  same backbone on exactly the same post-training data and schedule; metrics
+  R1@0.3/0.5/0.7 and mIoU on Charades-STA/ActivityNet/QVHighlights, accuracy
+  on LVBench/Video-MME/LongVideoBench/MLVU, plus measured forward latency on
+  full test sets.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An autoregressive fine-tune on matched data and compute matching or
+  beating the scoring head on grounding mIoU and QA accuracy, or the latency
+  advantage disappearing once the generative baseline also reuses the video
+  prefix.
+evidence_note: Measured on seven benchmarks at two model scales; the
+  matched-data autoregressive control is the key design element isolating
+  architecture from data, but it is a single-stage single-seed comparison with
+  modest margins (1.3-1.9 points) and no variance reported. The QA
+  option-scoring setup assumes a closed candidate list, so the result does not
+  speak to open-ended video answering.
+confidence: medium

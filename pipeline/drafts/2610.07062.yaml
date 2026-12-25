@@ -1,0 +1,49 @@
+arxiv_id: "2610.07062"
+title: Learning to Simulate Individuals from Macro Social Signals
+url: https://doi.org/10.48550/arxiv.2610.07062
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: forecasting
+statement: For a 4B open model trained with GRPO to forecast prediction-market
+  price moves, the forecasting reward transfers to zero-shot simulation of
+  individual users only when training combines an explicit group-level
+  behavioral decomposition with a curriculum that upweights transitions where
+  a hindsight hint about the driving groups improves the forecast; the
+  decomposition alone, SFT on its traces, or plain GRPO on the same data leave
+  user-simulation scores at or below the untrained backbone.
+kind: observation
+backing_strength: single-paper
+scope_condition: One 4B backbone (Qwen3-4B) trained on SWM-Bench market
+  transitions, evaluated zero-shot on four user-simulation benchmarks; no
+  replication across backbones or scales.
+technique: ""
+proposed_technique: Train on market prices via group decomposition and
+  hindsight-regret curriculum
+technique_summary: GRPO-trains a model to forecast prediction-market prices
+  through a reasoning trace that names representative participant groups,
+  their belief updates and interactions, with training examples sampled by how
+  much a hindsight hint about the driving groups improves the forecast and by
+  whether the example still has mixed success within a rollout group.
+technique_kind: training
+technique_validated_by: Directional accuracy and correlation on SWM-Bench
+  Polymarket (0.674 DA, 0.362 corr, best in table) and zero-shot scores on
+  Humanual, OvertonBench, PRISM, CAD against same-backbone zero-shot, plain
+  GRPO, prompting simulators and supervised simulators; additive ablation on
+  Humanual isolating decomposition, SFT, GRPO and the curriculum.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation under matched compute showing plain GRPO on market
+  data, or the behavioral decomposition used as a prompt alone, yields the
+  same zero-shot user-simulation gains as the full curriculum; or the
+  curriculum failing to transfer on other backbones.
+evidence_note: Measured on one backbone with one training corpus. Ablation
+  (Figure on Humanual) separates decomposition, SFT, GRPO and curriculum,
+  which is what supports the directional claim; but the two user-simulation
+  metrics it isolates come from a single benchmark judged by an LLM, and no
+  compute-matched control is reported for the curriculum's extra probing cost.
+  Downstream synthetic-data gain (+15.5 points, +13.2 over backbone-generated
+  data) is a separate single measurement.
+confidence: low

@@ -1,0 +1,52 @@
+arxiv_id: "2606.02835"
+title: "Thinking Past the Answer: Evaluating Harmful Overthinking in Large
+  Reasoning Models"
+url: https://doi.org/10.48550/arxiv.2606.02835
+drafted_at: 2026-12-02
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: cutting-to-the-chase
+statement: "In large reasoning models (multimodal and language-only) given
+  unconstrained chain-of-thought, a large share of trajectories reach the
+  correct answer at an early prefix and then lose it: forcing an answer at the
+  first correct prefix beats the model's default full-length output across all
+  tested models and benchmarks (e.g. Qwen3 on AIME2025 58.3 to 91.7), so the
+  limit is knowing when to stop rather than how much to reason."
+kind: observation
+backing_strength: single-paper
+scope_condition: Five multimodal reasoning models on six vision-language/math
+  benchmarks plus two language-only models on GPQA and AIME2025; the stopping
+  point is chosen with ground-truth access, so it is an oracle upper bound,
+  not a deployable method.
+technique: ""
+proposed_technique: Score reasoning at the first correct prefix, not the final answer
+technique_summary: Split a reasoning trace into utterance-level prefixes,
+  append a forced-answer template to each, and record where the correct answer
+  first appears and whether it survives to termination, separating
+  redundant-but-harmless continuation from continuation that overwrites a
+  correct answer.
+technique_kind: process
+technique_validated_by: Applied to five multimodal LRMs on VMCBench,
+  MathVision, MathVista, MMStar, MathVerse, AI2D and two language-only LRMs on
+  GPQA/AIME2025; reports accuracy, utterance length and a harmful-overthinking
+  rate (correct prefix reached, final answer wrong) of roughly 4-26%
+  multimodal and 20-33% language-only, with answers extracted by a separate
+  fixed model.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A prefix-level sweep on the same or newer reasoning models showing
+  the first-correct-prefix answer is no better than the model's own terminal
+  answer, or that the apparent gain disappears once the forced-answer template
+  is varied (i.e. it is an artifact of the probing intervention rather than
+  genuine early correctness).
+evidence_note: "Measured, not argued: prefix-level forced answering across 5
+  multimodal + 2 language models and 8 benchmarks, with a stated
+  harmful-overthinking rate and a failure taxonomy over 4,842 harmful traces
+  labelled by an LLM judge. Design does not isolate whether the forced-answer
+  template itself manufactures early correctness (no control for guessing on
+  multiple-choice, though the free-form/multiple-choice contrast argues
+  against pure chance). Oracle stopping is not achievable at deployment, and
+  early-stopping heuristics tested here did not capture the gain."
+confidence: medium

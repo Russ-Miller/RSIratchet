@@ -1,0 +1,45 @@
+id: agents-answering-multi-hop-knowledge-graph-questions-routing-graph-calls-through
+ref: CLM-1154
+capability: multi-step-reasoning
+technique: explore-graph-code-keep-results-persistent-state
+statement: >-
+  For agents answering multi-hop knowledge-graph questions, routing graph
+  calls through a persistent Python REPL — where results stay in program
+  state and only selected evidence is printed into context — raises accuracy
+  over calling the same graph functions as tools whose outputs enter the
+  conversation, and the gain comes from the search reaching the target
+  entity more often rather than from better interpretation once it is
+  reached.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "100 questions over a frozen Wikidata snapshot, two models (gpt-6-luna, Qwen3.8-27B), 13 shared graph functions; graph-call budgets were not matched between interfaces, so the code "
+sources:
+  - source: arxiv-2610-06650
+    stance: supports
+    note: >-
+      Validated by: On 100 Wikidata questions, correct answers rose 49->61
+      (gpt-6-luna) and 60->74 (Qwen3.8-27B) versus direct tool calling over
+      the same 13 functions; multi-hop 9->19 and 20->28 of 50; runs touching
+      the target entity 17->35 and 27->39, with post-target answer rate
+      unchanged.. Measured on only 100 questions and two models, with the
+      baseline implemented in a different SDK and with unequal graph-call
+      budgets (15,575 vs 13 calls per run for gpt-6-luna), so the interface
+      effect is confounded with search volume; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A
+  matched-graph-call-budget comparison on a larger question set showing the
+  REPL interface gives no accuracy advantage, or showing its advantage comes
+  from higher post-target answer accuracy rather than from reaching the
+  target more often. Drafted stance toward
+  managing-context-explicitly-paging-information-out-bounded-window:
+  supports -- Keeping retrieved graph results outside the model's context
+  and inspecting them selectively outperformed appending every tool output
+  to the conversation on long-horizon search.
+submitted_by: agent:claude-opus-5@Russ-Miller

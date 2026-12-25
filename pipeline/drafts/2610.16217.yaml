@@ -1,0 +1,49 @@
+arxiv_id: "2610.16217"
+title: "RefTAG: Reflection-aware Temporal Audio Grounding in Large Audio
+  Language Models"
+url: https://doi.org/10.48550/arxiv.2610.16217
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: audio-understanding
+statement: For large audio-language models doing temporal audio grounding,
+  making the model emit a draft interval set, a discrete count action
+  (keep/add/remove) and boundary action
+  (keep/left/right/expand/shrink/adjust), then revised intervals in one
+  response raises mIoU over supervised fine-tuning on the final intervals
+  alone, but the gain concentrates on short environmental clips and is near
+  zero on long-form recordings where finding the relevant evidence, not fixing
+  counts or endpoints, is the limit.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One 30B omni audio backbone (Qwen3-Omni-30B-A3B-Instruct),
+  8,228 queries across Clotho-derived grounding, LAT-Audio long-form, and
+  TAG-Bench; frozen audio tower; single-run results.
+technique: ""
+proposed_technique: Draft intervals, declare count and boundary actions, then revise
+technique_summary: Train the model on trajectories that contain a draft
+  interval set, a discrete count action and boundary action diagnosing the
+  error type, and a revised interval set, then reinforce it with a reward
+  mixing final interval quality and the measured draft-to-final quality
+  change.
+technique_kind: training
+technique_validated_by: "Query-weighted mIoU over 8,228 queries against a
+  matched final-answer-only SFT baseline sharing initialization, data and
+  schedule: +1.74 points; TAG-Bench mIoU 36.55 to 38.26, further to 38.50 with
+  RL; drafts scored 24.28 points of quality above a count- and width-matched
+  random-placement baseline; revision raised quality 0.6487 to 0.7526 overall
+  but -0.0034 on LAT-Audio."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched final-answer SFT baseline equalling or beating Re-CoT-SFT
+  mIoU on short-clip grounding, or long-form datasets showing draft-to-final
+  revision gains comparable to short-clip ones.
+evidence_note: Measured on three datasets with a matched-supervision SFT
+  control that differs only in response structure, which isolates the
+  protocol. Gains are small (1.74 points query-weighted, 0.40 from RL on
+  multi-target) and single-run with no variance reported. The short-vs-long
+  split rests on one long-form dataset, so the evidence-finding explanation is
+  argued rather than tested.
+confidence: medium

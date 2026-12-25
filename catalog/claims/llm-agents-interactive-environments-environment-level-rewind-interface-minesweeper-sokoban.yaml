@@ -1,0 +1,41 @@
+id: llm-agents-interactive-environments-environment-level-rewind-interface-minesweeper-sokoban
+ref: CLM-1406
+capability: long-horizon-execution
+technique: roll-back-environment-keep-distilled-reflection
+statement: >-
+  For LLM agents in interactive environments with an environment-level
+  rewind interface (MineSweeper, Sokoban, ALFWorld, ScienceWorld, 4B
+  backbone), simply exposing the rewind primitive to an untrained or
+  standard-RL-trained policy does not reliably help and often lowers
+  single-trial success, while a policy trained to decide when to rewind and
+  what to distill from the abandoned branch gains on every benchmark.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Four text-based interactive benchmarks, Qwen3-4B base, 60-call budget per trial, environments where state restoration is possible."
+sources:
+  - source: arxiv-2610-13058
+    stance: supports
+    note: >-
+      Measured on four benchmarks with three evaluation seeds and matched
+      sampling budgets; baselines were given the same rewind interface,
+      which isolates the training from the interface. Single model scale
+      (4B), single paper, no human or independent replication;
+      progress-difference reward requires an environment-verifiable progress
+      measure, limiting transfer to open-ended settings.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An untrained agent given
+  the same rewind interface matching or beating the trained policy's T@1/T@3
+  on these benchmarks at equal call budget, or the trained policy showing no
+  gain over no-rewind execution. Drafted stance toward
+  long-horizon-llm-agents-environments-where-erroneous-action-changes-world:
+  supports -- Ablations show removing either model-initiated rewind or
+  distilled reflection costs success, matching the claim that neither
+  intervention alone suffices.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,49 @@
+arxiv_id: "2610.21537"
+title: Functional Subnetwork Localization for Efficient Continual Learning in
+  Large Language Models
+url: https://doi.org/10.48550/arxiv.2610.21537
+drafted_at: 2026-12-20
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: fine-tuning-retention
+statement: In a 1.5B instruct LLM fine-tuned sequentially on a large
+  instruction stream, restricting parameter updates and optimizer state to the
+  top-gradient-attribution coordinates associated with the input's cognitive
+  category retains more general-benchmark ability than full-parameter AdamW
+  and than selecting the same number of minimum-attribution or random
+  coordinates.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One 1.5B base model (Qwen3-1.5B), one 1.4M-instruction
+  stream, five Chinese/code/math generative benchmarks; six Bloom's-taxonomy
+  categories with a frozen classifier doing the routing.
+technique: ""
+proposed_technique: Route each example to its cognition-attributed subnetwork
+technique_summary: Gradient attribution picks the top-p% weight coordinates
+  per cognitive category, a frozen classifier routes each training example to
+  one category, and a state-serialized AdamW keeps moments only for those
+  coordinates.
+technique_kind: training
+technique_validated_by: Average accuracy across HumanEval-CN,
+  GaokaoBench_2010, CMMLU, CEVAL and GSM8K (38.92% vs 24.23% full-parameter
+  AdamW, 27.36% min-gradient ablation, 25.95% random ablation), plus
+  per-benchmark forgetting and incremental-learning rates against the base
+  model, and SVD subspace-overlap and principal-angle comparisons to the base
+  weights.
+stance_on_existing: supports
+related_claim_id: 7-8b-open-weight-instruct-models-fully-fine-tuned-single-domain-dataset
+stance_reason: Both find that confining updates to a selected subset of
+  parameters, chosen by an activation or gradient criterion, retains far more
+  general-benchmark ability than full-parameter fine-tuning.
+falsifier: Selecting the same number of coordinates at random, or by minimum
+  attribution, gives equal or better average benchmark accuracy and equal
+  forgetting rates than the cognition-attributed selection under the same
+  budget.
+evidence_note: Measured on one backbone and one instruction stream against ~15
+  PEFT/MEFT baselines; the two ablations isolate the attribution criterion
+  from the sparsity itself, which is the strongest part of the design. No seed
+  variance reported, several baseline numbers are degenerate (0.00 on CMMLU),
+  and CiMEO is top on no individual benchmark, so the claim rests on the
+  average plus the ablations.
+confidence: low

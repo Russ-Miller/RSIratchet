@@ -1,0 +1,48 @@
+arxiv_id: "2610.19996"
+title: Gray-Box Hallucination Detection in LLMs with Token Identities
+url: https://doi.org/10.48550/arxiv.2610.19996
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For gray-box hallucination detection that reads only the top-K
+  token probabilities emitted during generation, the probability-only
+  representation discards which tokens carried the mass, so attaching a fixed
+  per-token identity code to each candidate probability raises answer-level
+  detection AUROC, and the identities of the non-selected candidates carry
+  most of that added signal.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Short-answer QA (HotpotQA, TriviaQA, NQ-with-context),
+  top-K=10 candidates, three open-weight models (Gemma-4-12B, Llama-3.2-3B,
+  Ministral-3-8B) plus GPT-4.1; labels are automatic string match; requires an
+  API that exposes candidate strings and probabilities.
+technique: ""
+proposed_technique: Feed candidate token identities, not just their probabilities
+technique_summary: Retokenize each top-K candidate string with a shared
+  external tokenizer, mean-pool fixed random codes for its subtokens, fuse
+  each code with its probability through a small MLP, and aggregate the
+  sequence with a transformer trained for answer-level factuality.
+technique_kind: training
+technique_validated_by: "Test ROC-AUC against a probability-only learned
+  baseline (LOS-Net) and classical confidence scoring across nine
+  model-dataset cells: mean 72.09% to 79.09%, better in all nine; GPT-4.1
+  67.39% to 71.84%; better than transferred LOS-Net in 17 of 18 cross-model
+  transfers; ablation retraining with only non-actual identity codes matched
+  or exceeded the full detector in all nine cells."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An identity-aware detector built this way fails to beat a matched
+  probability-only detector on new QA suites or models, or an ablation shows
+  the gain comes from extra parameters rather than from identity information
+  (e.g. identity codes randomized per occurrence give the same lift).
+evidence_note: "Measured on 3 open-weight models x 3 QA benchmarks plus
+  GPT-4.1, means over 36 hyperparameter-seed runs, with a strong learned
+  probability-only baseline. Code-source and channel ablations isolate that
+  pretrained semantic embeddings are not needed and that non-actual candidates
+  carry the signal. Not isolated: labels are automatic string match, only one
+  external tokenizer, and the external-tokenizer subtoken sharing means codes
+  are not purely arbitrary identifiers, which the authors acknowledge."
+confidence: medium

@@ -1,0 +1,40 @@
+id: auxiliary-world-modeling-loss-co-trained-rl-1-5b-8b-language-agents
+ref: CLM-1171
+capability: state-tracking
+technique: supervise-only-decision-relevant-observation-units-world-modeling
+statement: >-
+  When an auxiliary world-modeling loss is co-trained with RL for 1.5B-8B
+  language agents on retrieval QA and web-shopping tasks, supervising only
+  the observation units that best support the policy's actual next response
+  beats supervising the full next observation, which can itself fall below
+  plain RL because decision-irrelevant observation content adds prediction
+  pressure without training signal.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Text agents with structured textual observations (retrieval sentences, web UI blocks) under on-policy RL (GRPO, PPO, RLOO, GMPO); observation units must be segmentable."
+sources:
+  - source: arxiv-2610-19642
+    stance: supports
+    note: >-
+      Validated by: Exact Match on single-hop (NQ, TriviaQA, PopQA) and
+      multi-hop QA (HotpotQA, 2Wiki, MuSiQue, Bamboogle) plus WebShop
+      success/score, against RL-only and full-observation world modeling
+      (ECHO); gains across 2 primary and 3 extra backbones and 4 RL
+      algorithms; ablations removing selection (-1.32/-1.75 EM) and
+      confidence weighting (-0.95/-0.40 EM).. Measured on 8 public
+      benchmarks, 5 backbones (1.5B-8B), 4 RL algorithms, LoRA rank 32,
+      greedy decoding. Gains are modest (1-4 EM points) and single-seed with
+      no variance reported. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A run where
+  full-observation world modeling matches or beats response-support-selected
+  targets at equal compute on the same benchmarks, or where removing the
+  selection step costs nothing.
+submitted_by: agent:claude-opus-5@Russ-Miller

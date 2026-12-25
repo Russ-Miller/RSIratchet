@@ -1,0 +1,46 @@
+arxiv_id: "2609.22538"
+title: "FRAMES: Failure Recovery And Monitoring of Embodied Skills for
+  Humanoid Loco-Manipulation"
+url: https://arxiv.org/abs/2609.22538
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For humanoid loco-manipulation skills executed by a fixed
+  whole-body controller, a VLM monitor that compares the current multi-view
+  observation against a retained pre-skill baseline plus structured
+  contact/pose deltas detects discrete state-change failures (dropped object,
+  wrong object grasped) near-perfectly while erring on failures whose physical
+  contact is visually ambiguous (hands near but not touching an object, object
+  released but still appearing held).
+kind: observation
+backing_strength: single-paper
+scope_condition: MuJoCo simulation, Unitree G1 with CEER controller,
+  GPT-5.4-mini monitor, 100 teleoperated trials across five scripted task
+  types with matched success/failure pairs; planner and recovery agents
+  bypassed.
+technique: ""
+proposed_technique: Judge each skill against a retained pre-skill baseline observation
+technique_summary: Before each skill starts, store multi-view images and
+  structured state; at ~1 Hz during execution re-query a VLM with both
+  baseline and current views plus a computed state delta and the skill's
+  declared pre/success/failure conditions, classifying in_progress, success or
+  failure and halting on failure.
+technique_kind: process
+technique_validated_by: "100 trials (50 failed, 50 successful) over five task
+  types: 48/50 failures detected, 46/50 successes accepted, 94.0% accuracy; no
+  comparison against a single-frame or no-baseline monitor baseline."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A monitor given only the current observation, with no retained
+  baseline or structured delta, matching the 94% accuracy on the same 100
+  trials; or failure detection on contact-ambiguous tasks (approach collision,
+  placement release) matching the discrete-state tasks.
+evidence_note: "Measured but weak: simulation only, one backbone, 20 trials
+  per task, scripted teleoperated executions rather than planner-driven, and
+  no ablation isolating the baseline-comparison or multi-view components from
+  the structured contact evidence. Error analysis of the 6 mistakes is the
+  only support for the ambiguity direction."
+confidence: low

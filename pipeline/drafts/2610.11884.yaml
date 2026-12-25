@@ -1,0 +1,49 @@
+arxiv_id: "2610.11884"
+title: "STEMMA: Song-to-Stem Multi-Audio Reasoning for Large Audio Language Models"
+url: https://doi.org/10.48550/arxiv.2610.11884
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: audio-understanding
+statement: For large audio language models answering multi-audio music
+  questions, instruction tuning on relation-first data built from
+  song-section-stem provenance lifts structural relations (same track, same
+  section, parent-child) far more than musical-attribute relations (key,
+  tempo, instrument/genre overlap), which stay at or near the 25% four-way
+  chance level even after tuning.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two music-specialized LALM backbones (Music Flamingo,
+  MOSS-Music) fully fine-tuned for one epoch; evaluated on a 300-item held-out
+  benchmark drawn from corpora disjoint from training, with authored rather
+  than separated stems.
+technique: ""
+proposed_technique: Build multi-audio QA by querying provenance, relation first
+technique_summary: Index song/section/stem excerpts in a relational catalog
+  with provenance and attribute fields, state a target relation as a
+  declarative query, and retrieve both satisfying tuples and hard negatives to
+  render as multi-audio instruction data, so labels come from catalog fields
+  rather than LLM generation.
+technique_kind: training
+technique_validated_by: Accuracy on STEMMA-Bench (300 held-out items split
+  into 127 structural and 173 attribute), plus MUGEN Music Analysis and
+  Jamendo-MT-QA, against the same pretrained backbones and against
+  caption-cascade baselines; single-audio retention checked on MMAU-Pro, MMAU
+  mini, MMAR and RUL-MuChoMusic. Music Flamingo structural 0.2205 to 0.8189,
+  attribute 0.1734 to 0.3526.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A tuning run on the same or comparable provenance-derived data that
+  lifts key/tempo/instrument-overlap comparison well above chance by a margin
+  comparable to the structural gain, or a model that reaches high
+  attribute-relation accuracy without such tuning.
+evidence_note: Measured on one benchmark the authors built, with two backbones
+  and caption-cascade baselines. The structural/attribute split coincides with
+  authored-provenance versus MIR-estimated catalog fields, so the design
+  cannot separate 'attribute comparison is intrinsically hard for audio
+  models' from 'the attribute labels are noisy because they were estimated'.
+  The authors say this openly. Hand-checked items; absolute attribute numbers
+  are close to chance so the gaps there are small.
+confidence: medium

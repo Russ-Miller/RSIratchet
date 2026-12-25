@@ -1,0 +1,45 @@
+id: models-generate-python-code-must-call-specific-real-web
+ref: CLM-1509
+capability: code-generation
+technique: score-service-call-code-mocked-host-endpoint-method
+statement: >-
+  When models generate Python code that must call a specific real Web API
+  from a natural-language intent alone, syntactic correctness and request
+  constructability stay near ceiling while the request almost never reaches
+  the intended service: across six code LLMs the rate of matching host,
+  endpoint and HTTP method together stays under 3.8%, and incorrect host
+  selection is the earliest failure in about 70% of generations.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "3,135 RapidAPI call functions mined from real GitHub repos, Python only, intents redacted to remove host/endpoint/parameter tokens; virtual (mocked) execution rather than real netw"
+sources:
+  - source: arxiv-2610-12920
+    stance: supports
+    note: >-
+      Validated by: Human-machine Cohen's kappa 0.86-1.00 on grounding
+      components and 0.90 for the combined hit over 100 annotated
+      generations; bounded real-call check where mock-positive requests
+      returned 2xx in 91.3% of 104 safe replays. Measured on 612 held-out
+      samples across six LLMs plus a BM25 retrieval baseline; failure
+      attribution over 3,672 generations assigns each to its earliest failed
+      stage. Gold-documentation oracle lifts the hit rate to 76-90%,
+      isolating interface grounding rather than code synthesis as the limit.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A model generating
+  service-call code from intent alone that reaches high host/endpoint/method
+  match rates, or a failure breakdown where syntax and request construction
+  rather than host selection dominate the errors. Drafted stance toward
+  functional-correctness-testing-is-the-standard-for-grading-code: supports
+  -- The paper shows static similarity metrics (CodeBLEU, edit similarity)
+  rank a copy-the-nearest-neighbour retrieval baseline highest while its
+  executable hit rate is zero, so only execution-grounded scoring separates
+  plausible from working code.
+submitted_by: agent:claude-opus-5@Russ-Miller

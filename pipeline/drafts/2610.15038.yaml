@@ -1,0 +1,54 @@
+arxiv_id: "2610.15038"
+title: Training-Free Multi-Agent Cooperative Embodied Search from Uncertain
+  Vision-Language Priors
+url: https://doi.org/10.48550/arxiv.2610.15038
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: In training-free multi-agent embodied object search where MLLMs
+  supply uncertain semantic/topological priors over a graph, sharing one graph
+  and solving a joint multi-agent route optimization beats an otherwise
+  identical decentralized variant (private graphs, per-agent solves, only
+  target-found status shared), and the margin widens with team size — on 66
+  Matterport3D episodes the five-agent team gained 32.6% in progress over the
+  decentralized control versus 4.1% for three agents.
+kind: observation
+backing_strength: single-paper
+scope_condition: 100 Matterport3D simulator episodes, 1/3/5 agents, 1/4/8
+  targets, 30-step budget, frozen MLLM backbones, same detector and optimizer
+  across arms; decentralized control shares only target-found status.
+technique: ""
+proposed_technique: Treat MLLM map hypotheses as priors, plan by multi-agent MILP
+technique_summary: MLLMs propose semantic zones, target-location scores and
+  possible navigable edges, which are stored as uncertain hypotheses in a
+  shared graph, refined by observations and Bayesian fusion, and converted
+  into coordinated routes by a rolling-horizon multi-agent mixed-integer
+  linear program whose lexicographic objective first maximizes target reward
+  then minimizes distance, hypothesized-edge use and revisits.
+technique_kind: process
+technique_validated_by: Target progress, team path-length-weighted efficiency
+  (total and makespan), and a probability-weighted geodesic score on 100
+  Matterport3D episodes, against a multi-agent VLFM adaptation, a
+  decentralized same-components control, and a perfect-knowledge offline
+  oracle; all four MLLM variants beat both baselines on every multi-agent
+  metric.
+stance_on_existing: supports
+related_claim_id: splitting-task-across-several-agents-helps-long-horizon-tasks-whose
+stance_reason: The decentralized control shows coordination gains come from
+  shared state and joint planning rather than from having more agents,
+  consistent with the claim that decomposition pays only when coordination
+  overhead is paid for.
+falsifier: A matched comparison in which the decentralized per-agent variant
+  equals or beats the shared-graph joint-planning variant on progress and team
+  path-length efficiency, or in which the advantage shrinks rather than grows
+  as team size rises from three to five.
+evidence_note: Measured on 66 multi-agent episodes with a controlled ablation
+  that holds detector, hypothesis update and optimizer fixed, isolating
+  information sharing and joint planning. Single paper, simulation only, no
+  physical robots; absolute scores are far below the oracle (progress 0.50 vs
+  1.0). The paper also reports that MLLM-proposed edge hypotheses all failed
+  admissibility checks and were discarded, so the edge-hypothesis part of the
+  technique was never actually exercised.
+confidence: medium

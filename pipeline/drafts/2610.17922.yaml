@@ -1,0 +1,50 @@
+arxiv_id: "2610.17922"
+title: "WoVR+: World Model as Reliable Simulator for Versatile VLA Policy
+  Optimization with RL"
+url: https://doi.org/10.48550/arxiv.2610.17922
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For RL post-training of multi-view VLA manipulation policies inside
+  a learned action-conditioned video world model, initializing imagined
+  rollout groups from data-supported stage-entry states with stage-specific
+  binary rewards and local horizons raises end-to-end long-horizon success
+  more than full-start rollouts with trajectory-level rewards, because
+  full-start rollouts reach later stages only multiplicatively often and
+  condition them on long generated prefixes that accumulate world-model error.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Flow-based VLA policies post-trained with GRPO inside a
+  learned video world model; multi-stage real-robot manipulation (a 4-stage
+  ~700-step phone-packaging task), stage boundaries manually annotated and a
+  reward model trained per stage.
+technique: ""
+proposed_technique: Reset imagined rollouts at stage entries with per-stage rewards
+technique_summary: Instead of rolling out the whole task in the world model,
+  start each GRPO rollout group from a recorded stage-entry state, give it
+  that stage's own binary completion reward and a short local horizon, and
+  sample stages uniformly so every stage gets equal training opportunity.
+technique_kind: training
+technique_validated_by: "End-to-end success from the task initial state with
+  no intermediate resets on a 4-stage phone-packaging task: 30% for the SFT
+  policy rising to 75%, compared against full-start with trajectory reward,
+  full-start with stage rewards, arrival-matched stage sampling, and a
+  simplified keyframe-initialized-rollout baseline under matched real-data and
+  compute budgets."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Under matched data and compute, full-start rollouts with
+  trajectory-level rewards match or exceed stage-reset training on end-to-end
+  multi-stage success, or the stage-reset gain disappears once prefix length
+  is held constant (e.g. keyframe-initialized rollouts alone recover it).
+evidence_note: Measured on one long-horizon real-robot task with one policy
+  backbone, against four ablation variants plus SFT. Headline 30%->75% is a
+  single task; the per-stage conditional success breakdown is reported but the
+  source text is truncated before the numbers. The design compares reset
+  placement, reward granularity and stage-sampling weights separately, so it
+  does partly isolate which part carries the gain, but it is one task family
+  and one world-model architecture.
+confidence: low

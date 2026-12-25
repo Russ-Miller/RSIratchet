@@ -1,0 +1,42 @@
+id: general-purpose-30b-reasoning-model-used-zero-shot-judge-whether-long
+ref: CLM-1319
+capability: error-detection
+technique: train-trajectory-verifier-comparative-cot-sft-then-outcome
+statement: >-
+  When a general-purpose 30B reasoning model is used zero-shot to judge
+  whether a long coding-agent trajectory resolved its issue, it is strongly
+  biased toward declaring success (near-zero recall on failed trajectories),
+  and post-training on labelled trajectories — supervised fine-tuning on
+  teacher-written comparative rationales followed by outcome-reward RL —
+  removes most of that bias while leaving failed trajectories the harder
+  class.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-30B-A3B-Thinking judging OpenHands/Qwen3-Coder trajectories under 64K tokens from CodeForge-Preview, with unit-test outcomes as ground truth; held-out split of 43K trajectori"
+sources:
+  - source: arxiv-2610-13356
+    stance: supports
+    note: >-
+      Validated by: Binary pass/fail classification accuracy on a held-out
+      43,445-trajectory test set: 57% base, 66% after SFT, 78% after RL;
+      negative-class recall 0.00 base, 0.62 SFT, 0.64 RL; positive recall
+      0.85, 0.67, 0.85. No comparison against frontier models or other
+      verifier methods.. Measured on one model family, one trajectory
+      generator, one scaffold, single sample per test item, no baseline
+      verifiers or frontier-model comparison; the R2E-Gym subset gains far
+      less (0.60 to 0.62) than the other two, so the headline gain is not
+      uniform across sources. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A base general reasoning
+  model showing balanced precision/recall on this trajectory-verification
+  task without training, or post-training that raises overall accuracy
+  without changing the positive-prediction bias, or negative-class recall
+  reaching parity with positive-class recall after the same pipeline.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,57 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-25
+brief: >-
+  Penalizing tokens generated after the first correct answer during RL, rather
+  than imposing a fixed thinking budget, cuts reasoning length without a
+  matching accuracy loss. The length penalty is the proportion of tokens after
+  the first correct answer, applied only when the final answer is correct, so
+  self-correction is unpenalized while redundant self-verification is.
+
+
+  The pipeline is SFT (either shortest-of-8 rejection sampling or stripping
+  the post-think summary) then GRPO, trained on 13K DeepScaleR math problems
+  and evaluated on MATH-500, AIME 24, AIME 25, GPQA Diamond, CommonsenseQA,
+  LiveCodeBench v6 and LongBenchv2, with Qwen3-1.7B/8B/32B and
+  DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Response length falls 28% for Qwen3-8B (1.6-point drop) and 40% for
+  Qwen3-32B (2.5-point drop). Format-Adaptive-Answer reaches 76.6 average AUC
+  OAA versus 71.6 for the base model and 74.0 for the best baseline.
+  Reductions reach 50% on MATH-500 and 45% on CommonsenseQA.
+
+
+  Measured against 7 efficient-reasoning baselines including hard, soft and
+  normalized length penalties and TWYN, with per-stage ablations: RL without
+  SFT gives 73.2 AUC OAA versus 75.5 with it.
+
+
+  It does not hold everywhere. On Qwen3-1.7B and DeepSeek-R1-7B, AUC OAA falls
+  below the base model. On LiveCodeBench and LongBenchv2 plain SFT and RL
+  without a length penalty win, and length reductions shrink to 8-14%.
+  Training was math-only, 1 dense family, no MoE.
+
+
+  If you are paying for reasoning tokens on a mid-to-large model, this is a
+  cheaper lever than budget forcing.
+brief_generated_at: 2026-12-25
+brief_model: claude-opus-5
+brief_source: full-text

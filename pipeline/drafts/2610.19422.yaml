@@ -1,0 +1,48 @@
+arxiv_id: "2610.19422"
+title: "AgentSafeEvo: Adversarial Co-Evolution for LLM Agent Safety"
+url: https://doi.org/10.48550/arxiv.2610.19422
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: For 8B tool-using agents, training the defender against an attacker
+  that is itself updated on defender feedback — so the attacker constructs
+  whole adversarial tasks (user query, tool definitions, environment
+  observations) rather than refining injections into fixed tasks — lowers
+  attack success on agent safety benchmarks more than adversarial training
+  against a frozen attacker, and does so without losing general agent
+  capability.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Qwen3-8B as both attacker and defender, GRPO, an LLM reward
+  model judging safety and utility, six attack categories over tool-use tasks
+  synthesized from an MCP tool corpus; one backbone, one dataset lineage.
+technique: ""
+proposed_technique: Co-evolve the adversarial task generator with the defender
+technique_summary: Jointly train an attacker model that generates whole
+  adversarial agent tasks and a defender agent that executes them, with
+  zero-sum task-level rewards and a shared task weight derived from
+  within-task defender-reward variance.
+technique_kind: training
+technique_validated_by: Agent-SafetyBench ASR 31.01% (static adversarial
+  training) to 17.84%, MSB ASR 38.64% to 31.25%, AgentHarm harm 30.00 to 6.53,
+  AgentDojo utility-under-attack 61.43% to 66.52%; ALFWorld 30.89% to 43.72%
+  and ToolHop 39.43% to 48.04%, BFCL-V3 roughly flat (66.73 to 65.98); three
+  runs each, plus a cross-stage attacker/defender matrix.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same defender training with a frozen SFT attacker that
+  generates tasks online matches the co-evolved defender's benchmark safety
+  scores, or the co-evolved defender's gains do not hold on held-out attack
+  types or other backbones.
+evidence_note: Measured on four safety and three capability benchmarks against
+  prompt-based (Spotlighting), detector (Prompt Guard 2) and
+  static-adversarial-training baselines, with an ablation isolating attacker
+  updates from online task generation. Single backbone and single reward-model
+  judge; safety and utility labels come from an LLM judge, so improvements are
+  partly measured against the same family of judgement the training signal
+  used. One-sided weighting variants achieve lower ASR than the full method,
+  so the ranking depends on which metric is privileged.
+confidence: medium

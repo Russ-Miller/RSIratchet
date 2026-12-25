@@ -1,0 +1,48 @@
+arxiv_id: "2610.12920"
+title: "SCCGBench: Executability-Oriented Evaluation for Real-World Web
+  Service-Call Code Generation"
+url: https://doi.org/10.48550/arxiv.2610.12920
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: "When models generate Python code that must call a specific real
+  Web API from a natural-language intent alone, syntactic correctness and
+  request constructability stay near ceiling while the request almost never
+  reaches the intended service: across six code LLMs the rate of matching
+  host, endpoint and HTTP method together stays under 3.8%, and incorrect host
+  selection is the earliest failure in about 70% of generations."
+kind: observation
+backing_strength: single-paper
+scope_condition: 3,135 RapidAPI call functions mined from real GitHub repos,
+  Python only, intents redacted to remove host/endpoint/parameter tokens;
+  virtual (mocked) execution rather than real network calls; 612-item test
+  set, greedy decoding
+technique: ""
+proposed_technique: Score service-call code by mocked host/endpoint/method hit
+technique_summary: Intercept the HTTP library at runtime to capture the
+  request a generated function would issue, and score it by whether host,
+  endpoint route and method all match the documented ground truth, with
+  parameter alignment reported separately.
+technique_kind: process
+technique_validated_by: Human-machine Cohen's kappa 0.86-1.00 on grounding
+  components and 0.90 for the combined hit over 100 annotated generations;
+  bounded real-call check where mock-positive requests returned 2xx in 91.3%
+  of 104 safe replays
+stance_on_existing: supports
+related_claim_id: functional-correctness-testing-is-the-standard-for-grading-code
+stance_reason: The paper shows static similarity metrics (CodeBLEU, edit
+  similarity) rank a copy-the-nearest-neighbour retrieval baseline highest
+  while its executable hit rate is zero, so only execution-grounded scoring
+  separates plausible from working code.
+falsifier: A model generating service-call code from intent alone that reaches
+  high host/endpoint/method match rates, or a failure breakdown where syntax
+  and request construction rather than host selection dominate the errors.
+evidence_note: Measured on 612 held-out samples across six LLMs plus a BM25
+  retrieval baseline; failure attribution over 3,672 generations assigns each
+  to its earliest failed stage. Gold-documentation oracle lifts the hit rate
+  to 76-90%, isolating interface grounding rather than code synthesis as the
+  limit. Mock execution is virtual, so it bounds rather than establishes real
+  reachability; Python and RapidAPI only.
+confidence: medium
