@@ -1,0 +1,48 @@
+arxiv_id: "2610.06650"
+title: "Wikidata Search Traces: A Dataset for Training Knowledge Graph Search
+  Agents"
+url: https://doi.org/10.48550/arxiv.2610.06650
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-step-reasoning
+statement: For agents answering multi-hop knowledge-graph questions, routing
+  graph calls through a persistent Python REPL — where results stay in program
+  state and only selected evidence is printed into context — raises accuracy
+  over calling the same graph functions as tools whose outputs enter the
+  conversation, and the gain comes from the search reaching the target entity
+  more often rather than from better interpretation once it is reached.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 100 questions over a frozen Wikidata snapshot, two models
+  (gpt-6-luna, Qwen3.8-27B), 13 shared graph functions; graph-call budgets
+  were not matched between interfaces, so the code interface issued far more
+  calls.
+technique: ""
+proposed_technique: Explore the graph from code, keep results in persistent state
+technique_summary: Give the agent a persistent Python REPL over the
+  knowledge-graph API so it can batch calls, filter results in variables, and
+  print only chosen evidence into its context, with optional sub-calls to
+  interpret selected data.
+technique_kind: tooling
+technique_validated_by: On 100 Wikidata questions, correct answers rose 49->61
+  (gpt-6-luna) and 60->74 (Qwen3.8-27B) versus direct tool calling over the
+  same 13 functions; multi-hop 9->19 and 20->28 of 50; runs touching the
+  target entity 17->35 and 27->39, with post-target answer rate unchanged.
+stance_on_existing: supports
+related_claim_id: managing-context-explicitly-paging-information-out-bounded-window
+stance_reason: Keeping retrieved graph results outside the model's context and
+  inspecting them selectively outperformed appending every tool output to the
+  conversation on long-horizon search.
+falsifier: A matched-graph-call-budget comparison on a larger question set
+  showing the REPL interface gives no accuracy advantage, or showing its
+  advantage comes from higher post-target answer accuracy rather than from
+  reaching the target more often.
+evidence_note: Measured on only 100 questions and two models, with the
+  baseline implemented in a different SDK and with unequal graph-call budgets
+  (15,575 vs 13 calls per run for gpt-6-luna), so the interface effect is
+  confounded with search volume; the target-reached decomposition is the
+  strongest part of the design. Authors themselves flag unmatched budgets and
+  untested sub-call ablation.
+confidence: medium

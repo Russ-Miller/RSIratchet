@@ -1,0 +1,49 @@
+arxiv_id: "2610.11087"
+title: "Beyond Imitation: A Framework and Benchmark for LLM-Assisted Peer Review"
+url: https://doi.org/10.48550/arxiv.2610.11087
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: error-detection
+statement: When a review system must find a planted logical contradiction in a
+  full conference paper, detection accuracy rises sharply if the system first
+  does multiple progressively deeper reading passes over the untruncated
+  manuscript before writing the review, rather than generating a review from a
+  truncated paper in one pass.
+kind: observation
+backing_strength: single-paper
+scope_condition: 1,164 synthetic contradictions inserted into 257 AI
+  conference papers via an LLM-built knowledge graph; detection judged by an
+  o3 LLM judge; gains partly confounded by backbone model choice (Claude vs
+  GPT), though an ablation swapping the backbone alone showed the multi-pass
+  design adds a further large gain.
+technique: ""
+proposed_technique: Read the paper in deepening passes before writing the review
+technique_summary: A review agent makes a high-level outline pass, then a
+  detailed critical pass over the full main text, then merges an appendix
+  summary and literature report into the final review, instead of reviewing a
+  truncated paper in one shot.
+technique_kind: prompting
+technique_validated_by: Accuracy at detecting planted contradictions on a
+  1,164-item benchmark, averaged over 10 LLM-judge runs, grouped by
+  knowledge-graph node distance, against LLM-Review, AI Reviewer, AgentReview
+  and an LLM-Review+Claude backbone-swap ablation; MLR detected over 70% of
+  main-claim (distance 0) contradictions, about four times the next baseline,
+  and over 20 points better on average even with a single review. Also
+  evaluated on WithdrarXiv-Check real retractions (26.07% vs 18.48% next best
+  under the relaxed 'Similar' judge).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Holding the backbone LLM and the untruncated input fixed, a
+  single-pass review prompt matching the multi-pass pipeline's contradiction
+  detection accuracy would show the layered reading adds nothing.
+evidence_note: Measured on a synthetic benchmark the authors built, with an
+  LLM judge (o3, 99.9% specificity on unmodified papers but only 86.8%
+  sensitivity). The authors note contradictions may read unnaturally (34%
+  rated incoherent across sentences), which should make the benchmark easier;
+  all systems do worse on real retractions. The backbone-swap ablation is the
+  key design element isolating system from model, but is run on only one
+  baseline.
+confidence: medium

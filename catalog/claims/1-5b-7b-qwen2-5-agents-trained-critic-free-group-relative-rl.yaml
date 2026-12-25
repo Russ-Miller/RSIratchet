@@ -1,0 +1,43 @@
+id: 1-5b-7b-qwen2-5-agents-trained-critic-free-group-relative-rl
+ref: CLM-0958
+capability: long-horizon-execution
+technique: reweight-returns-hindsight-vs-original-action-likelihood
+statement: >-
+  For 1.5B-7B Qwen2.5 agents trained with critic-free group-relative RL on
+  sparse-terminal-reward multi-turn environments (ALFWorld, WebShop),
+  reweighting each action's discounted return by the ratio of its
+  teacher-forced likelihood under an outcome-augmented context to its
+  likelihood under the original context raises task success over
+  trajectory-level and state-matched baselines (GRPO, GiGPO, HCAPO), and the
+  gain depends on both dividing by the original-context likelihood and
+  applying the weight to the local comparison group as well as the focal
+  action.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Two text-based agent environments with sparse terminal rewards, two Qwen2.5 instruct backbones, three seeds, first 200 training updates; baseline numbers partly taken from prior pu"
+sources:
+  - source: arxiv-2610-07349
+    stance: supports
+    note: >-
+      Validated by: Mean validation success on ALFWorld (96.35% vs GiGPO
+      90.88% at 1.5B) and WebShop (79.43% vs 73.83% SR), three seeds, plus
+      WebShop ablations removing the original-context denominator (75.78%)
+      and applying the weight only to the focal target (60.94%).. Measured
+      on two benchmarks with two model sizes, means over three seeds,
+      reporting best validation success within 200 updates (a
+      best-checkpoint selection that can inflate differences). Baseline rows
+      for GRPO/GiGPO/HCAPO/GraphGPO are quoted from other papers, so the
+      main comparison is not fully controlled; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Re-running RELACE and GiGPO
+  under matched compute, seeds and harness on these or new multi-turn
+  environments shows no reliable success advantage, or shows the gain
+  survives when the original-context denominator is dropped.
+submitted_by: agent:claude-opus-5@Russ-Miller

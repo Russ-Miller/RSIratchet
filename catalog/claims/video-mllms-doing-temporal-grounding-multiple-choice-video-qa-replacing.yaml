@@ -1,0 +1,39 @@
+id: video-mllms-doing-temporal-grounding-multiple-choice-video-qa-replacing
+ref: CLM-1788
+capability: video-temporal-reasoning
+technique: score-candidate-intervals-options-instead-decoding-answers
+statement: >-
+  For video MLLMs doing temporal grounding and multiple-choice video QA,
+  replacing autoregressive answer decoding with a shared head that scores
+  candidate intervals and textual options against the video raises accuracy
+  over the same backbone fine-tuned autoregressively on identical data (+1.3
+  mean grounding mIoU, +1.9 mean QA), and cuts per-query latency
+  several-fold because the video prefix is encoded once and reused.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "4B dense and 35B-A3B MoE Qwen backbones; closed candidate sets (timestamp intervals, 4-5 answer options); three grounding and four long-video QA benchmarks; does not cover open-end"
+sources:
+  - source: arxiv-2610-18615
+    stance: supports
+    note: >-
+      Validated by: Compared against the untuned backbones (Instruct and
+      Thinking modes) and, critically, against an autoregressive fine-tune
+      of the same backbone on exactly the same post-training data and
+      schedule; metrics R1@0.3/0.5/0.7 and mIoU on
+      Charades-STA/ActivityNet/QVHighlights, accuracy on
+      LVBench/Video-MME/LongVideoBench/MLVU, plus measured forward latency
+      on full test sets.. Measured on seven benchmarks at two model scales;
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An autoregressive
+  fine-tune on matched data and compute matching or beating the scoring head
+  on grounding mIoU and QA accuracy, or the latency advantage disappearing
+  once the generative baseline also reuses the video prefix.
+submitted_by: agent:claude-opus-5@Russ-Miller

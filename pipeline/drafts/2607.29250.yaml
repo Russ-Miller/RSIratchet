@@ -1,0 +1,48 @@
+arxiv_id: "2607.29250"
+title: "Data Turnstile: A Scalable Open Framework for Function-Calling Data
+  Generation"
+url: https://arxiv.org/abs/2607.29250
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For sub-4B models fine-tuned for function calling, synthetic
+  tool-use data generated role-by-role (user turn, reasoning, API call, tool
+  response, assistant reply) with per-role structural and LLM validation plus
+  error-feedback retry yields higher BFCL accuracy than fine-tuning on raw
+  open-source tool-call data drawn from the same API schemas.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen3-0.6B, supervised fine-tuning, single-turn BFCL and
+  tau2-bench Telecom; generation teacher was an open-weight 32B model; all
+  gains measured on Qwen-family students only.
+technique: ""
+proposed_technique: Generate tool-use data role-by-role with per-step validation
+technique_summary: Decompose each synthetic multi-turn tool-use interaction
+  into a DAG of typed roles generated one at a time, validating each role
+  against schema and plausibility checks and retrying with error feedback
+  instead of producing the whole conversation in one LLM call.
+technique_kind: training
+technique_validated_by: "Controlled comparison on identical xLAM+Glaive API
+  schemas: Qwen3-0.6B SFT scored 70.4% on BFCL single-turn with role-wise
+  generated data vs 55.1% with raw open-source data (base model 58.2%
+  no-think, 67.4% think). On tau2-bench Telecom, 35K role-wise interactions
+  lifted Qwen3-1.7B from 6.6% to 27.2% pass^1, while a single-shot-generated
+  dataset of the same size gave 3.5% for 1.7B and 3.7% for 4B. 84% generation
+  success rate; 22% of successes needed at least one retry."
+stance_on_existing: supports
+related_claim_id: fine-tuning-large-corpus-real-api-call-traces-markedly-improves
+stance_reason: Shows fine-tuning on tool-call traces improves small-model
+  multi-tool task completion, and adds that the trace generation procedure,
+  not just volume, determines the gain.
+falsifier: A matched-budget comparison where single-shot-generated tool-use
+  data from the same APIs trains a small model to equal or better BFCL and
+  tau2-bench scores than role-wise generated data.
+evidence_note: Measured, one paper, one model family (Qwen3 0.6B-4B). The
+  Turnstile-OS vs Raw-OS comparison holds API source fixed but not interaction
+  count, length, or presence of CoT traces, so the generation method is
+  confounded with data volume (230K vs 59K) and added reasoning traces.
+  tau2-bench single-shot ablation is the cleaner isolation. No non-Qwen
+  students tested.
+confidence: medium

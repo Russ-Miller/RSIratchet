@@ -1,0 +1,46 @@
+arxiv_id: "2610.11854"
+title: "GRPODropout: Less is More for Online Reinforcement Learning Rollouts"
+url: https://doi.org/10.48550/arxiv.2610.11854
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: fine-tuning-retention
+statement: In GRPO-style RL post-training of 1.7B-8B Qwen3 models on math,
+  excluding a small share of high-probability positive-advantage rollouts from
+  each update and recentering the retained advantages by old-policy
+  probability weight keeps actor entropy and reasoning-path diversity far
+  above standard GRPO while raising average benchmark accuracy.
+kind: observation
+backing_strength: single-paper
+scope_condition: Group-based RL with multiple rollouts per prompt and
+  verifiable math rewards; requires within-group variation in advantage and
+  probability, so it does not apply to single-rollout or very small-group
+  training.
+technique: ""
+proposed_technique: Drop high-probability correct rollouts before the RL update
+technique_summary: Before a GRPO update, remove the positive-advantage
+  rollouts whose estimated first-order entropy contribution is most negative
+  (high probability under the old policy), then recenter the remaining
+  advantages by their old-policy-probability-weighted mean.
+technique_kind: training
+technique_validated_by: "Three Qwen3 sizes (1.7B/4B/8B) on ten math and
+  general-QA benchmarks against GRPO, DAPO, Clip-Cov, KL-Cov, Beyond8020:
+  +1.55 points average over GRPO while retaining 12.1% fewer rollouts;
+  end-of-training token-mean entropy 446.1% (train) and 256.0% (held-out
+  MMLU-Pro) higher than GRPO; ablations show removing recentering collapses
+  training (average 28.81 at 1.7B, 16.00 at 4B)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same filter-and-recenter rule on other backbones or
+  reward domains yields no entropy gain over GRPO, or the accuracy gain
+  disappears once rollout count or training steps are matched for the
+  discarded samples.
+evidence_note: Measured on three model sizes and ten benchmarks with five RL
+  baselines, plus ablations isolating positive-vs-negative deletion,
+  recentering and probability weighting. The method does not beat the
+  strongest baseline (KL-Cov) at every scale — it leads by only 0.11 average
+  points, and at 4B and 8B KL-Cov is slightly ahead. Single training corpus
+  (DAPO-17K math), so domain generality is untested.
+confidence: medium

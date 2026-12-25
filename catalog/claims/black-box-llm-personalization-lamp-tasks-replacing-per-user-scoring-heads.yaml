@@ -1,0 +1,38 @@
+id: black-box-llm-personalization-lamp-tasks-replacing-per-user-scoring-heads
+ref: CLM-1176
+capability: long-term-memory
+technique: route-users-over-shared-preference-facets-per-user
+statement: >-
+  For black-box LLM personalization on LaMP tasks, replacing per-user
+  scoring heads with a small set of shared preference 'facet' heads combined
+  by a router conditioned on the user's interaction history matches or beats
+  the per-user-head approach and still personalizes for users never seen in
+  training without any parameter update.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Reranker-and-adapter framework over a frozen black-box LLM (gpt-3.5-turbo), BERT-base encoder, four LaMP tasks, trained on 100 users and tested on 50 (and 1,000 unseen users); no c"
+sources:
+  - source: arxiv-2610-08330
+    stance: supports
+    note: >-
+      Validated by: LaMP-2/3/4/5 accuracy, F1, MAE/RMSE, ROUGE and BLEU
+      against zero-shot, ICL, RAG, PAG, CFRAG and HYDRA; average rank 1.4 vs
+      3.5 for HYDRA; unseen-user transfer without the fit stage beat HYDRA
+      with the fit stage on reported metrics; storage held constant vs ~2.26
+      MB per user.. Measured on four LaMP tasks, 3 runs over resampled user
+      sets of 100 train / 50 test, plus a 1,000-unseen-user run; gains are
+      modest and not uniform (loses to HYDRA on BLEU for LaMP-4).
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On a personalization
+  benchmark with more heterogeneous users, history-conditioned routing over
+  shared facets scores below per-user heads on unseen users, or its
+  unseen-user performance collapses without a per-user fit stage.
+submitted_by: agent:claude-opus-5@Russ-Miller

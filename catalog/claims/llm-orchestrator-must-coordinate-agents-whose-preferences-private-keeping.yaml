@@ -1,0 +1,44 @@
+id: llm-orchestrator-must-coordinate-agents-whose-preferences-private-keeping
+ref: CLM-1445
+capability: multi-model-coordination
+technique: keep-agent-beliefs-external-bayesian-posterior-prompt-text
+statement: >-
+  When an LLM orchestrator must coordinate agents whose preferences are
+  private, keeping a numeric per-agent posterior updated in closed form by
+  Bayes' rule — with the model supplying only actions and per-candidate
+  likelihoods — coordinates better than carrying the belief as prompt text,
+  because prompt-carried beliefs have no update rule and let early
+  misestimates persist.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Orchestration over a finite set of candidate preferences; holds where the per-agent factorization is approximately exact, and requires an exploration bonus when the optimal action "
+sources:
+  - source: arxiv-2610-07587
+    stance: supports
+    note: >-
+      Validated by: Compared against non-oracle orchestration baselines on
+      three substrates of increasing difficulty (preferences fully
+      determining payoffs, payoffs depending on more, and scales where joint
+      inference is infeasible); reported strongest non-oracle method, plus a
+      proof of O~(sqrt K) Bayesian regret matching explicit joint
+      inference.. Abstract-level only: reports superiority over non-oracle
+      baselines on three substrates without numbers, baselines, or ablation
+      detail; the regret guarantee is theoretical and conditioned on exact
+      factorization. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An orchestrator carrying
+  beliefs as prompt text matching or beating the external-posterior version
+  on the same substrates under matched compute, or the posterior version
+  failing to correct early misestimates. Drafted stance toward
+  llm-agents-acting-partially-observable-environments-replacing-raw-action-observation:
+  supports -- Both move belief state out of the prompt into an explicit
+  Bayesian posterior and report better downstream behavior than
+  history-in-prompt baselines.
+submitted_by: agent:claude-opus-5@Russ-Miller

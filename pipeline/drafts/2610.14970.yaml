@@ -1,0 +1,51 @@
+arxiv_id: "2610.14970"
+title: "FleetPilot: Fine-Grained Steering Empowers Real-World LLM Personalization"
+url: https://doi.org/10.48550/arxiv.2610.14970
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-term-memory
+statement: For personalizing a frozen LLM to a user from a sparse interaction
+  history, retrieving query-relevant past interactions and injecting their
+  contrastive activation directions (extracted separately at the
+  post-attention residual and the MLP output) into the forward pass beats
+  in-context history, per-user LoRA, and fixed user-level steering vectors on
+  headline generation, abstract writing and web function calling, with the
+  largest relative margin when fewer than about six prior interactions are
+  available.
+kind: observation
+backing_strength: single-paper
+scope_condition: Tested on three personalization datasets with 200 users each,
+  a single frozen backbone, temporal train/test split; gains are small in
+  absolute terms (e.g. ROUGE-1 0.1816 vs 0.1779 best baseline).
+technique: ""
+proposed_technique: Steer the forward pass with query-retrieved
+  per-interaction activation vectors
+technique_summary: Precompute, for each past user interaction, a pair of
+  activation-difference vectors (post-attention and MLP output) from
+  contrasting user-relevant versus other-user context with query and response
+  held fixed, then at inference retrieve the top-k by semantic similarity to
+  the current query, average them, and inject them sequentially at the
+  matching interfaces of one layer.
+technique_kind: architecture
+technique_validated_by: ROUGE-1/L and METEOR on LaMP headline generation and
+  LongLaMP abstract writing, accuracy on PersonalWAB function calling, against
+  zero-shot, ICL at k=1-10, ReLLa, OPPU, PER-PCS, SynthesizeMe, REPE,
+  PersonaVector and StyleVector; plus data-fraction sweeps (5-50%), three
+  temporal ranges, latency and per-user storage measurements.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same datasets and backbone, a matched comparison showing
+  retrieval-augmented prompting with a tuned context budget equals or beats
+  the steering method, or that the fine-grained two-interface injection gives
+  no gain over post-block injection once hyperparameters are tuned per
+  variant.
+evidence_note: Measured across three datasets and many baselines with
+  significance tests, but margins over the strongest steering baselines are
+  small (e.g. abstract writing ROUGE-1 0.3990 vs 0.3954 PersonaVector) and all
+  runs use one backbone and 200 sampled users; the hooking ablation shows
+  post-attention alone beats the hybrid on PersonalWAB accuracy, so the
+  fine-grained claim is not uniform.
+confidence: low

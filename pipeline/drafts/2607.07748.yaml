@@ -1,0 +1,45 @@
+arxiv_id: "2607.07748"
+title: "Selective Left-Shift: Turning Test-Time Compute and Difficulty-based
+  Curation into Training Data for Low-Resource Code Generation"
+url: https://doi.org/10.48550/arxiv.2607.07748
+drafted_at: 2026-12-06
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: When GRPO-training an 8B model for code generation in a
+  low-resource language, restricting the RL problem set to a difficulty band
+  just above where the model's test reward starts to collapse (predicted
+  Codeforces ELO) yields higher pass@1 than sampling the same number of
+  problems across the full difficulty range, because groups of rollouts that
+  all pass or all fail produce zero advantage and no gradient.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Qwen3-8B already SFT'd on compiler-verified synthetic data
+  for the target language; ~500 RL problems; Julia; GRPO with partial
+  test-pass rewards and zero-advantage masking.
+technique: ""
+proposed_technique: Curate RL problems to the model's difficulty frontier by ELO
+technique_summary: Predict a Codeforces-style ELO difficulty for each
+  candidate RL problem and keep only those in a band starting where the
+  model's test reward begins to degrade, so sampled rollout groups contain
+  both passes and failures.
+technique_kind: training
+technique_validated_by: "Julia MultiPL-E pass@1: 68.6 with the ELO-curated set
+  (<=1250) vs 52.2 with 500 problems sampled randomly over ELO 800-2200, same
+  SFT starting checkpoint and GRPO config; reward-vs-ELO plots show stable
+  mean reward and max reward near 1.0 in the curated band."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Matched-budget GRPO runs on the same SFT checkpoint showing
+  random-difficulty or uniformly hard problem sets equalling or beating the
+  frontier-band set on pass@1, or showing the curated set's advantage
+  disappears once group-level reward variance is equalised another way.
+evidence_note: One ablation pair on one language (Julia) and one base model,
+  500 problems each, single run per condition with no seed variance reported;
+  the 16.4-point gap is large but confounded with the ELO band also being
+  narrower and lower. The zero-advantage mechanism is argued algebraically
+  from the GRPO advantage and supported by a reward-standard-deviation trace,
+  not isolated experimentally.
+confidence: medium

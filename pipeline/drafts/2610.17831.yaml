@@ -1,0 +1,52 @@
+arxiv_id: "2610.17831"
+title: "Diff Diffusion: Predicting Edit Paths with Diffusion Models for
+  Efficient Code Editing"
+url: https://doi.org/10.48550/arxiv.2610.17831
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: For IDE next-edit prediction, where the revised snippet preserves
+  most source tokens, having a diffusion model predict a path of edit
+  operations (keep/delete/insert/replace/fill) over the original snippet
+  instead of regenerating the span cuts decoding steps by roughly an order of
+  magnitude at comparable edit accuracy, because decoding cost scales with the
+  number of changed regions rather than output length.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Holds for short, local code edits where most tokens are
+  unchanged; the authors did not test instruction-guided editing,
+  repository-level changes, or agent workflows, and their diffusion model was
+  slightly below the autoregressive baseline on accuracy on the public
+  benchmark.
+technique: ""
+proposed_technique: Predict edit operations, not the rewritten code
+technique_summary: A diffusion LLM initialized from a code masked-diffusion
+  backbone is trained to emit per-token edit labels (same, delete, insert,
+  replace, mask-to-token) that transform the original snippet into the revised
+  one, with block-wise parallel decoding and suffix KV-cache reuse.
+technique_kind: architecture
+technique_validated_by: "On the C3PO edit-completion benchmark: 81.33% result
+  accuracy vs 83.18% for the autoregressive production baseline, with decoding
+  steps falling 14.62 to 3.90 and per-sample time 403ms to 145ms (2.78x). On
+  an internal IDE edit set after multi-stage post-training: Act 50.00% vs
+  45.90% AR, Stay 96.40% vs 91.73%. Production A/B: acceptance rate 24.0% vs
+  23.8%, P50 model latency 70.8ms vs 116ms."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An edit-prediction setup where the edit-path diffusion model needs
+  as many decoding steps as output tokens, or where its latency advantage
+  disappears once the autoregressive baseline uses speculative decoding, would
+  falsify it; so would accuracy falling well below the AR baseline on
+  localized edits.
+evidence_note: "Measured on one public edit-completion benchmark, one
+  internally constructed IDE evaluation set, and one production A/B test, all
+  against a single in-house autoregressive baseline trained from Seed-Coder.
+  The latency comparison is confounded by different inference engines and
+  optimizations (AR used NGram speculative sampling; diffusion used PIE suffix
+  cache reuse), and the IDE evaluation set is not public. Accuracy parity is
+  approximate: the diffusion model trails AR on C3PO and leads on the internal
+  set."
+confidence: medium

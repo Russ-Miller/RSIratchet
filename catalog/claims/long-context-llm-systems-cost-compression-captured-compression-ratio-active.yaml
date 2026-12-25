@@ -1,0 +1,40 @@
+id: long-context-llm-systems-cost-compression-captured-compression-ratio-active
+ref: CLM-1472
+capability: long-context-degradation
+technique: account-compression-cost-per-memory-state-ratio
+statement: >-
+  For long-context LLM systems, the cost of compression is not captured by a
+  compression ratio on the active context, because prompt pruning, KV
+  offloading, prefix materialization and external-memory indexing move cost
+  into transfer, recomputation and offline maintenance rather than removing
+  it; comparing methods requires a per-state cost account (active holding,
+  intermediate holding, transition, offline maintenance) with the number of
+  requests each cost is amortized over.
+kind: mechanism
+backing_strength: mechanism-reasoning
+observed_on:
+  era: "Inference-time long-context systems that use prompt compression, KV-cache management, retrieval augmentation, or external agent memory; argued analytically, not measured."
+sources:
+  - source: arxiv-2610-21165
+    stance: supports
+    note: >-
+      Validated by: Not measured; the survey argues for the accounting
+      scheme and uses it to organize existing methods, with no experiment
+      comparing it to ratio-based reporting.. Argued, not measured. A survey
+      that defines memory states and transition operators and proposes a
+      budgeted cost objective; it cites representative methods as instances
+      but reports no experiment showing that ratio-based comparison misranks
+      them. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A benchmark study
+  showing that compression ratio (or single-request latency) on the active
+  context ranks long-context compression methods the same way as end-to-end
+  measurement including transfer, recomputation and offline
+  index/materialization cost, across workloads with differing reuse rates.
+submitted_by: agent:claude-opus-5@Russ-Miller

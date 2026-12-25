@@ -1,0 +1,48 @@
+id: tiny-10m-non-embedding-parameter-transformers-trained-synthetic-step-by-step-arithmetic
+ref: CLM-1753
+capability: arithmetic
+technique: size-each-scratchpad-step-one-operation-model-already
+statement: >-
+  In tiny (~10M non-embedding parameter) transformers trained on synthetic
+  step-by-step arithmetic scratchpads, accuracy is governed by whether each
+  individual scratchpad step stays within what the model can compute in one
+  forward pass: reformulating long division so each step yields a single
+  quotient digit raised held-out single-digit-divisor accuracy from ~4% to
+  ~86.7%, while a FOIL multiplication scratchpad that required summing up to
+  nine multi-digit terms in one step stayed near 0% even though every
+  sub-product and zero-padding step was correct, and 20x more training steps
+  did not fix it.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Compact 6-layer transformers (~10.6M non-embedding params) fine-tuned on synthetic arithmetic after WikiText pretraining; operands within the trained digit range (4-digit operands "
+sources:
+  - source: arxiv-2610-09003
+    stance: supports
+    note: >-
+      Validated by: Exact-match accuracy on a 4,000-problem held-out
+      benchmark (1,000 per operation, seed-fixed): digit-by-digit division
+      86.67% (Dense) and 84.33% (MoE) on 300 single-digit-divisor problems
+      versus 4.0% for partial-quotient scratchpads under the same
+      curriculum; multiplication with single-step nine-term summation
+      2.5-11.2%, with token-level trace inspection localizing the error to
+      the summation line. The pairwise-accumulation fix for multiplication
+      is proposed but not measured.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A scratchpad whose steps
+  each exceed the model's single-step arithmetic capacity (e.g. many-term
+  summation) reaching comparable accuracy to a step-decomposed scratchpad at
+  matched model size and training budget; or the proposed
+  pairwise-accumulation multiplication scratchpad failing to raise
+  multiplication accuracy. Drafted stance toward
+  chain-of-thought-does-not-fix-digit-level-arithmetic: supports -- The
+  multiplication traces show correct decomposition into sub-products with
+  the failure landing entirely on an arithmetic step the model could not
+  execute, which is the same decompose-right-compute-wrong pattern.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,41 @@
+id: text-to-sql-given-schema-frontier-llms-under-standard-generation-prompts
+ref: CLM-1750
+capability: abstention-and-self-knowledge
+technique: assert-query-flawed-before-asking-sql
+statement: >-
+  In Text-to-SQL with a given schema, frontier LLMs under standard
+  generation prompts rarely flag flawed user premises (aggregate detection
+  ~0.32, SQL emitted for ~99% of valid queries), and prompts that assert the
+  question is flawed raise flaw detection to ~0.93 only by making models
+  reject valid queries too (generation on unmodified originals falls to
+  ~0.52 and explicit validity recognition to ~0.32).
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "16 frontier LLMs, temperature 0, English Spider/BIRD-derived queries; 1,800 taxonomy-generated flawed queries paired with 1,800 unmodified originals; flaw labels and scoring by LLM"
+sources:
+  - source: arxiv-2610-22158
+    stance: supports
+    note: >-
+      Validated by: Compared against Base and soft-warning Implicit prompts
+      on 1,800 flawed and 1,800 original queries per model across 16 models;
+      measured abstention behavior, flaw detection, error-type
+      identification on flawed queries and SQL-generation and
+      validity-judgment rates on the paired originals.. Measured over
+      172,800 responses (16 models x 3 settings x 3,600 queries). Paired
+      original queries isolate instruction-driven rejection from
+      evidence-grounded critique. Detection varies sharply by flaw type
+      (contradictions >0.91, ambiguity <0.25 under Implicit). [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-25
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A prompting setting that
+  raises flaw detection on perturbed queries without lowering SQL generation
+  or validity recognition on the paired unmodified originals, or models
+  whose detection gain under flaw-asserting prompts holds when the asserted
+  flaw is absent.
+submitted_by: agent:claude-opus-5@Russ-Miller

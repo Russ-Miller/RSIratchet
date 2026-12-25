@@ -1,0 +1,53 @@
+arxiv_id: "2610.21113"
+title: "SSR: Structural Signal Retriever for Scalable Agent Discovery in
+  LLM-Orchestrated Multi-Agent Systems"
+url: https://arxiv.org/abs/2610.21113
+drafted_at: 2026-12-21
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: "When an LLM orchestrator must pick an agent from a large registry,
+  retrieving a capped shortlist of candidates before the LLM call is what
+  keeps prompt size, cost and latency flat as the registry grows, and the
+  choice of retriever barely matters: a deterministic field-derived lexical
+  retriever and BM25 under the same candidate budget showed no statistically
+  detectable difference in end-to-end selection accuracy at registries of
+  100-5,000 agents, while full-catalog orchestration failed entirely at
+  5,000."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Agent-Card-style structured capability descriptions;
+  registries up to 5,000 entries; one LLM/API configuration (gpt-4o-mini); MS
+  MARCO passages used as stand-in Agent Cards plus a synthetic benchmark; 200
+  queries in the end-to-end comparison.
+technique: ""
+proposed_technique: Shortlist agents by field-derived lexical signals before the orchestrator
+technique_summary: Builds an inverted index over IDF-weighted unigram/bigram
+  signals extracted from capability-bearing Agent Card fields, scores only
+  cards sharing a signal with the query, and passes at most K top-ranked cards
+  to the LLM orchestrator.
+technique_kind: retrieval
+technique_validated_by: Against full-catalog orchestration on a 1,000-agent
+  synthetic benchmark (98.8% fewer input tokens, 70.9% lower latency at
+  N=1000) and against BM25 under the same K=20 budget on 200 MS MARCO queries
+  (paired exact McNemar on end-to-end correctness, Holm-corrected, adjusted
+  p=1.000 at all four registry sizes); retrieval effectiveness on MS MARCO was
+  lower than BM25 (R@10 0.338 vs 0.389).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A study where, at equal candidate budget and the same orchestrator,
+  one shortlisting retriever yields significantly higher end-to-end
+  agent-selection accuracy than another over a comparable registry range — or
+  where shortlisting fails to hold prompt size flat as the registry grows.
+evidence_note: Measured. Two retrieval arms plus a full-catalog control over
+  four registry sizes; paired McNemar with Holm correction on 200 queries, so
+  the null result has limited power and the authors explicitly decline to
+  claim equivalence. Agent Cards in the end-to-end test are document-derived
+  MS MARCO passages, not real registry entries; the synthetic benchmark has
+  one designated target per query. The candidate budget K=20 was chosen on the
+  same query sample later used for evaluation, with only retrospective
+  validation on disjoint queries. BM25 and SSR runs were executed separately,
+  so latency is not paired.
+confidence: medium

@@ -1,0 +1,48 @@
+arxiv_id: "2610.19298"
+title: Verifier-Grounded Agentic RL for Provably Correct Code
+url: https://doi.org/10.48550/arxiv.2610.19298
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: For RL post-training of 1.7B-35B open models on formally verified
+  code generation (write implementation plus proof against a fixed
+  specification), rewarding the weighted fraction of proof obligations the
+  verifier reports as discharged beats a binary verified/not-verified reward
+  under otherwise identical settings, because when every sampled episode in a
+  group fails the binary reward gives no gradient while the graded one still
+  ranks candidates.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Static-verifier languages (Dafny, Nagini, Verus) where the
+  verifier emits per-obligation diagnostics; obligation counts fixed from the
+  instance before the episode so the model cannot shrink its own denominator;
+  integrity audit required to stop specification weakening.
+technique: ""
+proposed_technique: Reward discharged proof obligations, not the verifier's verdict
+technique_summary: Score an RL candidate by the weighted fraction of the
+  instance's pre-fixed proof obligations the verifier says it discharged, with
+  an integrity audit that outranks the verifier and rejects any candidate that
+  alters the specification or assumes what it should prove.
+technique_kind: training
+technique_validated_by: "Held-out verified rate on DafnyBench code generation
+  at 35B: 93.5% for the diagnostic-graded reward vs 71.0% for a binary outcome
+  reward matched on environment, hyperparameters, steps and episode batch,
+  53.2% for SFT on reference proofs, 66.1% untrained; on annotation repair the
+  margin nearly vanishes (76.7 vs 75.2)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute comparison in which a binary pass/fail verifier
+  reward reaches the same or higher held-out verified rate on code generation,
+  or showing the gain comes from the integrity audit or the frozen specialist
+  rather than from the graded obligation signal.
+evidence_note: Measured on two benchmarks (DafnyBench, SWE-Proof) with a
+  controlled binary-reward ablation holding environment, hyperparameters, step
+  count and episode batch fixed; checkpoints selected by held-out rate, which
+  weakens the held-out reading. Single lab, one model family plus one MoE; the
+  headline 100% on SWE-Proof code generation is on a 500-instance benchmark
+  split by repository. The gap between tasks (large on code generation, ~1.5
+  points on annotation repair) supports the stated density mechanism.
+confidence: medium
