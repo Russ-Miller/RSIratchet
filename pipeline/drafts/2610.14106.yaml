@@ -1,0 +1,47 @@
+arxiv_id: "2610.14106"
+title: Embodied Zero-Shot Task Planning via Hardware-Aware LLM-VLM Integration
+  for Grounded Robotic Manipulation
+url: https://doi.org/10.48550/arxiv.2610.14106
+drafted_at: 2026-12-25
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: "In a simulated tabletop manipulation stack where deterministic
+  modules own all metric decisions (pose selection, keepout construction, IK,
+  collision checking, release approval), adding a local VLM only for semantic
+  roles — object identity, size disambiguation, container-surrogate
+  recognition, post-action visual confirmation — accounts for most of the
+  end-to-end success: removing it while leaving perception, grounding, motion
+  planning and scoring unchanged dropped completion from 37/40 to 4/40."
+kind: observation
+backing_strength: single-paper
+scope_condition: 40 trials, five command families, Franka Research 3 in NVIDIA
+  Isaac Sim, GPT-5-mini planner plus Qwen3-VL 8B verifier; no physical robot,
+  no comparison against an unbounded-authority variant.
+technique: ""
+proposed_technique: Restrict LLM and VLM to symbolic fields, never metric ones
+technique_summary: A schema validator rejects any model output containing
+  coordinates, grasp poses, keepout dimensions, gripper commands, waypoints or
+  success labels, so the language models may only name the source object,
+  target relation, approach preference and objects to avoid, while
+  deterministic modules compute all geometry and verify outcomes.
+technique_kind: process
+technique_validated_by: 40 Isaac Sim trials scored by final visual state
+  change (not terminal text); 92.5% for the full stack vs 10.0% for the same
+  stack with local VLM assistance disabled. The authority boundary itself is
+  not ablated — only the VLM is.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation in the same environment showing the deterministic
+  grounding pipeline reaches comparable success without the VLM semantic
+  assistance, or showing that letting the LLM emit metric poses matches the
+  bounded-authority stack.
+evidence_note: Measured on 40 simulated trials, 8 per family, single
+  environment and single robot. The only baseline is VLM-disabled, so the
+  paper's headline architectural claim (bounded authority) is argued rather
+  than measured; what is measured is the contribution of semantic VLM
+  assistance. No failure-cause breakdown is reported despite being framed as
+  the contribution.
+confidence: low

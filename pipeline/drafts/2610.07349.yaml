@@ -1,0 +1,51 @@
+arxiv_id: "2610.07349"
+title: "RELACE: retrospective likelihood-based action credit estimation for
+  long-horizon language agents"
+url: https://arxiv.org/abs/2610.07349
+drafted_at: 2026-12-25
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For 1.5B-7B Qwen2.5 agents trained with critic-free group-relative
+  RL on sparse-terminal-reward multi-turn environments (ALFWorld, WebShop),
+  reweighting each action's discounted return by the ratio of its
+  teacher-forced likelihood under an outcome-augmented context to its
+  likelihood under the original context raises task success over
+  trajectory-level and state-matched baselines (GRPO, GiGPO, HCAPO), and the
+  gain depends on both dividing by the original-context likelihood and
+  applying the weight to the local comparison group as well as the focal
+  action.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two text-based agent environments with sparse terminal
+  rewards, two Qwen2.5 instruct backbones, three seeds, first 200 training
+  updates; baseline numbers partly taken from prior publications rather than
+  re-run.
+technique: ""
+proposed_technique: Reweight returns by hindsight-vs-original action likelihood
+technique_summary: After a rollout ends, the frozen behaviour policy
+  teacher-force scores each executed action under its original context and
+  under a context augmented with the observed final outcome; the normalized,
+  clipped ratio of those scores rescales the discounted return used for
+  state-matched advantage estimation.
+technique_kind: training
+technique_validated_by: Mean validation success on ALFWorld (96.35% vs GiGPO
+  90.88% at 1.5B) and WebShop (79.43% vs 73.83% SR), three seeds, plus WebShop
+  ablations removing the original-context denominator (75.78%) and applying
+  the weight only to the focal target (60.94%).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Re-running RELACE and GiGPO under matched compute, seeds and
+  harness on these or new multi-turn environments shows no reliable success
+  advantage, or shows the gain survives when the original-context denominator
+  is dropped.
+evidence_note: Measured on two benchmarks with two model sizes, means over
+  three seeds, reporting best validation success within 200 updates (a
+  best-checkpoint selection that can inflate differences). Baseline rows for
+  GRPO/GiGPO/HCAPO/GraphGPO are quoted from other papers, so the main
+  comparison is not fully controlled; the ablations are internally controlled
+  but single-seed for several components. The theory covers only an idealized
+  binary-decision model.
+confidence: low

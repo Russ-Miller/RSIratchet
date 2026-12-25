@@ -1,0 +1,50 @@
+arxiv_id: "2610.06100"
+title: "From Traces to Agentic Worlds: Agentic Language World Models for
+  Interactive Environment Simulation"
+url: https://doi.org/10.48550/arxiv.2610.06100
+drafted_at: 2026-12-25
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: state-tracking
+statement: "When an LLM is used as a simulated environment for another agent,
+  task success measured inside the simulation is not evidence of simulation
+  fidelity: a prompt-only language world model can accept an unsupported
+  action, carry the false state forward coherently, and reach near-ceiling
+  simulated success (97% on ALFWorld) while almost none of the action
+  sequences it induced succeed when replayed in the real environment (3%)."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Text-based interactive environments (ALFWorld, SciWorld)
+  where the simulator is a frozen LLM prompted with the environment
+  description and interaction history; measured by replaying
+  world-model-induced action sequences in the real environment.
+technique: ""
+proposed_technique: Simulate an environment from traces with a worldbook plus gated episode state
+technique_summary: Reconstruct historical interaction traces offline into an
+  immutable worldbook (action/state schemas, retained evidence turns, induced
+  rules and constraints), then at runtime have a world-model agent inspect it
+  alongside a mutable per-episode state and memory, proposing state effects
+  plus an observation that a harness validates against the schema and
+  constraints before committing.
+technique_kind: process
+technique_validated_by: Five-dimension judge score for next-observation
+  prediction on nine environments (best average in 11 of 14
+  environment-backbone pairs; 75.94 vs 69.51 for direct prompting with
+  gpt-5.6-sol), and world-model-to-real replay consistency ratio on ALFWorld
+  (0.914 vs 0.032) and SciWorld (0.706 vs 0.529); ablations separate the
+  worldbook from the runtime harness.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show a prompt-only LLM simulator whose in-simulation success rate
+  tracks its replay success rate across tasks, or show that the ALFWorld
+  replay gap comes from replay mechanics rather than from the simulator
+  accepting invalid transitions.
+evidence_note: Measured on two text-game environments only, 40 and 30
+  construction trajectories respectively, with one task agent; the replay
+  metric is reported for a single baseline (direct prompting) against the
+  proposed system, so the gap conflates several design differences. The
+  qualitative trace showing an accepted unsupported 'put' action supports the
+  stated mechanism but is one case.
+confidence: medium

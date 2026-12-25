@@ -1,0 +1,50 @@
+arxiv_id: "2610.12561"
+title: What Should Embodied Agents Remember? Benchmarking and Evaluating
+  Memory Modality for Embodied Agents
+url: https://doi.org/10.48550/arxiv.2610.12561
+drafted_at: 2026-12-25
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For LLM-driven embodied agents that must answer later requests from
+  recorded experience with no new observations, archiving raw annotated camera
+  frames preserves more task-relevant evidence than storing generated textual
+  descriptions of those frames, because a description must commit to an
+  interpretation before the request is known, and adding scene-graph snapshots
+  on top of frames raises aggregate success further.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 53 scripted experience-then-request tasks in four simulated
+  indoor scenes, five memory backends, three models; requests answered
+  open-loop with no new observations, so missing memory cannot be recovered by
+  exploring.
+technique: ""
+proposed_technique: Archive raw frames plus scene graphs, not generated descriptions
+technique_summary: During an embodied agent's experience phase, store
+  annotated camera frames and scene-graph snapshots verbatim, indexed by step,
+  for the agent to retrieve at request time, instead of having a writer model
+  convert observations into textual descriptions.
+technique_kind: tooling
+technique_validated_by: "Task success over 53 graded tasks (deterministic
+  answer and simulator-state predicates) against text-only, desc@64/256/1024
+  and no-memory/full-information controls: 39% text, 56-60% descriptions, 70%
+  frames, 75% frames+graph with Gemini 3.7 Flash averaged over five backends
+  and three seeds; frames also had lower write-time cost and ~15%/7% fewer
+  weighted tokens per successful information/action request than desc@1024."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A setting where descriptions generated at a large token budget
+  match or exceed raw-frame storage on appearance-binding and object-location
+  requests at equal or lower read-time cost, or where adding scene graphs does
+  not raise aggregate success for any tested model.
+evidence_note: "Measured, with the stored modality isolated: same recorded
+  observations, same agent, same writer text input, artifacts archived without
+  passing through the writer. Three seeds for the primary model, one seed for
+  the other two models. Ranking is model-dependent — GLM 5.3 Flash scored
+  desc@1024 above frames-alone — and the frames-over-descriptions gap is not
+  uniform across the seven task categories (no gain on set aggregation,
+  occluded state). Benchmark is simulation; two physical-robot runs are
+  demonstrations, not evidence of the ranking."
+confidence: medium

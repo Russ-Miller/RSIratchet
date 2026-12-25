@@ -1,0 +1,48 @@
+arxiv_id: "2610.21900"
+title: "TEM: Temporal State Tracking Memory for Large Language Model Agents"
+url: https://doi.org/10.48550/arxiv.2610.21900
+drafted_at: 2026-12-25
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-term-memory
+statement: "When a memory supplies several versions of the same fact to a
+  4B-20B open-weight model, source order alone is not enough: explicitly
+  tagging superseded versions as historical in the retrieved evidence, with
+  content and ordering held fixed, raises key-entity hit rates on questions
+  about repeatedly updated state by 17-56 percentage points."
+kind: observation
+backing_strength: single-paper
+scope_condition: Controlled synthetic state-update benchmark (60 personas, 600
+  sessions, 420 questions on residence/occupation/drinks) with single-valued
+  updates arriving in session order; four open-weight backbones. The same
+  labels gave almost no gain on LoCoMo multi-session questions.
+technique: ""
+proposed_technique: Label superseded fact versions as historical in evidence
+technique_summary: Store each fact as a versioned record keyed by
+  subject-relation with its source session index, mark any version whose index
+  is below the group maximum as historical, and render retrieved facts in
+  source order with that label attached before the generator answers.
+technique_kind: retrieval
+technique_validated_by: Key-entity hit rate (case-insensitive reference-entity
+  match) on 420 state-update questions against an identical unmarked
+  configuration with the same facts and source ordering, plus naive RAG,
+  session-aware RAG, full context and overwrite-only baselines, across four
+  backbones; evidence length also measured (94-118 tokens vs 207-229 for
+  session-aware RAG).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on a comparable multi-version state benchmark where
+  adding historical labels to identical, source-ordered facts leaves hit rates
+  unchanged, or where the gain disappears once the unmarked baseline's prompt
+  explains that facts are listed oldest-first.
+evidence_note: Measured on a self-constructed benchmark the authors designed,
+  so the task shape favours the mechanism; the marked-vs-unmarked contrast is
+  clean (same facts, same order, same retriever) and holds across four
+  backbones, but gains are largest on the weakest model (Llama-3.1-8B 19.8 to
+  75.7) and smallest on the strongest open model tested (Qwen3.5-9B 74.5 to
+  91.7). The near-zero effect on LoCoMo shows the scope is narrow.
+confidence: medium
+problems:
+  - "figures not in the source: 91.7"
