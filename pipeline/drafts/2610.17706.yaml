@@ -1,0 +1,48 @@
+arxiv_id: "2610.17706"
+title: "From Token Correction to Claim Admission: Training-Free Hallucination
+  Mitigation for Large Vision-Language Models"
+url: https://doi.org/10.48550/arxiv.2610.17706
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In 7-13B open vision-language models doing open-ended captioning,
+  truncating the caption at the first sentence-level claim whose average
+  per-token log-likelihood gain over a zero-tensor (visual-null) image falls
+  below a threshold cuts CHAIR object-hallucination rates roughly in half
+  relative to greedy decoding while slightly raising reference-based caption
+  quality (SPICE), without altering the token distribution during generation.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Three frozen backbones (LLaVA-1.5-7B, MiniGPT-4 Vicuna-13B,
+  mPLUG-Owl2-7B), English COCO captioning and POPE/MME; threshold tuned per
+  backbone; costs an extra scoring pass per claim.
+technique: ""
+proposed_technique: Admit each claim only if the image raises its likelihood
+technique_summary: After generating a response normally, score each
+  sentence-level claim's average token log-likelihood under the real image
+  minus under an all-zero visual tensor, and truncate the response at the
+  first claim whose gain falls below a threshold; for binary VQA, add a
+  weighted evidence term to the model's native Yes-No logit margin.
+technique_kind: decoding
+technique_validated_by: CHAIR-500 over 3 seeds on 3 backbones (CHAIR_S 21.93
+  to 10.87 on LLaVA-1.5, best of 9 inference-time baselines including VCD,
+  OPERA, DoLa, DeCo, MoLE, HALC); SPICE/BLEU-4/METEOR/ROUGE-L retained or
+  improved; POPE F1 best in 8 of 9 backbone-setting cells; MME total up on all
+  three backbones; threshold sweep showing the hallucination/SPICE tradeoff.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Replicating the truncation rule on these backbones and finding that
+  CHAIR gains at the reported thresholds come with lower object coverage and
+  lower reference-based caption scores than greedy decoding, or that an
+  equal-length truncation of greedy captions (cut at the same sentence count,
+  ignoring evidence) matches the hallucination reduction.
+evidence_note: Measured on 500 COCO images per run, 3 seeds, 3 backbones,
+  against 9 decoding baselines; the design does not include a length-matched
+  naive-truncation control, so part of the CHAIR gain may be attributable to
+  shorter captions rather than to the evidence signal, though SPICE rising
+  above greedy argues against pure length effects. Thresholds were tuned per
+  backbone.
+confidence: medium

@@ -1,0 +1,53 @@
+arxiv_id: "2609.22973"
+title: An Empirical Study and Open Testbed for Federated Fine-Tuning of
+  Vision-Language-Action Models
+url: https://doi.org/10.48550/arxiv.2609.22973
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: "When a pretrained vision-language-action manipulation policy is
+  fine-tuned federatively across sites holding disjoint task sets, how close
+  it lands to centralized fine-tuning tracks the breadth of the policy's
+  pretraining: heavily pretrained ~3B policies land within a few points of
+  their centralized reference, while a 0.45B policy pretrained on far less
+  robot data falls well short, because weakly pretrained clients must move far
+  toward their own tasks and round-wise parameter averaging degrades the
+  divergent updates."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Three pretrained VLAs (pi-0.5 3.2B, GR00T N1.7 3.1B, SmolVLA
+  0.45B) federated over 8 clients with 5 disjoint LIBERO tasks each, FedAvg,
+  250 local steps per round; measured as 400-episode success rate in
+  simulation. Does not hold on physical robots, where calibration
+  heterogeneity keeps centralized ahead regardless.
+technique: ""
+proposed_technique: Federate VLA fine-tuning; keep the weak half local
+technique_summary: Each site fine-tunes a shared pretrained VLA on its private
+  demonstrations and uploads only updates over a chosen federated scope (full
+  model, LoRA, backbone, or action head), with parameters outside that scope
+  kept client-personal.
+technique_kind: training
+technique_validated_by: "LIBERO success rate over 40 tasks x 10 episodes
+  against centralized fine-tuning on the pooled data: pi-0.5 97.50 vs 97.00,
+  GR00T 91.00 vs 96.75, SmolVLA 75.25 vs 90.00; LoRA matched full fine-tuning
+  only for pi-0.5 (97.50) and cost 20 points for SmolVLA (55.25); partial
+  federation recovered 10.5 points for SmolVLA but produced a global model
+  scoring 0%. Real SO-101 arms: centralized led federated by 15.8 and 24.5
+  points across two and three sites."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A federated run of a lightly-pretrained VLA that matches its
+  centralized reference on a disjoint-task partition, or a heavily-pretrained
+  VLA that falls far short under the same partition and budget, would show the
+  gap is not governed by pretraining breadth.
+evidence_note: Measured on one simulated benchmark (LIBERO, 40 tasks, 8
+  clients, fixed partition seed) with three policies spanning two orders of
+  magnitude in pretraining hours, plus real-robot transfer at two and three
+  sites. The pretraining-strength account is an inference from a 3-policy
+  ordering that also confounds parameter count (3.2B/3.1B vs 0.45B) and
+  architecture, so the design does not isolate pretraining volume from model
+  scale.
+confidence: medium

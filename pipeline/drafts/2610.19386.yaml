@@ -1,0 +1,52 @@
+arxiv_id: "2610.19386"
+title: "STRATA: Self-Maintaining Structured Experience Graphs for
+  Self-Evolving Language Agents"
+url: https://doi.org/10.48550/arxiv.2610.19386
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: For agents that retrieve past experience from a self-maintained
+  memory, storing concrete executable procedures causes negative transfer when
+  a superficially similar but direction-opposite experience is recalled and
+  copied, and linking such pairs with explicit 'do not confuse' contrast edges
+  at retrieval repairs it only in environments that actually contain opposite
+  operator pairs (embodied and scientific tasks, not web navigation).
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Frozen-backbone LLM agents accumulating experience online
+  across a sequential task stream; memory stores concrete procedures; benefit
+  requires the environment to contain directionally opposite operations and
+  the backbone to honour the injected warning.
+technique: ""
+proposed_technique: Link direction-opposite experiences with contrast edges
+technique_summary: When two stored experiences act with opposing operations
+  (heat/cool, create/delete), a bidirectional contrast edge is added so
+  retrieving one pulls the other into the prompt as an explicit 'do not
+  confuse' warning rather than as a procedure to follow.
+technique_kind: retrieval
+technique_validated_by: "Ablation on DeepSeek-V4-Pro across four interactive
+  benchmarks: removing contrast edges cost 18.0 points on ScienceWorld and 9.1
+  on ALFWorld but only 1.8 on WebArena; within-method ScienceWorld contrast
+  ablation went 78.7 -> 89.8 with hand-placed edges -> 96.7 by rule over an
+  operator lexicon, and ALFWorld 89.5 -> 98.6. Baseline evidence of the
+  failure: a production flat-memory agent (Hermes) scored -100 on a
+  ScienceWorld task family a memoryless agent solves."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Ablating contrast edges costs as much accuracy in environments with
+  no directionally opposite operator pairs as in those that have them, or the
+  ScienceWorld/ALFWorld gains persist when the contrast edges are replaced
+  with arbitrary warning text about unrelated experiences.
+evidence_note: "Measured, single paper, three seeds, two DeepSeek-V4
+  backbones, four benchmarks, seven baselines. The concentration of the
+  ablation loss in exactly the environments containing opposite operators is
+  the design feature that isolates the mechanism rather than a generic
+  regularization effect. Weaknesses: ScienceWorld has only 23 tasks with seed
+  SDs of 3.6-15.0, so the headline ScienceWorld numbers are noisy and the
+  authors themselves decline to claim a ScienceWorld win from the main table;
+  the lexicon of opposite operators is hand-specified; one model family only;
+  retrieval was verified to inject the warning in only 3/3 trap tasks."
+confidence: medium

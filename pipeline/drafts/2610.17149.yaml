@@ -1,0 +1,47 @@
+arxiv_id: "2610.17149"
+title: "ATTEST: Evidence-Grounded Reinforcement Learning for Long-Audio
+  Temporal Understanding"
+url: https://doi.org/10.48550/arxiv.2610.17149
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For large audio language models doing dense captioning and temporal
+  grounding on audio up to 5 minutes, hallucinated events rise with clip
+  duration, and GRPO training that penalizes a predicted segment for surviving
+  removal of its own acoustic evidence lowers the hallucination rate more than
+  supervised fine-tuning or vanilla outcome-reward GRPO on the same data.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Qwen2.5-Omni and AudioFlamingo 3 backbones, LoRA GRPO on
+  AudioSet-SL plus Ego4D-derived long audio; hallucination measured by FLAM
+  similarity below 0.15 on unmatched predicted segments.
+technique: ""
+proposed_technique: Penalize predictions that survive silencing their own audio evidence
+technique_summary: During GRPO, silence random windows of the training clip,
+  decode a shared counterfactual reference, and penalize each rollout segment
+  in proportion to how well it still matches that reference, with per-window
+  normalized advantages plus an attention-density term tying generation to its
+  claimed time span.
+technique_kind: training
+technique_validated_by: Dense captioning FENSE@0.5 and FLAM-based
+  hallucination rate on EgoSCAPE and AudioSet-SL, plus zero-shot temporal
+  grounding recall on Clotho-Moment, UnAV-100 and CASTELLA, against SFT,
+  vanilla GRPO and TimePro-RL with the same data and backbones; ablation
+  removing the counterfactual reward raises hallucination from 30.5% to 37.2%
+  on EgoSCAPE.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An equal-compute GRPO run with only the correctness and format
+  rewards reaching the same or lower hallucination rate on long clips, or the
+  counterfactual-reward ablation showing no hallucination increase on a
+  replication.
+evidence_note: Measured on two open backbones across two dense-captioning sets
+  and three grounding sets, with a component ablation separating the
+  counterfactual reward, attention-density reward and token-wise advantage.
+  Hallucination is scored by an automatic FLAM threshold rather than human
+  judgment, and the duration-dependence of hallucination is shown only on the
+  authors' own benchmark.
+confidence: medium

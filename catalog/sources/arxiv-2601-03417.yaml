@@ -1,0 +1,58 @@
+id: arxiv-2601-03417
+ref: SRC-1073
+kind: paper
+title: "Implicit Graph, Explicit Retrieval: Towards Efficient and
+  Interpretable Long-horizon Memory for Large Language Models"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.03417"
+url: https://arxiv.org/abs/2601.03417
+tags:
+  - ingested
+summary: "Long-horizon applications increasingly require large language models
+  (LLMs) to answer queries when relevant evidence is sparse and dispersed
+  across very long contexts. Existing memory systems largely follow two
+  paradigms: explicit structured memories offer interpretability but often
+  become brittle under long-context overload, while latent memory mechanisms
+  are efficient and stable yet difficult to inspect. We propose
+  LatentGraphMem, a memory framework that combines implicit graph memory with
+  explicit subgraph retrieval. LatentGraphMem stores a graph-structured memory
+  in latent space for stabil"
+ingested_at: 2026-12-26
+brief: >-
+  Explicit graph-structured memory systems frequently do worse than just
+  giving the frozen model the raw long context, while latent memory is more
+  stable but unreadable; keeping the graph in latent space and externalizing
+  only a small retrieved subgraph beats both.
+
+
+  LatentGraphMem trains a 1.5B LoRA graph builder that streams 1,024-token
+  chunks (128 overlap, 32 triples per chunk, global cap M = 150 edges) and a
+  latent subgraph retriever that top-k selects k = 30 edges via a
+  straight-through estimator. Training used 20,800 instances from TriviaQA,
+  QASPER, QuALITY; evaluation on a held-out 2,600-instance mix of HotpotQA,
+  NarrativeQA, WikiHop with frozen reasoners Qwen2.5-1.5B, SmolLM3-3B,
+  Qwen3-8B.
+
+
+  Average accuracy reaches 56.08%, 58.64%, 63.34% across the 3 scales, above
+  reasoner-only (52.11, 50.70, 54.74) and MemGen (44.03, 49.58, 54.56).
+  THEANINE and Mem0 collapse on NarrativeQA (2.25, 1.12 at 1.5B). Inference
+  time stays 12.47-13.78s from 6k-10k tokens; A-Mem rises to 44.65s at 9k.
+
+
+  Evidence is measured against 7 baselines, with structural ablations
+  (full-graph reasoning, BFS retrieval, fully explicit) and a capacity sweep
+  over M. The ablation figures are described qualitatively only, and no
+  equal-training-budget baseline is reported; builder is 1 model at 1 scale.
+
+
+  Text QA only; no multimodal or interactive settings, and ROUGE-L is
+  sometimes lower than MemGen on NarrativeQA.
+
+
+  If you are choosing an agent memory layer, graph interpretability need not
+  cost accuracy if the graph stays latent until retrieval.
+brief_generated_at: 2026-12-26
+brief_model: claude-opus-5
+brief_source: full-text

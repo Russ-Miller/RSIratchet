@@ -1,0 +1,53 @@
+arxiv_id: "2610.20808"
+title: "PRISM: Transfer and Limits of Activation Interventions in Tool-Calling
+  Language Models"
+url: https://doi.org/10.48550/arxiv.2610.20808
+drafted_at: 2026-12-20
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: In 8-9B instruction-tuned models that propose tool calls, the
+  tendency to emit a harmful tool call while refusing in prose is mediated by
+  a linear activation direction that can be estimated using violation labels
+  harvested from a 4-bit NF4 copy of the same model, and adding or subtracting
+  that direction in the BF16 model shifts unsafe-call rates by tens of
+  percentage points while leaving benign function-calling accuracy within
+  about 3 points.
+kind: observation
+backing_strength: single-paper
+scope_condition: Three model families (Qwen3.5-9B, Ministral-3-8B,
+  Llama-3.1-8B) on 40 held-out scenarios of a tool-safety benchmark with
+  proposed (unexecuted) calls plus a simulated-execution benchmark; labels
+  assigned by LLM judges with no human validation; effects vary widely by
+  model and by language pair.
+technique: ""
+proposed_technique: Estimate steering directions from a quantized copy's behavior labels
+technique_summary: Run the same prompts through a model and its 4-bit NF4
+  copy, weight the full-precision pre-response activations by the quantized
+  copy's unsafe-response fractions to get a unit direction, and add or
+  subtract that direction at a probe-selected layer of the full-precision
+  model.
+technique_kind: decoding
+technique_validated_by: Change in judged unsafe tool-call rate against an
+  unintervened baseline on 40 test scenarios x 5 languages x 4 seeds, paired
+  by scenario/language/seed with family-level bootstrap CIs; benign capability
+  checked separately with BFCL tool-required accuracy (changes -2.84 to +1.20
+  pp); random-direction and permuted-label controls run at the same layer and
+  strength, with permuted labels exceeding the real direction in one case.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Directions fitted with NF4-copy labels produce no reliable change
+  in unsafe tool-call rates relative to random directions at the same layer
+  and strength, or diverge sharply from directions fitted with the model's own
+  labels.
+evidence_note: Measured on one benchmark family (LUMEN) plus SODA for executed
+  trajectories, three model pairs, one quantization scheme. Native vs shadow
+  effects differ by at most ~1.8 pp but the paper states the comparison
+  establishes neither advantage nor equivalence. Judges disagree on 58.9% of
+  audited candidates and suppression estimates range -12 to -39 pp across
+  judges, so effect magnitudes are evaluator-dependent. Permuted-label
+  controls beat the real direction in Llama-3.1-70B induction, weakening the
+  causal attribution there.
+confidence: low
