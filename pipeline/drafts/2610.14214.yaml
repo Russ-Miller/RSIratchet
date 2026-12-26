@@ -1,0 +1,45 @@
+arxiv_id: "2610.14214"
+title: "Embedding Graph Kernel Entropy (EGKE): Fine-grained Hallucination
+  Detection for LLMs from Embeddings"
+url: https://doi.org/10.48550/arxiv.2610.14214
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For 7B open-weight LLMs sampling several short answers per
+  question, building the semantic-uncertainty graph from an RBF kernel over
+  dense sentence embeddings, instead of pairwise NLI entailment scores,
+  detects confabulation at least as well while needing only one batched
+  encoder pass.
+kind: observation
+backing_strength: single-paper
+scope_condition: Short-answer QA (TriviaQA, SQuAD, NQ, SVAMP, BioASQ), 10
+  samples at T=1.0, six 7B base and instruct models; the question is prepended
+  to each answer before encoding; RBF bandwidth fixed small (0.1).
+technique: ""
+proposed_technique: Score answer-set disagreement with an embedding RBF kernel, not NLI
+technique_summary: Replaces Kernel Language Entropy's NLI-derived semantic
+  graph with an RBF kernel over BGE sentence embeddings of the sampled
+  responses, leaving the Laplacian, heat kernel and von Neumann entropy
+  unchanged.
+technique_kind: decoding
+technique_validated_by: AUROC and AUARC across 30 model-dataset settings
+  against SE, DSE, PE, P(True) and KLE(heat); reported highest average AUROC
+  (0.793) and AUARC (0.553), beating KLE in 24/30 settings on AUROC and 22/30
+  on AUARC; AUROC against SE largely tied.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same datasets and models, the embedding-RBF variant scoring
+  below NLI-based KLE or SE on AUROC/AUARC in the majority of settings, or its
+  advantage disappearing once the NLI baselines use the same
+  question-prepended inputs.
+evidence_note: Measured on 400 examples per dataset across 5 QA sets and 6 7B
+  models, with win-rate heatmaps and reported averages. Margins over SE are
+  small and partly ties; no cost measurements are reported, so the efficiency
+  claim is argued from the single batched pass rather than timed. Bandwidth
+  was swept 0.1-0.7 and the best value reported, so some selection advantage
+  may be baked in. Biomedical QA is flagged by the authors as a case where a
+  general encoder may underperform.
+confidence: medium

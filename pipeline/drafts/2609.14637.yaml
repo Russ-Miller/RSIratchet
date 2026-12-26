@@ -1,0 +1,46 @@
+arxiv_id: "2609.14637"
+title: "DynSTEER: Dynamic Stage-wise Trajectory Evaluation and Execution-time
+  Review for Agents"
+url: https://doi.org/10.48550/arxiv.2609.14637
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: When scoring long-horizon agent trajectories, segmenting the
+  rollout into milestone-bounded stages and scoring each stage separates model
+  backbones far better than scoring the whole trajectory as one unit, because
+  weak process behaviour is otherwise hidden behind an eventually-correct
+  outcome.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Measured on ToolSandbox (stateful tool use) and SWE-bench Pro
+  (repository-level) with four instruction-tuned backbones and a single LLM
+  evaluator; paired on identical source trajectories.
+technique: ""
+proposed_technique: Score milestone-bounded stages, not whole trajectories
+technique_summary: Compiles a consensus milestone DAG from task inputs,
+  segments the rollout at settled milestones, scores each dominator-anchored
+  evidence window on several dimensions, escalates judge cost only on weak or
+  uncertain dimensions, and terminates unrecoverable prefixes.
+technique_kind: process
+technique_validated_by: Discriminability Score (dispersion times fraction of
+  separable model pairs, epsilon=1.00) rose 0.0270 to 0.0500 on ToolSandbox
+  and 0.0324 to 0.0857 on SWE-bench Pro against a whole-trajectory evaluator
+  on the same recorded trajectories; 17.74% and 8.40% of execution steps
+  saved; compiled graphs scored 82.9% micro-F1 against expert reference
+  graphs.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A paired comparison on the same trajectories where stage-wise
+  scoring separates model backbones no better than whole-trajectory scoring,
+  or where the stage scores' model ordering diverges from a ground-truth
+  capability ordering more than the whole-trajectory ordering does.
+evidence_note: "Measured, two benchmarks, four backbones, paired design on
+  identical trajectories so the evaluator is isolated from rollout
+  differences. But discriminability is not accuracy: no ground-truth ranking
+  shows the wider spread is correct, and rank consistency with
+  whole-trajectory scoring was only 5/6 and 4/6 pairs. Ablations attribute the
+  largest single component to early stopping rather than stage segmentation."
+confidence: low

@@ -1,0 +1,67 @@
+id: arxiv-2601-02170
+ref: SRC-1065
+kind: paper
+title: Streaming Hallucination Detection in Long Chain-of-Thought Reasoning
+authors:
+  - Haolang Lu
+  - Minghui Pan
+  - Ripeng Li
+  - Guoshun Nan
+  - Jialin Zhuang
+  - Zijie Zhao
+year: 2026
+date: 2026-01-05
+arxiv_id: "2601.02170"
+url: https://arxiv.org/abs/2601.02170
+tags:
+  - ingested
+summary: Long chain-of-thought (CoT) reasoning improves the performance of
+  large language models, yet hallucinations in such settings often emerge
+  subtly and propagate across reasoning steps. We suggest that hallucination
+  in long CoT reasoning is better understood as an evolving latent state
+  rather than a one-off erroneous event. Accordingly, we treat step-level
+  hallucination judgments as local observations and introduce a cumulative
+  prefix-level hallucination signal that tracks the global evolution of the
+  reasoning state over the entire trajectory. Overall, our approach enables
+  streaming hallucination
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, medium): The paper proposes a
+  cumulative prefix-level signal enabling streaming detection of hallucination
+  in long CoT, improving detection capability. No claim has been drafted from
+  it yet."
+ingested_at: 2026-12-26
+brief: >-
+  Hallucination in long chain-of-thought is decodable from hidden states as a
+  slowly-moving trajectory state, not just a per-step error, and the
+  accumulated prefix state recovers far more slowly than step-level signals
+  do. Treating the two levels separately is what makes both readable.
+
+
+  The setup: linear probes on internal representations of
+  Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct and DeepSeek-R1-Distill-8B, over
+  10,000+ annotated long-CoT trajectories with 200k+ steps and 40k+
+  hallucinated steps, labelled by Claude 4.5 plus a semantic answer check,
+  logical-consistency filtering and stratified human review. Step
+  representations use exponential weighting toward later tokens within a step
+  instead of pooling over the whole prefix.
+
+
+  Step-level AUC reaches 87.83%, 86.70% and 93.27%, about +4.6%, +5.8% and
+  +2.9% over global-mean aggregation. Final-step prefix AUCs are 72.69%,
+  81.05% and 92.18%. Step-level AUC falls from roughly 0.89 early in the chain
+  to 0.82 late; accuracy drops 0.89 to 0.74 while recall climbs from 0.31-0.34
+  to over 0.80.
+
+
+  All methods share identical supervision and probe capacity, so the
+  representation change is isolated; baselines are prior internal-state
+  detectors. Labels are model-generated, 3 models of 7-8B, and the method
+  needs hidden states, so it is not applicable to API-only models. Detection
+  only; no mitigation tested.
+
+
+  Useful if you are building inference-time monitors rather than post-hoc
+  checks.
+brief_generated_at: 2026-12-26
+brief_model: claude-opus-5
+brief_source: full-text

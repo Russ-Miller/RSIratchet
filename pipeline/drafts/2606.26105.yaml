@@ -1,0 +1,43 @@
+arxiv_id: "2606.26105"
+title: Context Recycling for Long-Horizon LLM Inference
+url: https://doi.org/10.48550/arxiv.2606.26105
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For multi-turn conversational QA over a large enterprise SQL store,
+  rebuilding the prompt each turn from a deterministic BM25-indexed knowledge
+  branch plus a compacted history summary — instead of re-sending the growing
+  conversation thread — keeps per-turn tokens roughly flat while a
+  thread-carrying agent baseline grows toward tens of thousands of tokens per
+  request, with accuracy roughly equal or better.
+kind: observation
+backing_strength: single-paper
+scope_condition: One enterprise dataset (CMS Medicare, 276M rows), one model
+  (GPT-5.4), 12- and 15-turn benchmarks against an Azure AI Foundry agent with
+  the Fabric Data Agent tool; two runs, no statistical significance claimed.
+technique: ""
+proposed_technique: Rebuild context each turn from an index, don't append history
+technique_summary: Each turn, extract keywords, retrieve the top knowledge
+  branch via a BM25/FTS5 index, assemble it with a stable system prefix and a
+  compacted history summary, then release the branch tokens before the next
+  turn.
+technique_kind: retrieval
+technique_validated_by: "12-turn benchmark: 85 vs 84 of 120, 31K vs 132K
+  tokens, 9.7s vs 45.7s avg. 15-turn: 225 vs 194 of 300, 25,666 vs 345,112
+  tokens, 7.6s vs 60.5s, with the baseline reaching ~22K tokens/request by T15
+  vs ~850 tokens/turn."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable multi-turn benchmark with the same backbone, the
+  per-turn-reassembled system scores materially below the history-carrying
+  agent, or its per-turn token count grows with turn index rather than staying
+  flat.
+evidence_note: "Measured, but weakly: one dataset, one model, two 15-turn
+  cycles plus one 12-turn run, a third cycle excluded for infrastructure
+  failure. Accuracy scored by an unspecified structured rubric. Design does
+  not isolate which of the five layers produces the gain, and the baseline is
+  a specific commercial agent rather than a matched retrieval system."
+confidence: low

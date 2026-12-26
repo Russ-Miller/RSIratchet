@@ -1,0 +1,48 @@
+arxiv_id: "2610.13058"
+title: "Travel Back To Move Forward: Retrospective Exploration and Evolving
+  for Long Horizon Agents"
+url: https://doi.org/10.48550/arxiv.2610.13058
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For LLM agents in interactive environments with an
+  environment-level rewind interface (MineSweeper, Sokoban, ALFWorld,
+  ScienceWorld, 4B backbone), simply exposing the rewind primitive to an
+  untrained or standard-RL-trained policy does not reliably help and often
+  lowers single-trial success, while a policy trained to decide when to rewind
+  and what to distill from the abandoned branch gains on every benchmark.
+kind: observation
+backing_strength: single-paper
+scope_condition: Four text-based interactive benchmarks, Qwen3-4B base,
+  60-call budget per trial, environments where state restoration is possible.
+technique: roll-back-environment-keep-distilled-reflection
+proposed_technique: Train rewind and reflection with state-anchored and
+  branch-advancement rewards
+technique_summary: Samples alternative continuations from the same restored
+  state and prefix to assign execution credit, and rewards a distilled
+  reflection by how much more verified task progress the resumed branch makes
+  than the abandoned one, updating one shared policy.
+technique_kind: training
+technique_validated_by: Success rate under three protocols (no rewind, one
+  trial with proactive rewind, up to three reflection-guided attempts) against
+  prompting baselines and GRPO/RLOO/GiGPO/BEACON/LaMer at matched sampling
+  budget; MineSweeper T@3 95.3% vs 70.8% best baseline; ablations removing
+  model-initiated rewind, reflection distillation, or the progress-difference
+  reward each lower T@3.
+stance_on_existing: supports
+related_claim_id: long-horizon-llm-agents-environments-where-erroneous-action-changes-world
+stance_reason: Ablations show removing either model-initiated rewind or
+  distilled reflection costs success, matching the claim that neither
+  intervention alone suffices.
+falsifier: An untrained agent given the same rewind interface matching or
+  beating the trained policy's T@1/T@3 on these benchmarks at equal call
+  budget, or the trained policy showing no gain over no-rewind execution.
+evidence_note: Measured on four benchmarks with three evaluation seeds and
+  matched sampling budgets; baselines were given the same rewind interface,
+  which isolates the training from the interface. Single model scale (4B),
+  single paper, no human or independent replication; progress-difference
+  reward requires an environment-verifiable progress measure, limiting
+  transfer to open-ended settings.
+confidence: medium

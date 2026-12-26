@@ -1,0 +1,47 @@
+arxiv_id: "2604.12582"
+title: Relaxing Anchor-Frame Dominance for Mitigating Hallucinations in Video
+  Large Language Models
+url: https://doi.org/10.48550/arxiv.2604.12582
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: In 7-8B open Video-LLMs (Video-LLaVA, LLaVA-NeXT-Video,
+  Qwen2.5/3-VL), decoder attention over sampled frames concentrates on one
+  frame whose temporal position stays the same when that frame's pixels are
+  replaced with black, so the concentration is a model-specific positional
+  bias rather than evidence selection, and masking that frame's tokens in
+  decoder layers raises hallucination-benchmark accuracy while masking a
+  random or non-anchor frame lowers it.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 7-8B open Video-LLMs with uniform frame sampling (8 frames
+  default); measured on VideoHallucer Object-Relation and Temporal subsets and
+  EventHallusion
+technique: ""
+proposed_technique: Rebalance decoder frame attention toward under-attended frames
+technique_summary: At inference, in middle-to-late decoder layers only, add a
+  positive bias to visual-token attention logits before softmax — a uniform
+  term plus a term proportional to each frame's normalized gap from the
+  currently top-scoring frame — so under-attended frames get more weight.
+technique_kind: decoding
+technique_validated_by: Accuracy on EventHallusion, VideoHallucer and MVBench
+  across four backbones versus baseline decoding and three training-free
+  baselines (TCD, VCD, DINO-HEAL); e.g. VideoHallucer overall 16.90 to 31.78
+  on Video-LLaVA-7B, with MVBench roughly unchanged; attention statistics
+  (dominance ratio 0.746 to 0.195) and latency/memory also reported.
+stance_on_existing: supports
+related_claim_id: 7-8b-video-llms-inference-time-hallucination-intervention-only-effective-layer
+stance_reason: Ablation shows the attention intervention helps only in
+  middle-to-late decoder layers and hurts when applied in early layers.
+falsifier: Show that the highest-attention frame position shifts with video
+  content under the same model and sampling, or that masking the anchor frame
+  lowers accuracy while masking a non-anchor frame raises it.
+evidence_note: "Measured: black-frame substitution leaves the dominant
+  temporal position unchanged in two LLaVA-family models; one masking table on
+  LLaVA-NeXT-Video-7B over VideoHallucer (27.12 normal, 29.29 anchor-masked,
+  26.61 random, 25.30 one named non-anchor frame). Masking numbers come from a
+  single model and a single non-anchor frame choice, so the ordering is thinly
+  sampled. Mitigation results span four backbones."
+confidence: medium

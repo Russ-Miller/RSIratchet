@@ -1,0 +1,53 @@
+arxiv_id: "2610.21306"
+title: "VLA-$Δ$: Learning Physical State Transition for Vision-Language-Action
+  Models"
+url: https://doi.org/10.48550/arxiv.2610.21306
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For 2B-scale vision-language-action manipulation policies,
+  supervising the physical change between current and future states during
+  pretraining only — structured state slots, dense optical flow, and
+  natural-language difference text, all read out of dedicated learnable query
+  tokens — raises downstream task success after action-only fine-tuning over
+  the same architecture pretrained with action supervision alone, with no
+  extra inference cost because the auxiliary targets are never decoded at
+  deployment.
+kind: observation
+backing_strength: single-paper
+scope_condition: 2B VLM backbone with a diffusion action expert, pretrained on
+  ~484 hours of multi-source robot demonstrations with automatically generated
+  transition annotations; evaluated on LIBERO, LIBERO-Plus, RoboTwin 2.0 and a
+  6-DoF dual-arm real robot.
+technique: ""
+proposed_technique: Supervise physical state deltas during pretraining only
+technique_summary: Adds learnable query tokens to a VLA whose hidden states
+  are trained during pretraining to predict structured transition variables,
+  dense optical flow, and future-state difference text, then conditions the
+  action expert on those queries and fine-tunes downstream with the action
+  loss alone.
+technique_kind: training
+technique_validated_by: LIBERO average success 98.40% vs 95.70% for the
+  dense-VLM-feature baseline and 96.45% for queries pretrained with action
+  supervision only; each of the three signals added alone gave 96.90-97.35%.
+  RoboTwin 2.0 90.06% Clean / 89.74% Random vs 88.70/87.98 for ZR-0. Real
+  robot 68.0% average over 5 tasks x 40 episodes, +5.5% over pi-0.5.
+  LIBERO-Plus Language perturbation 89.0% vs 82.6% for pi-0.5.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute replication where pretraining with the three
+  transition losses gives no advantage over pretraining with action loss alone
+  on the same data, or where the gain disappears once the extra annotation
+  compute is given to the action-only baseline as additional demonstrations.
+evidence_note: "Measured on two simulators plus 200 real-robot trials, with an
+  ablation table separating query mechanism, pretraining data, and each of the
+  three supervision signals. The ablation isolates the auxiliary losses by
+  pretraining the no-auxiliary variants on the same data. Not isolated:
+  whether the gain survives a compute-matched baseline, and whether the
+  annotation pipeline's quality (LLM-generated semantics, SAM/depth boxes) is
+  required or whether cruder deltas would do; real-robot baselines are
+  reported only as aggregate success rates."
+confidence: medium
