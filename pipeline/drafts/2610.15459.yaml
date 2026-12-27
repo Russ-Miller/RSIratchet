@@ -1,0 +1,49 @@
+arxiv_id: "2610.15459"
+title: "When Messages Go Wrong: Understanding Communication Faults in
+  LLM-Based Multi-Agent Systems"
+url: https://doi.org/10.48550/arxiv.2610.15459
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: In LLM multi-agent workflows where agents pass natural-language
+  messages, communication faults that leave a message syntactically parseable
+  but strip or alter its content fail silently far more often than faults that
+  drop or delay delivery, because the runtime's processing checks pass while
+  downstream agents consume incomplete or wrong evidence.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Measured in AutoGen-style workflows (sequential, flat,
+  hierarchical) over web, software-engineering and workplace task suites with
+  injected faults at request, observation and evidence-handoff boundaries;
+  silence defined as no immediate failure signal in the trace.
+technique: ""
+proposed_technique: Validate evidence contracts at the receiving agent, not delivery
+technique_summary: Have each receiving agent check that a delivered message
+  satisfies the task's required-evidence contract and reacquire the
+  information through an unaffected path when it does not, instead of relying
+  on message delivery or parse success.
+technique_kind: process
+technique_validated_by: "A 1,098-execution protection study: evidence
+  protection uniquely recovered 32.1% of 106 baseline failures (execution-side
+  resubmission recovered the other 67.9%, no overlap), raised success from
+  55.6% to 100% on partial-content and 50.0% to 100% on identity-corruption
+  faults, and removed recorded incorrect intermediate evidence acceptances
+  (97.2% of flat-topology runs) even where final success was unchanged;
+  recovery disappeared when the fault reached every evidence path."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A fault-injection study over comparable LLM-MAS workflows in which
+  content-preserving-but-corrupting faults produce immediate failure signals
+  at rates similar to or higher than non-delivery and timeout faults.
+evidence_note: Measured over 15,882 applied fault injections across 100 tasks,
+  five domains, three topologies and three model configurations; among 8,335
+  failures with complete detection records 20.7% were silent, rising to 76.2%
+  for partial-content and 26.3% for semantic corruption versus 2.3% for
+  request non-delivery and 0% for evidence-handoff non-delivery and deadline
+  faults. Silence is defined by the authors' own trace instrumentation, so it
+  measures the absence of a recorded signal rather than undetectability in
+  principle; and detection-incomplete runs were excluded rather than imputed.
+confidence: medium

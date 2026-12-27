@@ -1,0 +1,66 @@
+id: arxiv-2601-01580
+ref: SRC-1061
+kind: paper
+title: "The Two-Stage Decision-Sampling Hypothesis: Understanding the
+  Emergence of Self-Reflection in RL-Trained LLMs"
+authors:
+  - Zibo Zhao
+  - Yuanting Zha
+  - Haipeng Zhang
+  - Xingcheng Xu
+year: 2026
+date: 2026-01-04
+arxiv_id: "2601.01580"
+url: https://arxiv.org/abs/2601.01580
+tags:
+  - ingested
+summary: Self-reflection capabilities emerge in Large Language Models after RL
+  post-training, with multi-turn RL achieving substantial gains over SFT
+  counterparts. Yet the mechanism of how a unified optimization objective
+  gives rise to functionally distinct capabilities of generating solutions and
+  evaluating when to revise them remains opaque. To address this question, we
+  introduce the Gradient Attribution Property to characterize how reward
+  gradients distribute across policy components, formalized through the
+  Two-Stage Decision-Sampling (DS) Hypothesis, which decomposes the policy
+  into sampling ($π_{s
+notes: "Filed as a source on self-repair from the classifier's judgement that
+  the paper is about it (measures, medium): The paper offers a theoretical and
+  empirical characterization of why self-reflection emerges under RL versus
+  SFT, attributing gains to the decision/verification component, rather than
+  proposing a new fix or reporting a regression. No claim has been drafted
+  from it yet."
+ingested_at: 2026-12-27
+brief: >-
+  RL's advantage over SFT on out-of-distribution reasoning comes from learning
+  when to reject a wrong answer, not from generating better answers. Both
+  model types sample equally badly as difficulty rises; only the RL model
+  keeps revising.
+
+
+  The authors split a single next-token policy analytically into a sampling
+  policy (generate a candidate solution) and a decision policy (STOP or
+  RESAMPLE), detected in text via revision markers like "Let me recompute".
+  They train Qwen2.5-7B-Instruct on 4x5 and 5x4 multiplication and test on 3x3
+  through 3x9, all OOD, comparing base, SFT without reflection, SFT with
+  reflection traces, and RL.
+
+
+  RL and reflection-SFT tie on easy tasks (96-98% on 3x3, 91-92% on 3x4), then
+  diverge: at 3x6 RL holds 90% vs 49%, at 3x9 34% vs 0% (n=100 per cell).
+  Calibrating 3 parameters per model, p_s falls from ~80% to below 20% for RL,
+  but p_d|W stays at 40-60%, while for SFT p_d|W collapses toward zero.
+
+
+  The theory is proved, not measured: surrogate rewards give balanced gradient
+  attribution, token-level KL gives an O(L) vs O(1) asymmetry. The empirical
+  side is 1 model, 1 task family, no ablation separating the KL term itself;
+  cited support (Chu et al. SFT degrades OOD 8-80% while RL improves 3-61%;
+  Kang et al. p(F->T) flat at 3-5%) is secondary. Clipping, trust regions, and
+  non-binary rewards are excluded.
+
+
+  If you measure self-correction by whether a model emits reflective text,
+  measure p(revise | wrong) instead.
+brief_generated_at: 2026-12-27
+brief_model: claude-opus-5
+brief_source: full-text

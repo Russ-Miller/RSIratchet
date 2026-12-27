@@ -1,0 +1,48 @@
+arxiv_id: "2610.18369"
+title: Hallucination-aware Faithful Reasoning in Remote Sensing
+url: https://doi.org/10.48550/arxiv.2610.18369
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: For 0.8B-9B multimodal models on remote sensing VQA, routing each
+  response through a gate that skips revision when a hallucination detector
+  finds nothing, rewrites fully when both reasoning and answer are wrong, and
+  revises only the reasoning when the answer is already correct, raises
+  average benchmark accuracy over the same backbone and over RL without the
+  reflection step, while keeping the rate of revisions that break a correct
+  answer low throughout training.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Qwen3.5 backbones at 0.8B/4B/9B, remote sensing image QA;
+  requires a trained structured hallucination detector that outputs type,
+  cause and supporting visual evidence; gains are not uniform across
+  benchmarks.
+technique: ""
+proposed_technique: Gate self-revision on diagnosis plus answer correctness
+technique_summary: A structured hallucination detector diagnoses the model's
+  initial reasoning, and a gate decides between skipping, rewriting
+  everything, or revising only the reasoning while freezing an already-correct
+  answer, with the trajectory trained by a composite reward including a
+  penalty for revisions that lose correctness.
+technique_kind: training
+technique_validated_by: Average score over MME-RealWorld-RS, RSVQA-HR, CHOICE
+  and LHRS against the untuned Qwen3.5 backbone (+11.64 at 0.8B, +5.90 at 4B,
+  +3.29 at 9B) and against ablations removing RL or removing self-reflection,
+  plus training-dynamics plots showing answer-degradation rate staying flat as
+  reward rises.
+stance_on_existing: supports
+related_claim_id: 7b-vision-language-models-llava-1-5-7b-qwen-vl-chat-inference-time-hidden-state-steering
+stance_reason: Both find that hallucination correction must be gated on a
+  grounding signal rather than applied to every output, since indiscriminate
+  correction damages already-good generations.
+falsifier: An ablation replacing the gate with unconditional full rewriting
+  that matches the gated version's benchmark average and answer-degradation
+  rate would show the routing adds nothing.
+evidence_note: Measured on four remote sensing benchmarks across three model
+  scales with ablations isolating RL and self-reflection, but the gate itself
+  is not separately ablated against unconditional rewriting, and the 9B model
+  loses 4.6 points on MME-RealWorld-RS, so the mechanism's benefit is argued
+  from training dynamics rather than a direct gate-versus-no-gate comparison.
+confidence: low

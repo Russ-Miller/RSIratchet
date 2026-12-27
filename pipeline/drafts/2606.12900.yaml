@@ -1,0 +1,51 @@
+arxiv_id: "2606.12900"
+title: Zero-source LLM Hallucination Detection with Human-like Criteria Probing
+url: https://doi.org/10.48550/arxiv.2606.12900
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For zero-source hallucination detection from a query-answer pair
+  alone (no model internals, no retrieval), training a 7B LLM judge with GRPO
+  to emit weighted interpretable criteria and a 1-10 graded score — supervised
+  only by semantic-similarity proxy labels — separates hallucinated from
+  faithful answers better than logit-, consistency- and hidden-state-based
+  detectors, and transfers across target model families where hidden-state
+  detectors degrade.
+kind: observation
+backing_strength: single-paper
+scope_condition: Short-form QA benchmarks (TriviaQA, SciQ, NQ Open, CoQA);
+  ground truth itself defined by a similarity metric threshold; agent is
+  Qwen-2.5-7B; target models 7B-70B.
+technique: ""
+proposed_technique: Score hallucination by adaptive weighted criteria, trained
+  on similarity labels
+technique_summary: An LLM agent generates fine-grained evaluation criteria
+  with context-dependent weights for each query-answer pair, scores each
+  criterion, aggregates to a 1-10 truthfulness score, is GRPO-trained to match
+  similarity-derived weak labels, and is sampled K times at inference with
+  averaging.
+technique_kind: training
+technique_validated_by: AUROC on four QA datasets against 12 baselines across
+  LLaMA-3.1-8b and Qwen-3-8b (avg 88.19 vs 77.99 best baseline; 89.62 vs
+  79.47), plus cross-target-model and cross-dataset transfer tables, ablations
+  on graded vs binary reward and on K.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a held-out hallucination benchmark with human-annotated (not
+  similarity-derived) labels, the trained criteria-probing agent fails to beat
+  consistency- or hidden-state-based detectors, or its advantage disappears
+  once the evaluation metric differs from the training reward signal.
+evidence_note: "Measured AUROC across 4 datasets x 2 backbones x 12 baselines
+  with 5 random splits, plus 7 target models for transfer. Major confound:
+  both the weak training labels and the evaluation ground truth are derived
+  from the same class of similarity metrics (BLEURT threshold 0.5), so the
+  detector is partly trained on the evaluator. The paper does rerun with ROUGE
+  and a DeepSeek judge, which weakens but does not remove this. Ablation
+  attributes +10.5 AUROC to the probing prompt alone and +19.7 to GRPO
+  alignment."
+confidence: medium
+problems:
+  - "figures not in the source: 10.5"

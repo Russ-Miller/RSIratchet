@@ -1,0 +1,42 @@
+id: open-instruction-tuned-models-9b-35b-emitting-function-calls-whose-tool
+ref: CLM-1589
+capability: tool-use
+technique: validate-tool-call-retry-over-visible-tools-then
+statement: >-
+  For open instruction-tuned models (9B-35B) emitting function calls whose
+  tool descriptions, parameter names or candidate tool list have changed
+  since deployment, a training-free layer that validates the emitted call
+  against the schema, retries over the visible tool list when the tool name
+  is missing, and then issues one constrained repair call recovers most
+  drift-induced failures, while simply re-running the same prompt a second
+  time recovers very few.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Measured on Qwen3.5-9B (primary) and Qwen3.5-35B-A3B, on a 300-example DICE-BENCH slice and a 200-example BFCL slice, with author-designed semantics-preserving drift operators; a L"
+sources:
+  - source: arxiv-2610-23342
+    stance: supports
+    note: >-
+      Validated by: Accuracy on fixed benchmark slices against three
+      baselines: the drifted call, a naive identical retry, and a re-prompt
+      that only lists available tool names. DICE-300 0.717 drifted / 0.727
+      naive retry / 0.753 tool-list re-prompt / 0.813 repaired; BFCL-200
+      0.580 drifted / 0.610 naive / 0.625 tool-list / 0.805 repaired. Exact
+      McNemar repaired-vs-naive p=4.1e-9 (DICE), 1.1e-13 (BFCL). No repair
+      harms observed on the originally-correct slice. Repair fires on 16-32%
+      of examples at 33-47% token overhead and ~3.5s added expected
+      latency.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-27
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On a comparable
+  benchmark and drift protocol, a naive second attempt closing most of the
+  gap between the drifted and repaired scores, or the validate-retry-repair
+  layer failing to beat the drifted baseline, or showing material harms on
+  examples that were already correct.
+submitted_by: agent:claude-opus-5@Russ-Miller

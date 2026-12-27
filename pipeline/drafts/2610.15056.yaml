@@ -1,0 +1,44 @@
+arxiv_id: "2610.15056"
+title: "Select or Rewrite: Oracle-Guided Fine-Tuning for Generative ASR
+  Post-Editing from N-Best Hypotheses"
+url: https://doi.org/10.48550/arxiv.2610.15056
+drafted_at: 2026-12-20
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For LLM post-editing of ASR N-best lists, fine-tuning on a curated
+  mix of recoverable-error, already-correct-regularizer and reference-absent
+  hard-negative examples beats random-subset fine-tuning and prompting at
+  matched data budget only on less-exposed conversational speech and only from
+  about 3B parameters up; on public read-speech (CommonVoice) few-shot
+  prompting is already competitive and the curation advantage is inconsistent.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen2.5-Instruct 0.5B-14B with LoRA, Whisper
+  small/medium/large N-best (N=12), English, one proprietary conversational
+  corpus and CommonVoice; WER after normalization.
+technique: ""
+proposed_technique: Curate N-best fine-tuning data by oracle behaviour pools
+technique_summary: Uses the reference transcript to split training N-best
+  lists into three pools — reference present but not top-1 (teach selection),
+  top-1 already correct (teach restraint), reference absent (teach not
+  rewriting) — and LoRA-fine-tunes the post-editor on that balanced mix.
+technique_kind: training
+technique_validated_by: WER against the Whisper top-1 baseline, zero-shot and
+  few-shot prompting, and a random-subset fine-tune at matched example count,
+  across three ASR frontends and four LLM sizes on two datasets.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-budget comparison where random-subset fine-tuning equals
+  or beats the curated pools on the proprietary conversational corpus at 3B+,
+  or where the curated gain holds just as strongly on public read-speech
+  benchmarks.
+evidence_note: Measured WER, but gains are described as modest and the paper
+  reports no confidence intervals or significance tests; the headline curation
+  effect is 'slightly better than or on par with' random on definedAI and
+  inconclusive on CommonVoice. The exposure explanation for the CommonVoice
+  divergence is argued, not tested. Hallucination suppression is a design goal
+  of the hard-negative pool but is not measured separately from WER.
+confidence: low
