@@ -1,0 +1,48 @@
+arxiv_id: "2609.26028"
+title: "REVE: Efficient Hallucination Correction for Large Audio-Language
+  Models via Reused Encoder States"
+url: https://doi.org/10.48550/arxiv.2609.26028
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For large audio-language models that hallucinate acoustic events in
+  captions, the frame-level encoder states already computed during generation
+  carry enough event-presence evidence to verify each mention, so a small
+  probe over those reused states removes about as many label-unsupported
+  mentions as a separate audio tagger (92.9% vs 92.7-93.8% at matched
+  faithful-mention recall of ~0.75) without a second audio-encoding pass.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Captioning with Qwen2-Audio-7B (also tested on
+  Qwen2.5-Omni-7B and SALMONN-13B, where reduction falls to 80.1% and 74.3%);
+  mentions must map to an AudioSet ontology class, and the threshold is tuned
+  on a development split.
+technique: ""
+proposed_technique: Verify event mentions from the model's own encoder states
+technique_summary: Reuse the pre-projector audio encoder states to score each
+  caption-mentioned ontology class with two readouts (frame-score statistics
+  and four segment means), fuse them class-aware, and delete mentions scoring
+  below a tuned threshold.
+technique_kind: decoding
+technique_validated_by: "On 500 held-out AudioSet eval clips: residual
+  false-mention density 0.844 -> 0.060 (92.9% reduction) at 0.756
+  faithful-mention recall, versus CED-Tiny 92.7% and CED-Base 93.8%; 3.38M
+  added parameters and 0.57 ms complete latency vs 10.32 ms for CED-Base; on
+  source-disjoint DESED mixtures micro-AUROC 0.959 vs 0.901 for CED-Base."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A probe on reused encoder states that, at matched faithful-mention
+  recall, removes substantially fewer unsupported mentions than a comparably
+  sized external detector re-encoding the same audio — or that fails to
+  transfer once the target model is not the one it was calibrated on.
+evidence_note: Measured on one 500-clip AudioSet test split plus controlled
+  DESED mixtures, with external-detector baselines (CLAP, PANN, AST,
+  CED-Tiny/Base) and internal baselines (token confidence, decoder probe).
+  Ablations isolate the two readouts and the class-aware calibrator. Does not
+  isolate how much of the gain is the readout training on AudioSet versus the
+  reuse itself, and the DESED readout is trained in-domain. Cross-model
+  results show a sizable drop outside the main target model.
+confidence: medium

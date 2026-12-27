@@ -1,0 +1,52 @@
+arxiv_id: "2609.29940"
+title: "Mind What Matters for Reasoning: Aligning Cross-Modal Attention via
+  Selective Probability Mass Concentration"
+url: https://doi.org/10.48550/arxiv.2609.29940
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: "For 2B-11B multimodal LLMs, training-time text-to-image attention
+  guidance works only when it is both head-selective and loose: regularizing
+  the aggregate attention mass falling inside a segmentation-derived mask,
+  applied to the ~3-15% of heads in late layers that score high on visual
+  engagement and spatial alignment, raises zero-shot benchmark scores, while
+  applying the same guidance to all heads, to randomly chosen late-layer
+  heads, or as patch-wise cross-entropy against the normalized mask scores
+  below the untouched base model."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Qwen3-VL-2B/8B and Llama3.2-11B-Vision, LoRA fine-tuned on
+  ~0.33M image-question-mask tuples built with SAM3 from Flickr30k and RLAIF-V
+  captions; evaluated zero-shot on POPE, HallusionBench, MMVP, VisOnly, V*,
+  MME.
+technique: ""
+proposed_technique: Concentrate attention mass in grounding-responsive heads only
+technique_summary: During fine-tuning, add a loss that maximizes the total
+  normalized text-to-image attention mass inside a segmentation-derived mask,
+  applied only to late-layer attention heads selected by visual-engagement and
+  spatial-alignment statistics on a calibration set.
+technique_kind: training
+technique_validated_by: Zero-shot scores on six benchmark suites against the
+  untuned base model and against LoRA fine-tuning with next-token loss only;
+  ablations against all-head, random-late, early-layer, full-layer head
+  selection and a patch-wise cross-entropy alignment loss. Reported average
+  gain ~3% over base, up to 11.3% (HallusionBench, 2B); all-head guidance
+  trails adaptive-late by 6.24 points on average, random-late by 3.9;
+  cross-entropy alignment drops average by 9.42%.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same models and benchmarks, applying the mass-concentration
+  loss uniformly across all attention heads, or a patch-wise cross-entropy
+  alignment, matches or exceeds the selective-late-layer variant; or the
+  selective variant fails to beat plain LoRA fine-tuning on a replication.
+evidence_note: Measured on three backbones across seven evaluation sets, with
+  head-selection and objective ablations on Qwen3-VL-2B (and objective
+  ablation also on 8B). Baselines include the untuned model and
+  LoRA-with-next-token-loss, which both lose to sPMC. Head-selection ablation
+  reported on one model only, so the late-layer placement finding rests on a
+  single backbone. No control for the quality of SAM3-derived masks beyond an
+  appendix check, and no matched-compute alternative training signal.
+confidence: medium

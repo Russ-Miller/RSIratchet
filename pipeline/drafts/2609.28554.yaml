@@ -1,0 +1,52 @@
+arxiv_id: "2609.28554"
+title: Pistis Technical Report
+url: https://doi.org/10.48550/arxiv.2609.28554
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: fine-tuning-retention
+statement: When post-training a 9B multimodal model with both on-policy
+  distillation from a stronger teacher and verifiable-reward RL, alternating
+  the two objectives in separate steps within one training loop preserves
+  policy entropy and yields better downstream scores than summing them into a
+  static joint loss or running them as sequential stages, because the
+  mode-seeking RL gradient and the mass-covering distillation gradient point
+  oppositely on tokens the policy is already over-confident on and cancel when
+  added.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 9B multimodal student distilled from a 27B same-family
+  teacher, after a cold-start SFT phase; on-policy distillation uses
+  generalized JSD restricted to the teacher's top-50 tokens, and training
+  switches to pure RL once entropy plateaus
+technique: ""
+proposed_technique: Alternate distillation and RL steps instead of summing them
+technique_summary: Within one post-training loop, run a fixed budget of
+  on-policy distillation steps (JSD against a frozen stronger teacher over its
+  top-k tokens) then a fixed budget of verifiable-reward RL steps, repeating
+  until entropy plateaus and then switching to pure RL.
+technique_kind: training
+technique_validated_by: Ablations against pure on-policy distillation, pure
+  RL, and the summed RL+OPD loss, reported via training-dynamics curves
+  (policy entropy, gradient norm) and downstream benchmark averages including
+  the Claw-Style group; the interleaved variant shows sustained entropy and
+  smoother gradient norms where the summed variant is noisier. Exact ablation
+  numbers are not given in the available text.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute run where the statically summed RL+distillation
+  loss matches or exceeds the alternating schedule on both sustained policy
+  entropy and downstream benchmark averages, for the same student, teacher and
+  data mixture.
+evidence_note: "Argued from a first-order gradient analysis (the cross-term
+  g_R·g_D penalizes both objectives when they conflict, and is absent under
+  alternation) plus the authors' own ablations on entropy, gradient norm and
+  downstream scores. Single lab, single model family, one scale (9B student,
+  27B teacher); the 27B variants were trained with pure RL so the comparison
+  is not run at both scales. Separate finding in the same paper: on-policy
+  distillation alone barely helps in the multimodal setting (65.0 to 65.7 on
+  Geo3K) unless preceded by cold-start SFT, so the distillation half of the
+  loop depends on initial student-teacher overlap."
+confidence: low

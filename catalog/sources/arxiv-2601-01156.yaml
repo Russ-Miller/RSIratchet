@@ -1,0 +1,69 @@
+id: arxiv-2601-01156
+ref: SRC-1057
+kind: paper
+title: "DHI: Leveraging Diverse Hallucination Induction for Enhanced
+  Contrastive Factuality Control in Large Language Models"
+authors:
+  - Jiani Guo
+  - Xiangke Zeng
+  - Jie Wu
+  - Zuchao Li
+year: 2026
+date: 2026-01-03
+arxiv_id: "2601.01156"
+url: https://arxiv.org/abs/2601.01156
+tags:
+  - ingested
+summary: Large language models (LLMs) frequently produce inaccurate or
+  fabricated information, known as "hallucinations," which compromises their
+  reliability. Existing approaches often train an "Evil LLM" to deliberately
+  generate hallucinations on curated datasets, using these induced
+  hallucinations to guide contrastive decoding against a reliable "positive
+  model" for hallucination mitigation. However, this strategy is limited by
+  the narrow diversity of hallucinations induced, as Evil LLMs trained on
+  specific error types tend to reproduce only these particular patterns,
+  thereby restricting their overal
+notes: "Filed as a source on hallucination from the classifier's judgement
+  that the paper is about it (improves, high): The paper proposes a
+  training/decoding framework (DHI) that induces diverse hallucinations for
+  contrastive decoding and reports improved factuality. No claim has been
+  drafted from it yet."
+ingested_at: 2026-12-27
+brief: >-
+  Training a deliberately unfactual "Evil" model by penalizing correct tokens
+  on ordinary factual data, rather than fine-tuning it on pre-annotated
+  hallucination examples, produces a better contrastive signal for factuality
+  decoding.
+
+
+  DHI modifies the training loss to assign negative weight at the token
+  positions holding the factual answer, blocks those positions from
+  influencing later tokens via a changed causal attention mask, and at
+  inference restricts contrastive subtraction to tokens where the positive
+  model is already confident. Training data is 9,196 GPT-4o-expanded items
+  from HaluEval QA; the Evil model is Llama2-7B-Base with LoRA; evaluation is
+  TruthfulQA multiple choice (817 questions) and FACTSCORE biographies.
+
+
+  On TruthfulQA, DHI (7B-Chat vs 7B-Finetuned) reaches MC1 41.9, MC2 72.6, MC3
+  45.0, average 53.2, against ICD at 50.5, greedy 70B-Chat at 42.2, DoLa 41.1,
+  ITI 39.8. On FACTSCORE the score is 68.1 vs 66.3 for ICD, with 49.9 facts
+  per response.
+
+
+  Effects are measured with a component ablation: dropping selective contrast
+  gives 51.7, dropping mask adaptation 52.5, dropping loss modification 51.4.
+  An α sweep shows an inverted U, best at 0.05 (53.2), worse at 0.00 (49.8)
+  and 0.20 (50.4).
+
+
+  Evidence is confined to 1 model family (Llama2-7B), 2 benchmarks, 1 training
+  corpus, no inference-cost comparison, and no human evaluation of long-form
+  outputs.
+
+
+  If you use contrastive decoding, hallucination-annotated data may be
+  unnecessary.
+brief_generated_at: 2026-12-27
+brief_model: claude-opus-5
+brief_source: full-text

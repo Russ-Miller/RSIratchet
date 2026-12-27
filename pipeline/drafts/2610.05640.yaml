@@ -1,0 +1,51 @@
+arxiv_id: "2610.05640"
+title: Can CaMeLs Talk? Securing Multi-Agent Systems Against Indirect Prompt
+  Injection Attacks
+url: https://doi.org/10.48550/arxiv.2610.05640
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: "In hierarchical agent-as-tool systems where each agent separately
+  enforces trusted-control-flow/untrusted-data separation (CaMeL), that
+  protection does not compose: a parent agent can embed tool-derived untrusted
+  text into the natural-language instruction it sends a child agent, where the
+  child's planner reads it as trusted user input and alters its control flow."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Hierarchical systems where parent agents invoke child agents
+  as tools and the child treats the parent's message as its user instruction;
+  shown for CaMeL-style defenses with trivial security policies.
+technique: ""
+proposed_technique: Pass untrusted values to sub-agents on a separate data channel
+technique_summary: When one agent invokes another, split the call into a
+  trusted natural-language 'message' argument that the interpreter forbids
+  from depending on any tool output, and an opaque 'variables' dictionary
+  carrying tool-derived values with their provenance, which the child reads
+  only at runtime and never shows its planner.
+technique_kind: architecture
+technique_validated_by: On MultiAgentDojo (an agent-as-tool extension of
+  AgentDojo, 949 injected instances per model, 5 backends), attack success
+  rate was 12.9% with no CaMeL, 0.2% with per-agent CaMeL, and 0.0% with
+  multi-CaMeL; benign utility measured on AssetOpsBench (112 tasks) and
+  MultiAgentDojo, where multi-CaMeL cost on average 3.2 points over per-agent
+  CaMeL (0.85 for the two strongest models), with overlapping confidence
+  intervals.
+stance_on_existing: supports
+related_claim_id: long-trusted-instructions-untrusted-retrieved-content-occupy-same-model
+stance_reason: The attack works precisely because untrusted content re-enters
+  a downstream agent's instruction context, and the fix is channel isolation
+  rather than marking or weighting the text.
+falsifier: A hierarchical system whose agents each enforce control-flow
+  integrity individually, where no user instruction can cause a parent to
+  place tool-derived content into a child's instruction channel, or where
+  injections crossing that boundary never alter the child's plan.
+evidence_note: "Measured: a worked three-agent counterexample with inspected
+  planner programs, plus ASR across 5 backends on a benchmark the authors
+  built; also a short proof that under mild expressivity assumptions any
+  non-trivial such system with an untrusted-returning tool violates
+  system-level CFI. Evaluations use the trivial security policy, so data-flow
+  policy enforcement is untested, and the interpreter is acknowledged to miss
+  some implicit dependencies."
+confidence: medium

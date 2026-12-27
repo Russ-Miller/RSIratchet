@@ -1,0 +1,46 @@
+arxiv_id: "2609.23742"
+title: Constrained Decoding Eliminates Structural Failures in Small LLMs but
+  Reveals a Scale-Dependent Semantic Gap
+url: https://doi.org/10.48550/arxiv.2609.23742
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For 0.6B-4B open models emitting JSON and function calls,
+  grammar-based constrained decoding (Outlines, XGrammar) raises schema
+  validity to 100% and fully fixes type-coercion errors, but leaves
+  instruction-semantic failures such as omitting a required second function
+  call unchanged, because token masking can only enforce what the schema
+  expresses.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Five dense models 0.6B-4B from three families, 14
+  hand-designed structured-output tasks, greedy decoding; schemas permissive
+  enough (e.g. minItems:1) to admit incomplete outputs.
+technique: ""
+proposed_technique: Separate schema validity from content accuracy when scoring structured output
+technique_summary: Score every structured generation on two axes — whether it
+  validates against the JSON schema, and whether its field values and function
+  selections match expected content — instead of reporting schema validity
+  alone.
+technique_kind: process
+technique_validated_by: Applied across 5 models x 3 decoding conditions x 14
+  tasks (210 evaluations); schema validity went 78.6-92.9% to 100% under both
+  CD frameworks while content accuracy stayed at 0.929-1.000 and a 1B model
+  scoring 1.000 on function-call structure produced an email body reading '1.
+  2. 3. 4. 5.'. Field matching was normalized for case/punctuation after
+  unnormalized scoring produced 10 false-positive failures.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A grammar-constrained decoding setup that, with the schema held
+  equally permissive, also raises multi-call function-calling scores (e.g. the
+  model starts emitting the omitted second call) would show masking does reach
+  instruction-semantic failures.
+evidence_note: Measured, but on a small hand-designed 14-task suite with 5
+  models and single greedy runs; the CD-resistant finding rests largely on one
+  diagnostic task (funcall_search_multi) and one model (Qwen3-0.6B), and
+  content accuracy is coarse field-level matching that the authors note can
+  mask quality differences. No MoE models, no real-world schemas.
+confidence: medium
