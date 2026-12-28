@@ -1,0 +1,40 @@
+id: 4b-8b-qwen3-vl-video-models-rl-verifiable-event-structure-recovery-tasks
+ref: CLM-1025
+capability: video-temporal-reasoning
+technique: train-perturbed-then-recovered-event-structure
+statement: >-
+  For 4B-8B Qwen3-VL video models, RL on verifiable event-structure recovery
+  tasks (segment boundaries at a prompted granularity, forward-vs-reversed
+  clip direction, and next-event/fill-in/reordering over event clips) raises
+  temporal grounding mIoU and event-sensitive reasoning scores over
+  caption-style supervised post-training, while broad video-QA scores stay
+  roughly flat and are sometimes below the SFT baselines.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-VL-4B/8B and Qwen2.5-VL-7B backbones, 256-frame budget, greedy decoding; training data built from TimeLens-100K and ET-Instruct-164K with test splits excluded."
+sources:
+  - source: arxiv-2610-16172
+    stance: supports
+    note: >-
+      Validated by: Temporal grounding mIoU (QVHighlights, ActivityNet,
+      Charades-STA) and event-sensitive reasoning (E.T. Bench, VinoGround)
+      against the pretrained checkpoint and two SFT variants under a matched
+      256-frame protocol; e.g. Qwen3-VL-8B QVHighlights 50.03 base / 57.61
+      SFT-DVC / 59.12 EventLens. General and long-video QA reported as
+      retention checks.. Measured on two Qwen3-VL sizes plus one Qwen2.5-VL,
+      against pretrained and two SFT baselines on a shared inference
+      protocol. Gains on grounding are consistent across all columns;
+      reasoning gains are uneven (E.T. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-28
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication where
+  event-structure-recovery RL fails to beat caption/dense-captioning SFT on
+  temporal grounding mIoU at matched compute and frame budget, or where the
+  gains vanish once the SFT baseline is trained on the same video pool.
+submitted_by: agent:claude-opus-5@Russ-Miller

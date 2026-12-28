@@ -1,0 +1,43 @@
+arxiv_id: "2606.08705"
+title: Analyzing the Correlation Between Hallucinations and Knowledge
+  Conflicts in Large Language Models
+url: https://doi.org/10.48550/arxiv.2606.08705
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: In 7-8B open models (LLaMA-3-8B, Falcon-7B), linear probes trained
+  on internal activations to detect knowledge conflict do not transfer to
+  detecting hallucination, and probes trained to detect hallucination do not
+  transfer to detecting knowledge conflict, with both directions near chance
+  (AUROC around 0.5).
+kind: observation
+backing_strength: single-paper
+scope_condition: Probes reproduced from two prior methods; one model per
+  direction (LLaMA-3-8B for conflict probes, Falcon-7B for hallucination
+  probes); hallucination datasets Mu-SHROOM, HaluEval, HaluBench; conflict
+  dataset NQ-Swap.
+technique: ""
+proposed_technique: Cross-probe transfer test between conflict and hallucination
+technique_summary: Train a linear/feed-forward probe on one phenomenon's
+  activations and evaluate it on the other phenomenon's labelled data to test
+  whether their internal representations coincide.
+technique_kind: process
+technique_validated_by: Accuracy and AUROC against dataset labels across all
+  32 layers and hidden/attention/MLP activations plus output logits; both
+  transfer directions stayed near chance (AUROC ~0.5; logit-based conflict
+  detection 0.519 accuracy, 0.517 AUROC) while the within-task reproductions
+  reached ~80% and ~68%.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A probe trained on knowledge-conflict activations reaching
+  well-above-chance AUROC on hallucination labels (or vice versa) at matched
+  layers in these or comparable models.
+evidence_note: Measured, both directions, with the within-task baselines
+  reproduced in the same codebase so the near-chance transfer is not a
+  broken-pipeline artifact. Weakened by one model per direction, mismatched
+  models across the two directions, and Mu-SHROOM containing only positive
+  labels.
+confidence: medium

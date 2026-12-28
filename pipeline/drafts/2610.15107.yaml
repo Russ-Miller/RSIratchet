@@ -1,0 +1,47 @@
+arxiv_id: "2610.15107"
+title: "Structural Chain-of-Thought: Reasoning with Executable Computational Graphs"
+url: https://doi.org/10.48550/arxiv.2610.15107
+drafted_at: 2026-12-21
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: explanation-faithfulness
+statement: For 2B-4B instruct models on arithmetic and proof-construction
+  tasks, training with RL on executable computational graphs (rewarding
+  structural validity, correctness and node overlap) makes the emitted answer
+  track the graph more reliably than supervised graph training does — graph
+  edits change the answer more often — except where the task is contaminated,
+  in which case the model emits a well-formed graph and still answers from
+  memorized text.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Four instruct models 2B-4B; tasks decomposable into
+  computational or entailment graphs; faithfulness measured by
+  internal/external agreement and graph-edit intervention; breaks down under
+  benchmark contamination.
+technique: ""
+proposed_technique: Make the answer a deterministic execution of a generated graph
+technique_summary: Train the model (SFT then group-relative RL with rewards
+  for JSON graph validity, executed-answer correctness, node/edge overlap with
+  a reference graph, and answer-graph consistency) to emit a directed acyclic
+  computational graph whose execution yields the final answer.
+technique_kind: training
+technique_validated_by: Accuracy over Graph SFT, CoT+Answer SFT, Default GRPO,
+  Tree-of-Thoughts and ICL on five benchmarks; generation length;
+  internal-vs-external answer gap; and an intervention metric (F_strong)
+  requiring the answer to follow the graph both before and after a
+  node/operation edit.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On uncontaminated graph-decomposable tasks, graph-RL-trained models
+  show no higher F_strong than graph-SFT models, or their answers stay
+  unchanged when the generated graph is edited.
+evidence_note: Measured on 5 datasets x 4 models. F_strong rose over Graph SFT
+  on MATH (21.4 to 40.2), iGSM (44.0 to 48.2), ProofWriter (49.4 to 52.4), and
+  internal-external gap shrank; on GSM8k+ F_strong was 0 for both graph
+  methods and the gap widened to 31.9pp, with one model scoring 42% against
+  original (pre-operator-redefinition) answers. Faithfulness gains are
+  relative to Graph SFT only, not to CoT baselines, and on MATH the graph
+  method is much less accurate than Default GRPO.
+confidence: medium

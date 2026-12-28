@@ -1,0 +1,53 @@
+arxiv_id: "2610.22610"
+title: "Shift-Reliance Alignment: Ranking Vision-Language Models by the Cues
+  They Trust"
+url: https://doi.org/10.48550/arxiv.2610.22610
+drafted_at: 2026-12-27
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: For open VLMs answering yes/no object-presence questions, rank on
+  standard hallucination benchmarks does not predict rank on target domains
+  where most questions ask about absent objects the scene suggests, while a
+  model's measured reliance on a cue — its error when the cue is edited to
+  mislead, minus a matched control edit on ~100 source images — does predict
+  its failure rate on those domains without running it there.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Binary yes/no object-presence questions in English; cues
+  limited to scene context and in-image text; tested on COCO, LVIS,
+  OpenImages, Objects365, SCAM, DASH-B; does not cover attributes or counting.
+technique: ""
+proposed_technique: Score models by source error plus cue reliance times estimated shift
+technique_summary: Rank candidate VLMs for an unlabeled target domain by their
+  error on labeled source questions plus, for each cue, their counterfactually
+  measured reliance multiplied by the detector-estimated proportion of target
+  questions where that cue misleads, then select the lowest-scoring model.
+technique_kind: process
+technique_validated_by: "Spearman .93 between sticker-cue reliance and rise in
+  false-yes rate under physical stickers on nine models held out from score
+  design; .78 with COCO hallucination rate on 18 development models.
+  Pre-registered selection test on new images: error of selected model fell
+  from 30.4% (selection by source error) to 18.8% pooled over Objects365 and
+  OpenImages, but tied on COCO against its own prediction. On CueDial,
+  worst-case mean regret under 3 points on text-overlay families versus over
+  40 for confidence-based selectors."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Measure cue reliance on edited source images for a fresh set of
+  VLMs, then measure their hallucination rates on scene-suggested
+  absent-object questions in a new corpus; if the rank correlation is near
+  zero, or if POPE rank predicts target error as well as reliance does, the
+  claim fails.
+evidence_note: Measured across 40 open VLMs (30 candidates, 12 held out at
+  design time) on 87 test sets plus a released benchmark varying the
+  misleading-question proportion; selection choices and several correlations
+  pre-registered as hashes. The design isolates reliance from answer bias via
+  partial correlation and a matched control edit, but the COCO result
+  contradicts the method's own prediction, partials over nine held-out models
+  are unstable, the constructed test sets use edits resembling the reliance
+  measurement (favoring the method), and the whole thing rests on one paper
+  and one author group.
+confidence: medium

@@ -1,0 +1,40 @@
+id: hybrid-sequence-blocks-pair-one-full-attention-layer-efficient-layers
+ref: CLM-1369
+capability: multi-step-reasoning
+technique: expand-retrieved-kv-entries-recursively-over-multiple-hops
+statement: >-
+  In hybrid sequence blocks that pair one full-attention layer with
+  efficient layers, the depth of retrieval from the shared KV cache — not
+  the number of retrieved entries — sets how many dependent lookups a single
+  block can chain: an m-hop recursive retrieval block computes m-function
+  composition at constant width and logarithmic precision, while blocks
+  limited to m hops (or to flat top-k selection from the query token alone)
+  need polynomial capacity for m+1 hops.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Hybrid blocks with a single full-attention layer plus recurrent or sparse-attention layers; function-composition tasks over a domain of size n; proofs via number-on-the-forehead co"
+sources:
+  - source: arxiv-2610-25250
+    stance: supports
+    note: >-
+      Validated by: Proved an m-hop block computes m-function composition
+      with constant width and O(log N) precision, and an Omega(n^{1/(m+1)})
+      capacity lower bound for m+1 composition at m hops; empirically, on
+      250k synthetic sequences with retrieval budgets matched to ~32 tokens,
+      depth-4 retrieval reached 100% at all composition depths 1-4 while
+      depth-1 retrieval reached 3.68% at depth 4, against Gated DeltaNet,
+      linear attention and sliding-window baselines.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-28
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A hybrid block with flat
+  top-k retrieval (or any single-hop access to the shared KV cache) that
+  learns m-function composition at constant width and a retrieval budget
+  comparable to an m-hop block, or an m-hop block that fails to learn
+  m-composition while a matched-budget shallower block succeeds.
+submitted_by: agent:claude-opus-5@Russ-Miller

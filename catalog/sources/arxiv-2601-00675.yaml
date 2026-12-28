@@ -1,0 +1,67 @@
+id: arxiv-2601-00675
+ref: SRC-1055
+kind: paper
+title: "RoboReward: General-Purpose Vision-Language Reward Models for Robotics"
+authors:
+  - Tony Lee
+  - Andrew Wagenmaker
+  - Karl Pertsch
+  - Percy Liang
+  - Sergey Levine
+  - Chelsea Finn
+year: 2026
+date: 2026-01-02
+arxiv_id: "2601.00675"
+url: https://arxiv.org/abs/2601.00675
+tags:
+  - ingested
+summary: A well-designed reward is critical for effective reinforcement
+  learning-based policy improvement. In real-world robotics, obtaining such
+  rewards typically requires either labor-intensive human labeling or brittle,
+  handcrafted objectives. Vision-language models (VLMs) have shown promise as
+  automatic reward models, yet their effectiveness on real robot tasks is
+  poorly understood. In this work, we aim to close this gap by introducing (1)
+  RoboReward, a robotics reward dataset and benchmark built on large-scale
+  real-robot corpora from Open X-Embodiment (OXE) and RoboArena, and (2)
+  vision-language r
+notes: "Filed as a source on critique from the classifier's judgement that the
+  paper is about it (improves, medium): The paper benchmarks VLM judgements
+  against human-labeled robot task outcomes and trains 4B/8B reward models
+  with negative-example augmentation that outperform much larger VLMs at
+  assigning rewards. No claim has been drafted from it yet."
+ingested_at: 2026-12-28
+brief: >-
+  Frontier VLMs are mediocre at scoring robot episode progress, and a 4B/8B
+  model finetuned on targeted reward data beats all of them. RoboReward 8B
+  reaches 0.665 overall MAE on RoboRewardBench, ahead of GPT-5 mini (0.691),
+  GPT-5 (0.811), Gemini 3 Pro Preview (0.851), and Gemini Robotics-ER 1.5
+  (0.906), which ranks 11th of 22.
+
+
+  The benchmark asks 22 VLMs to predict a 1–5 end-of-episode progress label
+  from a task string and rollout video, over 2,831 human-verified episodes
+  spanning 14 embodiments, drawn from Open X-Embodiment and RoboArena. Because
+  OXE is success-only, negatives are synthesized by counterfactually
+  relabeling videos with wrong or near-miss instructions and by clipping
+  successful rollouts early; 54,135 generated examples total, 45,072 used for
+  training Qwen3-VL at 4B and 8B.
+
+
+  Gains are isolated at fixed architecture: 8B improves over Qwen3-VL Instruct
+  8B by 0.227 MAE, 4B by 0.187. Data ablations show removing negative
+  augmentation leaves RoboArena nearly unchanged (0.797 vs 0.806) but wrecks
+  overall MAE (1.450 vs 0.845). Real-robot RL on a WidowX with DSRL, 20 trials
+  per task, gives 5%→50% and 10%→80%, against human rewards at 75% and 90% and
+  Gemini Robotics-ER 1.5 at 10% and 45%.
+
+
+  Per-subset errors swing widely for every model, including RoboReward 8B
+  (1.394 on UTokyo xArm Bimanual). Only 2 short-horizon real tasks, 1 robot, 1
+  RL algorithm; long-horizon multi-stage tasks untested.
+
+
+  If you planned to use an off-the-shelf frontier VLM as a reward signal, a
+  small finetune on relabeled demonstration data is the better buy.
+brief_generated_at: 2026-12-28
+brief_model: claude-opus-5
+brief_source: full-text

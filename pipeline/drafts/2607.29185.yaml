@@ -1,0 +1,48 @@
+arxiv_id: "2607.29185"
+title: Learning Latent Reasoning Traces for Scalar Reward Models End-to-End
+url: https://doi.org/10.48550/arxiv.2607.29185
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: critique
+statement: For 4B-scale reward models that generate a reasoning trace before
+  scoring, training the generator with REINFORCE on the downstream scalar
+  head's log-likelihood of the true preference ranking yields better
+  in-distribution and out-of-distribution preference agreement than training
+  the generator on a separate rank-correlation (Kendall's tau) reward in a
+  multi-task setup, and the end-to-end variant recovers the correct ranking
+  more often when the generator's own verbalized scores are wrong.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Single run, fixed seed, Qwen3-4B-Instruct backbone; gains
+  over the multi-task baseline are small on average and reverse on the
+  underrepresented safety domain.
+technique: ""
+proposed_technique: Train the reasoning trace as a latent variable against the
+  scalar head's likelihood
+technique_summary: A generator samples on-policy reasoning traces that a
+  scalar reward head conditions on, and the generator is updated by REINFORCE
+  using the scalar head's log-likelihood of the ground-truth preference
+  ranking as reward, rather than a hand-designed rank-correlation reward.
+technique_kind: training
+technique_validated_by: In-distribution log-likelihood and Kendall's tau on
+  five held-out domain splits, accuracy on RM-Bench (82.8 vs 81.7 for
+  MultitaskRM) and PPE Correctness (72.1 vs 71.9), plus length-controlled win
+  rate after 100 steps of GRPO RLHF (52.0% vs MultitaskRM policy, 58.5% vs
+  ScalarRM policy), judged by Qwen3.7-plus.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute replication across several seeds and backbones in
+  which the end-to-end likelihood reward gives no advantage over a Kendall's
+  tau multi-task reward on OOD preference accuracy, or in which the
+  recovery-from-wrong-verbal-score effect does not appear.
+evidence_note: Measured on five constructed ID splits plus RM-Bench and PPE
+  Correctness, with an RLHF win-rate study. Baselines are the authors' own
+  ScalarRM, GenerativeRM and MultitaskRM trained on identical data. Margins
+  over MultitaskRM are about 1 point on RM-Bench and 0.2 on PPE, within the
+  range a single seed cannot resolve; the paper states all results are one run
+  at seed 42 and the safety domain goes the other way. The score-gap analysis
+  supporting the recovery mechanism is descriptive, not causal.
+confidence: low

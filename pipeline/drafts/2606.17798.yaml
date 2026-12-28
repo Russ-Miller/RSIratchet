@@ -1,0 +1,45 @@
+arxiv_id: "2606.17798"
+title: "LiveStarPro: Proactive Streaming Video Understanding with Hierarchical
+  Memory for Long-Horizon Streams"
+url: https://doi.org/10.48550/arxiv.2606.17798
+drafted_at: 2026-12-04
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: For streaming video assistants over hour-scale streams, deciding
+  when to speak by re-scoring the perplexity of the already-emitted caption
+  under each new frame in a single forward pass, rather than training an
+  explicit silence (EOS) token, raises semantic correctness and lowers timing
+  error against EOS-based online Video-LLMs.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Online/streaming video understanding with proactive response
+  timing; evaluated on a 7B InternVideo2.5-based model over short-horizon and
+  hour-scale streams authored by the same group.
+technique: ""
+proposed_technique: Verify the last caption's perplexity instead of predicting silence
+technique_summary: At each incoming frame, re-evaluate the perplexity of the
+  previously generated caption in one forward pass and generate a new caption
+  only when perplexity exceeds a scaled reference, otherwise stay silent.
+technique_kind: decoding
+technique_validated_by: Reported 28.9% average gain in semantic correctness
+  and 18.2% reduction in timing difference over prior online Video-LLMs on the
+  authors' own OmniStarPro benchmark plus SVBench and an Ego4D narration
+  stream; on OmniStarPro-RNG online SemCor 3.27 vs 1.93 (MMDuet) and 1.68
+  (VideoLLM-online), TimDiff 1.89 vs 2.32/2.67, against a human reference of
+  6.09/1.08.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An EOS-trained online Video-LLM matched on backbone, training data
+  and frame rate that equals or beats perplexity-verification decoding on
+  semantic correctness and timing error, or an ablation showing the gain comes
+  from the training data or memory module rather than from the verification
+  gate.
+evidence_note: Measured, but the headline gains are on the authors' own
+  benchmark and against a bundle (SVeD + SCAM training + hierarchical memory +
+  new training data), so the decoding gate alone is not isolated; no ablation
+  of SVeD versus an EOS head on identical data is shown in the excerpt. Human
+  reference remains far above all systems.
+confidence: low

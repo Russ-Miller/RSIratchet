@@ -1,0 +1,43 @@
+id: reasoning-agent-working-many-turns-window-tight-relative-how
+ref: CLM-1656
+capability: long-context-degradation
+technique: compact-history-early-enough-leave-reasoning-room
+statement: >-
+  For a reasoning agent working many turns in a window that is tight
+  relative to how much it reasons (27B model, ~49K tokens, SWE-bench
+  Verified), replacing older turns with a fidelity-checked summary once the
+  prompt passes roughly half the input budget raises the resolve rate on
+  long sessions at equal total token cost, because the binding failure is a
+  single reasoning turn exhausting the room the history left rather than the
+  history itself overflowing — so the gain disappears when the trigger fires
+  near the window edge or when a wall-clock session budget cuts off the
+  extra turns compaction buys.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Holds for models capable of working long enough to fill the window (an 8B model submitted after ~10 turns at 5-8K tokens and never compacted), in windows tight relative to reasonin"
+sources:
+  - source: arxiv-2610-25516
+    stance: supports
+    note: >-
+      Validated by: Paired A/B on 100 SWE-bench Verified tasks, two repeats
+      per arm, compaction the only difference; long-session resolve rate
+      41.2% to 52.9% (+12.3 pp, 95% CI +1.6 to +23.0, exact McNemar
+      p=0.043), short sessions unchanged (+1.7 pp, p=1.0), equal total
+      tokens including summariser, 13% fewer tokens per solved task;
+      threshold study (25 tasks, 56K window) showed +13.9 pp at a 24K
+      threshold and no effect at 48K where compaction ran in only 4 of 50
+      sessions.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-28
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A matched A/B in which
+  compaction fires at roughly half the input budget yields no resolve-rate
+  gain on long sessions, or in which uncompacted failures are shown to be
+  dominated by the conversation itself exceeding the window rather than by
+  reasoning turns exhausting the remainder.
+submitted_by: agent:claude-opus-5@Russ-Miller

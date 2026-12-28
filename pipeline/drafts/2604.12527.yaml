@@ -1,0 +1,45 @@
+arxiv_id: "2604.12527"
+title: "Audio-Cogito: Towards Deep Audio Reasoning in Large Audio Language Models"
+url: https://doi.org/10.48550/arxiv.2604.12527
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: audio-understanding
+statement: "For a 30B omni audio-language model fine-tuned on self-generated
+  chain-of-thought traces, the diversity of the question pool used to
+  synthesize training QA pairs matters more than hallucination filtering or
+  metadata grounding: removing the curated seed questions costs the most on
+  MMAR accuracy and reasoning-rubric scores, with the loss concentrated in
+  mixed-domain (sound/music/speech) items."
+kind: observation
+backing_strength: single-paper
+scope_condition: One model (Qwen3-Omni-Thinking 30B-A3B), LoRA SFT for one
+  epoch on 545k samples, evaluated only on MMAR with a GPT-4o rubric judge.
+technique: ""
+proposed_technique: Self-distill audio CoT from seed-question-guided QA
+technique_summary: Build audio reasoning SFT data by sampling few-shot
+  exemplars from a curated ~500-question seed pool to synthesize hard QA
+  pairs, generating free-form reasoning traces with the same model that will
+  be fine-tuned while withholding the gold answer, then filtering by
+  answer-consistency and an LLM judge.
+technique_kind: training
+technique_validated_by: MMAR average accuracy (68.00 to 71.70 over the untuned
+  base), Rubrics (57.97 to 62.22) and CRS (0.85 to 0.87); component ablations
+  retrained with each stage removed, reported on the same benchmark; five runs
+  with the middle three averaged.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Retraining with a generic or LLM-only question pool (no
+  expert-curated seeds) and matching the full pipeline's MMAR accuracy and
+  rubric scores, or finding that removing quality verification costs more than
+  removing seed questions on a second audio reasoning benchmark.
+evidence_note: "Measured: single ablation table on one benchmark, one
+  backbone, no confidence intervals on the ablation deltas (seed questions
+  -2.3 Avg, quality verification -1.3, meta information -0.6). Gaps are small
+  and the design does not isolate whether seed questions help through
+  difficulty, diversity, or sheer coverage. Mixed-domain cells have few
+  samples (one cell swings 72.73 to 90.91), so the 'concentrated in
+  mixed-domain' part is weakly supported."
+confidence: low
