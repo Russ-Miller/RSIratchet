@@ -1,0 +1,45 @@
+arxiv_id: "2610.12761"
+title: Verifier-Mediated Multi-LLM Coordination for Multi-Robot Path Planning
+url: https://doi.org/10.48550/arxiv.2610.12761
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: In two-robot navigation over a shared graph, having each robot's
+  own LLM propose a symbolic plan and then returning only the predicted
+  conflict's partner, time and location to the affected planner for targeted
+  replanning resolves inter-robot collisions without natural-language
+  negotiation, but costs more planning time than a single LLM planning for the
+  whole team on small target sets, with the gap narrowing as the number of
+  targets grows.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two agents only; CARLA road-network graph with 2, 5 or 9
+  targets, plus a two-Crazyflie simulation; conflict defined by a 7 m
+  time-indexed separation threshold.
+technique: ""
+proposed_technique: Return geometric conflict details to only the conflicting planner
+technique_summary: Ground each LLM's symbolic plan into a trajectory, check
+  pairwise time-indexed separation, and feed the conflicting agent, conflict
+  time and location back to just that agent's planner while other plans are
+  kept, iterating until no conflict is predicted.
+technique_kind: process
+technique_validated_by: Compared against centralized single-LLM planning on
+  two-agent multi-target CARLA navigation (targets 2/5/9) on mean success
+  time, mean successful path length and mean planning time across all trials;
+  success required visiting all targets and never dropping below 7 m
+  separation. No numbers are given in the text, and no ablation isolates the
+  structured feedback from the replanning loop itself.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: If, under matched conditions, decentralized verifier-mediated
+  replanning failed to converge to conflict-free plans, or if centralized
+  planning kept or widened its planning-time advantage as target count rose,
+  the claim would be wrong.
+evidence_note: Measured but reported only as figures described in prose, with
+  no numeric values, no variance, and no replication across team sizes beyond
+  two; the hardware Crazyflie run used a single robot and so does not test
+  coordination.
+confidence: low

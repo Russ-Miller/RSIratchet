@@ -1,0 +1,49 @@
+arxiv_id: "2608.11758"
+title: "AWARe: Mitigating Catastrophic Forgetting via Activation-Weighted
+  Adaptive REtention"
+url: https://doi.org/10.48550/arxiv.2608.11758
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: fine-tuning-retention
+statement: When a 7B multimodal LLM is fine-tuned on a downstream task,
+  freezing the ~30% of output neurons in self-attention projections and the
+  multimodal projector whose activations on a small calibration set are most
+  salient retains more upstream accuracy than LoRA, DoRA, or
+  saliency/gradient-based selective tuning at comparable downstream accuracy,
+  and the activation criterion beats both weight-magnitude and random
+  selection at the same freeze ratio.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: LLaVA-v1.5-7B (plus a Qwen2.5-VL appendix check), vision
+  tower and MLP blocks frozen throughout; upstream = OKVQA/OCRVQA/GQA/TextVQA,
+  downstream = IconQA, COCO-Caption, MLLM-DCL sequence; calibration ~200
+  samples from upstream data or MMMU
+technique: ""
+proposed_technique: Freeze the highest-activation neurons during fine-tuning
+technique_summary: Profile per-neuron activation saliency on a small
+  calibration set, then mask gradients for the top-ratio salient output rows
+  of attention and projector linear layers while fine-tuning the rest.
+technique_kind: training
+technique_validated_by: Knowledge-retention ratio against zero-shot upstream
+  accuracy, learning efficiency against full fine-tuning on the target, and
+  their harmonic mean; compared to Full-FT, LoRA, DoRA, DARE, Orth-Reg, Model
+  Tailor, LoRASculpt, SPIDER on IconQA and COCO-Caption, and to eight
+  continual-learning baselines on MLLM-DCL; ablated against random and
+  weight-norm selection at the same 30% ratio.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: At a matched freeze ratio and matched downstream accuracy,
+  weight-magnitude or random selection retains as much upstream accuracy as
+  activation saliency, or the method's retention advantage over LoRA/DoRA
+  disappears on other backbones or upstream task sets.
+evidence_note: Measured on one primary backbone with one appendix backbone,
+  four upstream and two downstream tasks plus a five-task continual sequence;
+  margins over the best baseline are modest (harmonic mean +4.6 and +3.8
+  points). Selection-strategy ablation isolates the activation criterion from
+  freeze ratio. Does not isolate how much of the gain comes from restricting
+  training to attention plus projector versus from the saliency criterion
+  itself, though the training-target ablation partly addresses this.
+confidence: medium

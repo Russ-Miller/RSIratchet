@@ -1,0 +1,38 @@
+id: multi-agent-llm-system-sharing-one-backbone-trained-safety-or
+ref: CLM-1545
+capability: multi-model-coordination
+technique: coordinate-role-local-agent-training-consensus-admm
+statement: >-
+  When a multi-agent LLM system sharing one backbone is trained for safety
+  or reasoning with each role updating its own LoRA copy on role-local
+  rollouts, coordinating those copies by consensus-ADMM (consensus averaging
+  plus dual-variable updates) recovers nearly all of the benefit of
+  centralized joint training, while training roles independently or
+  averaging parameters without the dual update does not.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Four-agent sequential and hierarchical MAS built from one Qwen3-8B backbone with role prompts and rank-16 LoRA adapters; DPO-style role-local objectives from binary outcome rewards"
+sources:
+  - source: arxiv-2610-24380
+    stance: supports
+    note: >-
+      Validated by: HarmBench/StrongReject/JailbreakBench/OR-Bench ASR,
+      XSTest refusal rate, MATH-500 and six reasoning benchmarks, against an
+      untrained base MAS and a centralized joint-training arm on identical
+      data and objective; ablations removing consensus and dual updates.
+      Compromised H-MAS HarmBench ASR 52.83% base, 26.42% ADMM, 25.16%
+      centralized; ablations 34.59% (local only) and 37.11% (consensus, no
+      dual).. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-28
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A replication where
+  independent role-local training, or periodic parameter averaging without
+  dual updates, matches full ADMM on the same safety and reasoning metrics;
+  or where ADMM falls well short of centralized training at matched data.
+submitted_by: agent:claude-opus-5@Russ-Miller

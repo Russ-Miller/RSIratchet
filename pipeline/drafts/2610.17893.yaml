@@ -1,0 +1,48 @@
+arxiv_id: "2610.17893"
+title: Training LLMs for Multi-Agent Collaboration with Verifiable Information
+  Rewards
+url: https://doi.org/10.48550/arxiv.2610.17893
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For 4B-8B open backbones (Qwen3, Gemma-3) trained by self-play in a
+  synthetic distributed-information task, rewarding each individual message by
+  the reduction in team surprisal it produces transfers to unseen
+  natural-language collaboration tasks better than rewarding only the final
+  team outcome under the same training setup.
+kind: observation
+backing_strength: single-paper
+scope_condition: Self-play post-training on a rating-table environment where
+  ratings are verifiable and a Bayesian evaluator can compute exact
+  posteriors; evaluated on seven held-out collaboration benchmarks with
+  matched agent counts and turn limits.
+technique: ""
+proposed_technique: Reward each message by how much it cuts team surprisal
+technique_summary: Scores every shared rating by the drop in summed negative
+  log-probability teammates assign to the correct option, scores requests by
+  the drop a truthful reply would produce, and adds separate rewards for using
+  received information in private answers.
+technique_kind: training
+technique_validated_by: Summed score across seven unseen collaboration tasks
+  (HiddenBench, SILO-BENCH, SplitQA, MathChat, BenchForm, Einstein Puzzles,
+  Collaboration Tax), four runs each, against the untrained checkpoint, an
+  outcome-reward RL arm sharing the same environment and initialization, and
+  two inference-time workflows (ToM, TalkHier); gains of +31.9, +24.7, +27.9
+  SUM over base for the three backbones, exceeding outcome-RL by 20.7-24.9;
+  general capability checked on GSM8K, MMLU, IFEval (within 0.8 points).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same self-play pipeline with outcome-only rewards and
+  matched compute/sample budget matching or exceeding the surprisal-reward
+  arm's aggregate score on the same held-out tasks, or the gain failing to
+  replicate on other backbones.
+evidence_note: Measured on three backbones, seven tasks, four runs each, with
+  an ablation arm (Outcome-RL) sharing environment, initialization and request
+  demonstrations, which isolates the reward design. Does not isolate the
+  contribution of sharing vs. request vs. private-answer rewards from each
+  other; some per-task results favor baselines, and the behavioral analysis
+  relies on an LLM-applied failure taxonomy.
+confidence: medium

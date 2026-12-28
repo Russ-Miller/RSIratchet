@@ -1,0 +1,50 @@
+arxiv_id: "2610.13112"
+title: Does Location Matter? A Black-Box Causal Audit Reveals Model-Dependent
+  Audio Grounding in LALM Hallucination
+url: https://doi.org/10.48550/arxiv.2610.13112
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: "For large audio-language models answering binary sound-presence
+  questions, contrastive decoding against an audio-free language-prior
+  baseline raises accuracy only in proportion to how much the model's
+  overclaiming is prior-driven: on Qwen2-Audio, which answers 'yes' about 93%
+  of the time with no audio at all, it lifts accuracy from 57.1% to 68.2% and
+  to 71.9% when combined with a blank-audio contrast and gated, while on Audio
+  Flamingo 3, whose per-class prior is near zero, the same corrections change
+  accuracy by 0.0 points."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Binary object-existence QA on AudioCaps/ESC-50/VocalSound;
+  three 7B-class open audio-language models; forced yes/no next-token logits,
+  no sampling.
+technique: ""
+proposed_technique: Combine blank-audio and language-prior contrasts, weighted by the prior
+technique_summary: At decoding time, subtract both a blank-audio contrast and
+  a no-audio language-prior contrast from the real-audio logit, scaling the
+  language-prior term by the prior's own magnitude and averaging it over
+  several paraphrasings of the question.
+technique_kind: decoding
+technique_validated_by: Accuracy on each model's own affirmative claims
+  against raw decoding and against AAD blank-audio contrast alone; swept alpha
+  in [0,3] with the literature-standard alpha=1 reported, plus 5-fold
+  cross-validated fits (71.0% flat, 71.4% gated, 71.9% paraphrase-averaged, vs
+  57.1% raw and 64.7% AAD); fix/break breakdown reported (LangPrior fixes
+  40.7% of hallucinations, breaks 11.1% of correct claims); replicated on a
+  shorter benchmark (HalluAudio).
+stance_on_existing: supports
+related_claim_id: large-audio-language-models-answering-binary-sound-x-present-questions
+stance_reason: It measures the same affirmative bias directly by removing the
+  audio block entirely, finding mean P(yes)=0.93 regardless of the queried
+  object, and exploits that bias as a decoding correction.
+falsifier: An audio-language model with a near-zero audio-free yes-prior that
+  nonetheless gains substantially from language-prior contrastive decoding, or
+  a high-prior model that gains nothing from it.
+evidence_note: Measured on 4355 Qwen2-Audio affirmative claims, 1192 AF3, 1774
+  Qwen2.5-Omni, from one benchmark family. The model-dependence rests on three
+  models, two of them same-lineage, so encoder lineage and prior strength are
+  confounded. AF3's ceiling (93.0% raw precision) also limits headroom, so its
+  zero gain is not cleanly attributable to the low prior alone.
+confidence: medium

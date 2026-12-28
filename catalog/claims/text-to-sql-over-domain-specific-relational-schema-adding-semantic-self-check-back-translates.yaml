@@ -1,0 +1,38 @@
+id: text-to-sql-over-domain-specific-relational-schema-adding-semantic-self-check-back-translates
+ref: CLM-1796
+capability: formal-query-synthesis
+technique: back-translate-sql-nl-judge-against-question
+statement: >-
+  For text-to-SQL over a domain-specific relational schema, adding a
+  semantic self-check that back-translates the generated SQL into natural
+  language and has an LLM judge compare it with the original question
+  catches logically wrong but executable queries that a SQLite
+  execution-error loop passes.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Single insurance schema with hand-supplied KPI formulas and enriched column metadata; 60 queries, one backbone (mistral-large-2411), ~7 LLM calls and ~20s per query."
+sources:
+  - source: arxiv-2610-22968
+    stance: supports
+    note: >-
+      Validated by: Aggregate correctness of about 90% on 60 queries (50
+      from a public synthetic text-to-SQL set, 10 custom KPI queries),
+      reported against direct LLM prompting qualitatively; no ablation
+      isolating the semantic check from the syntax loop or the KPI/schema
+      dictionaries, and a worked example showing one logically wrong query
+      caught after passing execution.. Measured only as an end-to-end
+      accuracy number on 60 queries with one model and one schema;
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-28
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An ablation on the same
+  pipeline showing that removing the SQL-to-NL judging stage leaves
+  execution accuracy unchanged, or that the judge flags correct queries as
+  often as wrong ones.
+submitted_by: agent:claude-opus-5@Russ-Miller
