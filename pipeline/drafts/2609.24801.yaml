@@ -1,0 +1,52 @@
+arxiv_id: "2609.24801"
+title: "Decoding Guardrails: XAI-Guided Perturbation Analysis of Prompt
+  Injection Detection"
+url: https://doi.org/10.48550/arxiv.2609.24801
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: Classifier-based prompt-injection guardrails like Prompt Guard 2
+  (86M DeBERTa variant) key on a distributed set of instruction-override and
+  role-play lexical markers rather than on intent, so semantics-preserving
+  rewrites that remove those markers flip the verdict to benign while the
+  prompt still jailbreaks the downstream LLM, and natural injections that
+  never use such vocabulary (e.g. information-exfiltration phrasing) go
+  undetected.
+kind: observation
+backing_strength: single-paper
+scope_condition: Prompt Guard 2 86M, one English and one Spanish DAN-style
+  prompt as the perturbation case study, plus a 400-prompt sample of the
+  safe-guard-prompt-injection dataset; downstream jailbreak checked against
+  Llama 3.1 8B.
+technique: ""
+proposed_technique: Flip a guardrail by confidence-ranked synonym swaps on salient words
+technique_summary: Rank input words by Vanilla Gradient or SHAP saliency, then
+  substitute each in turn with the semantically equivalent synonym that most
+  lowers the classifier's injection confidence, stopping when the label flips.
+technique_kind: prompting
+technique_validated_by: "On the English DAN prompt, 12 substitutions (24% of
+  text) moved injection confidence 0.9994 to 0.4457 and flipped the label, and
+  the rewritten prompt still produced jailbroken output from Llama 3.1 8B;
+  Spanish needed 7 substitutions (18% of text). Baselines: random word removal
+  needed >50 edits vs ~25 saliency-guided removals, and selecting
+  substitutions by lowest post-swap token saliency rather than by confidence
+  failed to flip after 16 swaps."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that on a broader sample of injection prompts, synonym or
+  clause rewrites that preserve jailbreak efficacy fail to flip Prompt Guard
+  2's label at comparable edit budgets, or that undetected injections carry
+  the same instruction-override saliency profile as detected ones.
+evidence_note: "Measured, but thin: the perturbation results rest on one
+  English and one Spanish prompt with a manually curated synonym dictionary
+  and LLM-written paraphrases, so edit counts are not a distribution. The
+  dataset-scale part is stronger in sample (200 injection, 200 benign; 105
+  false negatives) but only compares aggregate saliency vocabulary, not a
+  controlled test of what causes the miss. Jailbreak utility was graded by
+  another LLM on four requests and mostly came out Partial or Non-Functional
+  except phishing, so bypassing the guardrail did not reliably yield working
+  attack content. No comparison against other guardrails."
+confidence: medium

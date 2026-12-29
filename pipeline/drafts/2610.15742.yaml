@@ -1,0 +1,47 @@
+arxiv_id: "2610.15742"
+title: "RSAJEV: Training-Free Abstaining Prototype Memory for Eliminating
+  Silent Hallucination in JEV-Based Remote Sensing Classification"
+url: https://doi.org/10.48550/arxiv.2610.15742
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: In one-pass MLLM scene classifiers that read a class off
+  letter-token logits at a registered answer slot, the letter-head confidence
+  (max softmax, top-1/top-2 margin, negative entropy) is an unusable
+  abstention signal on out-of-vocabulary inputs — under weights trained on a
+  different vocabulary it ranks unseen classes as more confident than seen
+  ones (AUROC 0.38-0.40 on a 14-seen/7-unseen UCM split) — while a
+  training-free nearest-prototype readout over the same cached slot
+  representation yields 0.91-0.99 AUROC.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen3.5-0.8B-class multimodal backbone with LoRA slot
+  fine-tuning, remote sensing scene classification (UCM/AID/NWPU),
+  lettered-option prompts, within-dataset seen/unseen splits.
+technique: ""
+proposed_technique: Classify by retrieval over cached slot-representation prototypes
+technique_summary: Keep the model's answer-slot hidden state but replace the
+  trained letter-token scoring head with nearest-neighbour retrieval over
+  per-class prototypes averaged from K cached reference images, refined by a
+  shrinkage-Mahalanobis metric.
+technique_kind: retrieval
+technique_validated_by: Zero-gradient cross-dataset accuracy (89.43% on the
+  UCM gate with K=16, 96.90% on AID) against symbolic letter-head and
+  text-embedding readouts on identical cached forward passes, plus open-set
+  AUROC/FPR@95TPR/OSCR on a 14-seen/7-unseen UCM split.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that on the same slot representations and splits, letter-head
+  confidence scores above 0.5 AUROC for seen-vs-unseen separation under
+  out-of-vocabulary weights, or that prototype-retrieval ID-ness does not
+  exceed symbolic confidence in open-set AUROC.
+evidence_note: Measured on three standard remote sensing benchmarks with one
+  small backbone and two training sources (official AID weights, self-trained
+  UCM weights); all readouts share one cached forward pass, which isolates
+  readout from representation, and a column-pruning test bounds prompt-induced
+  representation drift at 3.7 points. Single model family, single domain, no
+  human baseline; the 0.38 inversion comes from one seen/unseen split.
+confidence: medium

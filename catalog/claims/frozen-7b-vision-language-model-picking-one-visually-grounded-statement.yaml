@@ -1,0 +1,41 @@
+id: frozen-7b-vision-language-model-picking-one-visually-grounded-statement
+ref: CLM-1313
+capability: visual-grounding
+technique: score-candidates-pooled-logits-over-rotated-answer-slots
+statement: >-
+  For a frozen 7B vision-language model picking the one visually grounded
+  statement from three candidates, reading the answer from pooled next-token
+  log-probabilities and averaging multiple-choice scores over a Latin-square
+  rotation of the three answer slots yields near-uniform choice
+  distributions and high selection accuracy without any fine-tuning, but the
+  joint-comparison (multiple-choice) view carries essentially all the gain
+  over independent per-statement yes/no scoring.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Closed-set hallucination detection where exactly one of three statements is guaranteed grounded; zero-shot Qwen2.5-VL-7B-Instruct; English and Modern Standard Arabic; does not appl"
+sources:
+  - source: arxiv-2610-22515
+    stance: supports
+    note: >-
+      Validated by: English dev (n=500) ablation: pointwise-only 0.9440
+      combined accuracy, multiple-choice-only 0.9500, 1:1 fusion 0.9500,
+      swept weight 0.9520; blind test combined accuracy 0.9490 (EN) and
+      0.9040 (MSA), CI 0.0510/0.0960 versus 3B baselines 0.3133/0.4900
+      reported on devtest. No ablation of the rotation itself, and no run of
+      the pipeline on the 3B baseline model, so model scale is not separated
+      from the method.. Single team, single model, one run per track,
+      deterministic decoding; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-29
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An ablation removing
+  rotation averaging (fixed candidate order) that leaves accuracy and the
+  near-uniform prediction distribution unchanged, or a pointwise-only
+  configuration that matches or beats the multiple-choice view on a larger
+  test split.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,52 @@
+arxiv_id: "2610.21290"
+title: Bias Control and Injection for Multi-Agent Aggregation
+url: https://doi.org/10.48550/arxiv.2610.21290
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For aggregating conflicting answers from several 8-14B reasoning
+  LLMs on math benchmarks, re-presenting an agent's own selected answer in the
+  relative minority (shown once against a competing answer shown twice) flips
+  incorrect initial decisions far more often than correct ones, so decision
+  persistence under adverse-frequency pressure is a usable per-problem
+  reliability signal.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Four open-weight 8B-14B reasoning models in three-model
+  combinations, 220 competition math problems (OlymMATH easy, AIME, HMMT),
+  instances not resolved by unanimous model agreement; not tested on other
+  domains or larger models.
+technique: ""
+proposed_technique: Normalize style for the first vote, then stress-test it
+  with adverse frequency
+technique_summary: Keep one reasoning trace per distinct answer, rewrite all
+  traces into a shared plain-prose form for a frequency-balanced initial
+  selection, then re-query each agent with its chosen answer shown once
+  against the strongest competitor shown twice, and pick the answer that an
+  agent holds and a majority supports on the second pass.
+technique_kind: process
+technique_validated_by: "Final-answer accuracy over three runs on
+  OlymMATH/AIME/HMMT across four three-model combinations: highest average
+  accuracy in all four (3.2-6.2 points above the strongest non-oracle
+  baseline, above a retrospective Single-Best-SC oracle) at lower token cost;
+  recovery of MV-missed correct answers 53.6% with 98.4% retention; ablations
+  isolate normalization (63.4% vs 61.3%) and adverse-frequency second pass
+  (41.6% vs 37.6% none, 39.2% repeat, 39.3% position swap)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Measure flip rates conditioned on initial correctness under
+  adverse-frequency re-presentation on a new model set or domain; if incorrect
+  and correct decisions flip at similar rates, or if the retained set's
+  accuracy is no higher than the unfiltered controlled-decision accuracy, the
+  claim is wrong.
+evidence_note: "Measured: 59.8% of incorrect vs 19.1% of correct decisions
+  flipped (40.7-point gap), vs 32.5 for repeated inference and 34.3 for
+  position swap; retained decisions reached 46.9% accuracy against a 30.3%
+  controlled baseline. An exact-copy control (duplicating the same competing
+  trace) still gave a 37.3-point gap, so the effect is partly frequency rather
+  than new content. Single paper, one task family, four models, 220 problems;
+  no human or independent replication."
+confidence: medium

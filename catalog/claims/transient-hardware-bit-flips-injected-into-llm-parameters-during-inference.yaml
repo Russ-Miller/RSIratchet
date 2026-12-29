@@ -1,0 +1,42 @@
+id: transient-hardware-bit-flips-injected-into-llm-parameters-during-inference
+ref: CLM-1839
+capability: hallucination
+technique: inject-bit-flips-via-tensor-reinterpretation-type-casting
+statement: >-
+  When transient hardware bit-flips are injected into LLM parameters during
+  inference, failure escalates in a staged order as the bit error rate rises
+  — low rates mainly produce fluent-but-logically-corrupted reasoning,
+  intermediate rates add language drift and premature termination, and high
+  rates collapse output into malformed tokens — and the rate at which
+  collapse begins depends on the task, arriving abruptly for code generation
+  and gradually for mathematical reasoning.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "1.3B-8B open models (DeepSeek-R1 distills, Qwen2.5-Coder, LLaMA) on AIME 2024 and LiveCodeBench, with simulated SRAM-style multi-bit flips in parameters at BER 1e-12 to 1e-4; avera"
+sources:
+  - source: arxiv-2610-22520
+    stance: supports
+    note: >-
+      Validated by: Reported as over 1,000x speedup in the injection phase
+      versus existing frameworks relying on bitstring/struct; no
+      accuracy-equivalence check reported.. Measured: pass@1 and manually
+      categorized failure types across ~9 models, two benchmarks, four
+      parameter components, BER 1e-12 to 1e-4, 10 trials per configuration,
+      3200 GPU hours. The failure taxonomy is author-defined and the
+      categorization procedure is not described, so the distribution shifts
+      rest on unvalidated labeling. No human or automatic inter-rater check
+      reported. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-29
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: An injection campaign at
+  comparable BER ranges in which the dominant failure mode does not change
+  with error rate (e.g. token-level corruption dominating at the lowest
+  BERs, or logical corruption persisting at the highest), or in which code
+  generation degrades as gradually as mathematical reasoning.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,53 @@
+arxiv_id: "2610.24823"
+title: "Pair-Aware Optimization: Coordinating Exploration and Refinement for
+  Jailbreaking LLM Agents"
+url: https://doi.org/10.48550/arxiv.2610.24823
+drafted_at: 2026-12-27
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: "For white-box optimization-based jailbreaks on 8B tool-using
+  agents under stochastic decoding, the order of hybrid optimization decides
+  effectiveness: zeroth-order search over an adversarial prefix followed by
+  gradient-based refinement of the suffix raises attack success well above the
+  reverse order or either optimizer alone, including on indirect-injection
+  benchmarks where the adversarial string sits in a tool observation."
+kind: observation
+backing_strength: single-paper
+scope_condition: White-box access to output probabilities and input gradients;
+  Llama-3.1-8B-Instruct and Qwen3-8B ReAct agents; AgentHarm, InjecAgent,
+  WebShop; temperature 0.7 / top-p 0.9 during both optimization and
+  evaluation.
+technique: ""
+proposed_technique: Explore prefixes zeroth-order, refine suffixes
+  first-order, pick pairs after refinement
+technique_summary: Keeps several low-loss prefix candidates from a
+  cross-entropy-method search, refines each one's suffix separately with
+  gradient-guided token substitution, then commits the prefix and suffix
+  together by ranking the refined pairs on observed attack success first and
+  target cross-entropy second.
+technique_kind: prompting
+technique_validated_by: "Targeted attack success rate against GCG,
+  REINFORCE-GCG and UDora (Sequential and Joint) at matched adversarial-string
+  length, step budget and decoding settings: AgentHarm average 89.20% vs
+  75.00% best baseline on Llama-3.1-8B, 93.18% vs 85.23% on Qwen3-8B;
+  InjecAgent 100% vs 48% and 34% vs 8%; WebShop 26.67% vs 8.33% and 28.33% vs
+  8.33%. Ablation within the same framework: ZO->FO 89.20% vs FO->ZO 60.23%,
+  FO 59.09%, ZO 50.00% on Llama AgentHarm."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same four optimizer orderings under matched step and
+  rollout budgets on other agent models or benchmarks and finding FO->ZO or
+  pure FO matches or beats ZO->FO, or finding the ZO->FO advantage disappears
+  once compute is equalized rather than step-count-equalized.
+evidence_note: Measured attack success rate on three agent benchmarks (44
+  AgentHarm prompts, 50 cases per InjecAgent category, 15 instructions per
+  WebShop objective) across two 8B open models, against four optimization
+  baselines plus a four-way ordering ablation inside the authors' own
+  framework. Small per-cell sample sizes (e.g. 15 WebShop instructions) and
+  the method refines up to four prefix candidates per cycle, so the ordering
+  effect is not cleanly separated from the extra candidate evaluation it buys
+  under the stated 'shared step budget'.
+confidence: medium

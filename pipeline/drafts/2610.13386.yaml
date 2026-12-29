@@ -1,0 +1,48 @@
+arxiv_id: "2610.13386"
+title: "MoPrO-SD: Modular Prompt Optimization for Stance Detection"
+url: https://doi.org/10.48550/arxiv.2610.13386
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: For stance detection with 14B-70B open-weight backbones, refining a
+  six-module prompt one module at a time using feedback from misclassified
+  examples routed by gold label beats pooling errors across labels (higher
+  mean Macro-F1 for four of five backbones on SemEval-2016) and beats
+  rewriting the whole prompt at once for four of five backbones.
+kind: observation
+backing_strength: single-paper
+scope_condition: Three-class stance detection on tweet datasets; same backbone
+  serves as classifier and optimizer; 10 iterations; prompt selected on
+  validation Macro-F1; gains vary by model and dataset and one backbone
+  (Llama-3.3-70B) shows no benefit from either change.
+technique: ""
+proposed_technique: Refine prompt modules one at a time using errors of that module's own class
+technique_summary: Decomposes a stance-detection prompt into six functional
+  modules (task, guidelines, favor/against/neutral definitions, output format)
+  and rewrites them sequentially, feeding each label-definition module only
+  the misclassified examples whose gold label matches it.
+technique_kind: prompting
+technique_validated_by: Test Macro-F1 averaged over three runs across four
+  stance datasets and five open-weight LLMs, against a human-written base
+  prompt, CoT/few-shot variants, OPRO, CAPO, EvoPrompt(GA/DE), UniPrompt and
+  SCULPT; ablations compare class-conditioned vs pooled error routing and
+  modular vs full-prompt optimization on SemEval-2016.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On the same datasets and backbones, pooled-error feedback or
+  full-prompt rewriting matches or beats class-conditioned modular refinement
+  on mean Macro-F1 for most backbones at matched iteration budget.
+evidence_note: "Measured: four datasets, five backbones, three runs each, with
+  a human-written base prompt and eight optimization baselines. I+R+E beats
+  Base in 18 of 20 dataset-model cells, with gains up to +20.2 Macro-F1.
+  Ablations isolate the two design choices: class-conditioned routing +1.05 to
+  +4.99 on four backbones, -0.15 on Llama; modular over full-prompt +0.05 to
+  +3.49 on four, -0.85 on Gemma. Reported differences are often within one or
+  two standard deviations, no multiple-comparison correction on the main
+  table, and the modular variant costs ~25x the base token budget."
+confidence: medium
+problems:
+  - "figures not in the source: 20.2"

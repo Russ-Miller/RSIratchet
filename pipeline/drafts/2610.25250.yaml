@@ -1,0 +1,54 @@
+arxiv_id: "2610.25250"
+title: Improving the Expressive Power of Hybrid Sequence Models via Multi-Hop
+  Retrieval
+url: https://doi.org/10.48550/arxiv.2610.25250
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-step-reasoning
+statement: "In hybrid sequence blocks that pair one full-attention layer with
+  efficient layers, the depth of retrieval from the shared KV cache — not the
+  number of retrieved entries — sets how many dependent lookups a single block
+  can chain: an m-hop recursive retrieval block computes m-function
+  composition at constant width and logarithmic precision, while blocks
+  limited to m hops (or to flat top-k selection from the query token alone)
+  need polynomial capacity for m+1 hops."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Hybrid blocks with a single full-attention layer plus
+  recurrent or sparse-attention layers; function-composition tasks over a
+  domain of size n; proofs via number-on-the-forehead communication lower
+  bounds, experiments on synthetic function tables with n=25-30 and
+  compositions up to depth 4.
+technique: ""
+proposed_technique: Expand retrieved KV entries recursively over multiple hops
+technique_summary: After the full-attention layer picks each token's
+  top-scoring predecessors, recursively retrieve the top predecessors of those
+  tokens for m hops, and let subsequent sparse layers attend only to that
+  multi-hop candidate set using the original cached keys and values.
+technique_kind: architecture
+technique_validated_by: Proved an m-hop block computes m-function composition
+  with constant width and O(log N) precision, and an Omega(n^{1/(m+1)})
+  capacity lower bound for m+1 composition at m hops; empirically, on 250k
+  synthetic sequences with retrieval budgets matched to ~32 tokens, depth-4
+  retrieval reached 100% at all composition depths 1-4 while depth-1 retrieval
+  reached 3.68% at depth 4, against Gated DeltaNet, linear attention and
+  sliding-window baselines.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A hybrid block with flat top-k retrieval (or any single-hop access
+  to the shared KV cache) that learns m-function composition at constant width
+  and a retrieval budget comparable to an m-hop block, or an m-hop block that
+  fails to learn m-composition while a matched-budget shallower block
+  succeeds.
+evidence_note: Two proofs reducing block forward passes to one-way multiparty
+  NOF protocols, plus one synthetic benchmark (250k sequences, three seeds,
+  single block of one attention layer and four efficient layers, d=16). The
+  theory is clean about retrieval structure versus budget; the experiment is
+  small, synthetic, and uses a hand-chosen per-head retrieval-tuple schedule.
+  No language-modeling or real-task evidence, and no measurement of whether
+  the depth advantage survives when composition chains are implicit rather
+  than laid out as function tables.
+confidence: medium

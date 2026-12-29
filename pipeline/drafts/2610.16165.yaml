@@ -1,0 +1,46 @@
+arxiv_id: "2610.16165"
+title: "Think Before You Speak: Enabling Training-Free Latent Communication
+  Between Language Models"
+url: https://doi.org/10.48550/arxiv.2610.16165
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For same-family models that share identical KV-cache geometry
+  (Qwen3 4B/8B, 0.6B/1.7B), linearly interpolating the two models' per-layer
+  KV caches at a tuned scalar weight raises the receiver's multiple-choice
+  accuracy over the receiver alone without any trained adapter, with gains
+  concentrated in the large-to-small direction (up to 8.6 points) and
+  near-negligible (under ~1 point) when a weaker model's cache is fused into a
+  stronger receiver.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen3 pairs only, identical tokenizer and KV geometry; four
+  multiple-choice benchmarks (ARC-C, OBQA, MMLU-Redux, MMLU-Pro); theta swept
+  per pair/benchmark; two seeded runs on one A5000.
+technique: ""
+proposed_technique: Linearly interpolate two models' KV caches instead of exchanging text
+technique_summary: Both models prefill the same prompt, their per-layer
+  key/value tensors are blended with a single scalar weight, and the smaller
+  receiver decodes from the fused cache, bypassing text communication.
+technique_kind: architecture
+technique_validated_by: Accuracy on ARC-C, OpenBookQA, MMLU-Redux, MMLU-Pro
+  against receiver-alone, sharer-alone, full cache replacement, and a
+  text-hint baseline, plus TTFT/TTEoA latency; best theta selected from the
+  sweep itself, with a held-out calibration sweep only in an appendix.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a new geometry-matched model pair and benchmark, the best
+  interpolation weight fails to beat the receiver baseline, or the
+  large-to-small advantage over small-to-large does not reproduce when theta
+  is picked on held-out data rather than on the test sweep.
+evidence_note: "Measured, but thin: one model family, one GPU, two seeds, four
+  multiple-choice benchmarks scored by option-letter argmax. The headline
+  gains use the best theta read off the same test sweep, so they are
+  optimistic; the directional asymmetry (large-to-small helps far more) is
+  consistent across all four benchmarks and both size pairs. Text-to-text
+  communication still beat CacheFuse in the 4B-to-8B direction on all four
+  benchmarks, which the latency claim does not cover."
+confidence: medium

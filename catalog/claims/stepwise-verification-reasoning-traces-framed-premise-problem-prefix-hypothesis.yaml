@@ -1,0 +1,41 @@
+id: stepwise-verification-reasoning-traces-framed-premise-problem-prefix-hypothesis
+ref: CLM-1786
+capability: error-detection
+technique: train-step-verifier-nli-classifier-generator
+statement: >-
+  For stepwise verification of reasoning traces framed as
+  premise(problem+prefix)/hypothesis(next step) NLI, training a model to
+  classify over the two verdict labels beats training the same backbone to
+  generate the verdict, with gains largest at small scale (0.5B-4B decoders)
+  and vanishing by 7B, and a 0.15B encoder classifier outperforms most
+  generative verifiers up to 4B.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Direct-verdict verification (no rationale supervision) on five English step-labelled datasets (PRM800K, MathShepherd, Epic50K, FoVer, MMLU-Pro-CoT), self-contained problems, evalua"
+sources:
+  - source: arxiv-2610-25441
+    stance: supports
+    note: >-
+      Validated by: Step-level AUC over five datasets against
+      verdict-generation SFT on identical backbones, prompts, training
+      instances and epochs, three seeds: classification averaged .870 vs
+      .803 for generation up to 4B; ModernBERT-B (0.15B) averaged .847,
+      above every generative decoder up to 4B except Qwen2.5-3B and above
+      all three-shot in-context baselines including Gemini-3.8-Flash (.815);
+      classification matched full-data generation using ~9-12% of annotated
+      problems; verbalizer head initialisation raised AUC .833 to .894 and
+      cut seed variance ~60%.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-29
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Matched-backbone
+  comparisons at 0.5B-4B on new step-labelled reasoning datasets where
+  verdict-generation SFT equals or beats classification SFT, or where a
+  small encoder classifier falls well below generative verifiers of several
+  billion parameters.
+submitted_by: agent:claude-opus-5@Russ-Miller

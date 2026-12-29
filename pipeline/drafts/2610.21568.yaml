@@ -1,0 +1,50 @@
+arxiv_id: "2610.21568"
+title: "From Perception to Prediction and Intervention: Benchmarking Proactive
+  Video Assistants in Real-Life Scenarios"
+url: https://doi.org/10.48550/arxiv.2610.21568
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: "On streaming video tasks where an assistant must decide whether
+  and when to speak without a user query, general-purpose offline MLLMs
+  adapted to causal streaming and models natively trained for proactive
+  interaction fail in opposite directions: the adapted offline models emit
+  repeated responses inside a single ground-truth window (one 3B model
+  produced three or more responses in 53 of 100 accident-warning windows),
+  while native proactive models stay silent through most warranted windows
+  (79% and 100% missed on the same task for two of them)."
+kind: observation
+backing_strength: single-paper
+scope_condition: 533 video-query samples over daily event/object monitoring,
+  accident and crime warning, and goal-conditioned intervention; 12 models, 1
+  FPS causal streaming, scored by a timing-decayed response score that
+  penalizes redundant outputs
+technique: ""
+proposed_technique: Score proactive responses with a redundancy-penalized timing decay
+technique_summary: Match each emitted response to at most one ground-truth
+  target, multiply content correctness by an exponential decay in the time
+  offset, and divide the best match's score by the number of responses matched
+  to that target, reported under both unidirectional (past-only) and
+  bidirectional matching.
+technique_kind: process
+technique_validated_by: Not measured as an intervention; used as the benchmark
+  metric, with the paper showing one model's accident-warning score moves from
+  21.27 to 71.39 when the redundancy penalty is removed, and that the
+  bidirectional variant sits 6-15 points above the unidirectional one,
+  exposing premature responding.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A streaming evaluation under the same protocol in which adapted
+  offline models and natively proactive models show the same
+  response-frequency distribution, or in which the over-response/over-silence
+  split does not track which group a model belongs to.
+evidence_note: Measured on 836 ground-truth response targets across 429
+  videos, with per-model response-count histograms per window and
+  first-response latency distributions. The split is consistent across the two
+  model groups but rests on 4 native proactive models and 8 adapted ones, and
+  the adapted models' behaviour depends on the authors' own streaming wrapper
+  and prompt, which is not ablated against alternative scaffolds.
+confidence: medium

@@ -1,0 +1,47 @@
+arxiv_id: "2609.17019"
+title: "SKIP: a Self-knowledge-guided Step-wise Preference Learning Framework
+  for Concise Reasoning"
+url: https://doi.org/10.48550/arxiv.2609.17019
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: cutting-to-the-chase
+statement: For 3B-14B instruct models on math and medical QA, building DPO
+  preference pairs by inserting a forced-answer probe ('The answer is') after
+  each reasoning sentence and comparing step-wise correctness shortens
+  generated reasoning more than few-shot-sampled or API-distilled compression
+  data while holding or raising accuracy, whereas length-preference pairs
+  alone compress fast and sharply degrade accuracy.
+kind: observation
+backing_strength: single-paper
+scope_condition: Llama-3.2-3B, Llama-3.1-8B, Qwen3-14B on GSM8K, MATH, MedQA,
+  with OOD checks on StrategyQA and BBH Date Understanding; requires an SFT
+  cold start and ground-truth answers to score probe outputs.
+technique: ""
+proposed_technique: Probe each reasoning step for a forced answer, then train
+  on the step preferences
+technique_summary: After a cold-start SFT, insert a forced-answer probe after
+  every reasoning sentence, label each prefix by whether the greedy answer is
+  correct, and build two kinds of DPO pairs — longer-and-right over
+  shorter-and-wrong (knowledge) and shorter-and-right over longer-and-right
+  (length) — trained with the shared prefix masked out.
+technique_kind: training
+technique_validated_by: Accuracy, average length, and accuracy-per-token
+  efficiency on GSM8K, MATH, MedQA against default CoT prompting, budget
+  prompting, C3OT distillation and Best-of-N SFT at matched data size; five
+  runs averaged; OOD transfer on StrategyQA and BBH Date Understanding;
+  ablations on mixing ratio, data size, and masked vs plain DPO.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Matched-budget replication where probe-derived preference pairs
+  give no better length-accuracy trade-off than Best-of-N SFT, or where
+  removing the knowledge-preference half leaves accuracy unchanged.
+evidence_note: Measured on three models and three in-distribution datasets
+  with four baselines and two OOD sets; gains over Best-of-N are often small
+  (e.g. 84.35 vs 83.40 accuracy, 119 vs 127 tokens on Llama-3.1-8B GSM8K) and
+  no variance or significance is reported despite five runs. The mixing-ratio
+  ablation is the evidence that knowledge-preference data is what prevents the
+  accuracy drop, but it is shown as a trend plot rather than numbers.
+confidence: low

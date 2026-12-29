@@ -1,0 +1,45 @@
+arxiv_id: "2608.15962"
+title: "SEER: Long-Context Reasoning via Selective Visual-Text Compression"
+url: https://doi.org/10.48550/arxiv.2608.15962
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-context-degradation
+statement: For long-context QA over documents rendered into images, retrieving
+  exact source text only for the few pages a query depends on recovers
+  accuracy that uniform visual compression loses on extraction-heavy tasks
+  (names, numbers, dense non-Latin script), at the cost of most of the
+  token-compression advantage.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 9B-scale VLM fine-tuned on select-retrieve-reason
+  trajectories, evaluated on LongBench; gains concentrate where evidence sits
+  on one to three pages and thin out when evidence is distributed across many
+  pages.
+technique: ""
+proposed_technique: Retrieve source text only for query-selected rendered pages
+technique_summary: Render the long context into images, have the model name
+  the query-relevant page indices as a tool call, deterministically look up
+  those pages' source text, and reason over the full image set plus the
+  retrieved text.
+technique_kind: retrieval
+technique_validated_by: "LongBench category macro-average 51.11% vs 48.78% for
+  the same-family Glyph-9B initialization and 47.62% for Qwen3-8B; +8.75
+  Qasper, +19.17 MultiFieldQA-Zh; ablations: selection without retrieval
+  43.00, same-data SFT without the mechanism 45.20; prompt compression falls
+  from 3.14x to 1.28x vs full text."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A controlled run where query-selective text retrieval on top of
+  visual compression gives no accuracy gain over uniform visual compression on
+  extraction-heavy long-context tasks, or where an iso-training no-mechanism
+  control matches it.
+evidence_note: Measured on LongBench's 21 tasks with one 9B model initialized
+  from the visual-compression baseline, with an iso-training control and a
+  page-selection F1 check. Single paper, single model family, no RL or
+  multi-seed variance reported; cross-family comparison to text LLMs is not
+  iso-training, and the token-savings figure is an average that reverses on 7
+  of 21 tasks.
+confidence: medium

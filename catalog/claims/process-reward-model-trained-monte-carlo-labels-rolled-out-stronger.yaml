@@ -1,0 +1,39 @@
+id: process-reward-model-trained-monte-carlo-labels-rolled-out-stronger
+ref: CLM-1656
+capability: error-detection
+technique: weight-reward-ensemble-reliability-then-tilt-toward-lower
+statement: >-
+  When a process reward model is trained on Monte-Carlo labels rolled out by
+  a stronger policy than the one used at test time, its step-level rewards
+  are systematically overestimated, and this bias is separate from ordinary
+  generalization error — it persists in-distribution and grows
+  out-of-distribution.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Shown for an 8B multimodal PRM (InternVL3-8B backbone) trained on VisualPRM400K with a weaker 2B rollout policy at evaluation, on in-distribution (UniGeo) and out-of-distribution ("
+sources:
+  - source: arxiv-2610-23223
+    stance: supports
+    note: >-
+      Validated by: Calibration against empirical 16-rollout success rates
+      on MathVision, MathVerse-VO, MathVista and MMStar: average Brier
+      0.1731 vs 0.2090 for a standard PRM, ECE 0.1857 vs 0.2567, with larger
+      relative gains on Positive Brier (overestimation-sensitive).
+      Best-of-16 accuracy 56.50 vs 54.96 average; ablations removing either
+      the reliability or the conservatism stage lower both calibration and
+      Best-of-16 on all four benchmarks.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-29
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Measuring PRM prediction
+  error against empirical success rates where the training rollout policy
+  and the test-time policy are matched versus mismatched, and finding no
+  systematic positive bias attributable to the mismatch — or finding that
+  conservative reweighting does not reduce the positive-side calibration
+  error.
+submitted_by: agent:claude-opus-5@Russ-Miller

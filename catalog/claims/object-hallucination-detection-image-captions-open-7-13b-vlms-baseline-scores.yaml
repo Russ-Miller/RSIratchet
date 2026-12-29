@@ -1,0 +1,43 @@
+id: object-hallucination-detection-image-captions-open-7-13b-vlms-baseline-scores
+ref: CLM-1601
+capability: visual-grounding
+technique: score-hallucination-detectors-against-blind-token-position-baseline
+statement: >-
+  For object-hallucination detection in image captions from open 7-13B VLMs,
+  a baseline that scores a word only by its token position in the caption
+  matches or beats published internal-signal detectors, and the
+  attention-based ones (summed visual-attention ratio, prelim attention
+  score) are using that positional cue as a shortcut: their scores drop when
+  preceding sentences are deleted, barely move when those sentences are
+  replaced with uninformative text, and barely move when the image is
+  replaced with a blank gray one.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Object hallucination in free-form captioning, CHAIR labels on MSCOCO (plus Objects365), six open VLMs including LLaVA-1.5-7B/13B, InstructBLIP-7B, Qwen3VL-8B, InternVL2-8B, Gemma-4"
+sources:
+  - source: arxiv-2610-27041
+    stance: supports
+    note: >-
+      Validated by: Token position reached average AUROC 79.7 and AUPRC 45.5
+      across six VLMs versus 73.2-81.3 AUROC and 43.4-50.4 AUPRC for the
+      white-box methods; intervention analysis attributed roughly 93% and
+      98% of SVAR and PAS score change to position alone; under a prompt
+      asking for small/hard-to-see objects first, SVAR and PAS fell to near
+      the hallucination-rate chance line.. Measured: AUROC/AUPRC across
+      seven detectors, six VLMs, 5,000 MSCOCO val images, with CHAIR-noise
+      filtering and replication on Objects365, newer VLMs, and varied
+      prompts. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-29
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: high. Falsifier as drafted: An internal-signal
+  detector whose scores are uncorrelated with token position but that still
+  leads these benchmarks, or showing the token-position baseline scores far
+  below white-box methods on the same CHAIR captioning setup; or showing
+  SVAR/PAS performance collapses when the image is blanked.
+submitted_by: agent:claude-opus-5@Russ-Miller
