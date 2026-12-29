@@ -1,0 +1,43 @@
+arxiv_id: "2610.22968"
+title: NL2SQL with Iterative Self-Refinement
+url: https://doi.org/10.48550/arxiv.2610.22968
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: formal-query-synthesis
+statement: For text-to-SQL over a domain-specific relational schema, adding a
+  semantic self-check that back-translates the generated SQL into natural
+  language and has an LLM judge compare it with the original question catches
+  logically wrong but executable queries that a SQLite execution-error loop
+  passes.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Single insurance schema with hand-supplied KPI formulas and
+  enriched column metadata; 60 queries, one backbone (mistral-large-2411), ~7
+  LLM calls and ~20s per query.
+technique: ""
+proposed_technique: Back-translate SQL to NL and judge it against the question
+technique_summary: After the query executes without syntax errors, a second
+  model describes what the SQL does in natural language and an LLM judge
+  compares that description with the user's question, triggering a corrected
+  query when they disagree.
+technique_kind: process
+technique_validated_by: Aggregate correctness of about 90% on 60 queries (50
+  from a public synthetic text-to-SQL set, 10 custom KPI queries), reported
+  against direct LLM prompting qualitatively; no ablation isolating the
+  semantic check from the syntax loop or the KPI/schema dictionaries, and a
+  worked example showing one logically wrong query caught after passing
+  execution.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on the same pipeline showing that removing the
+  SQL-to-NL judging stage leaves execution accuracy unchanged, or that the
+  judge flags correct queries as often as wrong ones.
+evidence_note: Measured only as an end-to-end accuracy number on 60 queries
+  with one model and one schema; no baseline run of the same pipeline without
+  the semantic stage, so the stage's contribution is argued from an example
+  trace rather than isolated. Error bars absent; 'correctness' judging
+  procedure not described.
+confidence: low

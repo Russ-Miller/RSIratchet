@@ -1,0 +1,45 @@
+arxiv_id: "2609.12111"
+title: "The Cost of Compression: A Rate-Distortion Limit on Factual Hallucination"
+url: https://doi.org/10.48550/arxiv.2609.12111
+drafted_at: 2026-12-13
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: In closed-book factual recall, error has two separable sources —
+  facts never seen, and facts seen but stored too lossily — and when the
+  effective memory per observed fact falls below log2(K) bits for K possible
+  answers, even facts present in training carry a nonzero recall-error floor
+  set by the rate-distortion function.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Derived under a null model where the query-to-answer mapping
+  is uniformly random (no exploitable structure), with free addressing;
+  empirically probed only with synthetic fact injection under
+  LoRA-rank-as-memory-proxy.
+technique: ""
+proposed_technique: Diagnose hallucination by splitting observed-fact from unseen-fact error
+technique_summary: Inject a controlled number of synthetic facts and report
+  recall error separately on injected entities (compression distortion) and
+  uninjected entities (missing coverage) rather than one aggregate accuracy.
+technique_kind: process
+technique_validated_by: "Fact-injection probes on Qwen3-8B/32B/30B-A3B and
+  DeepSeek-R1-Distill-Qwen-32B: observed-query error rose with injected fact
+  count at fixed LoRA rank, higher rank delayed the transition, unseen-entity
+  error stayed near the 0.9 chance level, and sharing base facts across
+  derived queries delayed overload; no baseline diagnostic was compared."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that at fixed effective memory, raising the number of
+  independent injected facts well past the capacity scale leaves recall error
+  on those injected facts flat, or that a learner recovers observed facts
+  losslessly at a per-fact rate below log2(K) on an unstructured mapping.
+evidence_note: A proven information-theoretic lower bound plus numerical
+  envelope, backed by fact-injection probes on four open models at three
+  seeds. Direction of the effect is consistent across models but exact
+  transition points differ and the paper does not claim numerical agreement
+  with the ideal curve; LoRA rank is an uncalibrated stand-in for the bit
+  budget, and all facts are synthetic and independent, so transfer to natural
+  knowledge with real structure is argued rather than measured.
+confidence: medium

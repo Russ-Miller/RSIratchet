@@ -1,0 +1,50 @@
+arxiv_id: "2610.24537"
+title: "Write Once, Query Many: Evolving Compact Reusable Memory for Long Videos"
+url: https://doi.org/10.48550/arxiv.2610.24537
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: For a frozen-model long-video memory harness that encodes each
+  video once and answers many queries from it, evolving the memory-writing
+  operators against query-independent source-coverage and redundancy feedback
+  and the memory-reading operators against attributed QA failures generalizes
+  to unseen benchmarks better than evolving both stages jointly against QA
+  accuracy.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Hour-long video QA with a fixed storage budget (20K text
+  tokens plus 160 images), frozen captioner, writer and answer models;
+  evolution feedback drawn from 20-30 development videos of one benchmark and
+  transferred unchanged to two others.
+technique: ""
+proposed_technique: Evolve the memory writer on source fidelity, the reader on QA failures
+technique_summary: "Split a video-memory harness into a query-independent
+  Writer and a query-conditioned Reader, and have an LLM rewrite each one's
+  operators from separate signals: coverage/redundancy against the source
+  captions for the Writer, and localization/utilization failures on wrong
+  answers for the Reader."
+technique_kind: process
+technique_validated_by: "Accuracy on LVBench held-out videos, Video-MME-L and
+  LongVideoBench-L: unevolved harness 56.3 average, separate Writer+Reader
+  evolution 63.5 (+7.2), joint QA-driven evolution 58.6; Writer-only +5.1,
+  Reader-only +1.5. Reader feedback came only from a 20-video LVBench subset
+  and transferred without further adaptation."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute comparison in which joint QA-driven evolution of
+  the same harness equals or exceeds the separated scheme on benchmarks
+  disjoint from the development queries, or where the separated scheme's gain
+  disappears once the Writer's source-coverage feedback is replaced by random
+  edits.
+evidence_note: Measured on three long-video QA benchmarks with a single
+  backbone family and a single development split; the separation ablation
+  (Table 2) compares four evolution configurations at what appears to be a
+  comparable round budget, but compute is not explicitly matched and only one
+  joint-evolution variant was tried. The authors themselves note the result
+  does not establish that joint evolution overfits development queries, only
+  that separation scores higher. Gains are 3.9-5.6 points per benchmark,
+  larger than typical run noise but from one run each.
+confidence: medium

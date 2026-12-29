@@ -1,0 +1,54 @@
+arxiv_id: "2610.15708"
+title: "SpecForge: Recursive Self-Improvement for Coding Agents via Behavioral
+  Specifications"
+url: https://doi.org/10.48550/arxiv.2610.15708
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: When a frozen coding agent recursively rewrites per-entity
+  behavioral specifications from test failures over an interdependent
+  codebase, single-path sequential refinement oscillates rather than
+  accumulates, because fixing one entity's specification regresses others
+  through shared dependencies and shared generation context; keeping multiple
+  non-dominated specification states, refining callees before callers, and
+  sampling several refinements from different subsets of failing tests makes
+  the gains accumulate.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Repository-scale Python modules with explicit call graphs
+  (average dependency depth 4.2), execution-verified LLM-generated tests as
+  the only in-loop signal, five backbone models; specification quality judged
+  by reconstructed-code correctness, not readability.
+technique: ""
+proposed_technique: Search specification states on a Pareto frontier, callees first
+technique_summary: Treats each per-entity documentation bundle as a node in a
+  tree search, keeping an archive of non-dominated states, restricting
+  refinement to entities whose callees already pass, and expanding each node
+  into several children conditioned on different subsets of failing tests.
+technique_kind: process
+technique_validated_by: On DevEval+ (20 modules, 247 entities, 760 held-out
+  ground-truth tests), solve rate reached 88.9-94.9% across five backbones,
+  3.8-7.4 points above DocSearch (the only same-objective baseline) and
+  23.5-49.1 points above the best iterative-refinement baseline; ablations
+  removing reverse-topological order (-18.6), the bandit (-10.4), error
+  diversity (-9.5) and the Pareto archive (-5.2) each lowered solve rate;
+  specifications also beat the benchmark's own PRD on SWE-Dev new-feature
+  Pass@1.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A sequential single-path specification-refinement loop that, under
+  the same backbone, test budget and benchmark, matches the multi-frontier
+  search's final solve rate without oscillating — or an ablation showing the
+  dependency ordering and Pareto archive contribute nothing once compute is
+  matched.
+evidence_note: "Measured on one benchmark the authors built (DevEval+,
+  extending DevEval), 50 rollouts, five backbones, with final scoring on
+  held-out ground-truth tests not visible to the search. Ablations isolate
+  each mechanism. Not isolated: compute parity against baselines is not
+  reported, so part of the margin may be search budget rather than search
+  structure; the strongest baseline was re-run by the authors on their revised
+  benchmark release."
+confidence: medium

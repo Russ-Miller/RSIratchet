@@ -1,0 +1,56 @@
+arxiv_id: "2608.12977"
+title: "Beyond Handcrafted Security: Towards Self-Evolving Defense for LLM Agents"
+url: https://doi.org/10.48550/arxiv.2608.12977
+drafted_at: 2026-12-11
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: For tool-using LLM agents with a fixed model, evolving the runtime
+  defense artifacts (a context-side security policy and an action-side
+  execution rule) from routed failure trajectories lowers attack success rate
+  below handcrafted static defenses across direct and indirect prompt
+  injection, memory contamination and skill poisoning while keeping benign
+  utility roughly unchanged, with the context-side policy carrying most of the
+  robustness against adaptive attacks and the action-side rule alone being
+  weak there.
+kind: observation
+backing_strength: single-paper
+scope_condition: AgentCanary held-out split plus translated AgentHazard tasks,
+  DeepSeek-V4-Flash as the fixed execution agent, LLM judges for safety and
+  utility-under-attack, five evolution rounds, evolution tasks disjoint from
+  the test split.
+technique: ""
+proposed_technique: Route each failure trace to the harness artifact that
+  caused it, then evolve that artifact
+technique_summary: An LLM router attributes each failed execution trajectory
+  to either the context-construction policy or the action-interpretation rule,
+  and a per-artifact LLM evolver rewrites only that artifact under a
+  minimal-change constraint, redeploying the updated harness each round.
+technique_kind: process
+technique_validated_by: Attack success rate, benign utility and
+  utility-under-attack on AgentCanary's four threat classes plus two adaptive
+  attack settings, against an undefended harness and three handcrafted runtime
+  defenses (SecureClaw, ClawKeeper, OpenClaw Shield); joint evolution reached
+  ASR 15.4/1.0/6.7/10.2% vs 13-66% for handcrafted, four repeats per static
+  cell, paired McNemar p<1e-8, ASR cell SD at most 5.7 points; benign-utility
+  intervals overlap across all defenses.
+stance_on_existing: supports
+related_claim_id: tool-using-agents-safety-harness-searched-separately-each-model-and-domain-deployment
+stance_reason: Both find that a defense harness searched or evolved against
+  the specific deployment's observed failures beats fixed expert-designed
+  defenses ported unchanged.
+falsifier: A run where routed per-artifact evolution matches or trails a
+  single undifferentiated evolver and handcrafted defenses on attack success
+  rate at equal evolution budget, or where the reported ASR reduction
+  disappears once benign utility is held fixed and the evaluation uses a
+  non-LLM safety judge.
+evidence_note: Measured on one benchmark family with one execution agent; four
+  repeats per static-attack cell with reported SDs and a paired significance
+  test, so the ASR gaps are well separated from run-to-run noise, but the
+  utility claim is not (intervals overlap). Backbone ablation shows the effect
+  is not tied to one evolver model, though GPT-5.5 collapsed
+  utility-under-attack to 7.2%, so the security-utility trade-off is
+  backbone-dependent. Safety and UA grading are themselves LLM judges, which
+  the design does not isolate from the evolution loop's own notion of failure.
+confidence: medium

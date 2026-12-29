@@ -1,0 +1,48 @@
+arxiv_id: "2610.05481"
+title: "CodeForge-MA: Execution-Verified Multi-Agent Learning with
+  Language-Conditioned LoRA for Multilingual Code Generation"
+url: https://doi.org/10.48550/arxiv.2610.05481
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: When fine-tuning frozen Qwen backbones (1.8B and 72B) for
+  multilingual code generation, filtering synthetic instruction-code pairs
+  through sandboxed compilation and unit-test execution before training
+  contributes more to pass@1 than either the execution-reward RL objective or
+  language-conditioned LoRA experts added on top.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen-1.8B/72B backbones left unmodified; six languages
+  (Python, JS, Java, Go, C++, Rust); evaluated on HumanEvalSynthesize,
+  HumanEvalFixTests, MBPP; seed corpora are Evol-Instruct-style synthetic data
+  where single-pass synthesis often fails to compile.
+technique: ""
+proposed_technique: Keep synthetic training pairs only if they compile and pass generated tests
+technique_summary: A loop of composer, reviewer, sandboxed executor and
+  curator agents drafts instruction-code pairs, retries failures with the
+  compiler traceback appended, and admits only samples that pass
+  auto-generated unit tests and survive MinHash deduplication against the
+  evaluation benchmarks.
+technique_kind: training
+technique_validated_by: "Ablation on Qwen-1.8B: removing the multi-agent data
+  forge dropped reported pass@1 from 31.0 to 21.9, versus 28.4 without
+  execution-verified RL and 29.1 without the mixture-of-LoRA; no human audit
+  of data quality and no matched-token-budget control against unfiltered data
+  of the same size."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Training the same backbone on an equal volume of unfiltered
+  synthetic pairs and recovering comparable pass@1, or an ablation on another
+  backbone where the RL objective or adapter contributes more than execution
+  filtering.
+evidence_note: Measured as a single ablation table on one backbone with one
+  run per cell, no variance reported and no independent replication; the forge
+  ablation collapses several changes at once (execution filter, reviewer
+  scoring, retry loop) so it does not isolate execution verification from the
+  other agent roles. The paper also reports that removing contamination
+  filtering raises CodeBLEU and compile rate while lowering pass@1, which is a
+  separate and useful signal.
+confidence: low

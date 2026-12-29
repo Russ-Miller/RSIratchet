@@ -1,0 +1,49 @@
+arxiv_id: "2610.20344"
+title: "Doc2Harness: Benchmarking LLMs on Long-Horizon Harness Engineering of
+  Coding Agents"
+url: https://doi.org/10.48550/arxiv.2610.20344
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: When frontier models must build a complete coding-agent harness
+  from scratch out of a specification document and an interface-only skeleton,
+  none comes close to satisfying the spec — pass rates on deterministic
+  black-box behavioural test cases span roughly 27% to 53% across nineteen
+  models — and within that cohort candidate harnesses that split the same
+  cross-cutting functionality across more modules score lower at matched code
+  size.
+kind: observation
+backing_strength: single-paper
+scope_condition: Single-build protocol (two-hour wall clock, at most three
+  submissions, no behavioural feedback loop), one fixed builder harness
+  (OpenCode), 328 test cases, three builds per model, 2026-era frontier
+  models.
+technique: ""
+proposed_technique: Score a built harness by scripted mock-model drive with positive controls
+technique_summary: Freeze the model-built harness, run it once per test case
+  in an isolated container driven by a mock model on a preset script, read
+  effects from four channels (model requests, files, exit code, output), and
+  gate each assertion on a positive control that confirms the observed effect
+  was observable at all.
+technique_kind: process
+technique_validated_by: Not measured as an intervention; validated as an
+  instrument by KR-20 internal consistency of 0.913 over 57 candidate
+  harnesses, a 26-point spread between best and worst model, and 256 of 328
+  cases discriminating (neither all-pass nor all-fail).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A model reaching near-ceiling pass rate under the same protocol, or
+  the partial correlation between module count and pass rate (controlling for
+  code lines) coming out zero or positive on an independent set of builds.
+evidence_note: "Measured: 19 models x 3 builds x 328 deterministic test cases,
+  positive controls to exclude vacuous passes. The module-fragmentation result
+  is a partial correlation of -0.423 (leave-one-model-out range -0.484 to
+  -0.309) between module count and pass rate holding code lines fixed —
+  correlational across 57 builds, not an intervention, so the direction of
+  causation (fragmentation causing failures vs. weaker models fragmenting) is
+  not isolated. Single-build protocol means early submitters are measured
+  below their achievable ceiling."
+confidence: medium

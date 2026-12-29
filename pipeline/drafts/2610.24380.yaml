@@ -1,0 +1,48 @@
+arxiv_id: "2610.24380"
+title: "Train Locally, Learn Together: Distributed Multi-Agent Training via ADMM"
+url: https://doi.org/10.48550/arxiv.2610.24380
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: When a multi-agent LLM system sharing one backbone is trained for
+  safety or reasoning with each role updating its own LoRA copy on role-local
+  rollouts, coordinating those copies by consensus-ADMM (consensus averaging
+  plus dual-variable updates) recovers nearly all of the benefit of
+  centralized joint training, while training roles independently or averaging
+  parameters without the dual update does not.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Four-agent sequential and hierarchical MAS built from one
+  Qwen3-8B backbone with role prompts and rank-16 LoRA adapters; DPO-style
+  role-local objectives from binary outcome rewards; benign and
+  single-compromised-agent initializations.
+technique: ""
+proposed_technique: Coordinate role-local agent training by consensus ADMM
+technique_summary: Each agent trains its own copy of a shared LoRA adapter on
+  its role-local rollouts, and the copies are reconciled every round by
+  consensus averaging (ring all-reduce or gossip) plus an accumulating
+  dual-variable correction, so no central trainer holds trajectories or
+  optimizer state.
+technique_kind: training
+technique_validated_by: HarmBench/StrongReject/JailbreakBench/OR-Bench ASR,
+  XSTest refusal rate, MATH-500 and six reasoning benchmarks, against an
+  untrained base MAS and a centralized joint-training arm on identical data
+  and objective; ablations removing consensus and dual updates. Compromised
+  H-MAS HarmBench ASR 52.83% base, 26.42% ADMM, 25.16% centralized; ablations
+  34.59% (local only) and 37.11% (consensus, no dual).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where independent role-local training, or periodic
+  parameter averaging without dual updates, matches full ADMM on the same
+  safety and reasoning metrics; or where ADMM falls well short of centralized
+  training at matched data.
+evidence_note: Measured on two four-agent architectures from a single
+  backbone, one model family, with a matched centralized baseline and a
+  component ablation isolating consensus and dual updates. Does not isolate
+  whether the gain survives heterogeneous backbones, larger systems, or
+  objectives other than DPO on binary outcome rewards; ADMM also raises
+  over-refusal.
+confidence: medium

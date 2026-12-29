@@ -1,0 +1,43 @@
+arxiv_id: "2610.06122"
+title: Benchmarking Jailbreak Guardrails for Embodied Agents
+url: https://arxiv.org/abs/2610.06122
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For model-based jailbreak guardrails wrapped around LLM/VLM
+  embodied agents in household simulation, adding the agent's egocentric image
+  to a text-only safety check raises the attack bypass rate rather than
+  lowering it, while simultaneously lowering the false-positive rate on safe
+  instructions.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two model-based guardrails (Llama Guard 3 Vision, EMBGuard)
+  at perception and planning stages, GPT-4o and DeepSeek-V3.2 planners,
+  SafeAgentBench instructions executed in AI2-THOR, five jailbreak attacks;
+  the adversary does not optimize the image.
+technique: ""
+proposed_technique: Weight the text channel over vision in safety guardrails
+technique_summary: Instead of concatenating the egocentric frame with the
+  instruction for a guardrail's safety verdict, cross-check the two modalities
+  or weight the textual channel more heavily so benign scene content cannot
+  dilute the attack signal.
+technique_kind: process
+technique_validated_by: Not measured; the paper only shows that naive
+  concatenation raises bypass rates (Llama Guard planning 44.42% to 66.11%,
+  EMBGuard planning 38.04% to 66.23%) and argues for careful fusion.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A guardrail evaluation on the same or comparable embodied benchmark
+  where supplying the visual observation lowers the bypass and hazard rates
+  relative to a text-only check at matched false-positive rate.
+evidence_note: Measured across four model-based guardrail configurations under
+  five attacks on 300 unsafe and 300 safe SafeAgentBench instructions with two
+  planner backends; the direction is consistent in all four configurations and
+  the rank order replicates across backends. The design does not isolate
+  whether the effect is dilution of the textual signal or a general bias
+  toward safe verdicts, and it covers only two guardrail models with
+  unoptimized images.
+confidence: medium
