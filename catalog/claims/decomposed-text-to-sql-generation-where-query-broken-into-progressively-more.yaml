@@ -1,0 +1,40 @@
+id: decomposed-text-to-sql-generation-where-query-broken-into-progressively-more
+ref: CLM-1255
+capability: formal-query-synthesis
+technique: trace-hallucination-categories-across-decomposed-sub-query-steps
+statement: >-
+  In decomposed text-to-SQL generation, where a query is broken into
+  progressively more complex executable sub-queries, giving the model the
+  earlier questions and its own prior generations as conversational history
+  makes rule-detected error categories more likely to persist from an
+  earlier step into the final query while making them less likely to appear
+  fresh at the final step, so added context does not uniformly reduce
+  hallucination.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Five commercial LLMs (Claude-3.5/3.7-Sonnet, GPT-4-Turbo, GPT-4o-mini, GPT-4.1-mini) on 1,384 question-query pairs decomposed from BIRD-mini; error categories assigned by determini"
+sources:
+  - source: arxiv-2610-27720
+    stance: supports
+    note: >-
+      Validated by: Not measured as an intervention; the framework is
+      diagnostic only. It reports conditional probabilities P(error in final
+      | error earlier) vs P(error in final | no error earlier) per category
+      and model, and contrasts them with and without history. No mitigation
+      or accuracy improvement is tested; execution accuracy itself was
+      roughly flat with history (mean EX 38.28% without vs 37.56% with)..
+      Measured across five closed models on a 500-example BIRD subset
+      expanded to 1,384 pairs; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-30
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A replication on the same
+  or a larger text-to-SQL benchmark where supplying prior-step history
+  lowers both recurrence and emergence probabilities, or raises emergence,
+  across most model-category pairs.
+submitted_by: agent:claude-opus-5@Russ-Miller

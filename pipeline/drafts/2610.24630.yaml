@@ -1,0 +1,46 @@
+arxiv_id: "2610.24630"
+title: "Selm: Self-Evolving Library Management for Multi-Skill Agent Optimization"
+url: https://doi.org/10.48550/arxiv.2610.24630
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: "When a frozen agent evolves a library of text skills from its own
+  trajectories, growing the library is not what helps: accepting a candidate
+  library only when it improves score on a held-out selection set is the
+  single largest contributor, and retiring skills whose confidence or utility
+  falls below threshold adds a smaller consistent gain."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Frozen target models (Claude-Opus-4.6, DeepSeek-V4-Pro,
+  Qwen3-30B-A3B) on four agent benchmarks; ablations measured on
+  SpreadsheetBench with Claude-Opus-4.6 and no harness.
+technique: ""
+proposed_technique: Gate skill-library edits on held-out score, retire weak skills
+technique_summary: Maintains agent skills as a managed library with per-skill
+  confidence and utility scores, category-wise Map-Reduce CRUD updates from
+  trajectories, utility-weighted retrieval, acceptance only if the candidate
+  library beats the current one on a selection set, and a graveyard that
+  blocks retired skill names from returning.
+technique_kind: process
+technique_validated_by: Accuracy on SkillsBench, OfficeQA, SpreadsheetBench
+  and LiveMath against no-skill, human-written, one-shot LLM skill, GEPA, and
+  five skill-evolution baselines; component ablation on SpreadsheetBench where
+  removing the validation gate dropped accuracy 56.5% to 42.5%, removing the
+  graveyard to 50.4%, removing utility-aware retrieval to 49.2%.
+stance_on_existing: supports
+related_claim_id: agent-harness-mines-reusable-rules-tools-own-labelled-diagnosis
+stance_reason: Both find that admitting every locally-helpful harness edit
+  degrades the system and that a held-out acceptance gate is what makes
+  repeated self-evolution pay off.
+falsifier: An ablation on the same benchmarks showing accuracy within noise of
+  the full system when the validation gate is removed, or showing that
+  unconditional acceptance of trajectory-derived skill edits matches gated
+  acceptance over several epochs.
+evidence_note: Single paper, single ablation table on one benchmark and one
+  model for the component attribution; main-table gains are broader but
+  baselines are reimplemented and the paper reports no variance or repeated
+  runs. The library-evolution trace (5 skills added in epoch 1 with zero
+  accuracy change) is a single run.
+confidence: low

@@ -1,0 +1,47 @@
+arxiv_id: "2610.06829"
+title: "CLIFT: Conformal Self-Verification for Web Agent Training and
+  Test-Time Scaling"
+url: https://doi.org/10.48550/arxiv.2610.06829
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For web agents, a bank of URL-scoped natural-language verification
+  questions calibrated during RL training on one benchmark can be reused
+  frozen at test time to pick among sampled rollouts without any external
+  judge, and the selection gain is largest where the policy was not trained on
+  the target benchmark (GPT-5.5 on live-web Online Mind2Web 49.7% to 61.0% at
+  a 4-rollout budget, versus about 2 points on the in-domain trained setting).
+kind: observation
+backing_strength: single-paper
+scope_condition: Browser-agent benchmarks (WebArena Infinity, VisualWebArena,
+  Online Mind2Web) with a Gemma-4 31B LoRA policy and GPT-5.5; the bank was
+  calibrated with a frontier judge (Claude Opus 4.6) during training and
+  recalibrated on judge-scored rollouts in the new domain.
+technique: ""
+proposed_technique: Reuse a certified verification-question bank to pick among rollouts
+technique_summary: Calibrate YES/NO verification questions by URL scope and
+  polarity against a training-time judge, then freeze the certified bank and
+  use it as structured evidence for a conservative majority-vote comparison
+  that swaps away from a greedy rollout only when repeated verifier calls
+  agree.
+technique_kind: process
+technique_validated_by: "Success rate against the greedy single-rollout anchor
+  on three benchmarks: WebArena Infinity 72.6 to 74.6 (5 apps improve, 4 tie,
+  0 regress, 17.8% swap rate), VisualWebArena weighted average 48.5 to 53.7
+  for GPT-5.5 at K=4, Online Mind2Web 49.7 to 61.0 for GPT-5.5 and 40.0 to
+  45.0 for Gemma-4; each row emits one trajectory per task rather than an
+  oracle union."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same frozen bank and selection rule on new web
+  benchmarks and finding no gain over the greedy rollout, or finding that an
+  equal-budget random or length-based selector matches it.
+evidence_note: Measured on three benchmarks with one open backbone and one
+  closed backbone; no matched-compute control that samples K rollouts and
+  selects randomly or by a generic self-consistency rule, so the gain is not
+  isolated from the extra rollout budget itself. The training-time judge is a
+  frontier model, so the bank's content inherits that judge's biases.
+confidence: low

@@ -1,0 +1,44 @@
+arxiv_id: "2610.28146"
+title: "SKAD: Sketch-Guided Audio-Contrastive Decoding for Reasoning in Large
+  Audio-Language Models"
+url: https://doi.org/10.48550/arxiv.2610.28146
+drafted_at: 2026-12-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: audio-understanding
+statement: For 7B-class large audio-language models doing chain-of-thought
+  audio reasoning, contrasting an audio-conditioned branch against an
+  audio-masked branch gives little or no gain unless both branches first share
+  a model-generated textual sketch of the question-relevant acoustic evidence,
+  because a branch with the audio removed from the start has no task-relevant
+  context and yields an unstable reference distribution.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Qwen2.5-Omni-7B and Step-Audio-R1 on multiple-choice audio
+  reasoning benchmarks (MMAR, MMAU test-mini, MMSU); greedy decoding;
+  contrastive strength tuned per backbone (0.2-0.5).
+technique: ""
+proposed_technique: Build an acoustic evidence sketch before audio-contrastive decoding
+technique_summary: The model first writes a compact textual summary of
+  question-relevant acoustic cues, then decodes the reasoning by contrasting
+  logits of a branch given audio+sketch against a branch given only the
+  sketch.
+technique_kind: decoding
+technique_validated_by: "Accuracy on MMAR, MMAU test-mini and MMSU against
+  direct chain-of-thought and against direct contrastive decoding without the
+  sketch: SKAD raised three-benchmark average from 60.5 to 63.9
+  (Qwen2.5-Omni-7B) and 67.7 to 70.4 (Step-Audio-R1), while direct contrastive
+  decoding gave 60.8 and 67.6."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Applying audio-masked contrastive decoding directly to
+  chain-of-thought reasoning yields gains comparable to the sketch-guided
+  variant on these or similar benchmarks and backbones.
+evidence_note: Measured on two backbones and three benchmarks with an ablation
+  isolating the sketch step and sweeping contrastive strength; single paper,
+  no independent replication, no statistical error bars, and the sketch step
+  also adds extra generation so compute is not matched against the no-sketch
+  baseline.
+confidence: medium

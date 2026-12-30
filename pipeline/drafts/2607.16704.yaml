@@ -1,0 +1,50 @@
+arxiv_id: "2607.16704"
+title: "Though Language Models Err While They Strive: Conformal Prediction for
+  Self-Correcting Scientific Generation"
+url: https://doi.org/10.48550/arxiv.2607.16704
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: self-repair
+statement: When a scientific reasoning chain is validated unit-by-unit during
+  generation and the model branches to a new continuation from the
+  already-verified prefix whenever a violation is detected, validity of the
+  final chain rises more than accuracy does, and adding the full validation
+  stack can lower accuracy relative to a lighter configuration.
+kind: observation
+backing_strength: single-paper
+scope_condition: Physics/math/science multiple-step reasoning benchmarks
+  (PhyX, MATH, ScienceQA, ARC) with a non-frontier base model and
+  domain-specific rule plus neural validators; conclusions rest on this
+  paper's own reported tables.
+technique: ""
+proposed_technique: Validate each reasoning unit as generated and branch from verified prefix
+technique_summary: Each atomic claim is scored for scientific feasibility
+  against accumulated verified context by rule-based, neural and cross-modal
+  validators; if it fails a threshold the system discards it and regenerates a
+  continuation conditioned only on the verified prefix, with a dependency
+  graph over claims used for conformal calibration.
+technique_kind: decoding
+technique_validated_by: Reported accuracy and 'scientific validity'
+  percentages on PhyX, MATH, ScienceQA and ARC against GPT-4, DeepSeek-R1,
+  o3-mini, independent conformal prediction and post-hoc filtering, plus a
+  component ablation; validity labelled by physics PhDs with reported
+  inter-annotator kappa 0.82.
+stance_on_existing: supports
+related_claim_id: external-feedback-repair-works-only-with-real-grounding
+stance_reason: The repair signal here is a rule-based physical-law check
+  rather than the model's unaided critique, and the paper attributes its
+  validity gain to that validation component.
+falsifier: A replication where branching on validator-flagged units leaves
+  validity at the no-validation baseline, or where the full validation stack
+  matches the progressive-plus-graph configuration on accuracy rather than
+  scoring lower.
+evidence_note: "Measured on four benchmarks with an ablation, but internally
+  inconsistent: GPT-4's PhyX score is given as 43.5% in the introduction and
+  45.8% in Table 1, Table 3's overall validity (91.2) disagrees with the
+  headline 91.7, the ablation's full-system accuracy (50.1) sits below three
+  partial configurations, and the base generator is described only as
+  'Doubao'. No seeds, no confidence intervals on the main table, and the
+  validity metric is not defined independently of the paper's own validators."
+confidence: low

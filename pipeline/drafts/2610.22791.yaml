@@ -1,0 +1,46 @@
+arxiv_id: "2610.22791"
+title: Self-Evolving Coding Agents via Harness-Policy Optimization
+url: https://doi.org/10.48550/arxiv.2610.22791
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: "For a 35B open coding agent on SWE-Bench-style repository tasks,
+  alternating harness search (the current policy analyzing its own failed
+  trajectories to propose prompt and runtime-logic edits) with RL policy
+  updates under the selected harness beats either optimization alone, and the
+  two gains are superadditive: the optimized harness on the base policy gave
+  +3.5 points and the optimized policy on the seed harness +3.4, while the
+  pair gave +8.5 (61.0% to 69.5% on SWE-Bench Verified)."
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen3.5-35B-A3B with mini-SWE-agent as seed harness, 2,484
+  Python SWE training tasks, two rounds of alternation, 6 harness candidates
+  and 50 RL updates per round; gains also transferred to non-Python and
+  broader out-of-distribution SWE benchmarks.
+technique: ""
+proposed_technique: Alternate harness search and policy RL, refreshing the
+  search set from unsolved tasks
+technique_summary: Each round the frozen policy inspects its own failure
+  traces to propose and select harness revisions, then is updated by
+  outcome-reward RL under that harness, with tasks never solved in any RL
+  rollout forming the next round's harness search set.
+technique_kind: process
+technique_validated_by: Resolve rate (avg@3) on SWE-Bench Verified,
+  Multilingual and Pro against base agent, RLVR policy-only, Self-Harness
+  harness-only, and external-proposer variants; ablations replacing RL with
+  SFT/RFT (-4.4/-1.1), fixing the search set (-1.5), and swapping the external
+  proposer for self-proposal (-2.1).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where the combined harness+policy result equals or
+  falls below the better single-component baseline, or where the joint gain is
+  no larger than the sum of the two components measured separately against the
+  same base.
+evidence_note: Measured on three benchmarks, three runs each, with a
+  cross-evaluation grid of harness and policy checkpoints and four ablations;
+  single backbone and single seed harness, so the superadditivity figure (1.6
+  points) is one measurement and close to the reported run-to-run spread.
+confidence: medium

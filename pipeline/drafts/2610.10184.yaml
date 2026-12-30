@@ -1,0 +1,52 @@
+arxiv_id: "2610.10184"
+title: "Agentic AI-Assisted Modeling for Production Scheduling: Assessment in
+  Constraint Programming"
+url: https://doi.org/10.48550/arxiv.2610.10184
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For generating constraint-programming scheduling models from
+  natural-language problem descriptions with general-purpose LLMs and no
+  fine-tuning, splitting the work into a formulator agent and a separate
+  coding agent that retrieves solver API documentation on demand raises the
+  share of scripts that run correctly on the first attempt far above a single
+  direct LLM call (14.8% to 59.3%), while the same single agent doing both
+  roles with the same documentation tools lands in between — and the gain is
+  concentrated on the simpler shop-scheduling problems (80.6%), vanishing on
+  tightly coupled warehouse models.
+kind: observation
+backing_strength: single-paper
+scope_condition: Six industry-oriented scheduling problems (flow-shop,
+  job-shop, flexible job-shop, three warehouse resource-constrained variants),
+  three LLMs (Gemini 2.5 Pro, GPT-5, DeepSeek V4 Pro), three replicates,
+  single attempt with no repair loop, 60s solver limit, docplex.cp / CP
+  Optimizer.
+technique: ""
+proposed_technique: Split formulation from coding, with on-demand solver API lookup
+technique_summary: One agent writes the mathematical formulation with no
+  tools, a second agent implements it in solver code while querying an MCP
+  server that returns only the API entries and worked examples it asks for,
+  rather than loading the whole API reference into context.
+technique_kind: process
+technique_validated_by: 162 runs across 3 workflows x 3 LLMs x 6 problems x 3
+  replicates; measured share of generated scripts that execute unmodified and
+  return the reference objective (59.3% multi-agent vs 14.8% direct LLM), plus
+  a separate formulation-only accuracy after hand-correcting implementation
+  errors, token counts, latency and tool-call counts.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched comparison in which the single agent with the same
+  documentation tools reaches the same first-attempt executable rate as the
+  two-agent split, showing the gain comes from documentation retrieval rather
+  than role separation; or a re-run where the multi-agent advantage disappears
+  once the direct LLM is given one repair attempt.
+evidence_note: "Measured, 162 runs, with a direct-LLM baseline and an
+  intermediate single-agent-plus-tools arm that partly separates decomposition
+  from tool access. Not isolated: the multi-agent arm also spends far more
+  tokens and makes more tool calls than the baseline, so compute is confounded
+  with architecture. Reference objectives are author-written models; PC5/PC6
+  references are best-known, not proven optimal."
+confidence: medium

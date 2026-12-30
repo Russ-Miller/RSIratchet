@@ -1,0 +1,50 @@
+arxiv_id: "2609.29792"
+title: "TimeBraid: Unifying Time Series and Language for Understanding and
+  Forecasting"
+url: https://doi.org/10.48550/arxiv.2609.29792
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: forecasting
+statement: When fusing a pretrained time-series foundation model with a
+  pretrained language model, projecting time-series patches into the language
+  model's representation space with an MLP connector (the standard
+  vision-language recipe) leaves language-modeling loss plateaued at roughly
+  twice the level reached by interleaved global residual attention into a new
+  shared attention space, because the language geometry is a poor host for
+  temporal representations and patches collapse toward global statistics like
+  mean and standard deviation.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Measured on alignment-stage training loss curves (10k steps)
+  for a dual-tower model combining a pretrained LLM with a pretrained
+  time-series foundation model; not validated on other modality pairs.
+technique: ""
+proposed_technique: Fuse time series and language in a shared attention space,
+  not the language space
+technique_summary: Pair layers of a time-series tower and a language tower and
+  let them exchange information through global residual attention layers that
+  project both streams into a new shared-width attention space with
+  zero-initialized output projections, instead of projecting time-series
+  embeddings into the language model's native representation space.
+technique_kind: architecture
+technique_validated_by: Ablation on 10k-step alignment runs differing only in
+  the fusion mechanism, comparing language-modeling and time-series loss
+  curves; the MLP-projector variant plateaus at about twice the
+  residual-attention language loss and the gap does not close. End-to-end
+  benchmark results (TSAQA 80.65% at 6.7B, best Macro MSE/MAE on CGTSF) come
+  from the full system, not an isolated fusion comparison.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute comparison in which an MLP projector into the
+  language space reaches equal or lower language-modeling loss and equal
+  downstream understanding and forecasting scores as shared-space residual
+  attention.
+evidence_note: Measured, but only as training-loss curves from one pair of
+  10k-step runs on the paper's own alignment dataset, with one backbone
+  pairing. The mechanistic reading (patches collapsing to mean/std) is
+  asserted from observation, not quantified. No independent replication;
+  downstream benchmark numbers do not isolate the fusion choice.
+confidence: low

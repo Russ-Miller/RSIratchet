@@ -1,0 +1,47 @@
+arxiv_id: "2610.12453"
+title: Mental-Models for Multi-Agent Systems
+url: https://doi.org/10.48550/arxiv.2610.12453
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For 7B open backbones in two-agent social interaction and
+  Theory-of-Mind benchmarks, learning an explicit latent partner-state
+  representation jointly with a belief-conditioned reward model and then
+  RL-training the policy against that reward raises episode-level interaction
+  scores and paired true/false-belief accuracy over the same backbone trained
+  with SFT or outcome-reward GRPO on the same data.
+kind: observation
+backing_strength: single-paper
+scope_condition: Dyadic (two-agent) settings, 7B language and vision-language
+  backbones with LoRA, benchmarks with mental-state annotations added by the
+  authors; multi-party settings only tested zero-shot.
+technique: ""
+proposed_technique: Train a partner mental-state latent jointly with the reward model
+technique_summary: An agent encodes interaction history into a recursive
+  first- and second-order latent of the partner's belief, intent and thought,
+  trained jointly with a reward head that scores candidate actions conditioned
+  on that latent, and the policy is then optimized with GRPO against the
+  frozen belief-conditioned reward.
+technique_kind: training
+technique_validated_by: Sotopia official seven-dimension episode scoring
+  against base, SFT-only and GRPO-only variants on the same ToM-augmented data
+  (Qwen2.5-7B overall 3.290 to 3.856), BigToM paired TB/FB accuracy, ToMi and
+  Craigslist-Bargain as transfer, MMRole for multimodal; ablations scramble
+  the latent and compare against a flat compression VAE.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute comparison in which SFT or outcome-reward GRPO on
+  the same augmented data equals the belief-conditioned reward variant on
+  Sotopia and BigToM, or where scrambling the learned latent leaves reward
+  prediction and downstream scores unchanged.
+evidence_note: Measured on four language benchmarks plus one multimodal one,
+  with three 7B backbones and baselines including SFT and GRPO on the
+  identical augmented data; gains on Sotopia are modest in absolute terms
+  (about 0.2-0.6 on the overall scale) and the training data was augmented by
+  the authors, so the comparison isolates the latent rather than the data.
+  Ablations support that the latent is reward-causal, but there is no
+  matched-compute control and judging uses GPT-4o.
+confidence: low

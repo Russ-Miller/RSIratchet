@@ -1,0 +1,51 @@
+arxiv_id: "2609.30147"
+title: "GRASP: Generating, Revising, and Assessing for Strategic Planning with
+  Agentic AI"
+url: https://doi.org/10.48550/arxiv.2609.30147
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: "In multi-stage LLM planning pipelines that explore several
+  alternative strategies in isolated contexts, the strategy-exploration and
+  plan-scoring stages only help when a prior stage has compiled task-level
+  hard constraints and soft guidelines into a baseline plan: on dual-objective
+  calendar scheduling with GPT-4o, running strategy revision without that
+  global stage scored 10.9% alone and 12.5% with a verifier, far below a
+  direct planner at 30.5%, while the constraint-compiling stage alone scored
+  40.8% and the full pipeline 45.7%."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Measured on one dataset (Natural Plan calendar scheduling,
+  dual-task setting) with GPT-4o as both planner and executor backbone; the
+  paper reports no gain at all on GPQA and some SciBench subsets, where
+  difficulty lies in reasoning rather than plan structure.
+technique: ""
+proposed_technique: Compile global constraints before exploring local strategies
+technique_summary: Split planning into a stage that derives task-level hard
+  constraints and soft guidelines into a baseline plan, a stage that forks
+  several strategy-specific revisions of that plan in isolated contexts, and a
+  scoring stage that picks one candidate.
+technique_kind: process
+technique_validated_by: Exact-match and accuracy against gold answers (LLM
+  judge, spot-checked on 50 instances per dataset) on Natural Plan calendar
+  scheduling, ZebraLogic, SciBench and GPQA, against direct prompting, a
+  single-shot LLM planner, PlanGEN variants, Tree-of-Thoughts and Best-of-N,
+  all executed through the same execution platform; plus a 7-cell module
+  ablation. Token cost rises roughly 13.5x over the direct baseline for the
+  GPT-4o configuration.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on other planning task families in which
+  strategy-exploration plus verification, with no global
+  constraint-compilation stage, matches or exceeds the full pipeline and the
+  direct planner.
+evidence_note: Measured, single paper, one ablation table on one dataset and
+  one task-scaling setting; no variance or repeated runs reported for the
+  ablation cells, and the margins between some cells (42.5 vs 45.7) are small.
+  The collapse to ~11-12% is large enough to be unlikely noise. The design
+  does not separate 'constraints help' from 'the revision stage actively
+  hallucinates without them'.
+confidence: medium

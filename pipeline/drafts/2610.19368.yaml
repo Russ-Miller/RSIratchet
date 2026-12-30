@@ -1,0 +1,41 @@
+arxiv_id: "2610.19368"
+title: "OS-Bench: Evaluating SWE Agents on Cross-OS Code Migration"
+url: https://doi.org/10.48550/arxiv.2610.19368
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: evaluation-validity
+statement: On repository-level cross-OS migration tasks (Linux<->Windows),
+  scoring an agent patch only on target-platform tests overstates success,
+  because a patch can restore target behavior while breaking source-platform
+  code that the target test suite never compiles or runs.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 140 executable migration tasks from 111 repos in C, C++, C#,
+  Go, Rust; six models across SWE-agent, Claude Code, OpenHands and a native
+  Windows harness; correctness judged by repository test suites only.
+technique: ""
+proposed_technique: Re-run the migration patch on the source platform too
+technique_summary: "Evaluate each submitted patch in both native environments:
+  target fail-to-pass and pass-to-pass checks, plus a requirement that every
+  test passing in the complete source repository still passes."
+technique_kind: process
+technique_validated_by: "Measured as the gap between stage-I-only and
+  two-stage success: GPT-5.6-Sol with Claude Code fell from 50 of 91
+  target-accepted patches (54.9%) to 22 (24.2%), with 56.0% of target-accepted
+  patches lacking a validated source-platform pass; best overall rates were
+  26.4% Linux-target and 20.4% Windows-target."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Showing that patches passing the target suite nearly always pass
+  the source suite too (small two-stage gap), or that the measured drop comes
+  from flaky source environments rather than from the patches breaking
+  source-platform behavior.
+evidence_note: Measured on one benchmark the authors built; the headline drop
+  is reported in detail for one model-harness pair and summarized for another.
+  Tests define correctness, so some stage-II failures may be environment or
+  test-selection artifacts rather than real regressions; no human audit of
+  stage-II-only failures is reported.
+confidence: medium

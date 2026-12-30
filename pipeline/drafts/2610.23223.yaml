@@ -1,0 +1,52 @@
+arxiv_id: "2610.23223"
+title: Process Reward Modeling with Reliability- and Conservatism-Aware
+  Bayesian Belief
+url: https://doi.org/10.48550/arxiv.2610.23223
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: error-detection
+statement: When a process reward model is trained on Monte-Carlo labels rolled
+  out by a stronger policy than the one used at test time, its step-level
+  rewards are systematically overestimated, and this bias is separate from
+  ordinary generalization error — it persists in-distribution and grows
+  out-of-distribution.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Shown for an 8B multimodal PRM (InternVL3-8B backbone)
+  trained on VisualPRM400K with a weaker 2B rollout policy at evaluation, on
+  in-distribution (UniGeo) and out-of-distribution (MathVision) prefixes.
+technique: ""
+proposed_technique: Weight a reward ensemble by reliability, then tilt toward lower rewards
+technique_summary: Treat the process reward as a distribution over an ensemble
+  of reward heads, train a belief network on a held-out validation split to
+  weight each head by how well its binomial likelihood explains the
+  Monte-Carlo success counts, then exponentially reweight that belief toward
+  heads predicting lower rewards before taking the expectation as the final
+  reward.
+technique_kind: training
+technique_validated_by: "Calibration against empirical 16-rollout success
+  rates on MathVision, MathVerse-VO, MathVista and MMStar: average Brier
+  0.1731 vs 0.2090 for a standard PRM, ECE 0.1857 vs 0.2567, with larger
+  relative gains on Positive Brier (overestimation-sensitive). Best-of-16
+  accuracy 56.50 vs 54.96 average; ablations removing either the reliability
+  or the conservatism stage lower both calibration and Best-of-16 on all four
+  benchmarks."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Measuring PRM prediction error against empirical success rates
+  where the training rollout policy and the test-time policy are matched
+  versus mismatched, and finding no systematic positive bias attributable to
+  the mismatch — or finding that conservative reweighting does not reduce the
+  positive-side calibration error.
+evidence_note: "Measured: error decomposed analytically and shown as
+  positive-shifted prediction-error histograms under a deliberately weaker
+  rollout policy, in-distribution and out-of-distribution. The mitigation is
+  measured on four multimodal reasoning benchmarks with three seeds against
+  three PRM baselines, with both-stage ablations. Single paper, one backbone
+  family, multimodal math only; the design does not separate how much of the
+  gain comes from ensembling itself versus the two belief updates, since no
+  plain-ensemble baseline is reported."
+confidence: medium
