@@ -1,0 +1,59 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-30
+brief: >-
+  Penalizing tokens generated after the first correct answer during RL, rather
+  than imposing a fixed thinking budget, cuts reasoning length without much
+  accuracy loss and lets length scale with problem difficulty.
+
+
+  The method is 2-stage: SFT on either shortest-correct rejection-sampled
+  traces or traces with the post-think summary stripped, then GRPO with a
+  penalty equal to the proportion of tokens after the first correct answer.
+  Training used 13K math problems from DeepScaleR; evaluation covered
+  MATH-500, AIME 24, AIME 25, GPQA Diamond, CommonsenseQA, LiveCodeBench, and
+  LongBenchv2 on Qwen3-1.7B/8B/32B and DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Adaptive-Answer cut length 28% on Qwen3-8B and 40% on Qwen3-32B, with
+  accuracy drops of 1.6 and 2.5 points. AUC OAA for Format-Adaptive-Answer was
+  76.6 against 71.6 for the base model and 74.0 for the best baselines (SFT,
+  TWYN). Length reduction grew with model size: 22% at 1.7B, 23% at 8B, 40% at
+  32B.
+
+
+  Ablations separate the stages: RL without SFT gives 73.2 AUC OAA versus
+  75.5-76.6 for the full pipelines, and formatting-only SFT cuts 10% of tokens
+  at no accuracy cost. 7 length-penalty and truncation baselines are compared
+  at a matched 16,384-token cap.
+
+
+  Gains do not transfer to LiveCodeBench or LongBenchv2, where plain SFT and
+  RL without penalty win and the base model is most accurate. On Qwen3-1.7B
+  and DeepSeek-R1-7B, AUC OAA falls below base. The reward needs a verifiable
+  answer, so open-ended tasks are out of scope.
+
+
+  If you train reasoning models, the first-correct-answer penalty is a cheap
+  alternative to budget forcing, but expect it to help only on domains near
+  your training data and on larger models.
+brief_generated_at: 2026-12-30
+brief_model: claude-opus-5
+brief_source: full-text

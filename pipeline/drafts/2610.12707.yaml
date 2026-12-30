@@ -1,0 +1,49 @@
+arxiv_id: "2610.12707"
+title: Unsupervised Multimodal Reward Modeling
+url: https://doi.org/10.48550/arxiv.2610.12707
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: evaluation-validity
+statement: "For frozen-backbone linear reward heads on vision-language models,
+  preference-benchmark accuracy does not identify what the head rewards:
+  retraining it on the policy's own verifier-labelled Best-of-N candidates
+  lowers caption hallucination (5.1 CHAIR points below greedy) and raises
+  image-generation pass rate while scoring lower on every reward benchmark,
+  and two heads trained on disjoint halves of the same perturbation data tie
+  on the benchmark yet differ by 6.4 points in hallucination judging."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Linear reward heads on an intermediate layer of a frozen
+  Qwen3-VL (2B-32B) or GLM-4.1V-9B backbone, trained by in-batch Bradley-Terry
+  on caption perturbations or verifier-labelled policy candidates; evaluated
+  on Multimodal RewardBench, VL-RewardBench, MMRB2 and Best-of-N
+  captioning/QA/image generation.
+technique: ""
+proposed_technique: Train the reward head on the policy's own verifier-labelled candidates
+technique_summary: Replace annotated or perturbation-derived preference pairs
+  with pairs minted from the policy's own Best-of-N outputs, labelled
+  correct-versus-wrong by a cheap automatic verifier (CHAIR for captions,
+  OWLv2 for images), and refit the frozen-backbone linear head on them.
+technique_kind: training
+technique_validated_by: Caption hallucination CHAIRs@16 fell 5.1 points below
+  greedy and 4.1 on an untrained task; image-generation verifier pass rate
+  rose 5.4 points over random selection at 8B (95% CI +0.5 to +10.3) on 160
+  held-out compositional prompts; the same head scored .615 on VL-RewardBench
+  against .669/.682 for the perturbation-trained heads it replaced.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that across several samplers and backbones, reward-benchmark
+  pair accuracy does predict Best-of-N utility and hallucination-judging
+  ability, or that verifier-bootstrapped heads improve both benchmark score
+  and deployment ranking together.
+evidence_note: "Measured end-to-end on one paper's runs: three reward
+  benchmarks, eight Best-of-N cells, plus an image-generation arm. The
+  dissociation is demonstrated by construction (disjoint CLIP-split halves,
+  verifier-minted pairs) rather than by a broad survey of reward models, and
+  CHAIR serves as both harvest label and metric on the captioning arm, so the
+  hallucination gain is partly definitional. Only two backbone families
+  tested; no annotator baseline at matched compute for the bootstrap arm."
+confidence: medium

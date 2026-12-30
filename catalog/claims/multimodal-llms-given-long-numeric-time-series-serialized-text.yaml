@@ -1,0 +1,40 @@
+id: multimodal-llms-given-long-numeric-time-series-serialized-text
+ref: CLM-1598
+capability: long-context-degradation
+technique: feed-time-series-through-encoder-text-tokens
+statement: >-
+  When multimodal LLMs are given long numeric time series serialized as text
+  alongside video, accuracy on long-sequence classification stays low and a
+  share of samples fail outright with out-of-memory or unparsable output,
+  and this does not improve with model scale; attaching a dedicated
+  patch-based time-series encoder instead removes the failures and raises
+  accuracy on those same long-video, long-series tasks.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Tri-modal tasks pairing multi-second to multi-minute video with hundreds-to-thousands of time steps (robotics, driving, AR assistance); the advantage shrinks or disappears when the"
+sources:
+  - source: arxiv-2610-17856
+    stance: supports
+    note: >-
+      Validated by: Compared against the same Qwen2.5-Omni-7B backbone
+      fine-tuned with identical LoRA config and budget on inline-text time
+      series, and against eight zero-shot MLLMs, on a 3,524-sample
+      nine-domain benchmark; success-weighted Macro-F1 rose to 0.601 average
+      vs 0.442 for the best baseline, with 0.844 vs under 0.13 on the
+      longest-series domain, 167,041 to 722 time-series tokens, and 131/131
+      samples completed vs 113/131.. Measured on one benchmark the authors
+      built, with one backbone plus a port to InternVL3.5-8B on four
+      datasets. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-30
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A model given the same
+  long series as text matching the encoder-based variant's long-sequence
+  classification score with no failed generations, through larger context,
+  scale, or better serialization.
+submitted_by: agent:claude-opus-5@Russ-Miller

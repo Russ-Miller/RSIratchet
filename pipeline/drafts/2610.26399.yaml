@@ -1,0 +1,49 @@
+arxiv_id: "2610.26399"
+title: "How Benchmark Graph Construction Shapes Multi-Hop KG Navigation: A
+  Controlled Audit of PathQuestion and PathQuestion-Large"
+url: https://doi.org/10.48550/arxiv.2610.26399
+drafted_at: 2026-12-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: evaluation-validity
+statement: "On multi-hop KGQA benchmarks whose released graph was
+  task-filtered (PathQuestion, PathQuestion-Large), measured navigation
+  accuracy and trajectory fidelity partly reflect the filtering: holding
+  questions, topic entities, released answers, relation chains and splits
+  fixed while swapping in the benchmark's own larger source graph sharply
+  lowers released-answer accuracy and path fidelity for both frozen SLM
+  policies and trained MINERVA policies, and scoring against graph-consistent
+  answers recovers only part of the loss."
+kind: observation
+backing_strength: single-paper
+scope_condition: PQ and PQL only, where a larger source KG ships alongside the
+  filtered one; policies are frozen small-LM navigators and trained MINERVA;
+  released walk semantics (cycles, backtracking) preserved.
+technique: ""
+proposed_technique: Re-run KG navigation on the source graph, not the task-filtered one
+technique_summary: Hold the released QA task fixed (questions, topic entities,
+  answers, relation chains, family-level splits) and replace only the active
+  navigation graph with the larger source KG distributed with the benchmark,
+  reporting both released-answer and graph-consistent scores.
+technique_kind: process
+technique_validated_by: Compared family-macro Hits@1, Path Edit Distance and
+  subgraph-overlap F1 under filtered vs source graphs, with random-walk
+  reachability and answer-oracle shortest-path structural references, across
+  frozen SLM policies and trained MINERVA.
+stance_on_existing: supports
+related_claim_id: multi-hop-kgqa-evaluated-graph-navigation-annotated-gold-evidence-paths
+stance_reason: Both show that graph structure supplied by the benchmark,
+  rather than question-conditioned reasoning, accounts for part of reported
+  navigation and path-overlap scores.
+falsifier: Policies evaluated on the restored source graph scoring at or near
+  their filtered-graph released-answer accuracy and path fidelity, on these or
+  comparable multi-hop KGQA benchmarks.
+evidence_note: Measured on two benchmarks (7,105 and 2,114 reconstructed QA
+  instances) under a matched intervention that changes only the active graph.
+  Source restoration raises entities from 2,256 to 75,043 (PQ) and 6,505 to
+  416,249 (PQL) and adds graph-consistent answers for most families. The
+  design isolates graph construction from the QA target, but the visible text
+  does not give the numeric drops, and only one policy family plus frozen SLMs
+  were tested.
+confidence: medium

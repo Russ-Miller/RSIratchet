@@ -1,0 +1,53 @@
+arxiv_id: "2610.22556"
+title: "When Plans Change, Remember: Replanning-Guided Visual Memory for
+  Vision-Language-Action Models"
+url: https://doi.org/10.48550/arxiv.2610.22556
+drafted_at: 2026-12-27
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For action-chunking VLA policies under receding-horizon execution,
+  the disagreement between the overlapping, temporally aligned portions of two
+  consecutive action chunks marks observations that changed the policy's
+  intended behaviour, so it can gate writes to a bounded visual memory without
+  any external keyframe annotation or simulator state.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Shown on MIKASA-Robo-VLA memory tasks with fairly sharp phase
+  boundaries, with OpenVLA-OFT and pi-0.5 (chunk 8, stride 1 or 4); detector
+  thresholds are calibrated per task from accumulated statistics, so transfer
+  to unseen tasks is untested, and gradual or very short phases may give no
+  pronounced disagreement peak.
+technique: ""
+proposed_technique: Write to visual memory when consecutive replans disagree
+technique_summary: Compares the overlapping future actions of two consecutive
+  action chunks, converts the disagreement into a task-calibrated surprise
+  percentile, and on exceeding a threshold writes a selected earlier frame
+  into a bounded FIFO visual memory, with robot-masked clustering suppressing
+  visually redundant frames.
+technique_kind: architecture
+technique_validated_by: "Keyframe detection against simulator phase-transition
+  labels: ROC-AUC 0.981-0.997 and PR-AUC 0.924-0.996 across two pretrained
+  policies, two execution strides and three detector heads, with event
+  recall@1 of 1.0; in 50 RememberColor episodes with OpenVLA-OFT the cue frame
+  was written and retained to the action phase in 50/50, and robot masking cut
+  writes 336 to 169 and FIFO evictions 186 to 19. No end-to-end task-success
+  comparison against a no-memory or full-history policy is reported."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that plan-overlap disagreement separates task-relevant frames
+  no better than a cheap baseline (e.g. raw frame-to-frame visual change or
+  gripper state change) on the same tasks, or that writing the frames it
+  selects does not improve downstream success over writing frames chosen at
+  random or uniformly.
+evidence_note: "Measured, but on detection quality and retention rather than
+  on control: labels are simulator phase transitions, which the authors admit
+  need not coincide with what the policy actually needs to remember. 35
+  metrics first screened on from-scratch single-task policies, then 10
+  selected features transferred to two pretrained policies on 19 tasks. The
+  retention result is one task (RememberColor), 50 episodes, no task-success
+  baseline. Real-robot evidence is offline replay only. Design does not
+  isolate whether disagreement beats simpler visual-change detectors."
+confidence: medium

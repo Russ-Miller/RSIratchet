@@ -1,0 +1,45 @@
+arxiv_id: "2609.30227"
+title: "To Trust or Not to Trust: Retrieval-Augmented Fact Checking in Speech"
+url: https://doi.org/10.48550/arxiv.2609.30227
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: fact-verification
+statement: When a claim is given as speech and the evidence is retrieved text,
+  standard large audio language models often treat the retrieved passage as
+  the statement to verify rather than as evidence, so adding retrieval alone
+  raises verification accuracy only a couple of points over speech-only
+  prompting.
+kind: observation
+backing_strength: single-paper
+scope_condition: Four 7B-class LALMs (Qwen-Audio-Chat, Qwen2-Audio-7B,
+  Audio-Flamingo-3, Phi-4-multimodal) on 3,879 synthesized single-speaker
+  spoken claims about celebrity temporal, geographic and relational facts,
+  with evidence retrieved from a fixed knowledge base.
+technique: ""
+proposed_technique: Retrieve on the ASR transcript, then force claim-evidence comparison with CoT
+technique_summary: Transcribe the spoken claim, use the transcript (not the
+  audio) as the retrieval query over a textual knowledge base, and prompt the
+  model to reason step by step over claim and evidence before emitting a
+  verdict.
+technique_kind: retrieval
+technique_validated_by: "Accuracy on VeriSpeak against speech-only and
+  retrieval-only baselines: transcript-RAG+CoT beat retrieval alone for all
+  four standard LALMs (average +4.9 points), and a thinking-tuned LALM reached
+  86.1% vs 66.4% speech-only; audio-query retrieval (CLAP, Recall@1 0.3%)
+  averaged -0.3 lift versus +2.3 for transcript retrieval."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A manual audit of RAG failures showing the model extracts the
+  spoken claim as the verification target in most cases, or retrieval giving
+  large accuracy gains on spoken claims without any reasoning step.
+evidence_note: "Measured: retrieval lift of 1.4-4.7 points (mean 2.3) across
+  four LALMs, plus a small diagnostic on 50 Qwen2-Audio-7B transcript-RAG
+  examples where 65% of model-extracted 'claims to check' matched the
+  retrieved evidence and only 31% matched the spoken claim. The diagnostic is
+  one model, 50 items, incorrect-claims only. Speech is single-speaker TTS and
+  ASR WER is 0.13-0.23, so some degradation is recognition rather than
+  reasoning (the paper estimates 5.6-11.6 points of it)."
+confidence: medium

@@ -1,0 +1,48 @@
+arxiv_id: "2604.26565"
+title: "DenseStep2M: A Scalable, Training-Free Pipeline for Dense
+  Instructional Video Annotation"
+url: https://doi.org/10.48550/arxiv.2604.26565
+drafted_at: 2026-11-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: "For generating densely timestamped procedural steps from long
+  instructional videos, neither a vision-language model alone nor a text-only
+  reasoning LLM alone is sufficient: the VLM's per-shot timestamps supply
+  temporal anchors that text-only reasoning over ASR cannot recover, while a
+  global text-only refinement pass is what removes the VLM's redundant and
+  hallucinated steps and corrects boundaries."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: HowTo100M-style instructional videos with ASR; pipeline used
+  Qwen2.5-VL-72B for shot-level step generation and DeepSeek-R1 for global
+  refinement; evaluated on a 100-video human-annotated benchmark
+technique: ""
+proposed_technique: VLM shot timestamps as scaffold, text LLM as global auditor
+technique_summary: Segment a video into shots, have a large VLM emit candidate
+  steps with timestamps per shot, then have a text-only reasoning LLM re-read
+  all candidates plus the full ASR and title to merge, deduplicate, drop
+  hallucinations and rectify timestamps.
+technique_kind: process
+technique_validated_by: "Ablation on DenseCaption100 (100 human-annotated
+  videos) using R1-judged precision/recall/F1 and R1-mIoU: full pipeline 67.8
+  P / 86.0 R / 42.9 mIoU; dropping the refinement LLM gives 57.4 P / 32.9
+  mIoU; dropping VLM timestamps gives 59.8 P / 41.2 mIoU; a raw whole-video
+  VLM baseline gives 73.1 P but only 76.6 R and 25.5 mIoU. Downstream,
+  fine-tuning Qwen2.5-VL-3B on the resulting data beat an ASR-only control by
+  +4.2 R1-mIoU on captioning and +8.6 mIoU on step grounding."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on the same benchmark showing that a text-only
+  reasoning LLM given only ASR and the title reaches equal or better mIoU and
+  precision than the pipeline that first receives VLM-proposed timestamps, or
+  that VLM output without any refinement pass matches the full pipeline's
+  precision and mIoU.
+evidence_note: Measured, single paper, one 100-video benchmark with a
+  model-based (DeepSeek-R1) judge for precision/recall, which is itself the
+  same family as the refinement model — a possible circularity the design does
+  not isolate. Ablation rows vary one factor each and include a VLM-capacity
+  control. Downstream gains use a single 3B backbone.
+confidence: medium
