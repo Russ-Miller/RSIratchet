@@ -1,0 +1,53 @@
+arxiv_id: "2610.11469"
+title: "SAGE: Sink-Aware Guided Emphasis for Visual Grounding in
+  Vision-Language Decoders"
+url: https://doi.org/10.48550/arxiv.2610.11469
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: In vision-encoder plus decoder-only VLMs (LLaVA-1.5, Qwen2-VL,
+  InternVL3, NVILA), attention over visual tokens collapses onto nearly the
+  same image regions regardless of the prompt in early and late decoder layers
+  while mid layers shift with the query, so an additive logit bias toward a
+  query-relevant region reduces hallucination and raises grounding only when
+  applied at non-early depths, and not at all when the biased region is a
+  random token set of the same size.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Four open VLM families with token-aligned ROI masks from
+  CLIP, ViT or DINOv3; single-image inputs; one fixed bias strength; gains
+  concentrated on tasks whose evidence is localized (TextVQA, GQA, MMVP)
+  rather than open-ended description.
+technique: ""
+proposed_technique: Bias decoder attention toward a backbone-derived ROI at mid-to-late layers
+technique_summary: At inference, add a constant to visual-token attention
+  logits inside a token-aligned ROI mask derived from CLIP/ViT/DINOv3 and
+  subtract one outside it, at decoder layers picked by label-free sink
+  diagnostics.
+technique_kind: decoding
+technique_validated_by: Benchmark scores vs the unmodified model on TextVQA,
+  POPE, GQA, ScienceQA, MME, MMVet and MMVP across four VLM families; a
+  single-layer sweep showing depth dependence; a fixed-layer setting chosen
+  before evaluation (TextVQA 44.0 to 54.6, GQA 57.1 to 62.3 on LLaVA-1.5-7B);
+  and a random-ROI control at matched mask size and bias strength that scored
+  at or below baseline on every benchmark.
+stance_on_existing: supports
+related_claim_id: 7b-vision-language-models-llava-1-5-7b-qwen-vl-chat-inference-time-hidden-state-steering
+stance_reason: Both find that attention-directed intervention in VLMs must be
+  selectively applied rather than applied uniformly, here selectively by
+  decoder depth.
+falsifier: A layer sweep on these or similar VLMs showing early-layer
+  intervention performs as well as mid/late, or showing random-ROI masks of
+  equal size and bias produce comparable hallucination reductions, or showing
+  early and late layers' top-attended visual tokens change substantially with
+  the prompt.
+evidence_note: "Measured: IoU of per-layer top-5% visual-token sets across
+  prompts, top-1 singular-value energy ratio, and attention mass on sink vs
+  ROI tokens; plus benchmark accuracy across four model families. Headline
+  Table 1 numbers select the best layer per benchmark, so they are an upper
+  bound; the fixed-layer table is the honest read and shows small or no change
+  on POPE, ScienceQA, MME and MMVP pair. No external baselines from prior
+  hallucination-mitigation work are compared."
+confidence: medium

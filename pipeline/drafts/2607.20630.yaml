@@ -1,0 +1,48 @@
+arxiv_id: "2607.20630"
+title: "Demonstrating GenDB: Instance-Optimized and Customized Query
+  Processing Code Generation via LLM Agents"
+url: https://arxiv.org/abs/2607.20630
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: For repetitive, templated SQL workloads, an LLM-agent pipeline that
+  profiles hardware and data, emits C++ execution code, and iteratively
+  rewrites it against runtime profiling can produce code that runs several
+  times faster than state-of-the-art query engines (TPC-H 249ms vs DuckDB
+  596ms), at an offline cost of tens of dollars and 1-2 hours per benchmark,
+  with correctness established only by output comparison against a DBMS plus
+  fuzz testing rather than any equivalence guarantee.
+kind: observation
+backing_strength: single-paper
+scope_condition: Offline generation for repetitive templated queries where
+  upfront cost amortizes; in-memory hot runs on a two-socket Xeon server; two
+  benchmarks (TPC-H SF10, a SQLSmith-generated SEC-EDGAR set); Claude Sonnet
+  4.6 as the agent backbone.
+technique: ""
+proposed_technique: Generate per-template query execution code, then profile and rewrite it
+technique_summary: Decomposes query processing into agents that analyze
+  workload and hardware, design storage and indexes, plan execution, emit C++
+  per SQL template, and iteratively rewrite the code from runtime profiling
+  until it beats an existing engine or exhausts budget.
+technique_kind: process
+technique_validated_by: Total execution time on five representative TPC-H
+  queries (249ms) and on SEC-EDGAR (403ms) against DuckDB, ClickHouse, Umbra,
+  MonetDB, PostgreSQL each given their best of two index configurations;
+  correctness checked by output comparison against DuckDB plus fuzz testing
+  over varied template predicates and test databases.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the generated code on databases outside the fuzz-test set
+  reveals semantic divergence from the reference DBMS at a non-trivial rate,
+  or the speedup disappears once baseline engines are given comparable
+  per-template offline tuning.
+evidence_note: "Measured, but a demonstration paper with a small extract of
+  results: five TPC-H queries plus one new benchmark, one backbone, one
+  machine, no variance reported and no ablation separating which agent stage
+  produces the gain. The Q3 case study attributes a 22x gain to three specific
+  rewrites. Authors themselves flag the absence of correctness guarantees and
+  the generation cost."
+confidence: low

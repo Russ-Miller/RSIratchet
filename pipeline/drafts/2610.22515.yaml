@@ -1,0 +1,51 @@
+arxiv_id: "2610.22515"
+title: "alkhder at ImageEval 2026 Shared Tasks: Constrained Selection and
+  Rotation-Averaged Logit Scoring for Multimodal Hallucination Detection"
+url: https://doi.org/10.48550/arxiv.2610.22515
+drafted_at: 2026-12-27
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: For a frozen 7B vision-language model picking the one visually
+  grounded statement from three candidates, reading the answer from pooled
+  next-token log-probabilities and averaging multiple-choice scores over a
+  Latin-square rotation of the three answer slots yields near-uniform choice
+  distributions and high selection accuracy without any fine-tuning, but the
+  joint-comparison (multiple-choice) view carries essentially all the gain
+  over independent per-statement yes/no scoring.
+kind: observation
+backing_strength: single-paper
+scope_condition: Closed-set hallucination detection where exactly one of three
+  statements is guaranteed grounded; zero-shot Qwen2.5-VL-7B-Instruct; English
+  and Modern Standard Arabic; does not apply to open-ended hallucination
+  detection.
+technique: ""
+proposed_technique: Score candidates by pooled logits over rotated answer slots
+technique_summary: Instead of generating text, run forward passes and read
+  label/option token-group log-probabilities, averaging the multiple-choice
+  score across three cyclic permutations of the candidate order, then fuse
+  with a pointwise per-statement log-odds margin.
+technique_kind: decoding
+technique_validated_by: "English dev (n=500) ablation: pointwise-only 0.9440
+  combined accuracy, multiple-choice-only 0.9500, 1:1 fusion 0.9500, swept
+  weight 0.9520; blind test combined accuracy 0.9490 (EN) and 0.9040 (MSA), CI
+  0.0510/0.0960 versus 3B baselines 0.3133/0.4900 reported on devtest. No
+  ablation of the rotation itself, and no run of the pipeline on the 3B
+  baseline model, so model scale is not separated from the method."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation removing rotation averaging (fixed candidate order)
+  that leaves accuracy and the near-uniform prediction distribution unchanged,
+  or a pointwise-only configuration that matches or beats the multiple-choice
+  view on a larger test split.
+evidence_note: Single team, single model, one run per track, deterministic
+  decoding; ablations differ by one to three items on a 500-item dev split,
+  well inside the ~±1.9 point binomial interval, so the
+  pointwise-vs-multiple-choice ordering is weakly supported. The large gain
+  over baselines confounds model scale (7B vs 3B), the one-true constraint,
+  and logit scoring, which the authors state they cannot separate. Rotation
+  averaging is argued and supported only by near-uniform predicted-index
+  counts, not by an ablation.
+confidence: low

@@ -1,0 +1,56 @@
+arxiv_id: "2610.21477"
+title: Tool-Augmented Large Language Models for Reliable Medical Calculation
+  from Patient Notes
+url: https://doi.org/10.48550/arxiv.2610.21477
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: arithmetic
+statement: For medical-calculator tasks over free-text patient notes,
+  pre-synthesizing one validated executable calculator per rule and having the
+  model only fill a schema-constrained parameter object raises final-answer
+  accuracy well above one-shot prompting or supervised fine-tuning with the
+  same 8B backbone, and shifts the residual errors onto clinical-semantic
+  extraction and output-format conventions rather than arithmetic.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 55 calculators from MedCalc-Bench Verified v1.0.7, 1,100 test
+  cases; tools built by a frontier model with web retrieval and up to four
+  execution-repair rounds; evaluation only on new notes for the same 55
+  calculators seen during tool construction.
+technique: ""
+proposed_technique: Pre-synthesize a validated calculator tool, extract only parameters
+technique_summary: Retrieve and structure each calculator's rule, have an LLM
+  write and iteratively repair a Python function against a few training
+  examples, then at inference have a fine-tuned small model emit a
+  schema-constrained JSON parameter object that the cached tool executes
+  deterministically.
+technique_kind: tooling
+technique_validated_by: "Final-answer accuracy on the official MedCalc-Bench
+  Verified evaluator: 86.73% vs 62.73% one-shot prompting and 69.46% SFT-only
+  on the same Qwen3-8B. Ablations: removing tool execution -17.27 points,
+  removing schema/few-shot -7.55, removing extractor SFT -3.00; removing
+  retrieval+repair from tool synthesis drops final accuracy 86.73 to 73.27
+  with the extractor fixed. Error analysis of 146 failures: 80 extraction, 66
+  generated-tool (normalization, rounding, date boundary, output string)."
+stance_on_existing: supports
+related_claim_id: program-aided-computation-moves-errors-to-translation
+stance_reason: Offloading the calculation to executable tools removes
+  arithmetic as the error source, and the paper's error analysis shows the
+  remaining failures sit in mapping the note to parameters and in the tool's
+  own normalization and output rules.
+falsifier: A matched comparison in which the same 8B model prompted or
+  fine-tuned to answer directly reaches comparable final-answer accuracy on
+  MedCalc-Bench Verified, or in which the tool-augmented pipeline's residual
+  errors are shown to be dominated by arithmetic rather than extraction and
+  output-contract failures.
+evidence_note: Measured on one benchmark with the official evaluator, with
+  component ablations and a 146-case error taxonomy. Tool quality is
+  confounded with the tool-writing model (GPT-5.5 vs Qwen3.5-Plus vs
+  GPT-5.3-Codex changes final accuracy by 10 points), and retrieval is not
+  separated from repair. Tools were built with access to eight training
+  examples per calculator, and no unseen calculator is tested, so coverage
+  beyond the 55 is unestablished. The margin over an external code-agent
+  baseline (86.24%) is within noise.
+confidence: medium

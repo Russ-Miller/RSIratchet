@@ -1,0 +1,48 @@
+arxiv_id: "2607.26991"
+title: "RL$^2$-VLA: Adaptive RL Latent Compositional Steering with Test-Time
+  Scaling for Vision-Language-Action Models"
+url: https://arxiv.org/abs/2607.26991
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For frozen flow-matching VLA manipulation policies augmented with
+  inference-time action diversification, injecting extra action diversity
+  helps only at states where the base policy is likely to fail and degrades
+  already-accurate actions at likely-success states, so gating the
+  intervention on a failure detector beats applying it at every timestep.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Frozen pretrained VLAs (OpenVLA, pi0, pi0.5) with
+  verifier-based action selection, on SIMPLER/PolaRiS simulation and a PiperX
+  real arm, mostly out-of-domain prompts and environments.
+technique: ""
+proposed_technique: Steer VLA actions with an RL latent policy only when failure is predicted
+technique_summary: Train a lightweight offline-RL flow-matching policy on
+  latents from the frozen VLA action expert, compose its flow velocity with
+  the VLA's during denoising, and enable that composition only at timesteps
+  where a latent-conditioned failure detector with conformal thresholds
+  predicts failure.
+technique_kind: decoding
+technique_validated_by: Normalized action error vs sample count on BridgeV2
+  validation split separately for top/bottom-1024 success and failure tuples;
+  task success rates on SIMPLER (in-domain and OOD prompts/environments) and
+  PolaRiS against vanilla, repeated-sampling and rephrase baselines (up to
+  +17.3% task-wise), plus ablations removing the failure gate (adaptive beats
+  always-compose by up to +8.9% average) and real-robot tasks (+17.5% over
+  rephrase, +14.2% over always-compose).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Applying the same compositional steering unconditionally at every
+  timestep matches or beats failure-gated steering across these benchmarks, or
+  action error under steering falls as much on success-state tuples as on
+  failure-state tuples.
+evidence_note: Measured. Scaling-law analysis uses an oracle failure/success
+  split derived from ground-truth actions, not a deployed detector, so the
+  mechanism claim is cleanest there; downstream gains confound the RL steering
+  policy, the latent conditioning, the SAFE detector and the per-task
+  conformal alpha tuned on validation rollouts. Real-robot evaluation is 10
+  trials x 3 seeds per task on 4 tasks, small.
+confidence: medium

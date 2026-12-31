@@ -1,0 +1,52 @@
+arxiv_id: "2610.24907"
+title: "CAT-RAG: Improving Secure Code Generation with Category-Aware Agentic
+  Retrieval"
+url: https://doi.org/10.48550/arxiv.2610.24907
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: secure-coding
+statement: For 7-16B open-weight code models, injecting security guidance
+  retrieved as compact language-specific programming-domain categories (memory
+  ops, file/path ops, crypto), each bundling best practices plus a secure code
+  example for several related CWEs, raises static-analysis security pass rates
+  more than per-CWE retrieval while using fewer prompt tokens.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Open-weight 7-16B code models (Qwen2.5-Coder-7B,
+  DeepSeek-Coder-V2-16B, CodeLlama-13B) on C, C++, Java, Python function-level
+  generation; security measured by Semgrep/Weggli/CodeQL rule hits, not
+  exploitability; knowledge base covers only a subset of benchmark CWEs
+technique: ""
+proposed_technique: Retrieve security guidance by programming domain, not per CWE
+technique_summary: An LLM categorizer reads the query, detects the language,
+  and selects a variable number (1-3) of compact language-specific security
+  categories whose best practices and secure code examples are appended to the
+  prompt, replacing per-CWE retrieval.
+technique_kind: retrieval
+technique_validated_by: "Security Rate on CyberSecEval (1,066 instances, 4
+  languages) against a no-retrieval baseline and against CodeGuarder under
+  matched models and functional KB: mean +23.57% vs +12.11%, better in 9 of 12
+  model-language pairs, 41.71% fewer total tokens; functional correctness
+  checked on HumanEval (pass@1/pass@5 improved for all three models) and
+  CodeGuard+ secure-pass@1 (improved for two of three models, down 4.68% for
+  Qwen-Coder); ablations show language-specific KBs beat a unified KB (which
+  falls below baseline in 5 of 12 cells) and that removing code examples drops
+  the gain from +22.36% to +8.99%"
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Under matched models, functional KB and token budget, per-CWE
+  retrieval matching or beating category-level retrieval on security pass
+  rate; or the category-level gain disappearing once the knowledge base is
+  expanded to cover the same CWE set as the per-CWE baseline.
+evidence_note: "Measured on three open code models across four languages on
+  CyberSecEval, with a head-to-head against CodeGuarder under a shared
+  functional KB and baseline, plus CodeGuard+ and HumanEval checks. Two
+  confounds the design does not isolate: the compared systems differ in
+  knowledge content as well as organization (the authors' KB was hand-built by
+  an expert plus LLM and omits 12 of 33 CyberSecEval CWEs), and SR counts
+  statically detectable patterns, not exploitable vulnerabilities. Single
+  group, no replication."
+confidence: medium

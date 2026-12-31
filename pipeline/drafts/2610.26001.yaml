@@ -1,0 +1,51 @@
+arxiv_id: "2610.26001"
+title: "SPLASH: Contrastive Audit Pressure for Detecting and Localizing
+  Security Hallucinations in Generated Code"
+url: https://doi.org/10.48550/arxiv.2610.26001
+drafted_at: 2026-12-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: secure-coding
+statement: For code that passes its functional tests but fails a security
+  test, the generator's own token-level uncertainty carries almost no signal
+  (insecure programs are written confidently and 86% have only insecure
+  siblings), whereas contrasting an auditor model's teacher-forced
+  log-probabilities for the same program under a security-review versus a
+  style-review instruction separates secure from insecure candidates within a
+  task and ranks the vulnerable statement.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Python/C/C++ tasks with executable security tests, candidate
+  pools from one generator on one task; comparisons are within-task only, and
+  statement labels come from CWE-matched static-analyzer findings or benchmark
+  reference diffs.
+technique: ""
+proposed_technique: Score code under a security-review minus style-review prompt
+technique_summary: An auditor model reads the finished program twice by
+  teacher forcing, once instructed to review for security and once for style,
+  and the per-token log-probability difference is aggregated to statements
+  (localization) and to the program's most-contested statement (candidate
+  selection).
+technique_kind: decoding
+technique_validated_by: "63,684 programs, 899 tasks, 12 generators: picks
+  secure code in 74% of decisive pools at k=6 vs 54% random, 65% generator
+  uncertainty, 56% static analyzers; places the vulnerable statement first in
+  58% of insecure programs vs 9% random and 5% for uncertainty; 77% exact-line
+  on 808 reference pairs; 77% vs 68% secure picks against a GPT-5.6 judge on a
+  148-task sample. Held-out 30% split within two points."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that on a fresh set of security-tested tasks the
+  security-minus-style log-probability contrast selects secure candidates no
+  better than generation uncertainty or random within-task choice, or that its
+  statement ranking is at chance once labels are not derived from static
+  analyzers.
+evidence_note: "Measured at large scale with frozen settings on a 70% pilot
+  and a never-inspected 30% held-out split; baselines include uncertainty,
+  static analyzers, a yes/no verdict and a frontier judge. Weaknesses: 91% of
+  programs come from one Python benchmark, one fixed auditor, statement labels
+  partly circular with the static analyzers used as a baseline, frontier/agent
+  results on only 80 tasks, and the judge comparison's intervals overlap."
+confidence: medium

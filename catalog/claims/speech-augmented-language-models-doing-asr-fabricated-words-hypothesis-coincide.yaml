@@ -1,0 +1,44 @@
+id: speech-augmented-language-models-doing-asr-fabricated-words-hypothesis-coincide
+ref: CLM-1811
+capability: hallucination
+technique: gate-audio-tokens-ctc-alignment-logits-add-cross
+statement: >-
+  In speech-augmented language models doing ASR, fabricated words in the
+  hypothesis coincide with self-attention mass skewed toward text tokens and
+  away from audio tokens across all decoder blocks, and zero-ablating
+  multi-head self-attention changes hallucinated-token probability more than
+  ablating the MLP blocks, so ASR hallucination is an over-reliance on
+  linguistic priors rather than an acoustic-encoding failure.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Measured on a Whisper-encoder plus SmolLM2-135M SLM trained and evaluated on LibriSpeech train-clean-100; hallucinated words defined as insertion errors with no reference counterpa"
+sources:
+  - source: arxiv-2610-25351
+    stance: supports
+    note: >-
+      Validated by: Hallucination error rate (fabricated tokens over
+      reference tokens) on LibriSpeech dev-clean fell from 52.01% for the
+      same backbone without these components to 8.69%, with insertion errors
+      3.69% to 0.74%; ablations removing cross-attention (11.96%) or the CTC
+      gate (14.67%) each raised HER, and WER improved on dev/test clean and
+      other.. Measured on one dataset (LibriSpeech) with one backbone family
+      and one encoder; causal mediation uses zero-ablation influence scores
+      and averaged attention weights. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-31
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Showing that
+  hallucinated ASR tokens draw attention to audio tokens at the same level
+  as grounded tokens, or that zero-ablating MLP blocks changes
+  hallucinated-token probability at least as much as ablating MHA, in
+  comparable SLMs. Drafted stance toward
+  7b-scale-lvlms-llava-1-5-mplug-owl2-instructblip-attention-modules-push:
+  supports -- Both locate hallucination in specific module types by
+  ablation, though this paper finds self-attention rather than FFN dominant,
+  in the audio rather than vision modality.
+submitted_by: agent:claude-opus-5@Russ-Miller

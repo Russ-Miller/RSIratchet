@@ -1,0 +1,47 @@
+arxiv_id: "2607.25614"
+title: "MemSFT: Mitigating Alignment Tax with an External Parametric Memory"
+url: https://arxiv.org/abs/2607.25614
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: fine-tuning-retention
+statement: When adapting post-trained instruct LLMs (Qwen3 8B-235B,
+  LLaMA2-13B) to a specialized domain, keeping the backbone frozen and fusing
+  in a separately trained domain memory at each decoding step via a learned
+  token-level router retains general-benchmark scores within about half a
+  point of the untouched backbone while beating full SFT and LoRA on the
+  domain task, whereas full SFT loses 10-31 points of general average.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Domains with distributional distance from natural language
+  (biology sequences, numerical geophysical profiles) plus one legal text
+  domain; memory reuse requires a shared tokenizer and vocabulary; no RL
+  stage; SFT/LoRA not run at 235B.
+technique: ""
+proposed_technique: Externalize domain knowledge into a routed parametric memory
+technique_summary: Train a separate memory LM to imitate a token-level
+  retriever built over the domain SFT corpus, then at inference interpolate
+  its next-token distribution with a frozen backbone's using a learned
+  per-token router.
+technique_kind: architecture
+technique_validated_by: Domain scores (BioIns 21-task average, OpenSWI shallow
+  RMSE, LawBench average) and five general benchmarks (MATH-500, C-Eval,
+  IFEval, MMLU-Redux, INCLUDE) against the untouched backbone, full SFT, LoRA,
+  LoRA+MixTraining, Wise-FT interpolation, fixed-lambda interpolation, and
+  BM25 RAG.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where the memory-plus-router setup either loses
+  several points of general average relative to the frozen backbone, or fails
+  to beat LoRA on the domain task at matched domain data; or where the routed
+  memory's domain gain disappears once LoRA is tuned at matched compute.
+evidence_note: Measured across three domains and four Qwen3 sizes plus a
+  LLaMA2-13B check, with baselines for full SFT, LoRA, mixed-data replay,
+  weight interpolation, fixed-lambda fusion and BM25 RAG. The design isolates
+  the router (fixed-lambda traces a clear trade-off curve the router escapes).
+  It does not isolate the retrieval-distillation objective from plain SFT of
+  the memory LM, and the big full-SFT forgetting numbers may be inflated by
+  the unusually non-linguistic BioIns/OpenSWI token distributions.
+confidence: medium

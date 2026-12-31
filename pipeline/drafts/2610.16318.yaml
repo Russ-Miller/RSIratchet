@@ -1,0 +1,50 @@
+arxiv_id: "2610.16318"
+title: Strong yet Controllable LLM Abstention without Learning to Abstain
+url: https://doi.org/10.48550/arxiv.2610.16318
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: For 7-8B instruct and reasoning LLMs on closed-book factual QA,
+  training the model to abstain buys almost nothing in deciding what to
+  withhold — at matched coverage its advantage over thresholding an external
+  confidence score comes from answering more questions correctly, and a model
+  post-trained only for accuracy plus a post-hoc confidence threshold reaches
+  equal or lower risk while keeping coverage adjustable.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Three open models (Qwen2.5-7B-Instruct, Qwen3-8B,
+  Llama-3.1-8B-Instruct), three closed-book factual QA sets (NQ, PopQA,
+  TriviaQA), short-answer correctness judged by an LLM; not tested on RAG,
+  agentic or long-form tasks or larger models.
+technique: ""
+proposed_technique: Train for accuracy, then threshold a post-hoc confidence score
+technique_summary: Post-train the model with outcome-reward RL for answer
+  correctness only, then abstain at inference by thresholding an external
+  confidence estimator (semantic entropy or a hidden-state correctness probe)
+  refit on the trained checkpoint.
+technique_kind: training
+technique_validated_by: "Risk (error rate among answered questions) at
+  coverage matched to each abstention-trained baseline's native answer rate,
+  across 3 models x 3 datasets: 1.5 pp lower mean risk than TruthRL (winning
+  17 of 27 comparisons), 8.1 pp lower than R-Tuning, 9.4 pp lower than UCPO;
+  accuracy training alone lowered risk in 81 of 90 matched-coverage
+  comparisons against selective answering on the untrained model."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show an abstention-training method whose matched-coverage risk
+  advantage over an accuracy-post-trained model with a strong confidence
+  estimator survives, and that the gap is attributable to higher rejection
+  precision (G_dis) rather than higher answer accuracy (G_ans).
+evidence_note: Measured, with an exact algebraic decomposition of
+  matched-coverage risk into net accuracy gain and rejection precision, plus
+  90 matched-coverage comparisons against three abstention-training baselines
+  trained from the same start model and data. Averaged over nine settings,
+  semantic-entropy selective answering reached 84.64% rejection precision
+  versus TruthRL's 84.29%, while TruthRL's net accuracy gain averaged 5.07%.
+  Margins over the strongest baseline (TruthRL) are small (1.5 pp mean, 17/27
+  wins), so the claim's strong form rests mainly on the weaker baselines;
+  correctness is LLM-judged.
+confidence: medium

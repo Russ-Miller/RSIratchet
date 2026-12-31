@@ -1,0 +1,50 @@
+arxiv_id: "2610.27455"
+title: "Detecting Errors in Large Language Model Responses: The Incremental
+  Predictive Value of Hidden States"
+url: https://doi.org/10.48550/arxiv.2610.27455
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: When hidden-state probes are evaluated as an addition to a combined
+  output-side baseline (answer identity, surface form, output text,
+  decoding/sampling signals, prompt context) rather than standalone, their
+  incremental error-detection AUROC is small and shrinks as the output
+  baseline gets stronger — about +0.002 to +0.004 on open-ended identifier
+  recall where the baseline is near ceiling, and +0.03 to +0.06 on
+  multiple-choice, in 7-8B Qwen/Llama instruct models.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Two cybersecurity tasks (identifier recall from ATT&CK/CWE,
+  CyberMetric MCQ), Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, 8-bit
+  quantized, logistic-regression stacking, layer at 0.7 depth; AUROC ranking
+  only, no calibration or threshold analysis.
+technique: ""
+proposed_technique: Score hidden-state probes as gain over a combined output-side baseline
+technique_summary: Stack several output-side predictors (answer identity,
+  length/format, text, token scores and sampling agreement, prompt context)
+  into one baseline, then measure the AUROC difference when a hidden-state
+  probe score is added as one more column under identical splits.
+technique_kind: process
+technique_validated_by: Paired grouped bootstrap on out-of-fold AUROC across 5
+  outer folds x 3 repetitions, with blockwise non-inferiority checks that the
+  combined baseline does not fall more than 0.02 AUROC below any single block;
+  reported gains and 95% CIs for both models and tasks.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Showing a hidden-state readout that adds a large AUROC gain (say
+  >0.05) over a baseline that jointly models decoding signals, response text,
+  consistency across samples and prompt context, on a task where that baseline
+  is already strong.
+evidence_note: Measured on ~8.7k open-ended and ~1.75k MCQ records per model,
+  two models, with prespecified tolerance and splits. Gains are positive with
+  CIs above zero in all four main cells, but the design isolates only this
+  baseline construction; removing the decoding-signal block raised the
+  apparent gain while lowering absolute fused performance, which is the
+  paper's own demonstration that the gain figure is baseline-dependent. Single
+  paper, narrow domain (cybersecurity identifiers), one probe family.
+confidence: medium
+problems:
+  - "figures not in the source: 0.06, 8.7, 1.75"

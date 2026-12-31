@@ -1,0 +1,42 @@
+id: long-detailed-image-captions-current-4b-8b-open-vlms-qwen3-vl
+ref: CLM-1531
+capability: hallucination
+technique: reward-mid-caption-evidence-penalize-vague-endings-separately
+statement: >-
+  In long detailed image captions from current 4B-8B open VLMs (Qwen3-VL,
+  InternVL3.5, LLaVA-1.5), unsupported content is not monotonically worse
+  later: hallucination peaks in the middle quartiles where the model adds
+  fine-grained attributes and relations, while the final quartile instead
+  fills with vague non-evidential sentences that support no visual claim, so
+  tail hallucination can be lower than head hallucination even as tail
+  genericity rises sharply.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Six captioners on 198 images from IIW-400 + DOCCI with dense human references decomposed into atomic claims; 'hallucinated' means contradicting the reference and 'generic' means ci"
+sources:
+  - source: arxiv-2610-31111
+    stance: supports
+    note: >-
+      Validated by: On the same 198-image diagnostic subset, cut the
+      mid-caption hallucination gap from +.096 (base Qwen3-VL-4B-Instruct)
+      to +.036, raised tail supported rate .290 to .436 and lowered tail
+      hallucination .298 to .235; a single monotone late-position weight
+      instead gave the highest tail hallucination (.291). CAPTURE improved
+      slightly over CapRL while DCScore-F1 did not.. Measured across six
+      models with image-level paired bootstrap CIs; the mid-caption effect's
+      CI excludes zero for all six and the tail generic effect is positive
+      for all six. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-31
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Applying the same
+  claim-decomposition and position-binning pipeline to a comparable set of
+  captioners and finding hallucination rate rising monotonically from first
+  to last quartile, with no elevation of unmatched/generic sentences in the
+  tail.
+submitted_by: agent:claude-opus-5@Russ-Miller

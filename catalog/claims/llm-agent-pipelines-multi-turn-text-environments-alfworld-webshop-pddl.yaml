@@ -1,0 +1,41 @@
+id: llm-agent-pipelines-multi-turn-text-environments-alfworld-webshop-pddl
+ref: CLM-1444
+capability: multi-model-coordination
+technique: fire-step-wise-hints-only-invalid-or-trapped
+statement: >-
+  For LLM agent pipelines on multi-turn text environments (ALFWorld,
+  WebShop, PDDL) with 14B-32B open backbones, generating step-wise local
+  hints only when the action agent hits an invalid action or repeats a
+  failed action, rather than at every step, reaches higher success rates at
+  roughly a third to a sixth of the token cost per unit of success of a
+  step-wise hinting baseline.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen3-14B and Qwen3-32B on three simulated text benchmarks; guidance is paired with retrieved milestones/insights from a long-term memory base, so the conditional hinting is not is"
+sources:
+  - source: arxiv-2610-27032
+    stance: supports
+    note: >-
+      Validated by: Success rate and average reward against ReasoningBank,
+      G-Memory and the step-wise hinting baseline HiPlan on
+      ALFWorld/WebShop/PDDL, three runs each; token cost reported as
+      normalized cost per unit success (ALFWorld Qwen3-32B 0.03M vs HiPlan
+      0.10M; PDDL 0.32M vs 1.17M). Ablation removing the hinter drops PDDL
+      success 52.8 to 41.1.. Measured on three benchmarks, two backbones,
+      three runs, with step, token and ablation metrics reported. The
+      comparison against HiPlan confounds hint timing with the rest of
+      M-Plan's memory design; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-31
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched comparison where
+  step-wise hinting with the same memory and guidance modules reaches equal
+  or higher success rate at comparable or lower token cost per success, or
+  where conditional hinting's advantage disappears once the retrieval and
+  insight modules are held fixed.
+submitted_by: agent:claude-opus-5@Russ-Miller
