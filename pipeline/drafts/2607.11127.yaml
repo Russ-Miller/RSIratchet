@@ -1,0 +1,46 @@
+arxiv_id: "2607.11127"
+title: "Bilingual Legal Citation Fabrication Benchmark: Saudi PDPL and GDPR
+  (Arabic–English)"
+url: https://doi.org/10.5281/zenodo.23481759
+drafted_at: 2026-12-27
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: "When freely accessible LLMs are asked closed-book which article of
+  a data-protection law governs a matter, fabrication rate tracks how
+  well-represented the statute is rather than the query language: on the GDPR
+  direct retrieval is 94-100% correct while on the Saudi PDPL 60-77% of
+  citations are fabricated, in Arabic and English alike, and 91% of
+  fabrications are asserted at confidence >= 0.8."
+kind: observation
+backing_strength: single-paper
+scope_condition: Three free-tier/open-weight models (Gemini 2.5 Flash,
+  GPT-OSS-120B, Nemotron-3-Super-120B), 120 bilingual questions over two
+  data-protection instruments, closed-book, temperature 0, explicit abstention
+  option offered; 372 of 720 planned responses collected.
+technique: ""
+proposed_technique: Resolve every cited article number against the official text before display
+technique_summary: A deterministic post-generation guardrail that looks up
+  each article number the model cites in an authoritative gold article index
+  and flags any citation that does not match the stated subject or does not
+  exist.
+technique_kind: tooling
+technique_validated_by: Not measured as a deployed guardrail; the authors'
+  automatic scorer performs the same lookup to label fabrications, and they
+  argue it would convert nearly all observed fabrications into warnings.
+stance_on_existing: supports
+related_claim_id: accuracy-fact-scales-how-many-pretraining-documents-mention
+stance_reason: Citation accuracy is near-ceiling for the heavily
+  web-represented GDPR and collapses for the recently enacted, thinly
+  represented Saudi PDPL.
+falsifier: A model showing comparable citation accuracy on the PDPL and GDPR,
+  or an Arabic-versus-English gap larger than the instrument gap, would break
+  it; so would a confidence threshold that separates fabricated from correct
+  citations without rejecting most correct ones.
+evidence_note: Measured on 372 scored responses with bootstrap CIs;
+  non-overlapping per-model CIs between instruments. Single annotator built
+  gold answers, one Arabic jurisdiction, three free models, Gemini partial
+  (n=55), and query phrasing was author-written, so the jurisdiction/language
+  dissociation is isolated but the generality is narrow.
+confidence: medium

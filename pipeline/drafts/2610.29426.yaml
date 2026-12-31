@@ -1,0 +1,41 @@
+arxiv_id: "2610.29426"
+title: "BIRD-RL: Scaling Agentic Reinforcement Learning over Stateful
+  Data-Centric Environments"
+url: https://doi.org/10.48550/arxiv.2610.29426
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: debugging
+statement: When training 7B code models with agentic RL for multi-turn SQL
+  issue resolution over live databases, rewarding only the final solution's
+  fraction of passed test cases scores higher than adding denser proxy signals
+  (rule-based partial correctness, LLM-judge trajectory scores, or heuristic
+  rubrics), which steer the policy toward plausible-looking queries rather
+  than functional repair.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen2.5-Coder-7B trained with GRPO on SQLite debugging tasks,
+  evaluated on BIRD-CRITIC-SQLite success rate; proxy rewards were
+  hand-designed by the authors.
+technique: ""
+proposed_technique: Reward only final execution correctness in multi-turn SQL repair RL
+technique_summary: In agentic RL for SQL debugging, assign reward solely as
+  the fraction of test cases the submitted query passes, with no step-level or
+  proxy signals on intermediate tool calls.
+technique_kind: training
+technique_validated_by: "Ablation on BIRD-CRITIC-SQLite with BIRD-Talon-7B:
+  44.40% overall success with execution-only reward vs 42.80% (partial
+  correctness), 41.40% (LLM-as-a-judge), 42.00% (heuristic rubric)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An otherwise matched run where a dense process reward (step-level
+  or rubric) yields higher final success rate than execution-only reward on
+  the same SQL-debugging benchmark and backbone.
+evidence_note: Measured as a four-row ablation on one 7B backbone and one
+  benchmark (500 SQLite issues), greedy decoding, no variance reported and no
+  seeds. The three proxy rewards are the authors' own constructions, so the
+  result bounds those specific designs rather than dense rewards in general;
+  the reward-hacking mechanism is asserted, not directly demonstrated.
+confidence: low

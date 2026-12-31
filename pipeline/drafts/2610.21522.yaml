@@ -1,0 +1,49 @@
+arxiv_id: "2610.21522"
+title: Multi-Teacher On-Policy Distillation for Flow-Based
+  Vision-Language-Action Models
+url: https://doi.org/10.48550/arxiv.2610.21522
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: When distilling several frozen flow-based VLA manipulation
+  specialists into one shared student policy, supervising the teacher's
+  velocity at every nonterminal solver step along the student's own flow path
+  — with rollouts also collected by the student — yields higher task success
+  than matching the teacher's terminal action chunk or doing conditional flow
+  matching on teacher-generated actions, with the margin growing with task
+  horizon.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Flow-based VLA policies (pi_0.5 backbone) on LIBERO,
+  Meta-World MT50 and CALVIN; single training run per configuration, 80
+  updates from a shared SFT checkpoint; gains on short single-task MT50
+  rollouts are small and unstable across checkpoints.
+technique: ""
+proposed_technique: Match teacher velocity at every step of the student's own flow path
+technique_summary: At each observation the student visits, query the frozen
+  domain specialist for a velocity target at every nonterminal solver node on
+  the student's noise-to-action integration path, and regress the student's
+  local velocity against those stop-gradient targets instead of matching the
+  final action chunk.
+technique_kind: training
+technique_validated_by: "Success rate at update 80 against Action Loss OPD and
+  Teacher-action CFM from the same SFT start and matched episode budget:
+  +9.5/+6.7 points on LIBERO-40, +4.2/+3.4 on MT50, +18.3/+4.8 on CALVIN
+  five-instruction completion; a 2x2 ablation varies which policy supplies
+  environment rollouts and which supplies flow states."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched multi-seed comparison on the same benchmarks where
+  endpoint action matching or teacher-action CFM equals or beats
+  per-solver-step velocity matching on long-horizon tasks, or where the
+  long-horizon margin does not exceed the short-horizon one.
+evidence_note: Measured on three manipulation benchmarks with a shared SFT
+  initialization and matched per-domain episode budgets, plus a 2x2
+  sampling-source ablation. Single training run per configuration, no seed
+  variance reported; LIBERO and Meta-World reuse initial-state pools between
+  collection and evaluation, so only CALVIN tests a held-out scene. Several
+  MT50 comparisons invert across checkpoints.
+confidence: low

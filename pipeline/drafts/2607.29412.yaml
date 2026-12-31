@@ -1,0 +1,50 @@
+arxiv_id: "2607.29412"
+title: "Role-Break in Attention Heads: Understanding and Detecting
+  Hallucinations in VLMs"
+url: https://arxiv.org/abs/2607.29412
+drafted_at: 2026-12-10
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: "In 7-13B open vision-language models, hallucination signal in
+  attention lives in the per-head pattern of deviation from each head's own
+  faithful attention-source baseline rather than in any single global
+  attention statistic: no one attention feature (image share, text/image
+  ratio, uniformity) keeps a stable direction across heads, models and tasks,
+  and pooling heads into per-layer means consistently lowers detection AUC."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Six VLMs (MiniGPT-4, LLaVA-1.5 7B/13B, InstructBLIP,
+  Qwen3-VL-8B, Qwen3.5-9B) on discriminative (POPE, AMBER) and generative
+  (M-HalDetect, COCO-Caption) object/attribute hallucination; faithful
+  baselines estimated from a training split of the same model.
+technique: ""
+proposed_technique: Score each head's deviation from its own faithful attention baseline
+technique_summary: For every layer-head, compute how the current token splits
+  attention across system, image, user-text and self-generated context,
+  standardize it against that head's mean and variance on faithful tokens, and
+  feed the flattened per-head residuals to a small linear classifier.
+technique_kind: tooling
+technique_validated_by: AUROC/AUPRC against uncertainty scores (AvgProb,
+  AvgEnt), hidden-state and per-head probes (RepProbing, VIB-Probe), DHCP and
+  MetaToken across 24 model-benchmark cells; best in 21 of 24, average AUROC
+  93.23, feature dim under 5,000 vs 131K for VIB-Probe; ablations shuffling
+  head or source-channel identity, and per-layer pooling, both lower AUC.
+stance_on_existing: supports
+related_claim_id: frozen-large-vision-language-models-token-level-hallucination-evidence-distributed-across
+stance_reason: Both find hallucination evidence is distributed across the
+  structure of the attention trace rather than readable from a single pooled
+  statistic.
+falsifier: A detector built on layer-pooled or head-shuffled versions of the
+  same attention statistics matching the head-resolved probe's AUROC on these
+  benchmarks, or a single global attention feature keeping a stable signed
+  direction across models and tasks.
+evidence_note: "Measured on six VLMs and four benchmarks with image-disjoint
+  80/20 splits and three seeds, plus split-half reproducibility tests of the
+  per-head deviation pattern against sign-flip permutation nulls.
+  Teacher-forcing of answer tokens on discriminative sets is a possible
+  confound the authors address only in supplementary material. Causal
+  direction is explicitly not established: no head-level interventions, so
+  Role-Break may be a downstream response rather than a cause."
+confidence: medium

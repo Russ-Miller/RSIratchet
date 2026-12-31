@@ -1,0 +1,49 @@
+arxiv_id: "2610.10962"
+title: "iAm.md: Robot Skill Self-Assessment through Agentic Introspection for
+  Unknown Open-Vocabulary Domains"
+url: https://doi.org/10.48550/arxiv.2610.10962
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For a foundation-model coding agent writing robot manipulation
+  tools against a live ROS 2 deployment, supplying a pre-generated structured
+  document of the robot's own embodiment (URDF-derived kinematics, actuation
+  envelopes, controller/interface records, and explicitly listed unknowns)
+  lets it reach a verified grasp-and-place tool where the same agent without
+  it exhausts its budget recovering those constraints by trial execution.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One simulated single-arm TIAGo, one coding harness
+  (gpt-5.6-sol at medium effort), two tasks, one run per condition; no
+  physical robot, no other embodiments.
+technique: ""
+proposed_technique: Give the agent a standardized robot self-description file
+technique_summary: Generate once per deployment a fixed-schema Markdown
+  document of the robot's identity, kinematics, actuation, sensing, exposed
+  software functions and explicit unknowns, and place it in the coding agent's
+  context alongside live ROS 2 interface queries and a semantic object map.
+technique_kind: prompting
+technique_validated_by: "Single paired comparison on 'grasp a drink can and
+  place it on a sofa' under identical harness, model and request: with the
+  document, a verified tool in 50.4 min (103 calls, 8.5M input tokens, 4/10
+  successful grasps); without, no verified grasp within a 110-min budget (186
+  calls, 20.3M tokens, 0/19 grasps, 13 initial IK failures). Verification was
+  a simulator reset plus unattended execution plus a static audit requiring
+  use of depth data. Reuse on a second task needed 3 discovery calls and no
+  rereads."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running both conditions several times per task on more than one
+  robot platform and finding no reliable difference in verified completion
+  rate or construction cost, or finding the undocumented agent completes once
+  the budget is modestly extended.
+evidence_note: Measured, but n=1 run per condition on one simulated platform
+  and one base task, with a second task used only for reuse. The document was
+  distilled from a reference implementation built with another model, so some
+  of the gap may reflect that implementation's content rather than the schema.
+  No matched-compute baseline beyond the fixed time budget, and the budget
+  itself determines the headline 'no completion' result.
+confidence: low

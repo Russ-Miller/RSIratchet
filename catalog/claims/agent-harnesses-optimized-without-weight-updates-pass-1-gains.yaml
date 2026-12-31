@@ -1,0 +1,42 @@
+id: agent-harnesses-optimized-without-weight-updates-pass-1-gains
+ref: CLM-1160
+capability: harness-self-improvement
+technique: self-harness-loop
+statement: >-
+  For agent harnesses optimized without weight updates, pass@1 gains
+  overstate how much new task coverage was gained: the advantage of an
+  optimized small-model harness over a larger-model baseline can reverse at
+  larger attempt budgets (e.g. GPT-OSS-20B optimized beating GPT-OSS-120B by
+  16.05 points at pass@1 but trailing by 4.00 points at pass@64), and on
+  hard subsets the optimized harness can fall below its own pre-optimization
+  baseline at pass@128.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Harness optimization (Meta-Harness) on static text classification (Symptom2Disease, LawBench, USPTO) and dynamic tasks (HotpotQA, AppWorld) with GPT-OSS and Qwen3 solvers; weights "
+sources:
+  - source: arxiv-2610-27889
+    stance: supports
+    note: >-
+      Measured across three static classification datasets and two dynamic
+      benchmarks with repeated executions per task; one optimization run per
+      setting with harness selected on validation, so run-to-run variance in
+      which harness is selected is not isolated, and the headline HotpotQA
+      hard-subset reversal comes from a harness under relaxed per-attempt
+      resource limits.
+contested: false
+status: pending-review
+last_checked_at: 2026-12-31
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Measuring pass@k across
+  budgets for optimized versus baseline harnesses and finding coverage gains
+  that persist or widen at large k on every benchmark, including hard
+  subsets. Drafted stance toward
+  a-fixed-model-can-improve-its-own-harness-with-a-regression-gated-loop:
+  contests -- This paper shows harness-optimization pass@1 gains can
+  coincide with reduced task coverage at larger attempt budgets, including
+  below the pre-optimization harness on hard tasks.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,53 @@
+arxiv_id: "2610.13172"
+title: "RoleWorld: Knowledge Transfer in World Modeling with Functional Role
+  Abstractions"
+url: https://doi.org/10.48550/arxiv.2610.13172
+drafted_at: 2026-12-24
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: state-tracking
+statement: For LLM agents moved between variants of a survival environment
+  where familiar objects behave differently, factoring world knowledge into
+  reusable role prototypes plus executable transition rules (held fixed) and
+  environment-specific object-role assignments plus parameter values (refined
+  online from action feedback) yields higher episode reward than transferring
+  an executable world model whose rules are tied to concrete objects.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: MARS benchmark (Crafter-based, 22 achievements, 7 variants
+  altering terrain/survival/task dependencies); teacher LLM builds the model
+  in the Default world; actor backbones Qwen3-8B and GPT-5.6 Luna; no weight
+  updates; 1,000-step episodes, 9 seeds.
+technique: ""
+proposed_technique: Split world knowledge into fixed role prototypes and revisable role bindings
+technique_summary: A teacher LLM induces reusable role prototypes and
+  role-level transition rules from source-world trajectories, and in the
+  target world the actor keeps those fixed while updating per-object role
+  assignments and parameter values from action feedback, actively probing a
+  role hypothesis when its uncertainty affects the current decision.
+technique_kind: process
+technique_validated_by: "Mean reward and score over 7 MARS variants, 9 seeds,
+  against ReAct, IFR, PoE-World, WALL-E (which get 5 target-world learning
+  episodes) and WorldCoder (same transfer protocol): average reward 6.5 vs 2.5
+  (WorldCoder) with Qwen3-8B and 8.1 vs 2.7 with GPT-5.6 Luna. Ablations:
+  removing online adaptation drops to 4.9, removing the decision skill to 1.2,
+  removing active verification to 3.6. Corruption study in Default: role types
+  recovered to 100% within 100 interactions; 90% parameter corruption recovers
+  to ~65.5% parameter accuracy with prediction discrepancy falling 51%->15%."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a benchmark with similar object-function shifts, an object-tied
+  executable world model transferred under the same protocol matches or
+  exceeds the role-factored model's reward, or freezing the role assignments
+  and parameters costs nothing relative to refining them online.
+evidence_note: Measured on one benchmark family (MARS variants of Crafter)
+  with two backbones and 9 seeds per world, plus ablations and a controlled
+  corruption-recovery study. Baselines differ in protocol (some get
+  target-world learning), so the comparison is not fully matched; the
+  controlled study isolates the factorization but only in the source world. A
+  hand-written symbolic planner using the same role representation nearly
+  doubled reward over the LLM actor, so the measured numbers are bounded by
+  the decision policy rather than the representation.
+confidence: medium

@@ -1,0 +1,54 @@
+id: arxiv-2601-03417
+ref: SRC-1073
+kind: paper
+title: "Implicit Graph, Explicit Retrieval: Towards Efficient and
+  Interpretable Long-horizon Memory for Large Language Models"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.03417"
+url: https://arxiv.org/abs/2601.03417
+tags:
+  - ingested
+summary: "Long-horizon applications increasingly require large language models
+  (LLMs) to answer queries when relevant evidence is sparse and dispersed
+  across very long contexts. Existing memory systems largely follow two
+  paradigms: explicit structured memories offer interpretability but often
+  become brittle under long-context overload, while latent memory mechanisms
+  are efficient and stable yet difficult to inspect. We propose
+  LatentGraphMem, a memory framework that combines implicit graph memory with
+  explicit subgraph retrieval. LatentGraphMem stores a graph-structured memory
+  in latent space for stabil"
+ingested_at: 2026-12-31
+brief: >-
+  Explicit graph memory systems for long-context QA often do worse than just
+  handing the reasoner the raw context, and the fix is to keep the graph in
+  latent space while exposing only a small retrieved subgraph.
+
+
+  LatentGraphMem trains a 1.5B LoRA graph builder that streams 1,024-token
+  chunks (overlap 128, 32 triples per chunk, global cap M = 150 edges) and a
+  latent subgraph retriever that top-k selects k = 30 edges, then serializes
+  only those edges for a frozen reasoner. Training used 20,800 instances from
+  TriviaQA, QASPER and QuALITY; evaluation on a held-out 2,600-instance
+  mixture of HotpotQA, NarrativeQA and WikiHop with Qwen2.5-1.5B, SmolLM3-3B
+  and Qwen3-8B reasoners, against 7 baselines.
+
+
+  Average accuracy reached 56.08%, 58.64% and 63.34% at the 3 scales, above
+  reasoner-only (52.11, 50.70, 54.74) and MemGen (44.03, 49.58, 54.56).
+  Explicit systems collapsed on NarrativeQA: Mem0 scored 1.12, 0.25 and 0.50.
+  Inference time stayed 12.47–13.78s from 6k–10k tokens while A-Mem hit 44.65s
+  at 9k.
+
+
+  Evidence is measured with a shared frozen reasoner and an ablation
+  separating full-graph reasoning, BFS retrieval and fully explicit variants,
+  but the ablation reports no figures in text, builder scale is fixed at 1.5B,
+  and ROUGE-L often favors MemGen.
+
+
+  Text QA only; no agentic or multimodal test. Worth reading if you are
+  choosing between symbolic and latent memory stores.
+brief_generated_at: 2026-12-31
+brief_model: claude-opus-5
+brief_source: full-text

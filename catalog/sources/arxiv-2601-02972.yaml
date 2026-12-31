@@ -1,0 +1,57 @@
+id: arxiv-2601-02972
+ref: SRC-1071
+kind: paper
+title: "Correct, Concise and Complete: Multi-stage Training For Adaptive Reasoning"
+year: 2026
+date: 2026-01-06
+arxiv_id: "2601.02972"
+url: https://arxiv.org/abs/2601.02972
+tags:
+  - ingested
+summary: The reasoning capabilities of large language models (LLMs) have
+  improved substantially through increased test-time computation, typically in
+  the form of intermediate tokens known as chain-of-thought (CoT). However,
+  CoT often becomes unnecessarily long, increasing computation cost without
+  actual accuracy gains or sometimes even degrading performance, a phenomenon
+  known as ``overthinking''. We propose a multi-stage efficient reasoning
+  method that combines supervised fine-tuning -- via rejection sampling or
+  reasoning trace reformatting -- with reinforcement learning using an
+  adaptive length penal
+ingested_at: 2026-12-31
+brief: >-
+  Penalizing only the tokens generated after the first correct answer appears
+  in a reasoning trace cuts response length without a fixed thinking budget,
+  and beats hard or soft length caps on an overthinking-adjusted metric.
+
+
+  The method is 2-stage: SFT on either shortest-of-8 rejection-sampled traces
+  (Adaptive-Answer) or traces with the post-think summary stripped
+  (Format-Adaptive-Answer), then GRPO with a correctness reward minus the
+  fraction of tokens after the first correct answer. Training used 13K
+  DeepScaleR math problems; evaluation spans MATH-500, AIME 24, AIME 25, GPQA
+  Diamond, CommonsenseQA, LiveCodeBench, LongBenchv2 on Qwen3-1.7B/8B/32B and
+  DeepSeek-R1-Qwen-7B-Distill.
+
+
+  Length falls 28% on Qwen3-8B and 40-41% on Qwen3-32B, with accuracy drops of
+  1.6 and 2.5 points. AUC OAA reaches 76.6 for Format-Adaptive-Answer, 5
+  points above the base model and 2.5 above TWYN and SFT at 74.0.
+
+
+  Measured against 7 baseline families including hard, soft and normalized
+  length penalties and a ground-truth-using first-answer-truncation oracle.
+  Component ablations separate SFT from RL: RL without SFT gives 73.2 AUC OAA
+  versus 75.5-76.6 with it.
+
+
+  Gains are weakest where training data does not reach: LiveCodeBench and
+  LongBenchv2 shorten only 8-14%, and on Qwen3-1.7B and DeepSeek-R1 AUC OAA
+  drops below the base model despite shorter traces. Open-ended tasks are out
+  of scope since the reward needs a verifiable answer.
+
+
+  If you train reasoning models, the first-correct-answer cutoff is a cheap
+  reward term worth trying before budget forcing.
+brief_generated_at: 2026-12-31
+brief_model: claude-opus-5
+brief_source: full-text

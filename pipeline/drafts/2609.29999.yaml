@@ -1,0 +1,49 @@
+arxiv_id: "2609.29999"
+title: "GHOST-Q: Towards Studying Grounding Hallucinations Overlooked Under
+  Same-score TradeOffs in Quantized VLMS"
+url: https://doi.org/10.48550/arxiv.2609.29999
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: visual-grounding
+statement: For 8B vision-language models compressed by post-training weight
+  quantization (INT8 or NF4), aggregate benchmark accuracy stays nearly
+  unchanged while which individual items are grounded correctly shifts
+  substantially, with the significant item-level shifts concentrated on
+  hallucination-sensitive benchmarks (POPE, AMBER) rather than general utility
+  questions.
+kind: observation
+backing_strength: single-paper
+scope_condition: Three 8B families (Qwen3-VL, InternVL3, Idefics3) under
+  bitsandbytes LLM.int8() and NF4, forced-choice scoring with matched prompts
+  and preprocessing; not tested on other quantization algorithms or scales.
+technique: ""
+proposed_technique: Pair quantized predictions against FP16 item by item
+technique_summary: Instead of comparing aggregate accuracy, match each
+  example's FP16 and quantized prediction and count harmful (correct-to-wrong)
+  versus beneficial (wrong-to-correct) flips, testing with exact McNemar plus
+  FDR correction and matched-pair odds ratios.
+technique_kind: process
+technique_validated_by: Applied to 36 FP16-vs-quantized comparisons over
+  231,003 forced-choice predictions; 10 comparisons were significant after
+  Benjamini-Hochberg correction (9 on hallucination-sensitive conditions)
+  while 5 of 6 variants stayed within +/-2pp on MMStar — e.g. Idefics3-NF4
+  changed POPE accuracy by -1.24pp but flipped 257 correct answers to wrong
+  against 145 repaired (q=3.0e-7).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same paired item-level analysis on quantized VLMs and
+  finding the flip counts are symmetric and statistically indistinguishable
+  from chance wherever aggregate accuracy is preserved, or finding significant
+  flips spread evenly across utility and hallucination benchmarks rather than
+  concentrated on the latter.
+evidence_note: "Measured, not argued: 3 architectures x 3 precisions x 5
+  grounding benchmarks plus MMStar, 25,667 forced-choice predictions per
+  configuration, with bootstrap CIs, exact McNemar and FDR control. Design
+  isolates precision (matched examples, preprocessing, prompts, decoding).
+  Limited to one quantization library, one GPU, and 8B models; effects are
+  bidirectional (some flips beneficial), so the claim is about redistribution
+  rather than uniform degradation."
+confidence: medium

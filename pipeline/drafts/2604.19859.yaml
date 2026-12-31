@@ -1,0 +1,45 @@
+arxiv_id: "2604.19859"
+title: "DR-Venus: Towards Frontier Edge-Scale Deep Research Agents with Only
+  10K Open Data"
+url: https://doi.org/10.48550/arxiv.2604.19859
+drafted_at: 2026-11-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: For 4B-scale deep research agents on ~200-turn web search tasks,
+  outcome-only group-relative RL (GRPO) fails to improve over the
+  supervised-fine-tuned checkpoint, while replacing the sparse trajectory
+  reward with dense turn-level information-gain rewards plus a per-turn format
+  penalty yields consistent gains.
+kind: observation
+backing_strength: single-paper
+scope_condition: One 4B backbone (Qwen3-4B-Thinking) after agentic SFT,
+  trained on 1K open QA pairs, search+browse tools, up to 200 interaction
+  steps; ablation reported on BrowseComp and BrowseComp-ZH only.
+technique: ""
+proposed_technique: Reward each turn by information gain toward the gold answer
+technique_summary: During agentic RL, score every intermediate turn by the
+  increase in the policy's log-probability of the ground-truth answer
+  (assigned on browse turns), replace a turn's reward with a fixed penalty
+  when its format is invalid, normalize turn and outcome rewards separately
+  within each rollout group, and accumulate with a discount factor.
+technique_kind: training
+technique_validated_by: "Against the SFT checkpoint and against GRPO on the
+  same data: BrowseComp 26.8 SFT, 25.3 GRPO, 29.1 IGPO; BrowseComp-ZH 35.7
+  SFT, 35.6 GRPO, 37.7 IGPO. No variance reported for these splits."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-compute run where plain GRPO on the same 1K queries and
+  backbone improves over the SFT baseline by as much as the turn-level reward
+  does, or where removing the information-gain term from the turn reward
+  leaves the gain intact.
+evidence_note: Measured on two benchmarks in a single ablation table, single
+  training run per arm, no seeds or confidence intervals. The ablation changes
+  the whole reward scheme at once, so it does not separate information-gain
+  supervision from the turn-level format penalty, the browse-aware assignment,
+  or IG-Scale. Pass@K analysis shows the RL model is slightly worse than SFT
+  at large K on BrowseComp-ZH, so the gain is partly reliability at low
+  sampling budget rather than a higher ceiling.
+confidence: low

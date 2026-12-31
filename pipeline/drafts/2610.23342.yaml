@@ -1,0 +1,55 @@
+arxiv_id: "2610.23342"
+title: Robust Function Calling for LLM Agents Under Interface Drift
+url: https://doi.org/10.48550/arxiv.2610.23342
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For open instruction-tuned models (9B-35B) emitting function calls
+  whose tool descriptions, parameter names or candidate tool list have changed
+  since deployment, a training-free layer that validates the emitted call
+  against the schema, retries over the visible tool list when the tool name is
+  missing, and then issues one constrained repair call recovers most
+  drift-induced failures, while simply re-running the same prompt a second
+  time recovers very few.
+kind: observation
+backing_strength: single-paper
+scope_condition: Measured on Qwen3.5-9B (primary) and Qwen3.5-35B-A3B, on a
+  300-example DICE-BENCH slice and a 200-example BFCL slice, with
+  author-designed semantics-preserving drift operators; a Llama-4-Scout run
+  gained far less because that model often omits the tool name, and a
+  GPT-4o-mini run showed little drift damage to repair.
+technique: ""
+proposed_technique: Validate the tool call, retry over visible tools, then repair
+technique_summary: After the model emits a function call, a deterministic
+  validator checks tool name, required fields and argument structure; if the
+  tool name is missing, the model is re-prompted over the visible candidate
+  tools, and then a single repair call constrained to the resolved tool is
+  issued with the validation error report in context.
+technique_kind: tooling
+technique_validated_by: "Accuracy on fixed benchmark slices against three
+  baselines: the drifted call, a naive identical retry, and a re-prompt that
+  only lists available tool names. DICE-300 0.717 drifted / 0.727 naive retry
+  / 0.753 tool-list re-prompt / 0.813 repaired; BFCL-200 0.580 drifted / 0.610
+  naive / 0.625 tool-list / 0.805 repaired. Exact McNemar repaired-vs-naive
+  p=4.1e-9 (DICE), 1.1e-13 (BFCL). No repair harms observed on the
+  originally-correct slice. Repair fires on 16-32% of examples at 33-47% token
+  overhead and ~3.5s added expected latency."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable benchmark and drift protocol, a naive second
+  attempt closing most of the gap between the drifted and repaired scores, or
+  the validate-retry-repair layer failing to beat the drifted baseline, or
+  showing material harms on examples that were already correct.
+evidence_note: "Measured on two fixed slices (300 and 200 examples) with one
+  primary model plus one same-family replication; paired McNemar tests and
+  bootstrap CIs reported. Design does isolate the repair layer from naive
+  retry and from a tool-list re-prompt. It does not cleanly isolate drift
+  recovery from baseline patching (10 of 29 DICE and 12 of 45 BFCL repaired
+  gains were on examples wrong before drift), the drift operators are
+  author-designed rather than mined from real changelogs, and the drift-type
+  and component ablations are oracle-constrained upper bounds. Cross-family
+  portability is weak: the Llama run recovered only 1 of 11 drift misses."
+confidence: medium

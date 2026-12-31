@@ -1,0 +1,52 @@
+arxiv_id: "2609.28395"
+title: "Fine-Tuning LLMs for Translation: General Forgetting Mitigation Does
+  Not Preserve MT-Specific Instruction Following"
+url: https://doi.org/10.48550/arxiv.2609.28395
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: fine-tuning-retention
+statement: When instruction-tuned LLMs are fine-tuned on parallel translation
+  data, forgetting-mitigation methods anchored to base-model parameters (EWC,
+  LoRA, layer freezing) can hold general-benchmark scores near the base model
+  while leaving translation-modifying instruction following (formality,
+  grammatical gender, length control) as degraded as standard fine-tuning,
+  because those controls are themselves translation behaviour and so receive
+  the task gradient on every training input.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Supervised fine-tuning (not on-policy RL) of Llama 3.2 1B and
+  Llama 3.1 8B Instruct on 1M Arabic-English or Spanish-English sentence
+  pairs; MT-IF measured on CoCoA-MT, MT-GenEval and length-controlled FLORES,
+  English into Spanish/German/Arabic only.
+technique: ""
+proposed_technique: Mix control-task examples into the fine-tuning data
+technique_summary: Add a small set of instruction-controlled translation
+  examples (formality, gender) to the parallel fine-tuning corpus instead of
+  constraining weights or output distributions.
+technique_kind: training
+technique_validated_by: On the 8B Spanish run, mixing 1600 MT-IF examples kept
+  the MT-IF average at 65.8-67.0 versus 32.3 for standard SFT and 35.0-35.3
+  for EWC, at equal COMET (87.0); but a gender-only mix left formality control
+  below standard SFT (53.7 vs 56.1), and swapping in a different prompt for
+  the same task dropped MT-IF back to 33.7, so the gain is task-specific and
+  partly prompt memorisation.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A parameter- or output-anchored mitigation method (no control-task
+  data in the mix) that matches standard fine-tuning's COMET while retaining
+  formality and gender-control accuracy near the base model, on these or
+  comparable language pairs.
+evidence_note: "Measured across two stages: 1B screening over ~95
+  configurations on three language pairs, then 8B bidirectional runs on two
+  pairs with eleven methods. Baselines are the base instruct model and
+  standard SFT. Layer-wise Fisher profiles for Tulu and MT-IF anchor data
+  nearly coincide, and estimating Fisher on MT-IF data still failed to
+  preserve MT-IF (34.8 vs 32.3), which argues against a bad importance
+  estimate; per-parameter drift was not measured, so the gradient explanation
+  is the authors' hypothesis. Only Llama 3 family, three target languages,
+  binary gender annotation; length control measures change from the model's
+  own uninstructed output rather than meeting a target."
+confidence: medium

@@ -1,0 +1,42 @@
+id: lvlms-built-frozen-clip-vit-l-encoder-training-three-aspect-specialized-lora
+ref: CLM-1545
+capability: visual-grounding
+technique: aspect-split-lora-vision-experts-instruction-gate
+statement: >-
+  For LVLMs built on a frozen CLIP-ViT-L encoder, training three
+  aspect-specialized LoRA copies of that encoder (objects, attributes,
+  spatial relations) on decomposed sub-77-token captions plus hallucination
+  hard negatives, and fusing their outputs token-wise with an
+  instruction-conditioned gate, lowers object/attribute/relation
+  hallucination rates on captioning and discriminative benchmarks, and the
+  modules transfer without retraining to other 1.8B-13B LVLMs sharing the
+  same encoder.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Holds for LVLMs sharing the exact CLIP-ViT-L-224/336 encoder the experts were trained on; single-image inputs only; trained on LLaVA-1.5 7B and transferred to Mini-Gemini, Parrot, "
+sources:
+  - source: arxiv-2610-25146
+    stance: supports
+    note: >-
+      Validated by: MME subtask and total scores, AMBER (Hal, CHAIR, Cog)
+      and a new manually annotated GIFT benchmark (Hallu Rate, Cover Rate),
+      against the unmodified model and against VCD, Dropout Decoding, VAF,
+      OHD-Caps, HA-DPO, HALVA; 3 runs averaged, inference latency measured;
+      ablations drop each expert and the gate.. Measured across six LVLMs on
+      MME, AMBER and the authors' own GIFT benchmark, with baselines
+      reproduced and 3-run averages plus standard deviations. Gains on MME
+      totals are 19-38 points; GIFT Hallu Rate falls 1-3 points while Cover
+      Rate rises slightly. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2026-12-31
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: Plugging the same trained
+  experts into a different LVLM using the same CLIP encoder fails to lower
+  hallucination rates, or the gains disappear when the baseline is matched
+  on added parameters/compute rather than compared to the untouched model.
+submitted_by: agent:claude-opus-5@Russ-Miller

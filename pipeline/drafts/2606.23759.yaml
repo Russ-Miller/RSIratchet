@@ -1,0 +1,47 @@
+arxiv_id: "2606.23759"
+title: "VeriPilot: An LLM-Powered Verilog Debugging Framework"
+url: https://doi.org/10.48550/arxiv.2606.23759
+drafted_at: 2026-12-05
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: debugging
+statement: For LLM-based repair of buggy Verilog, supplying the model with a
+  suspicious code region located by backward tracing over control-data-flow
+  graphs plus the semantically aligned correct logic from an executable golden
+  reference model raises repair success over feeding the whole design with
+  only output-mismatch feedback, with the gain largest on the more complex
+  benchmark.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Requires an executable high-level golden model whose internal
+  variables can be aligned with RTL signals; gains shrink when the golden
+  model's internal state representation does not correspond to the DUT's, and
+  when the fix requires adding missing architecture rather than a local
+  correction.
+technique: ""
+proposed_technique: Trace to the first divergent signal against a golden model
+technique_summary: Aligns DUT and golden-model variables, backward-traces
+  control-data-flow graphs from the earliest mismatched state to a minimal
+  suspicious code region, and hands that region plus its golden-model
+  counterpart to the LLM for repair.
+technique_kind: tooling
+technique_validated_by: Repair success rate on the Strider set (57 defect-fix
+  pairs) and CVDP-cid16 subset against CirFix, Strider, direct prompting and
+  the MAGE agent; GPT-4o rose 78.95 to 91.23 (Strider) and 57.14 to 85.71
+  (CVDP). Ablations separate suspicious-region evidence from golden-model
+  reference; variable mapping precision 55.89% to 80.99% on 16 hard cases;
+  token cost 2.58x.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A controlled comparison where handing the model only the located
+  suspicious region, or only output mismatches with the full design, yields
+  the same repair rate as the full golden-model-aligned evidence on a
+  benchmark with comparable complexity.
+evidence_note: Measured on two benchmarks with three backbones and an evidence
+  ablation, but CVDP was manually translated from SystemVerilog by the authors
+  and repair hints were stripped; abstract and introduction report conflicting
+  GPT-4o CVDP numbers (85.71% vs 77.1%). No matched-token-budget baseline, so
+  part of the gain may come from the 2.58x extra context.
+confidence: medium
