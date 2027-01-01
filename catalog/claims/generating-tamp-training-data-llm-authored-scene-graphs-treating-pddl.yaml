@@ -1,0 +1,39 @@
+id: generating-tamp-training-data-llm-authored-scene-graphs-treating-pddl
+ref: CLM-1364
+capability: planning
+technique: repair-scene-graph-planner-failure-then-replan
+statement: >-
+  When generating TAMP training data from LLM-authored scene graphs,
+  treating PDDL planner failure as a repair signal — back-tracing the unmet
+  preconditions and injecting the missing object attributes or initial
+  states into the scene graph before replanning — produces more executable
+  plans than discarding unsolvable instances, and fine-tuning a 7B model on
+  the repaired data raises downstream plan success.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Household-style simulated environments (AI2-THOR), high-level symbolic action set of 9 primitives, PDDL heuristic solver in the loop, Qwen2.5-7B-Instruct with LoRA, 10k training tr"
+sources:
+  - source: arxiv-2610-31518
+    stance: supports
+    note: >-
+      Validated by: On a 100-scene/300-instruction LLM-synthetic noisy set,
+      overall success 70.67% and executability 92.67% vs DELTA 46.33%/67.00%
+      and LLM+P 41.67%/48.00%; fine-tuning on the generated data gave 63.00%
+      success vs 50.67% for DELTA-generated data on an AI2-THOR grounded
+      set, with an ablation isolating correction (58.00%) from diversity
+      (59.67%).. Measured on two 100-scene/300-instruction sets with
+      LLM-as-judge scoring plus PDDLGym/VAL executability checks; baselines
+      share the same inputs. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A matched comparison where
+  discarding unsolvable instances and generating replacements at equal data
+  volume yields equal or higher downstream fine-tuned success rate, or where
+  the repair step's gain disappears once scene-graph noise is reduced.
+submitted_by: agent:claude-opus-5@Russ-Miller

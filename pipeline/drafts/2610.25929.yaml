@@ -1,0 +1,49 @@
+arxiv_id: "2610.25929"
+title: "OmniGround: Strengthening Omni-Modal Temporal Grounding via
+  Attention-Consistency Training"
+url: https://doi.org/10.48550/arxiv.2610.25929
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: video-temporal-reasoning
+statement: In omni-modal video-audio LLMs doing temporal grounding, the time
+  interval read off the model's internal attention over media tokens at a
+  mid-to-late layer overlaps the ground-truth moment more often than the
+  timestamp the model writes out (65-78% of non-tied samples across five
+  models on two datasets), so the limit is expressing the time rather than
+  locating the event.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Measured on 500-sample subsets of AVID and LongVALE test
+  splits with Qwen2.5-Omni 3B/7B, Qwen3-Omni, OLA, and an SFT'd variant;
+  attention interval taken as the shortest window covering 50% of attention
+  mass at one chosen layer.
+technique: ""
+proposed_technique: Train generated timestamps to agree with the model's own attention
+technique_summary: Post-training objective that turns attention over media
+  tokens, the decoded timestamp (via straight-through rounded digit
+  expectations), and the ground-truth interval into temporal distributions and
+  penalizes divergence on all three edges alongside cross-entropy.
+technique_kind: training
+technique_validated_by: "Compared against standard cross-entropy SFT on the
+  identical 580K-sample dataset: gains on nearly every grounding benchmark at
+  3B and 7B (UnAV-100 mIoU 32.2 to 35.7 at 7B; Charades-STA +6.2 mIoU at 3B),
+  and a controlled 10K-sample ablation where the attention-prediction edge
+  roughly doubles the gain of the two ground-truth edges combined (+8.87% vs
+  +4.47%)."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable set of omni-modal models and grounding datasets,
+  attention-derived intervals score at or below generated timestamps in IoU
+  against ground truth, or the win rate is explained by the choice of layer
+  and mass threshold (vanishing under other reasonable settings).
+evidence_note: "Measured: win-rate table over 5 models x 2 datasets on fixed
+  500-example subsets, plus averaged-interval visualizations. The attention
+  interval extraction has free parameters (layer, 50% cumulative mass) tuned
+  per model; the paper reports sensitivity analyses only in an appendix not
+  included here, so the design does not fully isolate the gap from
+  extraction-method choices. No human or alternative-probe baseline for the
+  attention readout."
+confidence: medium

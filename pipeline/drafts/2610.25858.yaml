@@ -1,0 +1,52 @@
+arxiv_id: "2610.25858"
+title: Are Self-Evolving Agents Continual Learners?
+url: https://doi.org/10.48550/arxiv.2610.25858
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: "When a self-evolving agent keeps one shared harness across a
+  non-stationary stream of task groups, gains on the group currently being
+  trained come at the cost of performance on other groups, and the size of
+  that cost scales with how global the editable surface is: rewriting a shared
+  system prompt or workspace yields the highest within-block gain and the
+  largest cross-block loss, while similarity-retrieved memory items yield
+  roughly half the gain and the smallest loss."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Three nonparametric self-evolving methods (ReasoningBank,
+  GEPA, Meta-Harness) on one frozen backbone, over four drifting streams of
+  100-200 tasks built from BIRD, BFCL and ScienceWorld, with block boundaries
+  and group labels hidden from the agent.
+technique: ""
+proposed_technique: Measure harness evolution as plasticity versus cross-block stability
+technique_summary: Run the harness-evolution method over a stream of
+  contiguous task-group blocks, checkpoint the harness at each boundary,
+  evaluate every checkpoint on held-out sets of all groups, and decompose the
+  aggregate gain into within-block learning, pre-block interference on groups
+  not yet seen, and post-block forgetting on groups already passed.
+technique_kind: process
+technique_validated_by: Applied to three methods across four streams; the
+  decomposition exposed a negative plasticity-stability correlation (n=12) and
+  attributed losses to prompt-share displacement and foreign-memory retrieval
+  rates, none of which the aggregate terminal/average advantage showed.
+stance_on_existing: contests
+related_claim_id: a-fixed-model-can-improve-its-own-harness-with-a-regression-gated-loop
+stance_reason: That claim reports uniform pass-rate gains from self-rewriting
+  a harness, whereas here the same class of method raises aggregate score
+  while degrading groups outside the current block, and the promotion gate
+  that protects stability does so by freezing the harness and losing
+  plasticity.
+falsifier: A self-evolving method that, on the same drifting streams, attains
+  plasticity at or above GEPA's while matching or beating ReasoningBank's
+  stability, or a replication showing plasticity and stability uncorrelated
+  across methods and streams.
+evidence_note: "Measured: per-group hold-out accuracy at every block boundary,
+  8 rollouts per instance, one backbone (Gemini 3.6 Flash), 3 methods x 4
+  streams. Overall plasticity +6.2 (GEPA), +3.3 (ReasoningBank), +2.2
+  (Meta-Harness) against stability -4.3, -1.9, -2.1. Mechanism supported by
+  prompt character-share tracking and retrieval-source audits, not just
+  correlation. Single backbone, 12 method-stream points, no seed variance
+  reported."
+confidence: medium

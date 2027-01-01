@@ -1,0 +1,43 @@
+arxiv_id: "2610.28955"
+title: "SLoSa: Small, Low-Power, and Safe Foundation Models for Robotic Task
+  Planning"
+url: https://doi.org/10.48550/arxiv.2610.28955
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: When fine-tuning compact (4B-14B) LLM planners on verified PDDL
+  plans, restricting supervision to instances where the added safety
+  constraint actually invalidates the unconstrained baseline plan while a
+  verified alternative exists yields fewer constraint-violating goal-reaching
+  plans than training on a mix where half the constraints leave the nominal
+  solution unchanged.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Symbolic PDDL3 trajectory constraints over four robotics
+  domains, positive-only SFT at matched dataset size, Qwen3-4B, no GRPO stage.
+technique: ""
+proposed_technique: Train only on constraints that change the required plan
+technique_summary: Keep a safety-constrained training instance only when the
+  constraint makes the verifier reject the baseline plan and a verified
+  constraint-satisfying alternative still exists, then supervise on that
+  alternative.
+technique_kind: training
+technique_validated_by: "Positive-only SFT ablation on Qwen3-4B at equal
+  dataset size: behavior-changing data 59.0% success and 0.8% conditional
+  safety violation among goal-reaching plans, versus 53.0% and 5.4% for a
+  50/50 mixture and 3.5% and 80.0% for unconstrained plans; bootstrap 95% CIs
+  on success overlap between the two constrained variants."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An equal-size ablation where mixed or non-behavior-changing
+  constraint supervision yields the same or lower conditional safety-violation
+  rate as behavior-changing-only supervision.
+evidence_note: Measured on one backbone (Qwen3-4B), one 200-instance PDDL test
+  set, three data variants at matched size. The success-rate CIs for OC-SFT
+  and BC-SFT overlap, so the clean separation is on the conditional
+  safety-violation metric (5.4% vs 0.8%), not on overall success. No
+  replication across backbones for this ablation.
+confidence: medium

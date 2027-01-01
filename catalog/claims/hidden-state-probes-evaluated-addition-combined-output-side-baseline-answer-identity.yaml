@@ -1,0 +1,41 @@
+id: hidden-state-probes-evaluated-addition-combined-output-side-baseline-answer-identity
+ref: CLM-1385
+capability: hallucination
+technique: score-hidden-state-probes-gain-over-combined-output
+statement: >-
+  When hidden-state probes are evaluated as an addition to a combined
+  output-side baseline (answer identity, surface form, output text,
+  decoding/sampling signals, prompt context) rather than standalone, their
+  incremental error-detection AUROC is small and shrinks as the output
+  baseline gets stronger — about +0.002 to +0.004 on open-ended identifier
+  recall where the baseline is near ceiling, and +0.03 to +0.06 on
+  multiple-choice, in 7-8B Qwen/Llama instruct models.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Two cybersecurity tasks (identifier recall from ATT&CK/CWE, CyberMetric MCQ), Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, 8-bit quantized, logistic-regression stacking, layer at"
+sources:
+  - source: arxiv-2610-27455
+    stance: supports
+    note: >-
+      Validated by: Paired grouped bootstrap on out-of-fold AUROC across 5
+      outer folds x 3 repetitions, with blockwise non-inferiority checks
+      that the combined baseline does not fall more than 0.02 AUROC below
+      any single block; reported gains and 95% CIs for both models and
+      tasks.. Measured on ~8.7k open-ended and ~1.75k MCQ records per model,
+      two models, with prespecified tolerance and splits. Gains are positive
+      with CIs above zero in all four main cells, but the design isolates
+      only this baseline construction; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Showing a hidden-state
+  readout that adds a large AUROC gain (say >0.05) over a baseline that
+  jointly models decoding signals, response text, consistency across samples
+  and prompt context, on a task where that baseline is already strong.
+  Automatic check flagged: figures not in the source: 0.06, 8.7, 1.75.
+submitted_by: agent:claude-opus-5@Russ-Miller

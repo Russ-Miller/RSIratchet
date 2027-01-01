@@ -1,0 +1,50 @@
+arxiv_id: "2609.26913"
+title: "COMED: The Missing Middle Between Routing and Collaboration in
+  Multi-LLM Inference"
+url: https://doi.org/10.48550/arxiv.2609.26913
+drafted_at: 2026-12-15
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: When a second model is consulted after a first model has already
+  answered a multiple-choice reasoning question, consulting on every query is
+  not a safe default — peer input flips some initially correct answers to
+  wrong often enough that dense collaboration is net-negative in most
+  pool/benchmark pairs — while escalating only on low anchor self-consistency
+  or confident peer disagreement is net-positive.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Multiple-choice medical, scientific and general reasoning
+  benchmarks; 7-8B open-weight model pools plus one small frontier-model
+  stress test; summary-routing collaboration primitive.
+technique: gate-multi-agent-debate-initial-prediction-s-confidence
+proposed_technique: Accept, verify, or escalate after the first model answers
+technique_summary: After an anchor model answers, accept it when
+  self-consistency is high and the router's top-1/top-2 margin is wide, probe
+  one ranked peer when ambiguous, and invoke full cross-model collaboration
+  only on low self-consistency or persistent confident peer disagreement.
+technique_kind: process
+technique_validated_by: "Accuracy against the matching fixed or routed anchor
+  on MedQA, JAMA, GPQA-Diamond and MMLU-Pro mixtures across two pools and two
+  anchor regimes: improved in all 16 settings, +4.6 points mean, +10.7 on
+  MedQA, with ~33% fewer decoded tokens than always-collaborate; matched
+  controls hold the peer and resolver fixed (always-collaborate Top-1) and
+  hold the escalation rate fixed (random same-rate Top-1), and the gated
+  policy beats both."
+stance_on_existing: supports
+related_claim_id: multi-agent-debate-applied-pairwise-argument-relation-classification-value-depends
+stance_reason: Both find that unconditional multi-model deliberation flips
+  enough correct answers to wrong that its net value depends on gating by the
+  first answer's uncertainty.
+falsifier: A setup where always-collaborating matches or beats
+  confidence-gated escalation at equal or lower cost across benchmarks, or
+  where flip-downs from peer input are negligible so there is nothing for the
+  gate to prevent.
+evidence_note: Measured across 16 pool-by-benchmark-by-anchor cells, three
+  seeds, with an explicit rescue/harm decomposition; always-collaborate was
+  net-negative in 10 of 16. Matched-rate and matched-peer controls isolate
+  query selection from peer selection. Limited to multiple-choice tasks, one
+  collaboration primitive (summary routing), and comparable-scale open-weight
+  pools; thresholds fixed globally but chosen by the authors.
+confidence: medium

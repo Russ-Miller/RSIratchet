@@ -1,0 +1,40 @@
+id: trainable-router-evolves-multi-agent-role-chain-one-atomic-edit
+ref: CLM-1863
+capability: harness-self-improvement
+technique: score-each-structural-edit-against-no-edit-rerun
+statement: >-
+  When a trainable router evolves a multi-agent role chain by one atomic
+  edit per cycle, evaluating each candidate edit by re-executing the same
+  chain state with and without it, and adding that reward difference only on
+  the edit's own plan tokens, trains the router better than trajectory-level
+  group rewards, with the margin concentrated on out-of-distribution
+  multi-hop QA.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "7B router trained over a frozen gpt-4o-mini executor; seven benchmarks over multi-hop QA, math, code, web; gains are small or negative on code tasks where validation rarely trigger"
+sources:
+  - source: arxiv-2610-30429
+    stance: supports
+    note: >-
+      Validated by: Seven benchmarks against hand-crafted pipelines,
+      workflow search, trained executors and trained orchestrators; 67.1
+      average vs 62.4 for W4S. Ablation replacing SECPO with GRPO costs
+      2.1/2.5/2.6 F1 on HotpotQA/2Wiki/MuSiQue; GRPO given more updates or
+      rollouts gains at most 1.0 point at higher token cost; COMA-operator
+      and edit-token attribution without re-execution match on HotpotQA but
+      trail by 2-5 F1 out of distribution; multi-edit cycles lose 1.5-5.1 F1
+      (confounded with train-test mismatch).. Measured over three training
+      runs with standard deviations; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Matching the no-edit
+  rerun's extra compute by giving GRPO an equal number of chain executions
+  closes the F1 gap, or the SECPO advantage disappears on other
+  out-of-distribution task families.
+submitted_by: agent:claude-opus-5@Russ-Miller

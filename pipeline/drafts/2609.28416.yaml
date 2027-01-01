@@ -1,0 +1,48 @@
+arxiv_id: "2609.28416"
+title: "Agent-Editing World Model: Rethinking World Modeling for LLM Agents"
+url: https://doi.org/10.48550/arxiv.2609.28416
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: state-tracking
+statement: For long-horizon LLM agents (4B-35B open backbones) in search,
+  terminal and software-engineering environments, replacing a proposed
+  reasoning-action pair judged unproductive with an edited one before
+  execution raises task scores more than resampling the agent, giving it a
+  critique or hint, or editing only the reasoning or only the action.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Requires a separately trained judge/reviser model (here a 35B
+  backbone mid-trained on 52B tokens plus 120K SFT examples); gains shrink as
+  the agent backbone gets stronger relative to the world model, and were
+  limited on terminal/SWE with a stronger agent.
+technique: ""
+proposed_technique: Edit the agent's next reasoning and action, not critique it
+technique_summary: A separately trained world model classifies each proposed
+  pre-execution reasoning-action pair as critical, exploratory or noisy, and
+  for noisy ones substitutes a regenerated reasoning-action pair from the same
+  history before the action is executed in the real environment.
+technique_kind: process
+technique_validated_by: Average over six benchmarks (BrowseComp, DeepSearchQA,
+  Terminal-Bench 2.0, Doc2Repo, NL2Repo, SWE-Bench Pro), three runs each,
+  against ReAct and step- and trajectory-level Best@3 with a frontier
+  verifier; +3.2 to +6.7 points over the strongest baseline across three
+  backbones. Inference ablations compared random gating, agent resampling,
+  hint-only guidance, and reasoning-only or action-only edits on three
+  benchmarks, all scoring below full editing.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Under matched token and call budgets, agent resampling or
+  critique-then-regenerate matches or beats direct replacement of the
+  reasoning-action pair on the same benchmarks and backbones; or the gain
+  disappears once the judge's noisy-rate gating is replaced by a cheap
+  heuristic.
+evidence_note: Measured on six benchmarks across three Qwen3.5 backbones with
+  three runs each, plus ablations isolating gating, edit target and
+  world-model identity. The comparison against Best@3 is not compute-matched,
+  so part of the gain may be extra inference calls rather than the editing
+  mechanism; the judge benchmark (70.5% macro-F1) is the paper's own
+  construction and annotation labels are retrospective.
+confidence: medium

@@ -1,0 +1,52 @@
+arxiv_id: "2609.25643"
+title: "Ladders of Thought: A Self-Evolving Curriculum of Progressively
+  Simplified Reasoning Traces"
+url: https://doi.org/10.48550/arxiv.2609.25643
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-step-reasoning
+statement: For 1-8B student models distilled on math and multi-hop reasoning
+  chains-of-thought, adding automatically rewritten versions of each training
+  question in which the premises consumed by an early reasoning step are
+  replaced by their entailed conclusion raises out-of-distribution accuracy
+  far more than in-domain accuracy, and the benefit peaks at moderate rewrite
+  depth rather than including every rewritten variant.
+kind: observation
+backing_strength: single-paper
+scope_condition: Supervised distillation of 1-8B OPT, Pythia, Qwen2.5 and
+  Llama3.1 students; English math word problems (trained on GSM8K) and
+  text-only multi-hop entailment (trained on EntailmentBank); pass@5 scoring;
+  gains are dataset-dependent and regress on retrieval-heavy sets like MuSiQue
+  and OpenBookQA.
+technique: ""
+proposed_technique: Train on premise-replacing simplifications of the same question
+technique_summary: An LLM rewrites each training question by deleting the
+  premises an early chain-of-thought step consumes and inserting that step's
+  conclusion, producing a ladder of semantically faithful easier variants that
+  are bucketed by remaining step count and scheduled by a bandit that favours
+  buckets giving the largest validation gain.
+technique_kind: training
+technique_validated_by: Pass@5 accuracy against a chain-of-thought
+  knowledge-distillation baseline on the same data, for six students across
+  GSM8K/AddSub/ASDiv/MultiArith/SVAMP and
+  EntailmentBank/QASC/OpenBookQA/StrategyQA/MuSiQue; plus ablations varying
+  rewrite depth (0, <=1, <=2, <=3, all) and comparing the bandit scheduler
+  against flat, easy-to-hard and hard-to-easy schedules.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where adding premise-replacing rewrites gives
+  in-domain and out-of-distribution gains of similar size, or where including
+  all rewrite depths matches or beats depth <=3 on average held-out accuracy.
+evidence_note: Measured on four small models plus two 7-8B models, two
+  training sets and ten evaluation sets, against a CoT-KD baseline on the same
+  data. Out-of-distribution math gains are large (+11 to +32pp on
+  AddSub/SVAMP) versus +0.8 to +3.4pp in-domain on GSM8K; multi-hop gains are
+  mixed with several negative deltas. The rewrite-depth ablation is run on one
+  model and one domain only, and the rewrite generator, bucketing and bandit
+  are not separated from one another except via the scheduling ablation.
+confidence: medium
+problems:
+  - "figures not in the source: 0.8"

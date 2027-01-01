@@ -1,0 +1,54 @@
+arxiv_id: "2610.27868"
+title: "Hallucinations of Large Language Models in Cross-Language Code
+  Translation: Phenomena and Mitigation"
+url: https://doi.org/10.48550/arxiv.2610.27868
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For 7-14B open models translating code between C++, Java and
+  Python, pairing BM25-retrieved source-target example pairs with an iterative
+  reflection step that checks the draft translation against the source program
+  and an explicit hallucination taxonomy raises execution-tested translation
+  accuracy and lowers annotated hallucination counts more than
+  chain-of-thought, chain-of-verification, or retrieval alone, without any
+  test-execution feedback in the loop.
+kind: observation
+backing_strength: single-paper
+scope_condition: Measured only on CodeNet, on the per-model subset of programs
+  the same model failed to translate under vanilla prompting; three models
+  (Gemma 2 9B, Llama 3.1 8B, Mistral 7B); gains are not uniform across
+  language pairs and the method can still introduce new syntax-level errors.
+technique: ""
+proposed_technique: Retrieve translation examples, then reflect against a hallucination taxonomy
+technique_summary: Retrieves similar source-target code pairs with BM25 to
+  ground the initial translation, then loops a self-reflection step that
+  inspects the draft against the source program and named hallucination
+  categories, emitting structured critiques (category, location, description,
+  repair hint) that drive a revision until no category fires or a step cap is
+  hit.
+technique_kind: prompting
+technique_validated_by: "Computational accuracy (execution match against
+  reference on the provided test suite) on CodeNet across six language
+  directions, against Vanilla, CoT, CoVe and 5-shot RA with the same backbone
+  and the same 5-shot retrieved context; plus manually annotated hallucination
+  counts per subtype. Average CA gains over Vanilla: Gemma 2 54.25 to 64.83,
+  Llama 3.1 48.00 to 61.08, Mistral 33.58 to 50.33; +2.25 to +4.33 points over
+  RA; total hallucinations down 29-32%."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On a comparable held-out translation set, taxonomy-guided
+  reflection on top of the same retrieved examples gives no accuracy gain over
+  retrieval alone, or over a reflection prompt with a generic (non-taxonomy)
+  critique instruction, once compute and context budget are matched.
+evidence_note: "Measured, not argued: execution-based computational accuracy
+  plus 13,919 manually annotated hallucination cases across 7 models, 3
+  datasets, 6 directions, with the mitigation comparison restricted to CodeNet
+  and 3 weaker models. Design does not isolate the taxonomy wording from the
+  reflection loop itself (no generic-reflection control), and the evaluation
+  set is each model's own prior failures, so gains are repair on a hard subset
+  rather than whole-benchmark accuracy. No frontier model in the mitigation
+  table."
+confidence: medium

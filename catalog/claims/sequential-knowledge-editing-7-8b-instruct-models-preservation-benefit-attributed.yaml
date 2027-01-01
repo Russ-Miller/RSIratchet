@@ -1,0 +1,41 @@
+id: sequential-knowledge-editing-7-8b-instruct-models-preservation-benefit-attributed
+ref: CLM-1778
+capability: knowledge-updating
+technique: penalize-edits-per-parameter-fisher-importance-activation-subspace
+statement: >-
+  In sequential knowledge editing of 7-8B instruct models, the preservation
+  benefit attributed to null-space projection (AlphaEdit) comes mainly from
+  the update regularizer rather than the projection: the default projector
+  is near-identity and disabling it leaves efficacy, generalization and
+  specificity largely unchanged, while varying the regularization strength
+  moves all three sharply.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Llama-3-8B-Instruct and similar 7-8B backbones, locate-then-edit MLP down-projection editing over 1,000 sequential CounterFact edits; tightening the projection threshold only trade"
+sources:
+  - source: arxiv-2610-25914
+    stance: supports
+    note: >-
+      Validated by: Average of efficacy/generalization/specificity on
+      CounterFact, Ripple and EVOKE across Llama-3-8B, Qwen2.5-7B and
+      Olmo-3-7B against AlphaEdit and 11 other editors (+0.47 to +3.01 Avg),
+      plus downstream task scores and WikiText perplexity after 200-1000
+      edits; ablations replacing Fisher with uniform or random weights lose
+      most of the specificity gain.. Measured: projector inspected against
+      identity, singular spectrum of K0K0^T, and ablation sweeps over lambda
+      with and without the projector on one backbone (Llama-3-8B-Instruct)
+      and one dataset. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Showing on the same
+  backbones and edit budgets that disabling AlphaEdit's projector at fixed
+  regularization strength substantially degrades specificity or
+  generalization, or that the projector removes a large share of activation
+  directions under default settings.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,57 @@
+arxiv_id: "2610.23205"
+title: "MAS-Bai: Linguistically Informed Adaptive Multi-Agent Translation for
+  Bowen-Script Bai"
+url: https://doi.org/10.48550/arxiv.2610.23205
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For Bowen-script Bai-to-Chinese translation with a fixed 72B
+  backbone and fixed expert pool, routing each sentence to a lightweight
+  retrieval-translation path or a full philological-expert path by counting
+  phonetic-loan and syntax-divergence markers scores higher than always
+  running the full expert chain (+1.72 BLEU, +3.92 COMET) while using 38%
+  fewer tokens, and also beats uniform random routing between the same two
+  paths.
+kind: observation
+backing_strength: single-paper
+scope_condition: One language pair (Bai-Chinese, Bowen script), one backbone
+  (Qwen-2.5-72B-Instruct), 1,536-sentence test set drawn from the same two
+  source documents as the 5,000-pair retrieval base; routing threshold tuned
+  on a 100-sentence development sample.
+technique: ""
+proposed_technique: Route to a deeper expert pipeline only when
+  language-specific difficulty cues are counted
+technique_summary: A meta-agent counts hand-curated ambiguous-character and
+  divergent-word-order markers in each input sentence and sends it to either a
+  cheap retrieval-plus-translate graph or a full etymologist-plus-syntactician
+  graph, with a back-translation consistency check that can escalate the
+  topology up to three times.
+technique_kind: process
+technique_validated_by: BLEU/ChrF++/COMET on a 1,536-sentence held-out test
+  set against zero-shot, 3/5/10-shot ICL, standard RAG, forward LoRA and
+  static full-chain MAS; a routing-policy table holding backbone, prompts,
+  experts, retrieval base and decoding fixed and varying only the routing rule
+  (random, static, cue-based, retrospective COMET oracle), with mean
+  cumulative tokens reported; plus human adequacy/fluency/hallucination rating
+  on 100 sentences by three native speakers.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where cue-based routing scores no better than always
+  running the full expert chain at equal or lower token cost, or where the
+  advantage over uniform random routing disappears once per-sentence variance
+  is accounted for.
+evidence_note: "Measured, single paper, single language pair and backbone. The
+  routing comparison is the strongest design here: expert pool, prompts,
+  retrieval base, decoding and verifier held fixed, only the routing rule
+  varied, with a random-routing control and a retrospective oracle upper bound
+  (16.65 BLEU vs 16.23). Token accounting is reported. Weaknesses: the test
+  set shares its two source documents with the retrieval base, so the split is
+  sentence-level rather than document-held-out; the routing threshold was set
+  on a development sample; no confidence intervals or multiple seeds on any
+  number; the 8.11 BLEU headline gain is over standard RAG, which conflates
+  the routing contribution with the specialist agents and the
+  cycle-consistency loop."
+confidence: low

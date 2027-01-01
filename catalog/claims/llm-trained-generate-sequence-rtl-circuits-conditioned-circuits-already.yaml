@@ -1,0 +1,40 @@
+id: llm-trained-generate-sequence-rtl-circuits-conditioned-circuits-already
+ref: CLM-1505
+capability: code-generation
+technique: reward-each-generated-candidate-hypervolume-contribution-over-prior
+statement: >-
+  When an LLM is trained to generate a sequence of RTL circuits conditioned
+  on the circuits it already produced, rewarding only testbench pass or a
+  scalarized PPA score causes it to re-emit previously generated circuits as
+  iterations grow, whereas rewarding each circuit by how much it extends the
+  Pareto front over the accumulated history yields more distinct circuits
+  and higher coverage of the trade-off space.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Verilog RTL generation from natural-language specs with 3B and 7B RTL-tuned base models, three PPA objectives estimated by Yosys/OpenROAD, trained on 78 problems and evaluated on 4"
+sources:
+  - source: arxiv-2610-26904
+    stance: supports
+    note: >-
+      Validated by: Relative hypervolume on 45 RTLLM v2 problems against the
+      untrained base, single-objective scalar PPA RL, and the same
+      sequential pipeline with testbench-only or scalar-PPA rewards; at
+      iter=10 32.4% vs 19.1% (base) and 18.0% (single-objective) on
+      VeriReason-3B, 43.2% vs 38.4%/37.8% on CodeV-R1-Distil-7B, plus win
+      rate and count of unique-PPA circuits per trial.. Measured on one
+      benchmark (45 of 50 RTLLM v2 problems) with two base models and
+      multiple sampled trials; [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A sequential pipeline
+  rewarded only by testbench pass or scalar PPA that produces as many
+  unique-PPA circuits and as high a relative hypervolume as the HVC reward
+  over the same number of iterations, or an HVC-rewarded model whose
+  diversity advantage disappears once duplicate generations are penalized.
+submitted_by: agent:claude-opus-5@Russ-Miller
