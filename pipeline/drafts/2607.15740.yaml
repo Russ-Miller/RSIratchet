@@ -1,0 +1,46 @@
+arxiv_id: "2607.15740"
+title: Debiasing Text-to-Image Evaluation via Implicit Cultural Alignment
+  Reward Modeling
+url: https://doi.org/10.48550/arxiv.2607.15740
+drafted_at: 2026-12-07
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: critique
+statement: For a 4.2B multimodal judge scoring text-to-image cultural
+  authenticity, predicting a scalar reward from a head that cross-attends the
+  final EOS hidden state back to the early post-projector visual tokens agrees
+  with human pairwise cultural preferences more often than reading the reward
+  off the final hidden state alone, because fine-grained cultural evidence
+  (utensils, ritual objects, clothing) is compressed away in deeper layers.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Pairwise image preferences from the CulturalFrames benchmark,
+  filtered to pairs with clear human-score margins (3,323 pairs, 10
+  countries); one 4.2B backbone with LoRA fine-tuning; not tested on ambiguous
+  or low-agreement pairs.
+technique: ""
+proposed_technique: Cross-attend the reward head back to early visual tokens
+technique_summary: Replace the linear reward head on an MLLM's final hidden
+  state with a cross-attention head that queries the post-visual-projector
+  visual tokens, plus a fixed cultural-dimension system prompt, trained with a
+  Bradley-Terry pairwise loss.
+technique_kind: architecture
+technique_validated_by: "Pairwise accuracy and Pearson/Kendall correlation
+  with human cultural-alignment scores on a held-out 15% split: full model
+  83.49%/0.527/0.375 vs VQAScore 76.83% and GPT-4o 72.54%; ablation removing
+  SkipCA drops to 81.10%/0.469/0.337, removing the cultural probe to 74.68%."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-capacity reward head with the same added parameters but
+  no skip connection to early visual tokens reaching the same pairwise
+  accuracy and correlation, or the gain disappearing on unfiltered low-margin
+  pairs.
+evidence_note: Measured on one benchmark with one backbone; ablation isolates
+  SkipCA (+2.4 points) and the probe (+8.8 points) but not added head
+  capacity. Baselines were not tuned on the filtered distribution, which the
+  authors note may inflate the gap. No downstream RLHF/DPO test.
+confidence: low
+problems:
+  - "figures not in the source: 2.4, 8.8"

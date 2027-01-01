@@ -1,0 +1,48 @@
+arxiv_id: "2610.14415"
+title: Red-Teaming of Vision-Language-Action Models via Quality Diversity
+  Environment Generation
+url: https://doi.org/10.48550/arxiv.2610.14415
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For VLA manipulation policies evaluated in simulation, searching
+  environment perturbations (object placement, camera pose, lighting,
+  background) for high failure rate alone concentrates the found environments
+  around a few configurations, so adding a diversity term over the VLA's own
+  pre-action-layer embeddings yields adversarial environments that transfer
+  better as self-imitation fine-tuning data to held-out out-of-distribution
+  environments.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: LIBERO-Spatial pick-and-place tasks, three VLAs (pi0-FAST,
+  OpenVLA-OFT, pi0.5), 25-dim continuous environment parameter space, fixed
+  rollout budget; plus two real-world JACO tasks
+technique: ""
+proposed_technique: Search adversarial environments for diversity, not just failure
+technique_summary: Uses quality-diversity (CMA-MAE) search over simulator
+  environment parameters, with failure rate as quality and PCA-projected VLA
+  pre-action-layer activations as the diversity measure, then fine-tunes the
+  VLA on its own successful rollouts in the archived environments.
+technique_kind: training
+technique_validated_by: "Against random-perturbation and failure-maximizing
+  CMA-ES baselines at a matched 3,200-rollout budget: more feasibly
+  adversarial environments and higher average pairwise DINOv2 distance; after
+  LoRA fine-tuning, higher success on held-out adversarial sets across three
+  VLAs (average 56.07 vs 45.52/49.44 for pi0-FAST) with smaller drop on
+  default tasks, plus 20-trial real-robot evaluation on two tasks."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Fine-tuning on failure-maximizing-only (CMA-ES) adversarial
+  environments matching or exceeding the diversity-promoted set on held-out
+  OOD environments at equal rollout budget across several VLAs.
+evidence_note: Measured in simulation on 10 LIBERO-Spatial tasks with three
+  VLA architectures, three seeds for the red-teaming metrics; robustness
+  numbers come from single fine-tuning runs per method-model cell with
+  held-out 20% of each method's own environments, so cross-evaluation is
+  partly self-favoring. Real-world evidence is 20 trials per VLA-task on two
+  tasks with one arm. Does not isolate whether gains come from the diversity
+  measure specifically or from broader coverage of the parameter space.
+confidence: medium

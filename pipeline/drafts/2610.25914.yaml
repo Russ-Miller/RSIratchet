@@ -1,0 +1,48 @@
+arxiv_id: "2610.25914"
+title: "FisherEdit: Fisher Information Guided Knowledge Editing for Large
+  Language Models"
+url: https://doi.org/10.48550/arxiv.2610.25914
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: knowledge-updating
+statement: "In sequential knowledge editing of 7-8B instruct models, the
+  preservation benefit attributed to null-space projection (AlphaEdit) comes
+  mainly from the update regularizer rather than the projection: the default
+  projector is near-identity and disabling it leaves efficacy, generalization
+  and specificity largely unchanged, while varying the regularization strength
+  moves all three sharply."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Llama-3-8B-Instruct and similar 7-8B backbones,
+  locate-then-edit MLP down-projection editing over 1,000 sequential
+  CounterFact edits; tightening the projection threshold only trades efficacy
+  for locality.
+technique: ""
+proposed_technique: Penalize edits by per-parameter Fisher importance, not activation subspace
+technique_summary: Replaces the preserved-key null-space projection in
+  locate-then-edit knowledge editing with an element-wise penalty weighted by
+  a diagonal empirical Fisher estimate, solved row-wise in closed form via the
+  Woodbury identity.
+technique_kind: training
+technique_validated_by: Average of efficacy/generalization/specificity on
+  CounterFact, Ripple and EVOKE across Llama-3-8B, Qwen2.5-7B and Olmo-3-7B
+  against AlphaEdit and 11 other editors (+0.47 to +3.01 Avg), plus downstream
+  task scores and WikiText perplexity after 200-1000 edits; ablations
+  replacing Fisher with uniform or random weights lose most of the specificity
+  gain.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Showing on the same backbones and edit budgets that disabling
+  AlphaEdit's projector at fixed regularization strength substantially
+  degrades specificity or generalization, or that the projector removes a
+  large share of activation directions under default settings.
+evidence_note: "Measured: projector inspected against identity, singular
+  spectrum of K0K0^T, and ablation sweeps over lambda with and without the
+  projector on one backbone (Llama-3-8B-Instruct) and one dataset. The
+  projector-is-near-identity analysis is single-layer and single-model; the
+  regularization-dominance conclusion rests on overlapping curves rather than
+  a formal test."
+confidence: medium

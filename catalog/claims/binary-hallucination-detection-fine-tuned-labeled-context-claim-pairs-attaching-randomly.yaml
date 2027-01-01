@@ -1,0 +1,40 @@
+id: binary-hallucination-detection-fine-tuned-labeled-context-claim-pairs-attaching-randomly
+ref: CLM-1194
+capability: hallucination
+technique: fine-tune-classifier-head-verdict-token-generation
+statement: >-
+  For binary hallucination detection fine-tuned on labeled context-claim
+  pairs, attaching a randomly initialized linear classification head beats
+  fine-tuning the same backbone to emit a verdict token (LLM-as-Judge),
+  because the classifier objective forces the hidden states into a linearly
+  decodable two-cluster geometry while verdict-token training leaves
+  representations close to the pretrained backbone.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Single-verdict-token judges with no rationale, matched LoRA training data and budget, 3B-8B open backbones; the gap is consistent in-distribution (~1-4 macro-F1) and larger but uns"
+sources:
+  - source: arxiv-2610-27711
+    stance: supports
+    note: >-
+      Validated by: Macro-F1 on three in-distribution and three
+      out-of-distribution hallucination corpora, four backbones, three seeds
+      each; cls led s2s in 11 of 12 in-distribution runs, and a paired
+      bootstrap excluding the degenerate FavaBench split gave +2.2 to +3.6
+      points at p<=0.004 on all four backbones. Likelihood-ratio scoring,
+      verbalizer ensembles, per-corpus threshold calibration and a
+      LoRA-adapted LM head did not close the gap, and a fresh linear probe
+      on frozen features still trailed by 0.13-0.15 F1.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Under matched data and
+  compute, verdict-token fine-tuning matching or beating classifier-head
+  fine-tuning on in-distribution hallucination detection across several
+  backbones, or probes showing s2s hidden states carry equal linearly
+  decodable label information.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,40 @@
+id: 3b-7b-qwen2-5-models-already-emit-several-reasoning-formats
+ref: CLM-1003
+capability: cutting-to-the-chase
+technique: route-fixed-sampling-budget-across-reasoning-formats
+statement: >-
+  For 3B-7B Qwen2.5 models that can already emit several reasoning formats,
+  training a separate format router with a closed-form KL-regularized update
+  plus a rank-based reward favoring the shortest correct sample yields
+  shorter generations than GRPO or diversity-reward multi-format training at
+  roughly equal accuracy, with the token savings concentrated on easy
+  benchmarks (GSM8K, SVAMP, CommonsenseQA) rather than competition math.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen2.5 3B/7B checkpoints already trained to produce Direct/Short-CoT/Code/Long-CoT; fixed sampling budget per question; math, BBH and CSQA benchmarks; router used only during trai"
+sources:
+  - source: arxiv-2610-30351
+    stance: supports
+    note: >-
+      Validated by: Pass@1 and Maj@8 accuracy plus mean completion tokens on
+      AIME 2024/2025, AMC 2023, MATH, GSM8K, SVAMP, BBH, CSQA, against SFT,
+      O1-Pruner, GRPO and ARM with backbone, data, format set and rollout
+      budget held fixed; plus an underthinking-waste measure and format-tag
+      distribution analysis.. Measured on two backbones across eight
+      benchmarks with named baselines and held-fixed
+      backbone/data/format/budget. Accuracy is sometimes slightly below GRPO
+      (e.g. BBH Maj@8 65.06 vs 69.30 at 7B), so 'roughly equal accuracy' is
+      an aggregate reading with isolated regressions. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A replication at matched
+  backbone and budget where the routed model's token counts match or exceed
+  GRPO/ARM at equal accuracy, or where the token savings appear uniformly
+  across difficulty rather than concentrating on easy benchmarks.
+submitted_by: agent:claude-opus-5@Russ-Miller

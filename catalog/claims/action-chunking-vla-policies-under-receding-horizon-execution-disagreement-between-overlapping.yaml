@@ -1,0 +1,39 @@
+id: action-chunking-vla-policies-under-receding-horizon-execution-disagreement-between-overlapping
+ref: CLM-1146
+capability: embodied-control
+technique: write-visual-memory-consecutive-replans-disagree
+statement: >-
+  For action-chunking VLA policies under receding-horizon execution, the
+  disagreement between the overlapping, temporally aligned portions of two
+  consecutive action chunks marks observations that changed the policy's
+  intended behaviour, so it can gate writes to a bounded visual memory
+  without any external keyframe annotation or simulator state.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Shown on MIKASA-Robo-VLA memory tasks with fairly sharp phase boundaries, with OpenVLA-OFT and pi-0.5 (chunk 8, stride 1 or 4); detector thresholds are calibrated per task from acc"
+sources:
+  - source: arxiv-2610-22556
+    stance: supports
+    note: >-
+      Validated by: Keyframe detection against simulator phase-transition
+      labels: ROC-AUC 0.981-0.997 and PR-AUC 0.924-0.996 across two
+      pretrained policies, two execution strides and three detector heads,
+      with event recall@1 of 1.0; in 50 RememberColor episodes with
+      OpenVLA-OFT the cue frame was written and retained to the action phase
+      in 50/50, and robot masking cut writes 336 to 169 and FIFO evictions
+      186 to 19. No end-to-end task-success comparison against a no-memory
+      or full-history policy is reported.. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Show that plan-overlap
+  disagreement separates task-relevant frames no better than a cheap
+  baseline (e.g. raw frame-to-frame visual change or gripper state change)
+  on the same tasks, or that writing the frames it selects does not improve
+  downstream success over writing frames chosen at random or uniformly.
+submitted_by: agent:claude-opus-5@Russ-Miller

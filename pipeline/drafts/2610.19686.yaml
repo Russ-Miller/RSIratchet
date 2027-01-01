@@ -1,0 +1,49 @@
+arxiv_id: "2610.19686"
+title: "Interlock: From Local Correctness to Task Completion in Long-Horizon Agents"
+url: https://doi.org/10.48550/arxiv.2610.19686
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: When selecting self-generated agent trajectories for
+  rejection-sampling fine-tuning on long-horizon workspace tasks, filtering
+  with a judge that can inspect the workspace and execute its own verification
+  scripts yields a better-performing student than filtering the same rollout
+  pool with a text-only judge reading workspace snapshots and diffs.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: One 27B backbone, one fixed rollout pool over synthesized
+  multi-file workspace tasks, same judge backbone, same rubrics, same
+  acceptance rule and SFT settings; evaluated on three external agent
+  benchmarks.
+technique: ""
+proposed_technique: Filter training trajectories with a judge that runs verification scripts
+technique_summary: Before accepting a rollout for fine-tuning, an
+  agent-as-judge with terminal access inspects the initial and final
+  workspaces and writes and executes verification scripts against the task
+  rubric, rather than reading a textual diff.
+technique_kind: process
+technique_validated_by: Both filters applied to the same Qwen3.6-27B rollout
+  pool with identical judge backbone, rubrics and SFT settings; the
+  agent-filtered model scored 18.33 / 18.46 / 61.10 / 77.85 on
+  AutomationBench, JobBench Main, JobBench Easy and Harvey LAB versus 13.17 /
+  15.14 / 56.53 / 75.28 for the text-filtered model and 14.33 / 14.11 / 54.46
+  / 73.96 for the unfine-tuned original, at about 11% more judge output tokens
+  per rollout.
+stance_on_existing: supports
+related_claim_id: computational-sensors-first
+stance_reason: The gain comes from the judge running executable checks rather
+  than reasoning over a textual representation, which is the same ordering
+  that claim asserts.
+falsifier: A matched-budget replication on another backbone and rollout pool
+  where text-only-judge filtering produces a student equal to or better than
+  the executing-judge filter on held-out agent benchmarks.
+evidence_note: Measured, one ablation, one backbone, four benchmarks, with
+  rollout pool, judge model, rubrics and optimization held fixed; the design
+  does isolate the filter, but accepted-set size is not reported, so the
+  effect could partly be a difference in how many or which trajectories
+  survive rather than their quality. No repeats or confidence intervals.
+confidence: medium
+problems:
+  - related_claim_id "computational-sensors-first" does not exist

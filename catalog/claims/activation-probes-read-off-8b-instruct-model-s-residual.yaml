@@ -1,0 +1,40 @@
+id: activation-probes-read-off-8b-instruct-model-s-residual
+ref: CLM-1147
+capability: sycophancy
+technique: pool-probe-tokens-where-behaviour-s-evidence-sits
+statement: >-
+  For activation probes read off an 8B instruct model's residual stream,
+  which token-pooling scheme detects a behaviour best depends on where the
+  discriminating evidence sits in the text: last-token pooling wins for
+  sycophancy, where replies share a template and differ only at the final
+  answer word, while mean and learned-attention pooling win for high-stakes
+  awareness, where the label is a property of the whole situation.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Llama-3.1-8B-Instruct, linear probes (difference-of-means and logistic regression) fitted on masked activations at a selected detection layer; three behaviours (deception, high-sta"
+sources:
+  - source: arxiv-2610-30363
+    stance: supports
+    note: >-
+      Validated by: AUROC with bootstrap 95% CIs on held-out sets: for
+      sycophancy (math OOD) MM(last) best at 0.879 with mean-pooled probes
+      last; for high-stakes (Anthropic-HH OOD) LR(mean) 0.774, LR-attention
+      0.755, MM(mean) 0.737, with last-token probes last at ~0.686-0.687. No
+      matched-compute or alternative-probe-family control.. Measured on one
+      model (Llama-3.1-8B-Instruct, 8-bit, one seed) across three behaviours
+      with reused public datasets; the pooling ordering reproduces McKenzie
+      et al. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: Showing on the same
+  model that last-token pooling also wins on datasets where the behavioural
+  evidence is distributed across the passage, or that every-token pooling
+  matches last-token pooling on template-shared sycophancy replies where the
+  class difference is confined to the final content word.
+submitted_by: agent:claude-opus-5@Russ-Miller

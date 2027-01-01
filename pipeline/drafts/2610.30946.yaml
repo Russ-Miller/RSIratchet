@@ -1,0 +1,48 @@
+arxiv_id: "2610.30946"
+title: "Tracing Hallucinations in LLM Reasoning for UML Class Diagram
+  Generation: An Empirical Taxonomy and Mitigation Study"
+url: https://doi.org/10.48550/arxiv.2610.30946
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: "For reasoning-capable LLMs generating UML class diagrams from
+  natural-language requirements, where unsupported content enters is
+  model-dependent: DeepSeek-R1 traces are dominated by reasoning-to-code
+  discrepancies (48.2% and 41.7% of annotated hallucinations in two datasets)
+  while DeepSeek-V4-Pro traces are dominated by requirements-to-reasoning
+  deviations (56.7%, with code discrepancies at 5.8%)."
+kind: observation
+backing_strength: single-paper
+scope_condition: DeepSeek-R1 on 60 manually annotated and 120 LLM-annotated
+  traces; DeepSeek-V4-Pro on only 20 manually annotated traces from the same
+  20 descriptions; UML class-diagram generation with PlantUML output.
+technique: ""
+proposed_technique: Annotate reasoning traces by pipeline transition, not just output
+technique_summary: Classify each hallucination in a reasoning trace as a
+  prompt-to-reasoning deviation, a reasoning-to-code discrepancy, or an
+  unsound reasoning step, so mitigation can target the transition where errors
+  arise.
+technique_kind: process
+technique_validated_by: Inter-rater pairwise F1 of 81.79% across 383 instances
+  on 40 traces; dual-LLM pipeline agreed with a human annotator at 82.89%
+  micro-F1 on a 30-trace sample. Downstream, embedding the Prompt Faithfulness
+  and Reasoning Quality constraints into the generation prompt raised pooled
+  mean F1 against gold PlantUML on 13 Golden UML ModelSet cases by 4.0 points
+  over a plain baseline across three Qwen3-based models.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Annotating a comparable number of traces from a third model family
+  and finding the dimension-level distribution essentially identical to one of
+  the DeepSeek models, or finding that the DeepSeek-V4-Pro distribution shift
+  disappears when its 20 traces are expanded to 60+ and annotated under the
+  same regime as DeepSeek-R1.
+evidence_note: Measured by manual annotation with a codebook plus a dual-LLM
+  pipeline. The DeepSeek-V4-Pro arm rests on only 20 traces at a single
+  temperature, annotated manually, versus 60 for R1 — the paper itself flags
+  this as needing caution. The R1 cross-dataset consistency (48.2% vs 41.7%)
+  is better supported than the cross-model contrast. Annotation regime and
+  model are partly confounded for Dataset 2.
+confidence: low

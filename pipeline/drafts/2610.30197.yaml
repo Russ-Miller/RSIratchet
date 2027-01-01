@@ -1,0 +1,45 @@
+arxiv_id: "2610.30197"
+title: "Alpha: Systematic Fault Injection and Robustness Evaluation for
+  LLM-Driven Embodied Manipulation"
+url: https://doi.org/10.48550/arxiv.2610.30197
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: In a seed-matched simulated tabletop pick-and-place comparison, an
+  LLM planner and a deterministic scripted-oracle planner fail at identical
+  rates and on identical episodes under injected actuator slip, kinematic
+  reach offsets and sensor lag, while the whole measured performance gap sits
+  at the prompt-to-JSON serialization boundary where corrupted output is
+  rejected by schema validation.
+kind: observation
+backing_strength: single-paper
+scope_condition: One PyBullet pick-and-place task, one open-weight model
+  (Llama-3 via Ollama, greedy decoding), 150 episodes with n=5 per
+  fault-intensity cell; physical cohort was 60 matched pairs.
+technique: ""
+proposed_technique: Pair the LLM planner against a seed-matched scripted oracle
+technique_summary: Run a deterministic scripted planner through the identical
+  simulator, seeds, scene geometry, physics and safety monitor as the LLM
+  agent, so environmental fault effects can be subtracted from
+  planner-specific ones.
+technique_kind: process
+technique_validated_by: Across 60 seed-matched physical-fault pairs both
+  planners scored 33/60 with zero discordant pairs (McNemar p=1.00), while the
+  full 75-pair matrix differed 64% vs 44% (p=3.01e-4), attributing the gap
+  entirely to the F4 serialization condition.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-baseline run on richer or dynamic manipulation tasks in
+  which the LLM planner fails on physical-fault episodes the scripted oracle
+  survives, producing non-zero discordant pairs under actuator, kinematic or
+  perceptual faults.
+evidence_note: Measured in simulation on a single task with a single model;
+  cells are n=5 so per-condition intervals are wide and F3 success saturates
+  at 0% for both arms, which makes 'identical' partly a floor effect. The
+  oracle also bypasses JSON entirely, so the F4 contrast compares an interface
+  that exists against one that does not rather than two planners' parsing
+  robustness.
+confidence: low

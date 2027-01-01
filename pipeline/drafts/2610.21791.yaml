@@ -1,0 +1,48 @@
+arxiv_id: "2610.21791"
+title: "RSIFlow: Adaptive Self-Improvement Workflows with an Evolving Meta-Agent"
+url: https://doi.org/10.48550/arxiv.2610.21791
+drafted_at: 2026-12-18
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: For small open backbones (Qwen3-4B/8B) improved over several rounds
+  by a meta-agent, letting the meta-agent diagnose the current bottleneck and
+  pick which component to change each round (model weights, harness, or task
+  artifacts) beats fixing that target in advance, because each fixed target
+  helps only in some domains — harness-only was best on code, artifacts-only
+  best on search-QA — while the adaptive policy led in all three domains.
+kind: observation
+backing_strength: single-paper
+scope_condition: 4B-8B Qwen3 task agents with a frontier meta-agent, 5
+  evolution rounds, on code generation, tool use and multi-hop search-QA
+  benchmarks; not tested on larger backbones.
+technique: ""
+proposed_technique: Diagnose the bottleneck, then pick model, harness or artifacts
+technique_summary: A meta-agent reads task-agent trajectories and environment
+  feedback to decide each round whether to fine-tune the model, rewrite the
+  harness, or revise task artifacts, then distills the outcome into skills
+  that revise its own harness.
+technique_kind: process
+technique_validated_by: "Six benchmarks, two backbones, against model-only
+  (SFT, GRPO), harness-only (AFlow, MermaidFlow) and joint (HarnessForge, SIA,
+  Hyperagent) baselines; best in 11 of 12 settings, +6.06 and +3.91 overall
+  points over the strongest baseline. Ablation: adaptive orchestration beat
+  each fixed-component variant by 4.13-8.82 points average; removing
+  meta-agent evolution cost 5.74 points."
+stance_on_existing: supports
+related_claim_id: evolving-agent-harness-2-000-executable-tasks-disjoint-evaluation
+stance_reason: Both find that what the self-improvement loop is allowed to
+  edit, and how that choice is scoped, determines whether evolution helps or
+  degrades.
+falsifier: A run where a single fixed improvement target (e.g. harness-only)
+  matches or beats the adaptive selector across all three domains at matched
+  compute and rounds, or where the per-round selection is shown to be
+  uncorrelated with the diagnosed bottleneck.
+evidence_note: "Measured on six benchmarks and two backbones with ablations
+  isolating adaptive orchestration and meta-harness evolution. Weaknesses:
+  acceptance of a candidate uses a positive-gain rule on a training batch, so
+  overfitting to that batch is not ruled out; no matched-compute baseline for
+  the extra meta-agent calls; the meta-agent is a frontier model, so part of
+  the gain comes from a stronger model editing a weaker one."
+confidence: low

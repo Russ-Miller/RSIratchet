@@ -1,0 +1,48 @@
+arxiv_id: "2610.14341"
+title: "CoPlanVLM: Coordinated Path Planning for a Robot Team using Vision
+  Language Models"
+url: https://doi.org/10.48550/arxiv.2610.14341
+drafted_at: 2026-12-23
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: For VLM waypoint-selection path planning from a single overhead
+  image and one natural-language instruction for a two-robot team, classifying
+  each instruction into a task type that selects both the prompt and the
+  low-level planner, and requiring a chain-of-thought that grounds objects,
+  allocates roles and checks each waypoint is unblocked, raises task success
+  over using one planner for everything or prompting the VLM for waypoints
+  directly, with the reasoning scaffold the largest single contributor.
+kind: observation
+backing_strength: single-paper
+scope_condition: GPT-4o as both classifier and executive VLM; two Turtlebot 4
+  robots; indoor workspaces with a top-down camera; 18 instructions across
+  point-to-point, coverage and route-constrained categories, 10 offline plans
+  each plus limited hardware runs.
+technique: ""
+proposed_technique: Classify the instruction, then pick the planner and the reasoning scaffold
+technique_summary: An LLM sorts each instruction into point-to-point, coverage
+  or route-constrained, which selects both a category-specific
+  chain-of-thought prompt and a matching low-level planner (A* or coverage
+  TSP) over VLM-chosen waypoints on a marked overhead image.
+technique_kind: prompting
+technique_validated_by: "Offline plan-level success rate and normalized
+  makespan over 18 prompts x 10 runs: 84.4% vs 50.0% for the closest adapted
+  baseline (CoNVOI marking), 38.9% grid overlay, 31.7% pixel selection; paths
+  27% shorter on jointly successful trials; ablations dropping CoT (48.9%) and
+  using one planner (61.7%); hardware 83.3% over 18 runs."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on the same tasks where removing the chain-of-thought
+  scaffold, or using the single route-constrained planner for every
+  instruction, leaves success rate unchanged relative to the full system.
+evidence_note: "Measured, but small: 18 hand-written prompts in two
+  environments, 10 offline plans per prompt, success judged against per-task
+  criteria written by the authors. Ablations are run on the same prompt set
+  used to develop the prompts, so prompt overfitting is not excluded. Obstacle
+  marking helped two categories and hurt coverage (+15%), so the components
+  are not uniformly beneficial. Hardware validation is only 2 runs per
+  prompt."
+confidence: low

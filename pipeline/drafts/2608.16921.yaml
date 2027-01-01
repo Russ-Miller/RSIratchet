@@ -1,0 +1,50 @@
+arxiv_id: "2608.16921"
+title: "MITRE-SAGE: A Multi-Agent Cybersecurity Question-Answering Model"
+url: https://doi.org/10.48550/arxiv.2608.16921
+drafted_at: 2026-12-08
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: On cybersecurity QA grounded in MITRE/NVD knowledge bases, routing
+  a query to separate graph (Cypher), text and web retrieval agents, each with
+  its own summarizer feeding an orchestrator, lets 7-14B open models far
+  exceed much larger single LLMs and hybrid RAG on structure- and
+  relation-dependent questions (e.g. 0.890 vs 0.310 accuracy on structured
+  knowledge retrieval) while losing on general conceptual questions and on
+  detection-rule-to-technique mapping, where a general-purpose model remains
+  best.
+kind: observation
+backing_strength: single-paper
+scope_condition: 3,000-item MITRE-QA benchmark built from MITRE
+  ATT&CK/CAPEC/CWE and NVD; Qwen2.5-14B orchestrator with 7B subordinate
+  agents, 8-bit quantized; baselines GPT-4.1, Qwen2.5-32B, Gemma-3-27b-it,
+  Foundation-Sec-8B, hybrid RAG; benchmark questions largely
+  template-generated from the same sources the graph is built from.
+technique: ""
+proposed_technique: Route the query to graph, text and web agents with per-source summarizers
+technique_summary: An orchestrator decomposes a query into sub-queries,
+  dispatches them to a Cypher-generating knowledge-graph agent, a
+  sparse/hybrid text retriever and a web search agent, each paired with a
+  summarizer that strips query-irrelevant content before the orchestrator
+  synthesizes the answer.
+technique_kind: retrieval
+technique_validated_by: Multiple-choice accuracy and RAGAS
+  relevance/similarity/correctness on eight MITRE-QA tasks against
+  general-purpose LLMs, a cybersecurity-tuned 8B model, and a hybrid
+  dense+sparse RAG baseline; best on 5 of 8 tasks, up to 58% accuracy gain
+  over strongest baseline.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A single strong LLM with flat hybrid RAG over the same MITRE/NVD
+  corpus matching or exceeding the multi-agent system on structured knowledge
+  retrieval and relation-aware tasks, or the gap disappearing on questions not
+  generated from the same templates and sources backing the graph.
+evidence_note: Measured on one self-built benchmark whose questions were
+  template-instantiated from the very knowledge bases the graph agent queries,
+  so the structural-task advantage may partly reflect alignment between
+  benchmark construction and retrieval schema. No ablation isolating the graph
+  agent, the summarizers, or the orchestration from one another; descriptive
+  answers were generated and judged by GPT-family models.
+confidence: low

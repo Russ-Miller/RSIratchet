@@ -1,0 +1,58 @@
+arxiv_id: "2610.12529"
+title: "Fix What's Wrong, Keep What's Right: Hallucination Repair for
+  LLM-Based Optimization Modeling"
+url: https://doi.org/10.48550/arxiv.2610.12529
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For LLM-generated optimization-modeling artifacts (math model plus
+  solver code), post-hoc repair that first localizes errors against extracted
+  problem requirements and instance data and then restricts edits to a
+  dependency-closed write set with explicitly protected content corrects more
+  initially wrong artifacts and damages fewer initially correct ones than
+  prompting the same model to find and fix hallucinations in one or several
+  free-form passes.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Natural-language operations-research problems on six
+  optimization benchmarks; artifacts frozen from upstream generators
+  (zero-shot pipelines, agent frameworks, fine-tuned OR models); repair
+  backbones DeepSeek V4 Flash, Qwen3.8-27B, GPT-5.6 Sol; correctness scored by
+  objective value or solve status.
+technique: ""
+proposed_technique: Bound each repair to an evidence-derived edit scope with protected content
+technique_summary: Diagnose the model and code against requirements and
+  instance data extracted from the problem, pick the smallest repair scope
+  (code-only, model-local, or full rebuild) whose edit set closes over the
+  evidenced dependencies, compile that into an explicit
+  writable/read-only/preserve contract, and commit the patch only after
+  execution and an artifact-level fidelity audit.
+technique_kind: process
+technique_validated_by: "Paired before/after accuracy on 6 benchmarks across 4
+  generation pipelines and 4 fine-tuned generators, reporting Rescue (share of
+  wrong outputs fixed), Regression (share of correct outputs broken), and
+  Error Coverage. On frozen DeepSeek zero-shot outputs: 44.8% to 64.9%
+  accuracy, 36.9% Rescue, 0.6% Regression, vs prompt repair 56.4%/21.3%/0.3%,
+  CoT 57.7%/25.6%/2.8%, and a call- and token-matched multi-stage prompt
+  baseline 55.8%/26.7%/8.4%. Ablations removing dual-evidence diagnosis,
+  granularity selection, or the contract cost 24.5, 16.3 and 12.5 Rescue
+  points respectively."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A generic multi-pass repair prompt matched on calls and tokens that
+  reaches comparable Rescue at comparable or lower Regression on the same
+  frozen artifacts, or an ablation showing the scope/contract constraints
+  contribute nothing once detection quality is held fixed.
+evidence_note: Measured, single paper, consistent direction across 8 upstream
+  generators and 3 repair backbones with paired before/after on fixed
+  artifacts, which isolates the post-processor from the generator. Main
+  outcome metric is objective-value correctness, which the authors admit does
+  not equal artifact fidelity; the supporting fidelity figure (2.7% to 51.8%)
+  comes from a blind manual review of only 339 zero-shot artifacts on one
+  backbone. The granularity ablation bundles routing, branch evidence and edit
+  permissions together, so those are not separated. No independent
+  replication.
+confidence: medium

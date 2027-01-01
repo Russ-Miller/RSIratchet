@@ -1,0 +1,55 @@
+arxiv_id: "2610.25516"
+title: "Bud ContextCompact 2.0: Context Compaction for Agent Success and
+  Accuracy with Small Language Models and Constrained Context Windows"
+url: https://doi.org/10.48550/arxiv.2610.25516
+drafted_at: 2026-12-28
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-context-degradation
+statement: For a reasoning agent working many turns in a window that is tight
+  relative to how much it reasons (27B model, ~49K tokens, SWE-bench
+  Verified), replacing older turns with a fidelity-checked summary once the
+  prompt passes roughly half the input budget raises the resolve rate on long
+  sessions at equal total token cost, because the binding failure is a single
+  reasoning turn exhausting the room the history left rather than the history
+  itself overflowing — so the gain disappears when the trigger fires near the
+  window edge or when a wall-clock session budget cuts off the extra turns
+  compaction buys.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Holds for models capable of working long enough to fill the
+  window (an 8B model submitted after ~10 turns at 5-8K tokens and never
+  compacted), in windows tight relative to reasoning length, with no
+  per-session time budget; the summariser here was the agent's own reasoning
+  model at a median 161 s per summary.
+technique: ""
+proposed_technique: Compact history early enough to leave reasoning room
+technique_summary: The agent runtime replaces older turns with a verified
+  plain-language briefing once the prompt crosses about half the input budget,
+  keeping the stored history intact and chaining successive summaries.
+technique_kind: process
+technique_validated_by: Paired A/B on 100 SWE-bench Verified tasks, two
+  repeats per arm, compaction the only difference; long-session resolve rate
+  41.2% to 52.9% (+12.3 pp, 95% CI +1.6 to +23.0, exact McNemar p=0.043),
+  short sessions unchanged (+1.7 pp, p=1.0), equal total tokens including
+  summariser, 13% fewer tokens per solved task; threshold study (25 tasks, 56K
+  window) showed +13.9 pp at a 24K threshold and no effect at 48K where
+  compaction ran in only 4 of 50 sessions.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched A/B in which compaction fires at roughly half the input
+  budget yields no resolve-rate gain on long sessions, or in which uncompacted
+  failures are shown to be dominated by the conversation itself exceeding the
+  window rather than by reasoning turns exhausting the remainder.
+evidence_note: "Measured, not argued: 556 graded sessions on 100 tasks across
+  two batches, with the long/short split and test fixed before the second
+  batch; the second batch alone (+10.4 pp) was not significant and the pooled
+  result depends on both. Failure-mode counts (102 of 200 uncompacted sessions
+  ended with a reasoning turn exhausting the window, only 2 from conversation
+  overflow; median prompt at last good turn 17.8K of 49K) support the
+  mechanism. Threshold study is 25 tasks and none of its differences reach
+  significance. Single model, single scaffold, single serving setup; time cost
+  is hardware-dependent and untested on CPU or with a cheaper writer."
+confidence: medium

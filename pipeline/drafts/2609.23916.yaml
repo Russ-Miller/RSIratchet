@@ -1,0 +1,53 @@
+arxiv_id: "2609.23916"
+title: "Time-Incremental Continued Pretraining of LLMs: Knowledge Updates
+  Without Catastrophic Forgetting"
+url: https://doi.org/10.48550/arxiv.2609.23916
+drafted_at: 2026-12-12
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: knowledge-updating
+statement: "For open-weight base LLMs (1B-8B, three families)
+  continued-pretrained on curated post-cutoff web crawl slices, factual recall
+  improves on both post-cutoff and pre-cutoff questions while the
+  macro-average over thirteen general benchmarks stays within 0.01 of the
+  base, but the gain is a net: 9-16% of previously correct pre-cutoff answers
+  still flip to wrong, and acquisition and forgetting rise together (pooled
+  r=0.68, forgetting ≈ 0.6 × acquisition)."
+kind: observation
+backing_strength: single-paper
+scope_condition: Continued pretraining on FineWeb-Edu dumps dated after each
+  model's cutoff, which by design retain cross-snapshot URL overlap with
+  pre-cutoff content; 1B-8B open-weight base models; learning rate swept per
+  model; evaluated on news-derived True/False and multiple-choice questions.
+technique: ""
+proposed_technique: Continue pretraining on curated post-cutoff crawl slices
+technique_summary: Continue pretraining a base model on a high-quality
+  quality-score-filtered slice of web crawl dumps dated strictly after its
+  knowledge cutoff, at a moderate learning rate tuned against a held-out
+  temporal slice, with LoRA at rank >=128 if memory-bound, before any SFT.
+technique_kind: training
+technique_validated_by: Macro-F1 on Daily Oracle news QA split before/after
+  each model's cutoff, against the unmodified base model, across six models
+  and three families (after-cutoff mean +0.043, p=0.031; before-cutoff mean
+  +0.027, p=0.034), plus a thirteen-task downstream suite to check capability
+  retention and a temporal holdout built from pages published after the last
+  training dump to rule out memorization.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same post-cutoff continued pretraining on models whose
+  pretraining corpus is known and globally deduplicated against the new dumps,
+  and finding either no post-cutoff gain or a pre-cutoff drop beyond the
+  reported sample-level noise, would show the result depends on the overlap
+  rather than on time-incremental CPT; equally, showing acquisition without
+  proportional forgetting at matched gain would falsify the coupling.
+evidence_note: Measured across six base models in three families at four
+  scales, with per-model learning-rate sweeps (2-9 rates) and two retraining
+  runs for variability. Sample-level acquisition/forgetting decomposition over
+  191 configurations supports the coupling. Design does not isolate the effect
+  of cross-snapshot URL overlap, which the authors themselves name as the
+  likely cause of pre-cutoff improvement, so 'no forgetting' is specific to
+  the overlapping-crawl regime. Learning-rate and LoRA analyses rest largely
+  on one model each.
+confidence: medium

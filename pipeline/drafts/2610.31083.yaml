@@ -1,0 +1,54 @@
+arxiv_id: "2610.31083"
+title: "MQAScore: Fine-Grained Text-Music Alignment Evaluation via Large Audio
+  Language Model"
+url: https://doi.org/10.48550/arxiv.2610.31083
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: audio-understanding
+statement: For judging whether a text description matches a music clip, asking
+  a large audio language model a binary yes/no question about one atomic
+  concept at a time separates supported from contradicted concepts better than
+  global text-audio embedding similarity, and the gap is largest on abstract
+  dimensions (mood/theme, vocal, usage) rather than genre and instrument.
+kind: observation
+backing_strength: single-paper
+scope_condition: Clip-level descriptive concepts in five dimensions (genre,
+  instrument, mood/theme, vocal, usage) on MusicCaps, GTZAN and OpenMIC-2018;
+  evaluators were Qwen3-Omni, Audio Flamingo Next, Music Flamingo versus
+  LAION-CLAP and MuQ-MuLan; musicological attributes (key, chord, tempo)
+  excluded.
+technique: ""
+proposed_technique: Score each atomic music concept with a binary LALM question
+technique_summary: Extract atomic concepts from a music caption, assign each
+  to one of five dimensions, and score each separately by the LALM's
+  normalized probability of answering 'Yes' to a per-dimension binary
+  question, reporting a per-dimension score vector instead of one global
+  similarity.
+technique_kind: prompting
+technique_validated_by: ROC-AUC and within-clip win rate against
+  presence/absence annotations (GTZAN, OpenMIC-2018), a Sensitivity-Invariance
+  Ratio comparing score shift under contradicting versus near-synonym
+  LLM-chosen substitutes, and agreement with 11 musically trained annotators
+  on 266 pairs (Krippendorff alpha 0.71). Concept-level MQAScore with
+  Qwen3-Omni reached AUC 0.983 genre, 0.915 instrument, 0.943 mood/theme
+  versus CLAP 0.912/0.867/0.669, and matched human-human agreement on
+  mood/theme, vocal and usage.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A contrastive text-audio similarity model that, scored per concept,
+  matches or beats LALM binary QA on AUC and on sensitivity to contradicting
+  versus meaning-preserving substitutions in mood/theme, vocal and usage, and
+  reaches comparable expert agreement.
+evidence_note: "Measured on three verification datasets with constructed
+  negatives plus a small expert pairwise set (147 and 119 pairs, 11
+  annotators). The design separates two factors: granularity (caption vs
+  concept) helps both paradigms, and QA versus similarity is compared at
+  matched concept granularity, so the QA advantage is not just decomposition.
+  Negatives for mood/theme, vocal and usage come from LLM-chosen substitutes
+  rather than ground-truth absence annotations, so those labels inherit the
+  LLM's text prior. GTZAN's single-label assumption makes some 'negative'
+  genres possibly present. Usage has only 112 quadruplets."
+confidence: medium

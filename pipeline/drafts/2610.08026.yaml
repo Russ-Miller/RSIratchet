@@ -1,0 +1,50 @@
+arxiv_id: "2610.08026"
+title: "The Labeling Problem in Hallucination Detection Benchmarks: An
+  Empirical Evaluation"
+url: https://doi.org/10.48550/arxiv.2610.08026
+drafted_at: 2026-12-22
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: evaluation-validity
+statement: In open-domain QA hallucination benchmarks with short reference
+  answers, automated labelers that score whether an answer is supported by the
+  reference (lexical similarity, reference-entailment NLI, faithfulness-worded
+  LLM judges) disagree with human factual-correctness labels in a directional
+  way, over-labeling factually correct elaborations as hallucinations, so a
+  reported hallucination rate partly measures reference coverage rather than
+  factual error.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: English open-domain QA with short reference answer sets
+  (TriviaQA, HotpotQA, TruthfulQA) and answer-level binary labels; does not
+  apply to RAG or summarization where faithfulness to a supplied source is the
+  intended target.
+technique: ""
+proposed_technique: Specify factual correctness, not reference support, in judge prompts
+technique_summary: Word the LLM-judge prompt so that a claim absent from the
+  reference counts as a hallucination only if it is contradicted or factually
+  false, rather than merely unsupported.
+technique_kind: prompting
+technique_validated_by: 900 human-labeled question-answer pairs (3 datasets x
+  3 generators, A1 primary annotator, Cohen's kappa 0.808 with a second
+  annotator on a 300-pair overlap). Swapping the faithfulness prompt for the
+  factual-correctness prompt raised agreement with human labels for nearly all
+  of seven judges (e.g. GPT-5.4 on Llama answers kappa 0.306 to 0.779,
+  false-positive share of errors 99.1% to 60.6%) with McNemar p<0.0001 for the
+  primary judge on all three generators; a factorial control showed the gain
+  came from the criterion wording, not added prompt structure.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Human annotators applying a factual-correctness criterion agree
+  with faithfulness-style automated labelers about as well as with
+  factual-correctness-worded ones, with no systematic excess of false
+  positives on correct answers that add true detail beyond the reference.
+evidence_note: Measured on a single 900-pair audit set, one primary annotator,
+  three 7-9B open-weight generators, English only; isolates criterion wording
+  via a factorial prompt control and an elaboration-removal intervention (FPR
+  52.9% to 23.2%), but error counts are defined relative to one annotation
+  criterion and no comparison against humans applying a faithfulness criterion
+  was run.
+confidence: medium

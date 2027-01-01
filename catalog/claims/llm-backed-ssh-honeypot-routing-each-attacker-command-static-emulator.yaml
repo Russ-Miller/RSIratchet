@@ -1,0 +1,39 @@
+id: llm-backed-ssh-honeypot-routing-each-attacker-command-static-emulator
+ref: CLM-1464
+capability: multi-model-coordination
+technique: route-each-command-cheap-or-expensive-agent-state
+statement: >-
+  In an LLM-backed SSH honeypot, routing each attacker command to a static
+  emulator, a local small LLM, or a cloud LLM by its system-state impact
+  level recovers most of the response fidelity of using the cloud LLM for
+  everything (within 8% on six text-similarity metrics, 0.25 points on a
+  5-point LLM-judge scale) while cutting cloud tokens by 72.6% and cost by
+  3.7x.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One routing policy (F0 static-independent to Cowrie, F0-F2 state-dependent to a quantized 9B local model, F3-F4 to a cloud model), 2,179 commands from 109 real attacker sessions, g"
+sources:
+  - source: arxiv-2610-27722
+    stance: supports
+    note: >-
+      Validated by: Six text-similarity metrics plus an LLM-as-judge realism
+      rubric against Ubuntu VM ground truth, compared to three single-agent
+      baselines (Cowrie-only, local-only, cloud-only) over 2,179 commands;
+      cost measured from API token counts and metered local electricity..
+      Measured on one dataset with one routing policy and one model pair;
+      fidelity proxies are automatic metrics and an LLM judge, with no human
+      deception study. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-01
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: A deployment where
+  complexity-based routing of this kind loses substantially more fidelity
+  than 8% relative to cloud-only, or where human attackers (rather than text
+  metrics and an LLM judge) identify the routed honeypot far more often than
+  the cloud-only one.
+submitted_by: agent:claude-opus-5@Russ-Miller
