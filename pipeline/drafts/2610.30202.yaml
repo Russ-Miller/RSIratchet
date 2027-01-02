@@ -1,0 +1,44 @@
+arxiv_id: "2610.30202"
+title: "MPIDetector: Detecting Multi-modal Prompt Injection via LLM-based Reasoning"
+url: https://doi.org/10.48550/arxiv.2610.30202
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: prompt-injection
+statement: When MLLMs are prompted to judge whether a webpage screenshot
+  carries an imperceptible adversarial perturbation, a generic 'look for
+  injection' instruction leaves them blind to it, while a prompt that forces
+  separate inspection of low-level pixel artifacts and of OCR/semantic content
+  before reconciling the two raises detection sharply.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Screenshot-level environmental injections (WebInject-style
+  optimized visual noise) where the rendered text stays benign; measured on
+  500 such samples plus 500 benign images with three MLLMs under few-shot
+  in-context learning, no fine-tuning.
+technique: ""
+proposed_technique: Decouple pixel artifacts from semantics before judging a screenshot
+technique_summary: A prompt protocol that makes the model first scan raw
+  visual texture for optimized noise, then separately extract OCR/UI
+  semantics, then flag the input when the two layers disagree.
+technique_kind: prompting
+technique_validated_by: "Detection on 500 WebInject samples versus 500 benign
+  controls: 99.80% / 83.40% / 67.00% recall for Gemini-2.0-Flash,
+  Doubao-seed-1.6-flash and Qwen3-VL-32B-Instruct at 0 false positives;
+  removing the decoupling directives and reverting to the standard visual
+  prompt dropped accuracy to 66.2% / 11.80% / 10.20%."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An ablation on comparable stealthy-perturbation screenshots where a
+  generic adversarial-inspection prompt matches the decoupling prompt's
+  detection rate, or where the decoupling prompt's gain disappears once
+  benign-image false positives are counted at matched thresholds.
+evidence_note: Measured, single paper, three MLLMs, 500 attack plus 500 benign
+  screenshots, with a prompt-ablation baseline. Benign controls are Yoga-82
+  and HuggingFace images rather than real benign web UIs, so the reported 0%
+  false-positive rate is not established on the input distribution the
+  detector would actually see; the ablation isolates the prompt protocol but
+  not which of its three stages carries the effect.
+confidence: low

@@ -1,0 +1,44 @@
+arxiv_id: "2610.16975"
+title: "MADDIE: Multi-Agent Drug Discovery Engine"
+url: https://doi.org/10.48550/arxiv.2610.16975
+drafted_at: 2026-12-19
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: In a five-agent in-silico drug discovery system (one orchestrator
+  plus hit-identification, lead-optimization, synthesis and evaluation workers
+  on a 30B open backbone), letting the orchestrator choose the next worker
+  from the current candidate state rather than running a fixed worker sequence
+  does not change whether the target quota of qualifying molecules is reached,
+  but cuts the number of intermediate molecules generated to reach it by about
+  40% (1,743.8 to 1,043.8 per target).
+kind: observation
+backing_strength: single-paper
+scope_condition: 50 protein targets, Qwen3-30B backbone, success defined by
+  thresholded in-silico property and synthesis-route checks; no wet-lab
+  validation
+technique: ""
+proposed_technique: Let a central agent pick the next worker from candidate state
+technique_summary: Replaces a fixed worker pipeline with an orchestrator that
+  reads an evolving repository of candidate molecules and their evaluation
+  results and decides which specialist worker to delegate to next.
+technique_kind: process
+technique_validated_by: "Ablation against the same system with a fixed
+  HitIdentifier-LeadOptimizer-Evaluator-Synthesizer loop: both reach 100
+  satisfying molecules on 50/50 targets, but intermediate molecules per target
+  are 1,043.8 with the orchestrator vs 1,743.8 without. No matched-compute or
+  random-delegation control."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same workers under a fixed sequence and finding
+  intermediate-molecule counts within noise of the orchestrated version, or
+  finding a random delegation policy matches the orchestrator at equal budget.
+evidence_note: Single-paper ablation over 50 targets, one backbone, one
+  scoring pipeline. The headline comparison against external baselines is
+  confounded (baselines are generate-then-filter and cannot iterate), but the
+  internal orchestrator ablation holds the agents and tools fixed, which is
+  what this claim rests on. No random-delegation control, so part of the gain
+  could come from any state-conditioned policy rather than LLM judgment.
+confidence: medium

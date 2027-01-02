@@ -1,0 +1,45 @@
+arxiv_id: "2610.22344"
+title: "MLExpert: Towards a Generalist Agentic Model for Autonomous Machine
+  Learning Engineering"
+url: https://doi.org/10.48550/arxiv.2610.22344
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: "When post-training a 35B MoE agent for long-horizon ML engineering
+  runs, assigning a shared outcome reward to the window of decisions between
+  successive experiment results beats trajectory-level RL, which in this
+  setting degrades the SFT checkpoint: from the same MLE-SFT start (62.1%
+  medal rate on MLE-Bench Lite), GRPO reached 56.1% and PPO-style 60.6% while
+  windowed RL reached 72.7%."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 35B MoE agent, Kaggle-derived MLE tasks with
+  12-hour/3000-step budgets, medal-threshold rewards; all RL arms initialized
+  from the same SFT checkpoint
+technique: ""
+proposed_technique: Reward the decision window between experiment results
+technique_summary: Group the multi-turn decisions made between two successive
+  experiment outcomes into an execution window, assign that window the
+  verifiable outcome reward plus a local improvement trend term, and update
+  asynchronously with token-level importance correction against the rollout
+  policy.
+technique_kind: training
+technique_validated_by: Any-medal rate on MLE-Bench Lite (22 tasks) against
+  GRPO, PPO-style trajectory RL, the SFT checkpoint, and ablations removing
+  the trend reward (66.7%) or policy correction (65.2%); plus transfer checks
+  on NatureBench Lite, AIME scaffold optimization and MLS-Bench-Lite.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Trajectory-level GRPO or PPO run with matched compute and tuning on
+  the same SFT checkpoint matching or exceeding the window-reward variant, or
+  window rewards failing to beat trajectory rewards on another long-horizon
+  experimentation environment.
+evidence_note: Single-paper ablation table on one 22-task benchmark, one base
+  model, one seed apparently; absolute numbers are percentages over 22 tasks
+  so each task is ~4.5 points and differences of a few points are within a
+  task or two. Design does isolate the reward granularity (same environment,
+  same SFT init) but does not control for tuning effort per RL method.
+confidence: low

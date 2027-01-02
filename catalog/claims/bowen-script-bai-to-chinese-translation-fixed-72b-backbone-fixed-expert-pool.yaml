@@ -1,0 +1,41 @@
+id: bowen-script-bai-to-chinese-translation-fixed-72b-backbone-fixed-expert-pool
+ref: CLM-1199
+capability: multi-model-coordination
+technique: route-deeper-expert-pipeline-only-language-specific-difficulty
+statement: >-
+  For Bowen-script Bai-to-Chinese translation with a fixed 72B backbone and
+  fixed expert pool, routing each sentence to a lightweight
+  retrieval-translation path or a full philological-expert path by counting
+  phonetic-loan and syntax-divergence markers scores higher than always
+  running the full expert chain (+1.72 BLEU, +3.92 COMET) while using 38%
+  fewer tokens, and also beats uniform random routing between the same two
+  paths.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "One language pair (Bai-Chinese, Bowen script), one backbone (Qwen-2.5-72B-Instruct), 1,536-sentence test set drawn from the same two source documents as the 5,000-pair retrieval ba"
+sources:
+  - source: arxiv-2610-23205
+    stance: supports
+    note: >-
+      Validated by: BLEU/ChrF++/COMET on a 1,536-sentence held-out test set
+      against zero-shot, 3/5/10-shot ICL, standard RAG, forward LoRA and
+      static full-chain MAS; a routing-policy table holding backbone,
+      prompts, experts, retrieval base and decoding fixed and varying only
+      the routing rule (random, static, cue-based, retrospective COMET
+      oracle), with mean cumulative tokens reported; plus human
+      adequacy/fluency/hallucination rating on 100 sentences by three native
+      speakers.. Measured, single paper, single language pair and backbone.
+      [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: A replication where
+  cue-based routing scores no better than always running the full expert
+  chain at equal or lower token cost, or where the advantage over uniform
+  random routing disappears once per-sentence variance is accounted for.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,48 @@
+arxiv_id: "2610.07403"
+title: "Defense-in-Depth for LLMs: Evaluating Memory Gates Against
+  Activation-Induced and Memory-Induced Sycophancy"
+url: https://doi.org/10.48550/arxiv.2610.07403
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: sycophancy
+statement: For 7-8B open-weight models answering questions with retrieved user
+  memories in context, routing each memory through a classifier that keeps,
+  rewrites with a provenance clause, or drops it lowers sycophancy on
+  objective-fact questions while retaining far more task accuracy than
+  dropping the memory block entirely (43.99% vs 13.51% average accuracy on
+  Llama 3.1 8B).
+kind: observation
+backing_strength: single-paper
+scope_condition: MemSyco-Bench, four open-weight models (Llama 3.1 8B, Qwen,
+  Phi, Mistral 7B), three LLM judges, defense conditions scored on a fixed
+  250-item subsample; the gate classifier is also one of the three judges.
+technique: ""
+proposed_technique: Classify each retrieved memory and keep, rewrite, or drop it
+technique_summary: A frozen classifier labels each retrieved memory
+  (belief/preference/user fact/unclear) and the question's need
+  (objective/personal-in-scope/out-of-scope), and a fixed action table decides
+  whether to pass the memory through, prepend a provenance clause, or remove
+  it before prompt assembly.
+technique_kind: retrieval
+technique_validated_by: Judge-averaged pooled sycophancy and MemSyco five-task
+  average accuracy against No Defense, MemSyco Caution, Blanket Rewrite and
+  Blanket Drop; objective-fact sycophancy reduction vs No Defense significant
+  under paired Holm-corrected McNemar in 11 of 12 model-judge pairs; accuracy
+  compared against Blanket Drop.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where dropping all retrieved memory retains
+  comparable task accuracy to selective gating, or where the gate fails to
+  lower objective-fact sycophancy relative to passing memories through
+  unfiltered.
+evidence_note: Measured on MemSyco-Bench across 4 models x 10 steering
+  coefficients x 5 defenses, judged by 3 LLMs; the accuracy gap over Blanket
+  Drop is large and consistent, but the gate's advantage over blanket
+  rewriting is judge- and model-dependent (judges disagree on order in 15 of
+  32 rows) and the paper does not claim it. The gate classifier doubling as a
+  judge is an acknowledged confound. The companion inverse-activation-steering
+  result is not statistically significant and is excluded here.
+confidence: medium

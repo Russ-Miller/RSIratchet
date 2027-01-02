@@ -1,0 +1,49 @@
+arxiv_id: "2610.31427"
+title: "FastHarness: Experience-Driven Review Scheduling for
+  Vision-Language-Action Policies"
+url: https://doi.org/10.48550/arxiv.2610.31427
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For a frozen VLA manipulation policy supervised by a language-model
+  reviewer, scheduling review per task stage from that stage's reviewed
+  success history — skipping review on stages with repeated verified successes
+  and reverting to per-chunk review during error recovery — cuts reviewer
+  token use and episode time across repeated episodes of the same simulated
+  task without lowering task success.
+kind: observation
+backing_strength: single-paper
+scope_condition: Four simulated RoboDojo manipulation tasks, 9-20 episodes per
+  task with persistent memory, pi-0.5 policy frozen and GPT-6 Astra as
+  reviewer; success baseline taken from a separately published report rather
+  than re-run.
+technique: ""
+proposed_technique: Schedule reviewer calls from per-stage reviewed success history
+technique_summary: A harness labels each observation with a task stage, tracks
+  reviewed success/failure counts per stage, lengthens the interval between
+  reviewer calls as a stage accumulates verified successes, and forces
+  per-chunk review on unknown contexts, alerts, or during error recovery until
+  the reviewer confirms the fault is resolved.
+technique_kind: process
+technique_validated_by: Reviewer token use fell 57.2% on average per task from
+  the first episode to the mean of the final five; mean episode time fell 85.5
+  to 52.0 minutes; mean success 97.19% vs 80% reported for the per-chunk
+  GPT-as-Policy baseline on the same four tasks.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same harness against a re-run per-chunk-review baseline
+  under matched conditions and finding success rates equal or lower while
+  token savings vanish on later episodes, or finding the efficiency gain comes
+  only from fewer attempted recoveries rather than from stage-history
+  scheduling.
+evidence_note: Measured on four simulated tasks with reviewer calls, tokens,
+  wall-clock time and native success. The success comparison is against
+  numbers quoted from a prior report, not a matched re-run, so the +17 point
+  success gain is not cleanly isolated; the efficiency trend (first episode vs
+  final five) is within-system and better supported. No ablation separating
+  stage scoring from the recovery path. One recorded failure where 20 reviews
+  missed a task-level failure.
+confidence: low

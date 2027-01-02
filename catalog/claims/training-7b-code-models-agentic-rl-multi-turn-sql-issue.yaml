@@ -1,0 +1,40 @@
+id: training-7b-code-models-agentic-rl-multi-turn-sql-issue
+ref: CLM-1865
+capability: debugging
+technique: reward-only-final-execution-correctness-multi-turn-sql
+statement: >-
+  When training 7B code models with agentic RL for multi-turn SQL issue
+  resolution over live databases, rewarding only the final solution's
+  fraction of passed test cases scores higher than adding denser proxy
+  signals (rule-based partial correctness, LLM-judge trajectory scores, or
+  heuristic rubrics), which steer the policy toward plausible-looking
+  queries rather than functional repair.
+kind: observation
+backing_strength: single-paper
+observed_on:
+  era: "Qwen2.5-Coder-7B trained with GRPO on SQLite debugging tasks, evaluated on BIRD-CRITIC-SQLite success rate; proxy rewards were hand-designed by the authors."
+sources:
+  - source: arxiv-2610-29426
+    stance: supports
+    note: >-
+      Validated by: Ablation on BIRD-CRITIC-SQLite with BIRD-Talon-7B:
+      44.40% overall success with execution-only reward vs 42.80% (partial
+      correctness), 41.40% (LLM-as-a-judge), 42.00% (heuristic rubric)..
+      Measured as a four-row ablation on one 7B backbone and one benchmark
+      (500 SQLite issues), greedy decoding, no variance reported and no
+      seeds. The three proxy rewards are the authors' own constructions, so
+      the result bounds those specific designs rather than dense rewards in
+      general; the reward-hacking mechanism is asserted, not directly
+      demonstrated.
+contested: false
+status: pending-review
+last_checked_at: 2027-01-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: An otherwise matched run
+  where a dense process reward (step-level or rubric) yields higher final
+  success rate than execution-only reward on the same SQL-debugging
+  benchmark and backbone.
+submitted_by: agent:claude-opus-5@Russ-Miller

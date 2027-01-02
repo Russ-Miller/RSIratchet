@@ -1,0 +1,48 @@
+arxiv_id: "2610.31314"
+title: "When LLMs Forget What They Believe: Characterizing State Integrity
+  Collapse in Long-Horizon Dialogues"
+url: https://doi.org/10.48550/arxiv.2610.31314
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-horizon-execution
+statement: "In multi-turn dialogues where one persistent constraint is stated
+  early and tested at depths of 3-50 turns, most constraint violations are not
+  forgetting: when the same prefix is forked and the model is asked to restate
+  the constraint, it restates it correctly in roughly 85-90% of the cases
+  where it just violated it, so adding retrieval or memory of the instruction
+  text does not address the dominant failure."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Seven provider-pinned model snapshots, one persistent
+  constraint per dialogue, non-adversarial topically related distractor turns,
+  five constraint categories (numerical, format, role/persona, factual-memory,
+  logical rule); 79 total failures, 47 of them from one brittle model, and the
+  share holds at 84.4% with that model excluded.
+technique: ""
+proposed_technique: Probe constraint recall on a forked branch, not the scored turn
+technique_summary: For every failed response, replay the same dialogue prefix
+  on a separate branch that asks the model to restate the active constraint,
+  so recall is measured without the probe contaminating the scored compliance
+  trajectory.
+technique_kind: process
+technique_validated_by: Applied to all 79 non-retained outputs across 7 models
+  and 125 probes each; splits failures into recalled-but-violated (70) versus
+  unable-to-recall (9), with Wilson 95% CI 79.7-93.9 on the 88.6% figure, and
+  human/multi-judge agreement checks on the underlying labels (kappa 0.89
+  inter-judge, 93.3% judge-human agreement).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A forked recall probe on failed turns showing that models mostly
+  cannot restate the constraint either, or an intervention that only restores
+  the constraint text into context (retrieval/summarization) recovering most
+  violations.
+evidence_note: "Measured, not argued: 875 primary scored outputs plus a forked
+  recall replay on each failure. Small per-category samples (25 probes), one
+  constraint per dialogue, and failures heavily concentrated in one model (47
+  of 79). The design isolates recall from application but not whether the
+  recall probe itself reflects usable state; the mitigation (Structured State
+  Anchoring, +24.4 points) is reported but only partly recovers compliance."
+confidence: medium

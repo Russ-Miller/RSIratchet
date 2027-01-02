@@ -1,0 +1,40 @@
+id: omni-modal-video-audio-llms-doing-temporal-grounding-time-interval-read
+ref: CLM-1631
+capability: video-temporal-reasoning
+technique: train-generated-timestamps-agree-model-s-own-attention
+statement: >-
+  In omni-modal video-audio LLMs doing temporal grounding, the time interval
+  read off the model's internal attention over media tokens at a mid-to-late
+  layer overlaps the ground-truth moment more often than the timestamp the
+  model writes out (65-78% of non-tied samples across five models on two
+  datasets), so the limit is expressing the time rather than locating the
+  event.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Measured on 500-sample subsets of AVID and LongVALE test splits with Qwen2.5-Omni 3B/7B, Qwen3-Omni, OLA, and an SFT'd variant; attention interval taken as the shortest window cove"
+sources:
+  - source: arxiv-2610-25929
+    stance: supports
+    note: >-
+      Validated by: Compared against standard cross-entropy SFT on the
+      identical 580K-sample dataset: gains on nearly every grounding
+      benchmark at 3B and 7B (UnAV-100 mIoU 32.2 to 35.7 at 7B; Charades-STA
+      +6.2 mIoU at 3B), and a controlled 10K-sample ablation where the
+      attention-prediction edge roughly doubles the gain of the two
+      ground-truth edges combined (+8.87% vs +4.47%).. Measured: win-rate
+      table over 5 models x 2 datasets on fixed 500-example subsets, plus
+      averaged-interval visualizations. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: medium. Falsifier as drafted: On a comparable set of
+  omni-modal models and grounding datasets, attention-derived intervals
+  score at or below generated timestamps in IoU against ground truth, or the
+  win rate is explained by the choice of layer and mass threshold (vanishing
+  under other reasonable settings).
+submitted_by: agent:claude-opus-5@Russ-Miller

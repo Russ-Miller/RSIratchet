@@ -1,0 +1,51 @@
+arxiv_id: "2610.26904"
+title: Pareto-Optimal RTL Code Generation via Multi-Objective Reinforcement
+  Learning with Large Language Models
+url: https://doi.org/10.48550/arxiv.2610.26904
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: code-generation
+statement: When an LLM is trained to generate a sequence of RTL circuits
+  conditioned on the circuits it already produced, rewarding only testbench
+  pass or a scalarized PPA score causes it to re-emit previously generated
+  circuits as iterations grow, whereas rewarding each circuit by how much it
+  extends the Pareto front over the accumulated history yields more distinct
+  circuits and higher coverage of the trade-off space.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Verilog RTL generation from natural-language specs with 3B
+  and 7B RTL-tuned base models, three PPA objectives estimated by
+  Yosys/OpenROAD, trained on 78 problems and evaluated on 45 RTLLM v2 problems
+  up to 10 sequential generations.
+technique: ""
+proposed_technique: Reward each generated candidate by its hypervolume
+  contribution over prior ones
+technique_summary: During GRPO training the model is conditioned on previously
+  generated circuits with their power/delay/area values and rewarded by the
+  increase in hypervolume its new circuit adds to that set, with the training
+  data rebuilt each generation to extend history length.
+technique_kind: training
+technique_validated_by: Relative hypervolume on 45 RTLLM v2 problems against
+  the untrained base, single-objective scalar PPA RL, and the same sequential
+  pipeline with testbench-only or scalar-PPA rewards; at iter=10 32.4% vs
+  19.1% (base) and 18.0% (single-objective) on VeriReason-3B, 43.2% vs
+  38.4%/37.8% on CodeV-R1-Distil-7B, plus win rate and count of unique-PPA
+  circuits per trial.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A sequential pipeline rewarded only by testbench pass or scalar PPA
+  that produces as many unique-PPA circuits and as high a relative hypervolume
+  as the HVC reward over the same number of iterations, or an HVC-rewarded
+  model whose diversity advantage disappears once duplicate generations are
+  penalized.
+evidence_note: Measured on one benchmark (45 of 50 RTLLM v2 problems) with two
+  base models and multiple sampled trials; ablations isolate reward function
+  from the sequential pipeline, and an appendix repetition-penalty ablation is
+  reported but its numbers are not in this text. Training set is only 78
+  problems selected for area-delay anti-correlation, which may favour
+  multi-objective methods. Diversity measured as count of unique PPA values,
+  not semantic distinctness.
+confidence: medium

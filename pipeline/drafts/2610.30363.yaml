@@ -1,0 +1,48 @@
+arxiv_id: "2610.30363"
+title: Probing and Steering for Safety-Relevant Behaviours in Large Language Models
+url: https://doi.org/10.48550/arxiv.2610.30363
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: sycophancy
+statement: "For activation probes read off an 8B instruct model's residual
+  stream, which token-pooling scheme detects a behaviour best depends on where
+  the discriminating evidence sits in the text: last-token pooling wins for
+  sycophancy, where replies share a template and differ only at the final
+  answer word, while mean and learned-attention pooling win for high-stakes
+  awareness, where the label is a property of the whole situation."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Llama-3.1-8B-Instruct, linear probes (difference-of-means and
+  logistic regression) fitted on masked activations at a selected detection
+  layer; three behaviours (deception, high-stakes awareness, sycophancy);
+  AUROC on in-distribution and out-of-distribution held-out sets.
+technique: ""
+proposed_technique: Pool probe tokens where the behaviour's evidence sits
+technique_summary: Choose the token-pooling scheme for an activation probe
+  from where the class difference is localized in the text — last-token when
+  replies differ only at the end, every-token (mean or learned attention) when
+  the label depends on the whole passage.
+technique_kind: training
+technique_validated_by: "AUROC with bootstrap 95% CIs on held-out sets: for
+  sycophancy (math OOD) MM(last) best at 0.879 with mean-pooled probes last;
+  for high-stakes (Anthropic-HH OOD) LR(mean) 0.774, LR-attention 0.755,
+  MM(mean) 0.737, with last-token probes last at ~0.686-0.687. No
+  matched-compute or alternative-probe-family control."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Showing on the same model that last-token pooling also wins on
+  datasets where the behavioural evidence is distributed across the passage,
+  or that every-token pooling matches last-token pooling on template-shared
+  sycophancy replies where the class difference is confined to the final
+  content word.
+evidence_note: Measured on one model (Llama-3.1-8B-Instruct, 8-bit, one seed)
+  across three behaviours with reused public datasets; the pooling ordering
+  reproduces McKenzie et al. for high-stakes and inverts for sycophancy, and
+  the paper attributes it to signal localization but does not test the
+  localization explanation directly (e.g. by truncating or re-templating
+  replies). Sycophancy probes were also not checked against an echo-agreement
+  shortcut, so those AUROCs may partly measure surface agreement.
+confidence: medium

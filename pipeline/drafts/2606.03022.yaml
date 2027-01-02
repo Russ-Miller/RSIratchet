@@ -1,0 +1,49 @@
+arxiv_id: "2606.03022"
+title: "Hallucinations as Orthogonal Noise: Inference-Time Manifold Alignment
+  via Dynamic Contextual Orthogonalization"
+url: https://doi.org/10.48550/arxiv.2606.03022
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: For Llama-3-8B/70B at inference, decomposing each attention head's
+  output against the layer's input residual stream and attenuating only heads
+  whose orthogonal fraction is a layer-wise statistical outlier raises
+  contextual-faithfulness scores (IFEval, open-book NQ) without the
+  closed-book factual-recall loss that fixed steering-vector intervention
+  (ITI) causes.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two Llama-3 Instruct models; intervention restricted to
+  middle-to-late layers; threshold and temperature hand-tuned per task family;
+  gains are uneven and some baselines (CAD, DeCoRe) still lead on NQ-Swap,
+  XSum FactKB and TruthfulQA.
+technique: ""
+proposed_technique: Suppress attention-head components orthogonal to the residual stream
+technique_summary: At each targeted layer, project each attention head's
+  output onto the normalized input residual stream, and scale down the
+  leftover orthogonal part by a sigmoid gate on that head's Z-score within the
+  layer's orthogonality distribution.
+technique_kind: decoding
+technique_validated_by: Compared against greedy, ITI, CAD, CD, DoLa, AD and
+  DeCoRe on XSum, MemoTrap, IFEval, NQ-Open (open and closed book), NQ-Swap,
+  TruthfulQA, TriviaQA and MuSiQue with Llama-3-8B and 70B; best IFEval (85.77
+  prompt-level vs 77.45 greedy at 70B) and best TriviaQA (76.12 vs 74.77) and
+  closed-book NQ (43.62 vs 40.08), while ITI dropped TriviaQA from 56.58 to
+  48.41 at 8B.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where gating on the layer-wise Z-score of head
+  orthogonality performs no better than suppressing the same number of
+  randomly chosen heads, or where it lowers closed-book TriviaQA/NQ accuracy
+  relative to greedy decoding on the same models.
+evidence_note: Measured on two Llama-3 Instruct models across eight benchmarks
+  against seven inference-time baselines. No ablation isolating the Z-score
+  gate from the orthogonal projection itself, no random-head control, and
+  hyperparameters are tuned per task family, so the reported trade-off
+  advantage is not cleanly attributed to the statistical outlier criterion.
+  Several baselines still win on individual faithfulness and truthfulness
+  metrics.
+confidence: low

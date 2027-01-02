@@ -1,0 +1,51 @@
+arxiv_id: "2610.22688"
+title: "Explore Separately, Adopt Selectively: Execution-Guided Tool Use over
+  Large Tool Libraries"
+url: https://doi.org/10.48550/arxiv.2610.22688
+drafted_at: 2026-12-26
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For LLM agents choosing among several plausible tools in a catalog
+  of ~1,900 tools, investigating each candidate in an isolated branch that
+  retrieves and executes independently, then adopting only the branches whose
+  conclusions cite their own successful executions, raises task success over
+  sequential adaptive retrieval while cutting input tokens, with the gain
+  concentrated on tasks where only a subset of candidates turns out relevant.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Read-only, non-mutating tools; 75 sampled tasks each from
+  PlanBench-XL and MCP-Atlas with three LLM families; bi-encoder retrieval
+  with no reranker; gains shrink when the task needs results from all
+  candidates.
+technique: ""
+proposed_technique: Investigate candidate tools in isolated branches, adopt selectively
+technique_summary: When several tools could satisfy a capability need, the
+  controller forks one isolated branch per candidate that retrieves and
+  executes on its own, then the task agent inspects the execution traces and
+  merges only the useful branches into its context, discarding the rest.
+technique_kind: process
+technique_validated_by: Task success (PlanBench-XL answer+gold-tool-path) and
+  claim score (MCP-Atlas) against MCP-Zero, FitText, ToolGate, one-shot top-k
+  retrieval and a gold-tools reference, across GPT-6-Luna, Gemini-3.8-Flash
+  and GLM-5.3-Flash; best-baseline margin up to 14.4 points on MCP-Atlas and
+  under half the input tokens of MCP-Zero on PlanBench-XL; ablation removing
+  the inspect step raised token cost in all six cells and lowered score on
+  MCP-Atlas.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched-budget comparison where sequential candidate probing with
+  failed traces pruned from context equals or beats branch-isolate-adopt on
+  both success and input tokens, or where branching gives no advantage on the
+  subset-of-candidates-relevant tasks it is claimed to target.
+evidence_note: Measured on 75 sampled tasks per benchmark (full-benchmark run
+  only with GPT-6-Luna) against four baselines and a gold-tool reference. The
+  design isolates the inspect/adopt step by ablation but does not separate
+  branching from capability-guided retrieval, which the paper reports as a
+  second contributing component. Branch frequency was 24.5% and 31.0% of
+  tasks, so the headline aggregate blends branched and unbranched tasks.
+confidence: medium
+problems:
+  - "figures not in the source: 1,900"

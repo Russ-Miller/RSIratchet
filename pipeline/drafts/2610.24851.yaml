@@ -1,0 +1,51 @@
+arxiv_id: "2610.24851"
+title: "MisleadQA: Diagnosing LLM Failures under Misleading Context"
+url: https://doi.org/10.48550/arxiv.2610.24851
+drafted_at: 2026-12-29
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: abstention-and-self-knowledge
+statement: On multiple-choice factual questions with an abstention option,
+  open-weight LLMs (8B-32B) are pulled off answers they get right unaided by
+  context that is factually true but describes a different entity, time or
+  location (29.3% switch to the wrong answer it supports), and adding the gold
+  context removes almost all of this (to 0.9%) while leaving false in-scope
+  context still misleading in 21.0% of cases, rising to 38.1% when the false
+  context is placed before the gold one.
+kind: observation
+backing_strength: single-paper
+scope_condition: Six instruction-tuned open-weight models, 8B-32B, thinking
+  mode disabled; single-claim contexts that state their scope explicitly;
+  five-option multiple choice with constrained single-letter decoding;
+  questions each model answers correctly with no context.
+technique: ""
+proposed_technique: Report correct, misled and abstention rates together
+technique_summary: Score context-grounded QA with an explicit abstention
+  option and report the gold, lure and abstention rates jointly rather than a
+  single accuracy or misled rate.
+technique_kind: process
+technique_validated_by: "Demonstrated rather than benchmarked: a
+  context-faithful instruction cut lure rate under out-of-scope context from
+  29.3% to 15.1% while abstention rose 12.2%->77.9% and gold selection fell
+  56.8%->7.0%, and it also lowered gold selection with gold context present
+  (98.7%->91.3%), so the lure-rate improvement alone would misread as a gain."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Running the same paired out-of-scope versus false contexts on these
+  or comparable models and finding out-of-scope context causes no more lure
+  selection than an empty context, or finding gold context suppresses false
+  in-scope context as fully as it suppresses out-of-scope context regardless
+  of presentation order.
+evidence_note: Measured on 959 constructed items from FRED, SituatedQA and
+  AmbigDocs across six models and eight context conditions (46,032 responses),
+  with cluster bootstrap CIs and Bonferroni adjustment on the two primary
+  comparisons. Out-of-scope and false contexts differ in both truth and scope,
+  so the contrast is a joint effect, not isolated. One model (OLMo-2-13B) is
+  an outlier, misled by out-of-scope context 72.8% of the time; excluding it
+  the rate drops to 20.6%. Contexts are single explicit-scope claims, not
+  realistic multi-passage retrieval.
+confidence: medium
+problems:
+  - "figures not in the source: 72.8%"

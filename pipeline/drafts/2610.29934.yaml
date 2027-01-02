@@ -1,0 +1,50 @@
+arxiv_id: "2610.29934"
+title: "ToM2Vec: Continuous Theory-of-Mind Tokens for Multi-Agent Coordination"
+url: https://doi.org/10.48550/arxiv.2610.29934
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For an 8B open model acting alongside a partner agent in
+  cooperative, mixed-motive and competitive environments (Overcooked,
+  negotiation, Decrypto, Hanabi, Collab Capture/Escape), training the agent to
+  predict a fixed budget of continuous latent tokens that match the partner's
+  hidden reasoning states raises task scores more than training the same agent
+  to verbalize a text summary of the partner's reasoning, which on some
+  layouts falls below the untrained model.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Self-play training with agent and partner initialized from
+  the same base model so representation spaces are shared; partner
+  chain-of-thought must be available at training time, though gains
+  transferred to unseen partner families (Gemma-4, GPT-5.4) at test time.
+technique: ""
+proposed_technique: Predict the partner's reasoning as latent tokens, not text
+technique_summary: The agent autoregressively emits K continuous hidden-state
+  tokens trained by cosine similarity against latents extracted from a
+  self-play partner's actual reasoning trace, then conditions its own
+  reasoning and action on those tokens.
+technique_kind: training
+technique_validated_by: Mean episode score on three Overcooked layouts (30
+  seeds), negotiation deal rate over 100 games, Decrypto win rates over 1000
+  samples, Hanabi score, Collab Capture/Escape success rates, against
+  untrained base, Prompted ToM, Language ToM training, Self-Consistency,
+  SimToM, Adaptive ToM, and an oracle-partner upper bound; plus Bayesian ToM
+  belief/desire/action probes and a perplexity corruption check.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication where verbalized partner-reasoning training, at
+  matched training data and compute, matches or exceeds latent-token training
+  across these environments, or where the latent-token gain disappears once
+  the latent step's extra forward compute is controlled for.
+evidence_note: Measured on one backbone (Qwen3-8B) across five environments
+  with several baselines; Overcooked gains (+12.0 avg over untrained, +9.1
+  over Language ToM) reported with standard errors and significance tests, but
+  seed counts are small for Collab Capture (6) and Escape (12), and no
+  compute-matched control isolates the extra latent forward steps from the
+  representation format.
+confidence: medium
+problems:
+  - "figures not in the source: 9.1"

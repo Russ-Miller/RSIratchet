@@ -1,0 +1,56 @@
+arxiv_id: "2610.14073"
+title: Is the Future Predictable? Modeling Future Predictability for Reliable
+  Temporal Reasoning
+url: https://doi.org/10.48550/arxiv.2610.14073
+drafted_at: 2026-12-20
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: forecasting
+statement: On cloze-style future-fact questions drawn from FreshQA and
+  TempLAMA, LLMs from 4B to GPT-4o answer the pre-change-point fact well but
+  keep committing to a concrete answer after the fact's support boundary, with
+  answer entropy essentially unchanged across the boundary, so their own
+  uncertainty signal does not mark when evidence stops justifying a
+  prediction.
+kind: observation
+backing_strength: single-paper
+scope_condition: Zero-shot, cloze-style temporal factual QA with a single
+  annotated change point, probed at half-year offsets within three years of
+  the boundary; LLaMA-3.1-8B, Qwen3-4B, Mistral-7B, GPT-4o.
+technique: ""
+proposed_technique: Gate future answers on an induced predictability regime
+technique_summary: Probe the model year by year over a 50-year history window,
+  weight each recalled fact by inverted generation entropy and output-quality
+  penalties, detect consistency-filtered change points, induce a
+  fast/slow/never evolution regime, and commit to a future answer only when
+  that regime plus the reconstructed timeline support it.
+technique_kind: prompting
+technique_validated_by: "Against a plain-QA base and a controlled
+  retrieve-then-reason baseline using the same bounded history, on 337 curated
+  queries across four backbones: strict overall accuracy +6.7 points and
+  hallucination -18.4 points on average (GPT-4o 44.8->53.7 accuracy,
+  17.8->11.3 hallucination); also compared against entropy-gated abstention,
+  5-sample self-consistency and cross-model plurality on GPT-4o, and ablated
+  stage by stage."
+stance_on_existing: supports
+related_claim_id: anonymized-retrospective-social-event-forecasting-entities-replaced-dates-shifted-frontier
+stance_reason: Both find models poorly calibrated about which future events
+  they can actually call, with overcommitment on the positive/predictable
+  side.
+falsifier: Run the same boundary-probing protocol on current models and find
+  post-change answer entropy rises materially and abstention or answer
+  revision occurs at the change point without any predictability-gating
+  scaffold.
+evidence_note: Measured on a 337-query dataset built by the authors from
+  FreshQA and TempLAMA with refreshed gold answers and hand-assigned
+  predictability labels; four backbones, five runs, fixed decoding. The
+  probing result is the stronger part (entropy shift near zero across all four
+  models). The technique's gains are measured against baselines sharing the
+  same bounded evidence, which isolates the gating mechanism from evidence
+  access, but the gating is partly hand-tuned (fixed entropy range,
+  singleton-noise thresholds) and the predictability labels are the authors'
+  own annotations, so the accuracy target and the method's construct are not
+  fully independent. Coverage falls when commitment regulation is on, so some
+  of the hallucination drop is bought with abstention.
+confidence: medium
