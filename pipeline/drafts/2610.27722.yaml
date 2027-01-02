@@ -1,0 +1,47 @@
+arxiv_id: "2610.27722"
+title: "HydraPoT: A Configurable Multi-Agent Framework for Cost-Aware
+  LLM-Assisted Honeypots"
+url: https://doi.org/10.48550/arxiv.2610.27722
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: In an LLM-backed SSH honeypot, routing each attacker command to a
+  static emulator, a local small LLM, or a cloud LLM by its system-state
+  impact level recovers most of the response fidelity of using the cloud LLM
+  for everything (within 8% on six text-similarity metrics, 0.25 points on a
+  5-point LLM-judge scale) while cutting cloud tokens by 72.6% and cost by
+  3.7x.
+kind: observation
+backing_strength: single-paper
+scope_condition: One routing policy (F0 static-independent to Cowrie, F0-F2
+  state-dependent to a quantized 9B local model, F3-F4 to a cloud model),
+  2,179 commands from 109 real attacker sessions, ground truth from an Ubuntu
+  22.04 VM; fidelity scored by text-similarity metrics and a GPT-5 judge, not
+  by human attackers.
+technique: ""
+proposed_technique: Route each command to a cheap or expensive agent by its state impact
+technique_summary: Classify each incoming shell command into five state-impact
+  levels and dispatch it to a rule-based emulator, a local LLM, or a cloud LLM
+  according to a configurable per-level policy, with a shared session-state
+  dictionary carried across agents.
+technique_kind: process
+technique_validated_by: Six text-similarity metrics plus an LLM-as-judge
+  realism rubric against Ubuntu VM ground truth, compared to three
+  single-agent baselines (Cowrie-only, local-only, cloud-only) over 2,179
+  commands; cost measured from API token counts and metered local electricity.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A deployment where complexity-based routing of this kind loses
+  substantially more fidelity than 8% relative to cloud-only, or where human
+  attackers (rather than text metrics and an LLM judge) identify the routed
+  honeypot far more often than the cloud-only one.
+evidence_note: Measured on one dataset with one routing policy and one model
+  pair; fidelity proxies are automatic metrics and an LLM judge, with no human
+  deception study. The cost saving follows arithmetically from the routing
+  policy rather than being an independent finding, and the fidelity gap
+  depends on how many commands fall into each impact level in this traffic
+  sample.
+confidence: medium

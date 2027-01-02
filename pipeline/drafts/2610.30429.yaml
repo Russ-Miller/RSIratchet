@@ -1,0 +1,49 @@
+arxiv_id: "2610.30429"
+title: "RoleFlow: Self-Evolving Multi-Role Agentic Collaboration via
+  Structural Adaptation"
+url: https://doi.org/10.48550/arxiv.2610.30429
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: harness-self-improvement
+statement: When a trainable router evolves a multi-agent role chain by one
+  atomic edit per cycle, evaluating each candidate edit by re-executing the
+  same chain state with and without it, and adding that reward difference only
+  on the edit's own plan tokens, trains the router better than
+  trajectory-level group rewards, with the margin concentrated on
+  out-of-distribution multi-hop QA.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: 7B router trained over a frozen gpt-4o-mini executor; seven
+  benchmarks over multi-hop QA, math, code, web; gains are small or negative
+  on code tasks where validation rarely triggers edits; costs ~1.5x the chain
+  executions of GRPO
+technique: ""
+proposed_technique: Score each structural edit against a no-edit rerun at the same state
+technique_summary: Decomposes agent-structure adaptation into one edit per
+  cycle, re-runs the unchanged chain as a counterfactual baseline, and adds
+  the reward difference as a token-level advantage on only the tokens that
+  spell the edit, also using it to gate whether the edit commits.
+technique_kind: training
+technique_validated_by: Seven benchmarks against hand-crafted pipelines,
+  workflow search, trained executors and trained orchestrators; 67.1 average
+  vs 62.4 for W4S. Ablation replacing SECPO with GRPO costs 2.1/2.5/2.6 F1 on
+  HotpotQA/2Wiki/MuSiQue; GRPO given more updates or rollouts gains at most
+  1.0 point at higher token cost; COMA-operator and edit-token attribution
+  without re-execution match on HotpotQA but trail by 2-5 F1 out of
+  distribution; multi-edit cycles lose 1.5-5.1 F1 (confounded with train-test
+  mismatch).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Matching the no-edit rerun's extra compute by giving GRPO an equal
+  number of chain executions closes the F1 gap, or the SECPO advantage
+  disappears on other out-of-distribution task families.
+evidence_note: Measured over three training runs with standard deviations;
+  ablations isolate the router, the role library, the adaptation budget and
+  the credit signal separately, and include compute-matched GRPO variants.
+  Only one router backbone and one executor family trained; the multi-edit
+  ablation is acknowledged by the authors as confounded by train-test
+  mismatch. Code-domain results show no gain, which the paper reports.
+confidence: medium

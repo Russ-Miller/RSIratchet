@@ -1,0 +1,47 @@
+arxiv_id: "2606.10577"
+title: "AgenticNav: Zero-Shot Vision-and-Language Navigation as a Tool-Calling
+  Harness"
+url: https://doi.org/10.48550/arxiv.2606.10577
+drafted_at: 2026-12-03
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: tool-use
+statement: For zero-shot VLN-CE with a frozen VLM, exposing navigation as
+  callable tools — pixel-target selection converted to motion, on-demand
+  metric depth queries at chosen pixels, and selective recall of past views —
+  beats giving the same VLM a learned waypoint predictor, a full depth image,
+  or an accumulated image history (76% vs 66%, 69%, 66% success on 100 R2R-CE
+  val_unseen episodes with Gemini-3.7-Flash).
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Zero-shot instruction-following navigation in continuous
+  environments with a frozen VLM decision-maker; measured on 100 R2R-CE
+  val_unseen episodes plus 35 real-robot episodes on two platforms.
+technique: ""
+proposed_technique: Expose depth, memory and action as callable navigation tools
+technique_summary: Instead of feeding the VLM waypoint candidates, dense depth
+  and full history, give it tools to query metric depth at chosen pixels,
+  recall a past view on demand, and pick a target pixel that the harness
+  unprojects and safety-checks into motion.
+technique_kind: tooling
+technique_validated_by: SR/SPL/OSR/nDTW/NE on the 100-episode R2R-CE
+  val_unseen protocol against same-backbone reproductions of SmartWay,
+  Open-Nav, LaViRA, CA-Nav and supervised baselines, plus component ablations
+  removing or replacing each tool, and 35 real-world episodes against SmartWay
+  on two robots.
+stance_on_existing: supports
+related_claim_id: harness-changes-alone-can-move-agent-benchmarks-more-than-model-upgrades
+stance_reason: Holding the VLM fixed, swapping only the action/depth/memory
+  interface moves success by 10-22 points, and the gain per backbone
+  generation is larger for this harness than for compared ones.
+falsifier: A same-backbone comparison in which the waypoint-predictor or
+  full-depth-image variant matches or beats the tool interface on R2R-CE
+  success and SPL, or in which the measured gains disappear once compute/views
+  are matched.
+evidence_note: Measured on a 100-episode benchmark subset with baselines
+  reproduced under the same backbone, so the comparison is controlled, but the
+  episode count is small and AgenticNav uses a different observation budget in
+  the real-world runs (1 or 4 views vs SmartWay's 12). Ablations are
+  single-run and report only SR/SPL for the memory table.
+confidence: medium

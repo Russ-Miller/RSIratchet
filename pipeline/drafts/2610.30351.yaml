@@ -1,0 +1,49 @@
+arxiv_id: "2610.30351"
+title: "Route-and-Generate: KL-Regularized Router Improvement for Reasoning
+  Routing in LLMs"
+url: https://doi.org/10.48550/arxiv.2610.30351
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: cutting-to-the-chase
+statement: For 3B-7B Qwen2.5 models that can already emit several reasoning
+  formats, training a separate format router with a closed-form KL-regularized
+  update plus a rank-based reward favoring the shortest correct sample yields
+  shorter generations than GRPO or diversity-reward multi-format training at
+  roughly equal accuracy, with the token savings concentrated on easy
+  benchmarks (GSM8K, SVAMP, CommonsenseQA) rather than competition math.
+kind: observation
+backing_strength: single-paper
+scope_condition: Qwen2.5 3B/7B checkpoints already trained to produce
+  Direct/Short-CoT/Code/Long-CoT; fixed sampling budget per question; math,
+  BBH and CSQA benchmarks; router used only during training, formats emitted
+  as a tag at inference.
+technique: ""
+proposed_technique: Route a fixed sampling budget across reasoning formats
+technique_summary: A lightweight router predicts a per-question distribution
+  over reasoning formats, splits a fixed generation budget across them, and is
+  updated by distilling a closed-form KL-regularized reweighting of the
+  reference routing policy by each format's mean rank-based efficiency reward,
+  while the generator is updated with GRPO on the same rewards.
+technique_kind: training
+technique_validated_by: Pass@1 and Maj@8 accuracy plus mean completion tokens
+  on AIME 2024/2025, AMC 2023, MATH, GSM8K, SVAMP, BBH, CSQA, against SFT,
+  O1-Pruner, GRPO and ARM with backbone, data, format set and rollout budget
+  held fixed; plus an underthinking-waste measure and format-tag distribution
+  analysis.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A replication at matched backbone and budget where the routed
+  model's token counts match or exceed GRPO/ARM at equal accuracy, or where
+  the token savings appear uniformly across difficulty rather than
+  concentrating on easy benchmarks.
+evidence_note: Measured on two backbones across eight benchmarks with named
+  baselines and held-fixed backbone/data/format/budget. Accuracy is sometimes
+  slightly below GRPO (e.g. BBH Maj@8 65.06 vs 69.30 at 7B), so 'roughly equal
+  accuracy' is an aggregate reading with isolated regressions. Single paper,
+  no independent replication; ablation covers only the reward margin, not the
+  router objective itself, so the KL-regularized update is not separately
+  isolated from the rank-based reward.
+confidence: low

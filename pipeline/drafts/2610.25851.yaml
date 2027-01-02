@@ -1,0 +1,48 @@
+arxiv_id: "2610.25851"
+title: "Learning Who Talks to Whom: Role-Aware Communication Topology
+  Scheduling for Efficient LLM Multi-Agent Collaboration"
+url: https://doi.org/10.48550/arxiv.2610.25851
+drafted_at: 2026-12-27
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For 3-agent LLM teams with a frozen backbone on reasoning, code and
+  math benchmarks, learning per-round directed communication partners from
+  role embeddings and evolving agent states, and conditioning the centralized
+  value mixer on the realized directed neighborhoods, raises macro-average
+  accuracy and lowers token use relative to RL schedulers that route by
+  predefined rules and mix with a plain QMIX network.
+kind: observation
+backing_strength: single-paper
+scope_condition: Three role-conditioned agents plus an aggregator, two frozen
+  backbones (GPT-OSS-120B, DeepSeek-V4-Flash), nine benchmarks, three seeds;
+  gains concentrate on tasks where agents hold complementary evidence and
+  shrink to near zero where they do not.
+technique: ""
+proposed_technique: Pick partners by role-conditioned attention, mix value by topology
+technique_summary: Each agent selects a communication mode and a variable-size
+  directed partner set via attention over role embeddings and recurrent local
+  states, and the centralized critic weights each agent's utility using
+  attention over its incoming and outgoing neighborhoods.
+technique_kind: architecture
+technique_validated_by: Macro-average accuracy and per-sample tokens over nine
+  benchmarks against static, task-adaptive and MARL topology baselines; +3.18
+  and +6.19 points over Agent Q-Mix with 15.42% and 13.84% fewer tokens;
+  ablation shows replacing the topological mixer with QMIX is the largest
+  single loss.
+stance_on_existing: supports
+related_claim_id: 5-agent-llm-systems-reasoning-math-code-benchmarks-generating-communication
+stance_reason: Both find that generating the communication graph adaptively
+  with a redundancy- or relevance-aware criterion raises accuracy while
+  cutting tokens relative to fixed or one-shot topologies.
+falsifier: A replication at matched team size, prompts and round budget where
+  role-conditioned partner selection plus topology-conditioned mixing does not
+  beat rule-based routing with a plain QMIX mixer on accuracy or tokens, or
+  where the gain disappears once token budgets are equalized.
+evidence_note: Measured on nine benchmarks, two backbones, three seeds, with
+  component ablations isolating the mixer, learned routing and role
+  embeddings. Single paper by the method's authors; no confidence intervals
+  reported, several benchmarks are small (AIME, HMMT), and some reported
+  accuracies sit at 100%, so headroom and seed variance are unclear.
+confidence: low

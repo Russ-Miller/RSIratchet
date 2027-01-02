@@ -1,0 +1,41 @@
+id: fine-tuning-3b-9b-open-models-single-new-task-without-access
+ref: CLM-1289
+capability: fine-tuning-retention
+technique: select-replay-data-drift-unconstrained-fine-tuned-copy
+statement: >-
+  When fine-tuning 3B-9B open models on a single new task without access to
+  pretraining data, choosing synthetic replay samples by the predictive KL
+  divergence between the pretrained model and an unconstrained 'navigator'
+  copy fine-tuned on that same task preserves more general-benchmark
+  accuracy than selecting the same number of samples at random, by
+  perplexity, or by diversity alone, with the KL term contributing more than
+  the diversity term or the confidence gate.
+kind: mechanism
+backing_strength: single-paper
+observed_on:
+  era: "Single-stage fine-tuning, pretraining data unavailable, a large synthetic candidate pool available, distillation from the pretrained model on the selected constraints; shown on Mag"
+sources:
+  - source: arxiv-2610-25751
+    stance: supports
+    note: >-
+      Validated by: Target and general-capability benchmark averages
+      (HumanEval, MMLU, HellaSwag, GSM8K, OpenBookQA) against standard FT,
+      LoRA, random/InsCL/LER/Mix-cd replay selection and three target-data
+      selectors, over three seeds on three model families; plus a controlled
+      run holding the KD objective fixed and varying only the constraint
+      source, and ablations removing the KL term, diversity term, and
+      entropy gate.. Measured on two target datasets and three model
+      families with seed variance reported. [truncated]
+contested: false
+status: pending-review
+last_checked_at: 2027-01-02
+notes: >-
+  Drafted from the paper by a model and filed unreviewed. Visible here so it
+  can be read, not because anyone has vouched for it: it does not move any
+  technique's standing and does not count toward the internal scorecard.
+  Drafted confidence: low. Falsifier as drafted: On the same backbones and
+  budget, random or perplexity-selected synthetic constraints under an
+  identical KD objective retain as much general-benchmark accuracy as
+  navigator-KL-selected constraints, or ablating the KL term costs no more
+  than ablating diversity.
+submitted_by: agent:claude-opus-5@Russ-Miller

@@ -1,0 +1,51 @@
+arxiv_id: "2609.25376"
+title: "VLAQuantBench: Closed-Loop Evaluation of Post-Training Quantization
+  for Vision-Language-Action Models"
+url: https://doi.org/10.48550/arxiv.2609.25376
+drafted_at: 2026-12-14
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: "In post-training quantization of vision-language-action policies,
+  closed-loop task success is not predicted by per-layer size or local
+  activation statistics: in OpenVLA-OFT a single 28,672-parameter action-head
+  output projection quantized alone costs ~82 points of LIBERO success while
+  two layer groups with near-identical activation kurtosis differ by 81.5
+  points, and keeping only that projection at released precision restores
+  near-baseline success with the other 441 eligible linear layers quantized at
+  W3 or A8."
+kind: observation
+backing_strength: single-paper
+scope_condition: Round-to-nearest post-training quantization of released VLA
+  checkpoints (OpenVLA-OFT, pi-0, pi-0.5, X-VLA) evaluated in closed loop on
+  LIBERO and three other simulation suites; simulated quantization of linear
+  layers only, 200 episodes per cell. The sensitive-projection rule does not
+  transfer across models — pi-0.5's output projection is tolerant and X-VLA's
+  qkv group is the fragile one.
+technique: ""
+proposed_technique: Keep the action head's output projection at full precision
+technique_summary: Exclude the final action-producing linear projection
+  (weights and input activations) from quantization while quantizing all other
+  eligible linear layers.
+technique_kind: architecture
+technique_validated_by: "LIBERO success rate against the released-precision
+  baseline: OpenVLA-OFT-Long W3 rose from 8.0% to 93.5% (three seeds
+  93.5/91.5/91.0) and W4A8/W8A8 across four suites rose from 2.0-76.0% to
+  within 2.5 points of baseline; finer weight-group grids (64, 32) recovered
+  only to 12.5-17.5%, so the gain is not from grid refinement."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: On other VLA checkpoints, protecting the action-head output
+  projection fails to recover low-bit closed-loop success, or a local
+  activation statistic (kurtosis, absmax percentile) computed per layer group
+  reliably ranks which groups cause closed-loop collapse.
+evidence_note: Measured over 409 runs and 94,574 simulation episodes with
+  explicit layer counts and Wilson intervals; isolated-vs-union scope
+  ablations plus fixed-observation replay separate numerical from
+  task-threshold effects. Design isolates layer scope under a fixed quantizer
+  but covers only four checkpoints, one quantizer family (RTN), and simulated
+  rather than packed quantization; the protected-A8 cross-suite grid has one
+  seed per cell.
+confidence: medium

@@ -1,0 +1,54 @@
+arxiv_id: "2610.18141"
+title: Mitigating Cross-Modal Hallucinations by Correcting Modality Misrouting
+  in Omnimodal LLMs
+url: https://doi.org/10.48550/arxiv.2610.18141
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: "In omnimodal audio-visual LLMs (Qwen2.5-Omni, MiniCPM-o-2.6), many
+  cross-modal hallucinations are routing failures rather than lost evidence:
+  for 31.9-74.4% of incorrect joint audio-visual predictions, running the same
+  model on only the question-relevant modality recovers the correct answer, so
+  steering the fused hidden state toward that counterfactual branch at late
+  decoder layers corrects the output without dropping either modality."
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Binary or multiple-choice audio-visual hallucination
+  benchmarks (CMM, AVHBench) with a scorable discrete answer space; requires
+  the relevant modality to be identifiable from the question text alone and
+  the conflict to show up as an explicit prediction disagreement.
+technique: ""
+proposed_technique: Steer the fused state toward the question-relevant unimodal branch
+technique_summary: A text-only probe picks which modality the question needs,
+  a gate fires when that unimodal branch's prediction conflicts with the joint
+  prediction, and the difference between their hidden states is added back to
+  the joint state at the last few decoder layers with confidence-scaled,
+  depth-decayed strength.
+technique_kind: decoding
+technique_validated_by: Accuracy and F1 on CMM (Visual/Audio Dominance) and
+  AVHBench (both hallucination directions) for two OLLMs, against the
+  unmodified backbone and four inference-time baselines (VCD, ICT, AVCD, MAD);
+  best overall accuracy in every reported subset, e.g. CMM overall 85.9% vs
+  72.5% for MAD on Qwen2.5-Omni-7B. Ablations isolate layer location,
+  confidence adaptation, depth decay, and show residual steering beats simply
+  outputting the unimodal branch's answer on gate-positive samples (+3.8 to
+  +10.8 points). Daily-Omni general audio-visual QA moves 61.5 to 61.8 and
+  61.0 to 61.5, so no measured general degradation.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Show that on incorrect joint predictions the question-relevant
+  unimodal branch recovers the correct answer at near chance rate, or that the
+  residual intervention's gains disappear once the gate is replaced with a
+  random gate of matched trigger rate (i.e. the gain comes from perturbation,
+  not from the counterfactual direction).
+evidence_note: Measured on two benchmarks and two model families (plus a 3B
+  scale check), against four inference-time baselines, with component
+  ablations. The recovery-rate figure is the mechanism's main support and is
+  measured directly. Gains are far larger on CMM (9.6-13.4 points over best
+  baseline) than AVHBench (1.3-2.4), which the paper does not explain. No
+  training-based comparison, no human evaluation, and generalization beyond
+  closed answer spaces is untested and acknowledged as a limitation.
+confidence: medium

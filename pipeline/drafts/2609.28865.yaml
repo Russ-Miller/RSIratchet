@@ -1,0 +1,54 @@
+arxiv_id: "2609.28865"
+title: "Direction-Scale Decomposition in Action Representation: Rethinking
+  What to Tokenize for Vision-Language-Action Models"
+url: https://doi.org/10.48550/arxiv.2609.28865
+drafted_at: 2026-12-16
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: embodied-control
+statement: For discrete-token vision-language-action policies, decomposing
+  each pose increment into a unit direction plus a separate magnitude channel
+  before normalization and tokenization raises manipulation success over
+  tokenizing raw normalized pose increments, and the gap is largest under
+  mixed-embodiment co-training, where raw binning degrades as datasets are
+  added.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Discrete-token (autoregressive) VLA models with delta
+  end-effector action spaces; shown with a 0.23B Florence-2 backbone on
+  LIBERO, SimplerEnv Bridge tasks, and four Franka real-robot tasks; mixture
+  limited to five OXE datasets.
+technique: ""
+proposed_technique: Tokenize action direction and magnitude separately
+technique_summary: Factorize each translation increment into a unit direction
+  vector plus a scalar magnitude and each rotation increment into a unit axis
+  plus an angle, normalizing only the scale channels with dataset statistics,
+  before handing the result to any existing action tokenizer.
+technique_kind: architecture
+technique_validated_by: "Success rate against the same tokenizer on raw pose
+  increments: LIBERO average 88.5->92.3 (uniform binning) and 88.0->91.9
+  (BEAST); SimplerEnv five-dataset co-training 33.0% vs 43.3% overall (10.3
+  points, bootstrap CI 5.0-15.7, McNemar p=0.003, 300 matched trials);
+  real-robot four-task average 60.0->73.3 without pretraining and 65.0->76.7
+  with; path-tracking DTW 20.5% lower than binning under speed-varied
+  demonstrations."
+stance_on_existing: supports
+related_claim_id: vision-language-action-manipulation-policies-trained-pooled-multi-embodiment-data-making-same
+stance_reason: "It is a second instance of making the same physical motion
+  numerically consistent across sources being what turns added
+  multi-embodiment data from harmful into helpful: raw binning fell from 40.0%
+  to 33.0% when four datasets were added while the decomposed representation
+  rose from 40.7% to 43.3%."
+falsifier: A controlled comparison where direction-scale decomposition is
+  applied to a discrete-token VLA and success rates match or fall below
+  raw-increment tokenization, particularly where adding heterogeneous datasets
+  helps both representations equally.
+evidence_note: Measured across three settings with matched backbones and
+  tokenizers; the mixed-dataset result has a stated CI and significance test
+  on 300 matched trials, but the mixture is only five datasets, per-task
+  results invert (co-training helped carrot/eggplant and hurt spoon/stack),
+  and real-robot and LIBERO results are single-seed success counts with no
+  variance reported. Design does not separate the direction-magnitude split
+  from the fixed dataset-independent bounds on directional channels.
+confidence: medium

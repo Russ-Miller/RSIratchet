@@ -1,0 +1,47 @@
+arxiv_id: "2610.31518"
+title: "SCOPE: Scene-graph Construction Optimized by Plan Error-correction for
+  Robot Long-term Planning Datasets"
+url: https://doi.org/10.48550/arxiv.2610.31518
+drafted_at: 2026-12-31
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: planning
+statement: When generating TAMP training data from LLM-authored scene graphs,
+  treating PDDL planner failure as a repair signal — back-tracing the unmet
+  preconditions and injecting the missing object attributes or initial states
+  into the scene graph before replanning — produces more executable plans than
+  discarding unsolvable instances, and fine-tuning a 7B model on the repaired
+  data raises downstream plan success.
+kind: mechanism
+backing_strength: single-paper
+scope_condition: Household-style simulated environments (AI2-THOR), high-level
+  symbolic action set of 9 primitives, PDDL heuristic solver in the loop,
+  Qwen2.5-7B-Instruct with LoRA, 10k training triplets.
+technique: ""
+proposed_technique: Repair the scene graph from planner failure, then replan
+technique_summary: When the PDDL solver cannot satisfy a sub-goal, trace the
+  failed action's unmet preconditions, add the missing attributes/states to
+  the scene graph via a rule table plus LLM fallback, and re-run the planner
+  until a valid sub-plan emerges.
+technique_kind: process
+technique_validated_by: On a 100-scene/300-instruction LLM-synthetic noisy
+  set, overall success 70.67% and executability 92.67% vs DELTA 46.33%/67.00%
+  and LLM+P 41.67%/48.00%; fine-tuning on the generated data gave 63.00%
+  success vs 50.67% for DELTA-generated data on an AI2-THOR grounded set, with
+  an ablation isolating correction (58.00%) from diversity (59.67%).
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: A matched comparison where discarding unsolvable instances and
+  generating replacements at equal data volume yields equal or higher
+  downstream fine-tuned success rate, or where the repair step's gain
+  disappears once scene-graph noise is reduced.
+evidence_note: "Measured on two 100-scene/300-instruction sets with
+  LLM-as-judge scoring plus PDDLGym/VAL executability checks; baselines share
+  the same inputs. Weaknesses: one backbone, one simulator, judge is a model,
+  and the error-correction ablation (58.00 vs 50.67) is a single run without
+  variance reporting. The design does not separate how much of the downstream
+  gain comes from repaired data being merely more numerous versus more
+  correct."
+confidence: low

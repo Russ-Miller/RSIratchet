@@ -1,0 +1,45 @@
+arxiv_id: "2610.16343"
+title: Efficient Multi-Agent Reasoning via Confidence-Guided Adaptive Debate
+url: https://doi.org/10.48550/arxiv.2610.16343
+drafted_at: 2026-12-17
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: multi-model-coordination
+statement: For frontier mid-tier models (Gemini 2.0-Flash, GPT-4.1-mini) on
+  math, knowledge and science benchmarks, invoking debate only when the lead
+  agent's own answer-span token confidence is low (min log-probability below a
+  threshold or max entropy above one) and routing peer input through a single
+  leader rather than all-to-all exchange matches or exceeds static multi-agent
+  debate and 7-sample majority voting on accuracy at roughly a tenth of the
+  tokens.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two closed API models, six benchmarks, three-stage escalation
+  with at most one peer per round; thresholds tuned by the authors and not
+  reported as transferable.
+technique: gate-multi-agent-debate-initial-prediction-s-confidence
+proposed_technique: ""
+technique_summary: ""
+technique_kind: ""
+technique_validated_by: Accuracy and average/total token counts against
+  single-agent, 7-sample majority vote, and 3-agent 2-round debate on
+  MATH-500, MATH-lv5, GSM-Symbolic, MMLU-Pro, GPQA-Diamond, TruthfulQA; plus a
+  calibration check over 2,000 samples showing accuracy falls from 85.5% to
+  50.9% as min log-probability drops, and a permutation test showing agent
+  order does not matter (86.9% +/- 0.31 vs 87.2%).
+stance_on_existing: supports
+related_claim_id: multi-agent-debate-applied-pairwise-argument-relation-classification-value-depends
+stance_reason: Both find that debate pays only on instances the model is
+  already uncertain about, and that debating confident instances is wasted or
+  harmful.
+falsifier: A single agent given the same total token budget (e.g. repeated
+  sampling or longer reasoning) matching the gated-debate accuracy, or the
+  gating threshold failing to beat random gating at the same trigger rate.
+evidence_note: Measured on six benchmarks and two proprietary backbones, with
+  token accounting against two multi-agent baselines. The design does not
+  isolate the gate from the leader-supporter topology or from the
+  adversarial-check stage, and there is no matched-token single-agent control,
+  so the accuracy gain over the single agent cannot be attributed to the
+  coordination structure alone.
+confidence: medium

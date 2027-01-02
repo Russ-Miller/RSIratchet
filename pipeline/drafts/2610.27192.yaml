@@ -1,0 +1,50 @@
+arxiv_id: "2610.27192"
+title: "CARLAR Influence: A Structured Hallucination Risk in Multimodal Cheque
+  Extraction and an Exploratory Compressed-Image Countermeasure"
+url: https://doi.org/10.48550/arxiv.2610.27192
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: hallucination
+statement: In multimodal cheque extraction with GPT-4.1 and Claude 4.5 Sonnet,
+  when one amount field is occluded while the related field stays visible, the
+  models output agreeing values for the two fields even though the annotations
+  differ (up to 73.7% of cases under courtesy redaction vs ~5% on the
+  unmodified image), and they report high confidence on those agreeing outputs
+  (CARLAR-case ECE up to 0.93), so neither a cross-field discrepancy check nor
+  a confidence threshold flags them.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two cheque-amount fields (numeric courtesy, written legal)
+  that should match; 243 primary cheques plus 598 strict mismatches from two
+  Indian cheque corpora; two proprietary models; single-pass runs with no
+  repeat sampling of the same image-prompt pair.
+technique: ""
+proposed_technique: Prepend a compressed example table as one image
+technique_summary: Instead of n separate few-shot images, render n worked
+  extraction examples (fields, predictions, reasoning) as one table screenshot
+  prepended to the query document image.
+technique_kind: prompting
+technique_validated_by: "Paired joint extraction accuracy on the same 243
+  cheque IDs against a prompt-v1 baseline, bootstrap CIs and BH-adjusted exact
+  McNemar: Claude Control set +11.5 pp [6.2, 16.9], adjusted p=0.00054; GPT
+  Control +9.1 pp; GPT Prediction-Guided and Comprehensive not significant.
+  Effect on field agreement was model-dependent (fell for Claude, rose for
+  GPT), and Claude's gain was not significant on the strict 124-case subset."
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: Occluding one amount field while leaving the other visible does not
+  raise the rate of equal predicted amounts above the full-image baseline, or
+  reported confidence on those agreeing-but-wrong outputs is no higher than on
+  correct ones.
+evidence_note: Measured on 243 selected cheques (124 with two observed unequal
+  amounts, 119 with a blank annotation encoded as zero) across ten visual
+  presentation conditions, with bootstrap CIs and BH-corrected McNemar tests;
+  baseline agreement replicated on two external corpora (n=200, n=398). The
+  redaction-vs-crop contrast is confounded by image-dimension change and the
+  salient black box, so the paper measures agreement rather than establishing
+  copying. Confidence runs are separate from accuracy runs, and CARLAR-only
+  ECE uses five bins against ten overall, so it is not a paired change.
+confidence: medium

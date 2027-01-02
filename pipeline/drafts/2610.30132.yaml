@@ -1,0 +1,47 @@
+arxiv_id: "2610.30132"
+title: "LongZero: Enhancing Long-Context Reasoning in LLMs from Zero Data"
+url: https://doi.org/10.48550/arxiv.2610.30132
+drafted_at: 2026-12-30
+drafted_from: full-text
+model: claude-opus-5
+status: draft — not filed. Review, edit, then move into catalog/ by hand.
+capability: long-context-degradation
+statement: For 4B-8B Qwen3 thinking models, RL on long-context tasks the
+  policy wrote itself — a short structured spec of question, supporting facts
+  and answer first, then expanded into multiple fictional documents, filtered
+  to questions the model answers inconsistently — raises average accuracy on
+  real long-context reasoning benchmarks more than RL on distractor-extended
+  HotpotQA or on questions written by a 397B teacher over real corpora.
+kind: observation
+backing_strength: single-paper
+scope_condition: Two Qwen3 models (4B-Thinking-2507, 8B), five benchmarks,
+  mean of two runs; training contexts tens of thousands of tokens, far shorter
+  than the longest benchmarks; gains are small (about 1-3 points average) and
+  not uniform across benchmarks.
+technique: ""
+proposed_technique: Write the answer spec first, then expand it into a long context
+technique_summary: Have the policy emit a compact JSON world spec (entities,
+  atomic facts, distractors, multi-hop questions with answers), assign facts
+  to separate documents, expand each into long text, verify the answer appears
+  verbatim, and keep only questions the policy answers both correctly and
+  incorrectly for GRPO.
+technique_kind: training
+technique_validated_by: Average over five long-context benchmarks (LongBench
+  multi-doc QA, LongBench v2, FRAMES, AA-LCR, LongReason) against the base
+  model and two external-data RL baselines under identical RL config and
+  checkpoint step; 57.42 vs 56.57 / 55.99 / 54.68 at 4B and 45.66 vs 45.03 /
+  44.83 / 44.63 at 8B.
+stance_on_existing: neither
+related_claim_id: ""
+stance_reason: ""
+falsifier: An equal-budget run where RL on teacher- or corpus-derived
+  long-context questions matches or beats self-synthesized data on the same
+  benchmarks and models, or where the gain disappears when generation order is
+  reversed (write documents first, then questions).
+evidence_note: Measured on two models and five benchmarks with matched RL
+  hyperparameters and two baselines differing only in reasoning-data source;
+  margins are a few points on unweighted averages, with per-benchmark
+  reversals (AA-LCR at 4B, LBv2 at 8B) and only two runs per cell, so the
+  ordering is not tightly separated from run noise. The ablation isolates the
+  2:1 reasoning/retrieval mixture but not the generation-order choice itself.
+confidence: low
